@@ -1,7 +1,4 @@
 ---
-hide:
-    - toc 
-    - navigation
 title: 程序员的自我修养
 ---
 
@@ -74,51 +71,51 @@ title: 程序员的自我修养
         <span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▶</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="/docs/systems/link-load/ch1" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第1章·温故而知新</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch2" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第2章·编译和链接</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch3" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第3章·目标文件里有什么</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch4" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第4章·静态链接</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch5" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第5章·Windows PE/COFF</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch6" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第6章·可执行文件的装载与进程</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch7" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第7章·动态链接</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch8" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第8章·Linux 共享库的组织</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch9" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第9章·Windows 下的动态链接</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch10" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第10章·内存</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch11" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第11章·运行库</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="/docs/systems/link-load/ch12" class="collapsible-item">
+        <a class="collapsible-item is-planned">
             <span><span class="item-icon">📖</span>第12章·系统调用与API</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒 🔒</span>
         </a>

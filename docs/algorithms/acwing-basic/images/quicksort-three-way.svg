@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" role="img" aria-labelledby="f2t f2d">
+<title id="f2t">三路快排分区示意</title>
+<desc id="f2d">数组 2 1 3 3 3 4 5 7，pivot 为 3；j=2、i=5、k=7 把数组分成小于、等于、未处理、大于四段</desc>
+<rect x="0" y="0" width="760" height="560" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="50" y="42" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="19.04" font-weight="600" fill="#16181d" text-anchor="start">三路分区（荷兰国旗问题）</text>
+<text x="50" y="66" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.12" font-weight="400" fill="#4b5563" text-anchor="start">pivot 随机取（本例 3）；j 是「小于段」右边界，k 是「大于段」左边界</text>
+<text x="187.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="600" fill="#0f9d76" text-anchor="middle">&lt; pivot</text><line x1="123" y1="124" x2="251" y2="124" stroke="#0f9d76" stroke-width="1.3" stroke-linecap="round"/><line x1="123" y1="117" x2="123" y2="131" stroke="#0f9d76" stroke-width="1.3" stroke-linecap="round"/><line x1="251" y1="117" x2="251" y2="131" stroke="#0f9d76" stroke-width="1.3" stroke-linecap="round"/>
+<text x="352.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="600" fill="#2f6df6" text-anchor="middle">= pivot</text><line x1="255" y1="124" x2="449" y2="124" stroke="#2f6df6" stroke-width="1.3" stroke-linecap="round"/><line x1="255" y1="117" x2="255" y2="131" stroke="#2f6df6" stroke-width="1.3" stroke-linecap="round"/><line x1="449" y1="117" x2="449" y2="131" stroke="#2f6df6" stroke-width="1.3" stroke-linecap="round"/>
+<text x="517.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="600" fill="#8a919e" text-anchor="middle">未处理</text><line x1="453" y1="124" x2="581" y2="124" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/><line x1="453" y1="117" x2="453" y2="131" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/><line x1="581" y1="117" x2="581" y2="131" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/>
+<polygon points="281.0,236 275.0,245 287.0,245" fill="#0f9d76"/><line x1="281.0" y1="243" x2="281.0" y2="250" stroke="#0f9d76" stroke-width="1.6" stroke-linecap="round"/>
+<text x="281.0" y="272" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="600" fill="#0f9d76" text-anchor="middle">j = 2</text>
+<polygon points="479.0,236 473.0,245 485.0,245" fill="#2f6df6"/><line x1="479.0" y1="243" x2="479.0" y2="250" stroke="#2f6df6" stroke-width="1.6" stroke-linecap="round"/>
+<text x="479.0" y="272" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="600" fill="#2f6df6" text-anchor="middle">i = 5</text>
+<polygon points="611.0,236 605.0,245 617.0,245" fill="#b45309"/><line x1="611.0" y1="243" x2="611.0" y2="250" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/>
+<text x="611.0" y="272" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="600" fill="#b45309" text-anchor="middle">k = 7</text>
+<text x="616.0" y="112" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="600" fill="#b45309" text-anchor="middle">&gt; pivot</text><line x1="585" y1="124" x2="647" y2="124" stroke="#b45309" stroke-width="1.3" stroke-linecap="round"/><line x1="585" y1="117" x2="585" y2="131" stroke="#b45309" stroke-width="1.3" stroke-linecap="round"/><line x1="647" y1="117" x2="647" y2="131" stroke="#b45309" stroke-width="1.3" stroke-linecap="round"/>
+<text x="149.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">0</text>
+<text x="215.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">1</text>
+<text x="281.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">2</text>
+<text x="347.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">3</text>
+<text x="413.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">4</text>
+<text x="479.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">5</text>
+<text x="545.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">6</text>
+<text x="611.0" y="150" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.44" font-weight="400" fill="#8a919e" text-anchor="middle">7</text>
+<rect x="121" y="160" width="56" height="56" rx="10" fill="#e9f8f2" stroke="#e8eaef" stroke-width="1"/>
+<text x="149.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">2</text>
+<rect x="187" y="160" width="56" height="56" rx="10" fill="#e9f8f2" stroke="#e8eaef" stroke-width="1"/>
+<text x="215.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">1</text>
+<rect x="253" y="160" width="56" height="56" rx="10" fill="#eff4ff" stroke="#e8eaef" stroke-width="1"/>
+<text x="281.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">3</text>
+<rect x="319" y="160" width="56" height="56" rx="10" fill="#eff4ff" stroke="#e8eaef" stroke-width="1"/>
+<text x="347.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">3</text>
+<rect x="385" y="160" width="56" height="56" rx="10" fill="#eff4ff" stroke="#e8eaef" stroke-width="1"/>
+<text x="413.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">3</text>
+<rect x="451" y="160" width="56" height="56" rx="10" fill="#f4f5f7" stroke="#e8eaef" stroke-width="1"/>
+<text x="479.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">4</text>
+<rect x="517" y="160" width="56" height="56" rx="10" fill="#f4f5f7" stroke="#e8eaef" stroke-width="1"/>
+<text x="545.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">5</text>
+<rect x="583" y="160" width="56" height="56" rx="10" fill="#fdf3e5" stroke="#e8eaef" stroke-width="1"/>
+<text x="611.0" y="195" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="19.04" font-weight="500" fill="#16181d" text-anchor="middle">7</text>
+<text x="50" y="300" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="400" fill="#4b5563" text-anchor="start">while (i &lt; k)：[j, i) 已等于 pivot，[k, len) 已大于 pivot，[i, k) 未扫描</text>
+<rect x="50" y="320" width="660" height="168" rx="10" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<text x="70" y="348" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15.12" font-weight="600" fill="#4b5563" text-anchor="start">i 位置的三种情况</text>
+<circle cx="80" cy="379" r="4.5" fill="#0f9d76"/>
+<text x="96" y="384" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="400" fill="#16181d" text-anchor="start">arr[i] &lt; pivot</text>
+<text x="268" y="384" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="400" fill="#8a919e" text-anchor="start">→</text>
+<text x="290" y="384" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="400" fill="#4b5563" text-anchor="start">swap(arr[i], arr[j]); i++; j++</text>
+<circle cx="80" cy="421" r="4.5" fill="#2f6df6"/>
+<text x="96" y="426" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="400" fill="#16181d" text-anchor="start">arr[i] == pivot</text>
+<text x="268" y="426" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="400" fill="#8a919e" text-anchor="start">→</text>
+<text x="290" y="426" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="400" fill="#4b5563" text-anchor="start">i++;</text>
+<circle cx="80" cy="463" r="4.5" fill="#b45309"/>
+<text x="96" y="468" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="400" fill="#16181d" text-anchor="start">arr[i] &gt; pivot</text>
+<text x="268" y="468" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.56" font-weight="400" fill="#8a919e" text-anchor="start">→</text>
+<text x="290" y="468" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14.56" font-weight="400" fill="#4b5563" text-anchor="start">swap(arr[i], arr[--k]);</text>
+<text x="50" y="522" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14.0" font-weight="400" fill="#4b5563" text-anchor="start">一趟结束后 [j, k) 全部等于 pivot，不再参与排序；只递归 [0, j) 与 [k, len)。</text>
+</svg>

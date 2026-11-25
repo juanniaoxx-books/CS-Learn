@@ -1,189 +1,213 @@
 /* ========================================
-   CyberDev Theme - Collapsible Book List
-   可折叠书籍目录
+   可折叠列表 Collapsible
    ======================================== */
 
 .collapsible {
-    margin: 1.5rem 0;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-xs);
+    margin: 1rem 0;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.02);
-    transition: border-color var(--transition-base);
+    transition: border-color var(--transition);
 }
 
 .collapsible:hover {
-    border-color: var(--border-glow);
+    border-color: var(--border-strong);
 }
 
+/* ---------- 头部 ---------- */
 .collapsible-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 0.75rem 1.25rem;
-    background: rgba(0, 212, 255, 0.04);
-    border-bottom: 1px solid var(--border-subtle);
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .7rem 1rem;
     cursor: pointer;
     user-select: none;
-    transition: background var(--transition-fast);
+    transition: background-color var(--transition);
 }
 
 .collapsible-header:hover {
-    background: rgba(0, 212, 255, 0.08);
+    background: var(--bg-subtle);
 }
 
 .collapsible-header strong {
-    font-family: var(--font-display);
-    font-size: 0.95rem;
-    color: var(--text-primary);
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: .45rem;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text);
 }
 
-.collapsible-header strong .collapsible-icon {
-    color: var(--neon-blue);
-    font-size: 1rem;
+.collapsible-icon {
+    font-size: .95rem;
+    line-height: 1;
 }
 
-.collapsible-header .collapsible-count {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-left: 0.5rem;
+.collapsible-count {
+    font-size: .68rem;
+    font-weight: 500;
+    color: var(--text-3);
+    background: var(--bg-muted);
+    border-radius: var(--radius-full);
+    padding: .1rem .45rem;
 }
 
 .collapsible-toggle {
-    cursor: pointer;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border-subtle);
-    color: var(--neon-blue);
-    padding: 0.3rem 1rem;
-    border-radius: var(--radius-full);
-    font-size: 0.8rem;
-    font-family: var(--font-body);
-    transition: all var(--transition-fast);
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
+    gap: .3rem;
+    font-size: .7rem;
+    color: var(--text-3);
+    white-space: nowrap;
+    transition: color var(--transition);
 }
 
 .collapsible-toggle:hover {
-    background: rgba(0, 212, 255, 0.1);
-    border-color: var(--border-glow);
-    box-shadow: var(--glow-blue);
+    color: var(--accent);
 }
 
-.collapsible-toggle .toggle-icon {
-    transition: transform var(--transition-base);
-    font-size: 0.7rem;
+.toggle-icon {
+    display: inline-block;
+    font-size: .55rem;
+    transition: transform var(--transition);
 }
 
 .collapsible-toggle.collapsed .toggle-icon {
     transform: rotate(-90deg);
 }
 
+/* ---------- 内容 ---------- */
 .collapsible-content {
-    transition: max-height 0.35s ease;
     overflow: hidden;
+    border-top: 1px solid var(--border);
+    padding: .3rem;
+    max-height: 20000px;
+    transition: max-height .3s ease;
 }
 
 .collapsible-content.collapsed {
     max-height: 0 !important;
+    border-top-color: transparent;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
+/* ---------- 条目 ---------- */
 .collapsible-item {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 0.6rem 1.25rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-    transition: background var(--transition-fast);
-    color: var(--text-secondary);
-    font-size: 0.85rem;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .42rem .7rem;
+    border-radius: var(--radius-xs);
+    font-size: .78rem;
+    color: var(--text-2);
     text-decoration: none;
-}
-
-.collapsible-item:last-child {
     border-bottom: none;
+    transition: background-color var(--transition), color var(--transition);
 }
 
 .collapsible-item:hover {
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-primary);
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-bottom: none;
 }
 
-.collapsible-item .item-icon {
-    color: var(--neon-purple);
-    margin-right: 0.5rem;
-    font-size: 0.75rem;
+.collapsible-item > span {
+    display: inline-flex;
+    align-items: center;
+    gap: .1rem;
+    min-width: 0;
 }
 
-.collapsible-item .item-date {
-    font-size: 0.75rem;
-    color: var(--text-muted);
-    font-family: var(--font-code);
-    flex-shrink: 0;
-    margin-left: 1rem;
+.collapsible-item.is-planned,
+.md-typeset a.collapsible-item.is-planned {
+    color: var(--text-2);
+    cursor: default;
 }
 
-.collapsible-item .item-badge {
-    font-size: 0.65rem;
-    padding: 0.15rem 0.5rem;
+.collapsible-item.is-planned:hover {
+    background: transparent;
+    color: var(--text-2);
+}
+
+.collapsible-item.is-planned .item-icon {
+    opacity: .55;
+}
+
+.item-icon {
+    margin-right: .45rem;
+    font-size: .85rem;
+    line-height: 1;
+    flex: none;
+}
+
+/* ---------- 徽标 ---------- */
+.item-badge {
+    flex: none;
+    font-size: .64rem;
+    font-weight: 500;
+    line-height: 1.6;
+    padding: .05rem .45rem;
     border-radius: var(--radius-full);
-    font-weight: 600;
-    margin-left: 0.75rem;
-    flex-shrink: 0;
+    background: var(--bg-muted);
+    color: var(--text-3);
+    white-space: nowrap;
 }
 
-/* 原 pdf 改为冷灰/紫色系 - 表示"文件/资料"，不表状态 */
-.item-badge-pdf {
-    background: rgba(150, 150, 180, 0.12);
-    color: #a0a0c0;
-    border: 1px solid rgba(150, 150, 180, 0.2);
+.item-badge-manual {
+    background: var(--amber-soft);
+    color: var(--amber);
 }
 
-.item-badge-video {
-    background: rgba(0, 212, 255, 0.12);
-    color: var(--neon-blue);
+.item-badge-ref {
+    background: var(--accent-soft);
+    color: var(--accent);
 }
 
-/* 已完成 - 霓虹绿（醒目、正向） */
+.item-badge-done,
 .item-badge-complete {
-    background: rgba(0, 255, 100, 0.15);
-    color: #00ff66;
-    border: 1px solid rgba(0, 255, 100, 0.4);
+    background: var(--green-soft);
+    color: var(--green);
 }
 
-/* 未完成 - 霓虹红/粉（警示、待办） */
+.item-badge-recommend {
+    background: var(--amber-soft);
+    color: var(--amber);
+}
+
+.item-badge-pdf {
+    background: var(--red-soft);
+    color: var(--red);
+}
+
 .item-badge-incomplete {
-    background: rgba(255, 45, 149, 0.15);
-    color: #ff3b6f;
-    border: 1px solid rgba(255, 45, 149, 0.35);
+    background: transparent;
+    color: var(--text-3);
+    opacity: .65;
+    font-size: .7rem;
 }
 
+/* ---------- 小节分组 ---------- */
 .collapsible-subsection {
-    margin-left: 1.2rem;
-    margin-bottom: 0.5rem;
+    margin: .3rem 0;
 }
 
 .collapsible-subsection-header {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--neon-blue);
-    padding: 0.3rem 0;
-    border-bottom: 1px dashed var(--border-subtle);
-    cursor: pointer;
-    user-select: none;
-}
-
-.collapsible-subsection-header:hover {
-    color: var(--neon-cyan);
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--text-3);
+    padding: .4rem .7rem .2rem;
+    letter-spacing: .02em;
 }
 
 .collapsible-subsection-content {
-    padding-left: 0.8rem;
-    display: block;
+    margin-left: .7rem;
+    padding-left: .45rem;
+    border-left: 1px solid var(--border);
 }
 
 .collapsible-subsection-content.collapsed {

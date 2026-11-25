@@ -1,0 +1,44 @@
+/* ========================================
+   可勾选清单 Checklist
+   ======================================== */
+
+/* ---------- 徽标按钮 ---------- */
+.item-badge-toggle {
+    cursor: pointer;
+    user-select: none;
+    transition: transform var(--transition), background-color var(--transition),
+        color var(--transition), box-shadow var(--transition);
+}
+
+.item-badge-toggle:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.item-badge-toggle:active {
+    transform: scale(.92);
+}
+
+.item-badge-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* 锁定项（❌ 🔒）保持只读样 */
+.collapsible-item.is-planned .item-badge:not(.item-badge-toggle) {
+    cursor: default;
+}
+
+/* ---------- 任务列表 ---------- */
+.md-typeset .task-list-item {
+    cursor: pointer;
+}
+
+.md-typeset .task-list-item .task-list-control {
+    cursor: pointer;
+}
+
+.md-typeset .task-list-item .task-list-control input[type="checkbox"]:focus-visible + .task-list-indicator {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}

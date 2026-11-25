@@ -1,228 +1,145 @@
 /* ========================================
-   CyberDev Theme - Responsive Utilities
-   响应式断点 · 工具类
+   响应式 Responsive
    ======================================== */
 
-/* ========================================
-   断点定义：
-   - xs: < 480px   (手机竖屏)
-   - sm: < 640px   (手机横屏)
-   - md: < 768px   (平板竖屏)
-   - lg: < 960px   (MkDocs 默认侧边栏隐藏)
-   - xl: < 1200px  (TOC 隐藏)
-   - 2xl: < 1400px (大屏优化)
-   ======================================== */
-
-/* ----- 全局容器最大宽度 ----- */
-.md-grid {
-    max-width: 1440px;
-}
-
-/* ----- 1440px+ 大屏优化 ----- */
-@media (min-width: 1440px) {
-    .md-content__inner {
-        padding: 2.5rem 3rem;
+/* ---------- 大屏：侧栏更宽的内边距 ---------- */
+@media screen and (min-width: 76.25em) {
+    .md-sidebar--primary {
+        padding-left: .8rem;
     }
 
-    .card-grid {
-        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    }
-}
-
-/* ----- 1200px 以下：隐藏右侧 TOC ----- */
-@media (max-width: 1200px) {
     .md-sidebar--secondary {
+        padding-right: .8rem;
+    }
+}
+
+/* ---------- 中屏 ---------- */
+@media screen and (max-width: 76.1875em) {
+    .md-content__inner {
+        padding: 1.2rem 1.2rem 3rem;
+    }
+}
+
+/* ---------- 首页：平板 ---------- */
+@media screen and (max-width: 60em) {
+    .home {
+        padding: 0 1.1rem 4rem;
+    }
+
+    .home-header {
+        margin: 0 -1.1rem;
+        padding: 0 1.1rem;
+    }
+
+    .hero {
+        padding: 3rem 0 2rem;
+    }
+
+    .topic-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 12px;
+    }
+}
+
+/* ---------- 首页：手机 ---------- */
+@media screen and (max-width: 44.9375em) {
+    .home-nav {
         display: none;
     }
 
-    .md-content__inner {
-        padding: 2rem 2.5rem;
-    }
-}
-
-/* ----- 960px 以下：MkDocs 默认侧边栏变抽屉 ----- */
-@media (max-width: 960px) {
-    .md-header__inner {
-        padding: 0 1rem;
+    .hero__title {
+        font-size: 1.85rem;
     }
 
-    .md-content__inner {
-        padding: 1.5rem;
+    .hero__desc {
+        font-size: .85rem;
     }
 
-    .card-grid {
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-        gap: 1rem;
-    }
-}
-
-/* ----- 768px 以下：平板/大手机 ----- */
-@media (max-width: 768px) {
-    :root {
-        --header-height: 56px;
+    .stats-row {
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .md-header__topic,
-    .md-header__title {
-        font-size: 1rem;
+    .stat {
+        padding: .8rem .5rem;
     }
 
-    .md-content h1 {
-        font-size: 1.8rem;
-    }
-
-    .md-content h2 {
-        font-size: 1.3rem;
-    }
-
-    .md-content h3 {
-        font-size: 1.05rem;
-    }
-
-    .md-content h4 {
-        font-size: 0.95rem;
-    }
-
-    .md-content p,
-    .md-content li {
-        font-size: 0.9rem;
-    }
-
-    .md-content blockquote {
-        margin: 1rem 0;
-        padding: 0.75rem 1rem;
-    }
-
-    /* 代码块 */
-    .md-content .highlight pre {
-        padding: 0.75rem;
-    }
-
-    .md-content .highlight code {
-        font-size: 0.78rem;
-    }
-
-    .md-content .highlight .md-clipboard {
-        opacity: 1;
-        padding: 0.2rem 0.5rem;
-        font-size: 0.7rem;
-        top: 0.3rem;
-        right: 0.3rem;
-    }
-
-    /* 表格 */
-    .md-typeset table:not([class]) th,
-    .md-typeset table:not([class]) td {
-        padding: 0.5rem 0.75rem;
-        font-size: 0.8rem;
-    }
-
-    /* 卡片网格 */
-    .card-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .tech-card-inner {
-        padding: 1.25rem;
-    }
-
-    /* 提示框 */
-    .md-typeset .admonition,
-    .md-typeset details {
-        padding: 0.75rem 1rem;
-    }
-
-    /* 视频播放器 */
-    .video-controls-bar {
-        padding: 0.4rem 0.75rem;
-        gap: 0.5rem;
-    }
-
-    .video-time {
-        font-size: 0.7rem;
-        min-width: 60px;
-    }
-}
-
-/* ----- 640px 以下：手机横屏 ----- */
-@media (max-width: 640px) {
-    .md-header__inner {
-        padding: 0 0.75rem;
-    }
-
-    .md-search__form {
-        min-width: 160px;
-    }
-
-    .md-content__inner {
-        padding: 1.25rem 1rem;
-    }
-
-    /* 隐藏顶部 tabs */
-    .md-tabs {
-        display: none;
-    }
-}
-
-/* ----- 480px 以下：手机竖屏 ----- */
-@media (max-width: 480px) {
-    .md-header__topic,
-    .md-header__title {
-        font-size: 0.9rem;
-    }
-
-    .md-search__form {
-        min-width: 120px;
-        padding: 0.3rem 0.75rem;
-    }
-
-    .md-search__input {
-        font-size: 0.8rem;
-    }
-
-    .md-content h1 {
-        font-size: 1.5rem;
-    }
-
-    .md-content h2 {
+    .stat__num {
         font-size: 1.15rem;
     }
 
-    /* 首页统计卡片堆叠 */
-    .stats-grid {
+    .stat__label {
+        font-size: .64rem;
+    }
+
+    .section__head {
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
+        gap: .5rem;
     }
 
-    /* 分类按钮缩小 */
-    .cat-btn {
-        padding: 0.4rem 0.75rem;
-        font-size: 0.75rem;
+    .topic-grid {
+        grid-template-columns: 1fr;
     }
-}
 
-/* ========================================
-   响应式工具类
-   ======================================== */
+    .search-box {
+        max-width: none;
+    }
 
-/* 桌面端可见 */
-@media (max-width: 960px) {
-    .hide-on-mobile {
-        display: none !important;
+    .home-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .5rem;
     }
 }
 
-/* 移动端可见 */
-@media (min-width: 961px) {
-    .show-on-mobile {
-        display: none !important;
+/* ---------- 内页：手机 ---------- */
+@media screen and (max-width: 44.9375em) {
+    .md-typeset {
+        font-size: .8rem;
+    }
+
+    .md-typeset h1 {
+        font-size: 1.4rem;
+    }
+
+    .md-typeset h2 {
+        font-size: 1.15rem;
+    }
+
+    .md-typeset h3 {
+        font-size: 1rem;
+    }
+
+    .md-content__inner {
+        padding: 1rem .9rem 2.5rem;
+    }
+
+    .collapsible-header {
+        padding: .6rem .75rem;
+    }
+
+    .collapsible-item {
+        font-size: .74rem;
+        padding: .4rem .5rem;
+    }
+
+    .schedule-wrapper {
+        border-radius: var(--radius-sm);
     }
 }
 
-/* 平板端隐藏 */
-@media (max-width: 768px) {
-    .hide-on-tablet {
-        display: none !important;
+/* ---------- 超窄屏 ---------- */
+@media screen and (max-width: 24em) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
+
+    .chips {
+        gap: .25rem;
+    }
+
+    .chip {
+        font-size: .68rem;
+        padding: .2rem .55rem;
     }
 }

@@ -1,221 +1,248 @@
+/**
+ * ========================================
+ * 首页逻辑：知识库卡片 · 筛选 · 排序 · 搜索
+ * ========================================
+ */
+
 (function () {
     'use strict';
 
-    if (window.__cyberHomeInitialized) return;
-    window.__cyberHomeInitialized = true;
+    if (window.__homeBooted) return;
+    window.__homeBooted = true;
 
-    let topicsData = [];
-    var currentSort = 'default';
+    var topics = [];
     var currentCate = 'all';
+    var currentSort = 'default';
     var currentSearch = '';
-    var difficultyOrder = { 'beginner': 0, 'intermediate': 1, 'advanced': 2 };
 
-    const quotes = [
-        "Talk is cheap. Show me the code. — Linus Torvalds",
-        "First, solve the problem. Then, write the code. — John Johnson",
-        "Code is like humor. When you have to explain it, it's bad. — Cory House",
-        "The best error message is the one that never shows up. — Thomas Fuchs",
-        "Make it work, make it right, make it fast. — Kent Beck",
-        "Simplicity is the soul of efficiency. — Austin Freeman",
-        "Programming isn't about what you know; it's about what you can figure out.",
-        "Any fool can write code that a computer can understand. Good programmers write code that humans can understand. — Martin Fowler",
-        "The only way to learn a new programming language is by writing programs in it. — Dennis Ritchie",
-        "Testing leads to failure, and failure leads to understanding. — Burt Rutan",
-    ];
-
-    const difficultyMap = {
-        'beginner': { label: '入门', class: 'beginner' },
-        'intermediate': { label: '中级', class: 'intermediate' },
-        'advanced': { label: '进阶', class: 'advanced' },
+    var LEVEL = {
+        beginner: { label: '入门', cls: 'beginner' },
+        intermediate: { label: '中级', cls: 'intermediate' },
+        advanced: { label: '进阶', cls: 'advanced' }
     };
 
-    function renderStars(rating) {
-        let html = '';
-        for (let i = 0; i < 5; i++) html += `<i class="fa fa-star star ${i < rating ? 'filled' : 'empty'}"></i>`;
+    var DIFF_ORDER = { beginner: 0, intermediate: 1, advanced: 2 };
+
+    /* ---------- 工具 ---------- */
+    function esc(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function base() {
+        return window.baseUrl || '';
+    }
+
+    function starsHTML(n) {
+        var full = Math.max(0, Math.min(5, n || 0));
+        var html = '';
+        for (var i = 0; i < 5; i++) {
+            html += i < full ? '★' : '<span class="dim">★</span>';
+        }
         return html;
     }
 
-    function renderCards(topics) {
-        const container = document.getElementById('topicContainer');
+    /* ---------- 卡片 ---------- */
+    function cardHTML(t) {
+        var ready = t.ready === true;
+        var level = LEVEL[t.difficulty] || { label: t.difficulty || '', cls: '' };
+
+        var thumb = t.img
+            ? '<span class="topic-thumb"><img src="' + esc(base() + t.img) + '" alt="" loading="lazy" decoding="async"></span>'
+            : '<span class="topic-thumb" style="background:' + esc(t.iconBg || 'var(--bg-muted)') + '">' + esc(t.icon || '📖') + '</span>';
+
+        var badge = ready
+            ? '<span class="topic-badge is-ready">已整理</span>'
+            : '<span class="topic-badge is-planned">规划中</span>';
+
+        var inner =
+            '<div class="topic-card__head">' +
+                thumb +
+                '<div class="topic-card__headtext">' +
+                    '<h3 class="topic-title">' + esc(t.title) + '</h3>' +
+                    '<p class="topic-desc">' + esc(t.desc) + '</p>' +
+                '</div>' +
+                badge +
+            '</div>' +
+            '<p class="topic-intro">' + esc(t.intro) + '</p>' +
+            '<div class="topic-meta">' +
+                '<span class="topic-level ' + level.cls + '">' + esc(level.label) + '</span>' +
+                '<span class="topic-stars" aria-label="' + (t.stars || 0) + ' 星">' + starsHTML(t.stars) + '</span>' +
+            '</div>';
+
+        var attrs = ' data-cate="' + esc(t.cate) + '" data-title="' + esc(t.title) + '"';
+
+        return ready
+            ? '<article class="topic-card"' + attrs + '>' +
+                  '<a class="topic-card__link" href="' + esc(base() + t.link) + '">' + inner + '</a>' +
+              '</article>'
+            : '<article class="topic-card is-planned"' + attrs + '>' +
+                  '<div class="topic-card__link">' + inner + '</div>' +
+              '</article>';
+    }
+
+    function render(list) {
+        var container = document.getElementById('topicContainer');
         if (!container) return;
-        if (topics.length === 0) {
-            container.innerHTML = `<div class="card-grid-empty"><i class="fa fa-search"></i><p>没有找到匹配的资料</p></div>`;
-            updateStats(topics);
+
+        if (!list.length) {
+            container.innerHTML =
+                '<div class="topic-empty">没有找到匹配的条目，换个关键词试试。</div>';
             return;
         }
-        container.innerHTML = topics.map((t, i) => `
-            <div class="tech-card" style="animation-delay:${i * 0.02}s;" data-cate="${t.cate}" data-title="${t.title}">
-                <div class="tech-card-inner">
-                    <div class="tech-card-front">
-                        ${t.img 
-                            ? `<img src="${window.baseUrl || ''}${t.img}" alt="${t.title}" class="tech-card-img">
-                               <div class="tech-card-img-label"><span>${t.title}</span></div>`
-                            : `<div class="tech-card-placeholder">
-                                   <span class="tech-icon-wrap" style="background:${t.iconBg};"><span>${t.icon}</span></span>
-                                   <h3 class="tech-card-title">${t.title}</h3>
-                                   <p class="tech-card-desc">${t.desc}</p>
-                               </div>`
-                        }
-                    </div>
-                    <div class="tech-card-back">
-                        <span class="tech-icon-wrap" style="background:${t.iconBg};"><span>${t.icon}</span></span>
-                        <h3 class="tech-card-title">${t.title}</h3>
-                        <p class="tech-card-desc">${t.desc}</p>
-                        <span class="tech-difficulty ${difficultyMap[t.difficulty]?.class || ''}">${difficultyMap[t.difficulty]?.label || t.difficulty}</span>
-                        <div class="tech-card-stars">${renderStars(t.stars)}</div>
-                        <p class="tech-card-intro">${t.intro}</p>
-                        <a href="${window.baseUrl || ''}${t.link}" class="tech-card-link">进入 →</a>
-                    </div>
-                </div>
-            </div>
-        `).join('');
-        requestAnimationFrame(() => container.querySelectorAll('.tech-card').forEach(c => c.classList.add('visible')));
-        updateStats(topics);
+
+        container.innerHTML = list.map(cardHTML).join('');
     }
 
-    function updateStats(topics) {
-        const topicCountEl = document.getElementById('topicCount');
-        const totalLessonsEl = document.getElementById('totalLessons');
-        if (topicCountEl) topicCountEl.textContent = topics.length;
-        if (totalLessonsEl) totalLessonsEl.textContent = topics.reduce((sum, t) => sum + (t.books || t.lessons || 0), 0);
+    /* ---------- 统计 ---------- */
+    function updateStats() {
+        var totalEl = document.getElementById('topicCount');
+        var cateEl = document.getElementById('categoryCount');
+        var readyEl = document.getElementById('readyCount');
+
+        if (totalEl) totalEl.textContent = topics.length;
+
+        if (cateEl) {
+            var set = {};
+            topics.forEach(function (t) { set[t.cate] = 1; });
+            cateEl.textContent = Object.keys(set).length;
+        }
+
+        if (readyEl) {
+            readyEl.textContent = topics.filter(function (t) { return t.ready === true; }).length;
+        }
     }
 
-    function updateCategoryStats() {
-        const el = document.getElementById('categoryCount');
-        if (el) el.textContent = new Set(topicsData.map(t => t.cate)).size;
-    }
+    /* ---------- 排序 ---------- */
+    function sortList(list) {
+        var out = list.slice();
 
-    // ========================================
-    // 排序
-    // ========================================
-    function sortTopics(topics, sortType) {
-        var sorted = topics.slice();
-        switch (sortType) {
+        switch (currentSort) {
             case 'difficulty-asc':
-                sorted.sort(function (a, b) {
-                    var da = difficultyOrder[a.difficulty] !== undefined ? difficultyOrder[a.difficulty] : 99;
-                    var db = difficultyOrder[b.difficulty] !== undefined ? difficultyOrder[b.difficulty] : 99;
-                    return da - db;
+                out.sort(function (a, b) {
+                    return (DIFF_ORDER[a.difficulty] ?? 9) - (DIFF_ORDER[b.difficulty] ?? 9);
                 });
                 break;
             case 'difficulty-desc':
-                sorted.sort(function (a, b) {
-                    var da = difficultyOrder[b.difficulty] !== undefined ? difficultyOrder[b.difficulty] : -1;
-                    var db = difficultyOrder[a.difficulty] !== undefined ? difficultyOrder[a.difficulty] : -1;
-                    return da - db;
+                out.sort(function (a, b) {
+                    return (DIFF_ORDER[b.difficulty] ?? -1) - (DIFF_ORDER[a.difficulty] ?? -1);
                 });
                 break;
             case 'stars-desc':
-                sorted.sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); });
+                out.sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); });
                 break;
             case 'name-asc':
-                sorted.sort(function (a, b) { return a.title.localeCompare(b.title, 'zh-Hans-CN'); });
+                out.sort(function (a, b) { return a.title.localeCompare(b.title, 'zh-Hans-CN'); });
                 break;
+            default:
+                // 默认：已整理的排在前面，其余保持数据原顺序
+                out.sort(function (a, b) {
+                    return (b.ready === true ? 1 : 0) - (a.ready === true ? 1 : 0);
+                });
         }
-        return sorted;
+
+        return out;
     }
 
-    function applyFiltersAndSort() {
-        var filtered = currentCate === 'all' ? topicsData.slice() : topicsData.filter(t => t.cate === currentCate);
+    function apply() {
+        var list = topics;
+
+        if (currentCate !== 'all') {
+            list = list.filter(function (t) { return t.cate === currentCate; });
+        }
+
         if (currentSearch) {
-            var term = currentSearch.toLowerCase();
-            filtered = filtered.filter(t => t.title.toLowerCase().indexOf(term) !== -1 || t.desc.toLowerCase().indexOf(term) !== -1 || t.cate.toLowerCase().indexOf(term) !== -1);
+            list = list.filter(function (t) {
+                var hay = [t.title, t.desc, t.intro, t.cate].join(' ').toLowerCase();
+                return hay.indexOf(currentSearch) !== -1;
+            });
         }
-        renderCards(sortTopics(filtered, currentSort));
+
+        render(sortList(list));
     }
 
-    function initSortButtons() {
-        document.querySelectorAll('.sort-btn').forEach(btn => {
+    /* ---------- 交互绑定 ---------- */
+    function bindChips() {
+        document.querySelectorAll('.chip[data-category]').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                currentSort = this.dataset.sort;
-                applyFiltersAndSort();
+                document.querySelectorAll('.chip[data-category]').forEach(function (b) {
+                    b.classList.remove('active');
+                });
+                btn.classList.add('active');
+                currentCate = btn.dataset.category;
+                apply();
             });
         });
     }
 
-    // ========================================
-    // 分类过滤
-    // ========================================
-    function initCategoryFilters() {
-        document.querySelectorAll('.cat-btn[data-category]').forEach(btn => {
+    function bindSorts() {
+        document.querySelectorAll('.sort-btn').forEach(function (btn) {
             btn.addEventListener('click', function () {
-                document.querySelectorAll('.cat-btn[data-category]').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                currentCate = this.dataset.category;
-                applyFiltersAndSort();
+                document.querySelectorAll('.sort-btn').forEach(function (b) {
+                    b.classList.remove('active');
+                });
+                btn.classList.add('active');
+                currentSort = btn.dataset.sort;
+                apply();
             });
         });
     }
 
-    // ========================================
-    // 搜索
-    // ========================================
-    function initSearch() {
-        const input = document.getElementById('homeSearchInput');
+    function bindSearch() {
+        var input = document.getElementById('homeSearchInput');
         if (!input) return;
         input.addEventListener('input', function () {
-            currentSearch = this.value.toLowerCase().trim();
-            applyFiltersAndSort();
+            currentSearch = input.value.toLowerCase().trim();
+            apply();
         });
     }
 
-    function initQuotes() {
-        const quoteEl = document.getElementById('dynamicQuote');
-        if (!quoteEl) return;
-        function updateQuote() {
-            const q = quotes[Math.floor(Math.random() * quotes.length)];
-            quoteEl.style.opacity = '0';
-            setTimeout(() => { quoteEl.textContent = q; quoteEl.style.opacity = '1'; }, 150);
-        }
-        const btn = document.getElementById('randomQuoteBtn');
-        if (btn) btn.addEventListener('click', updateQuote);
-        setInterval(updateQuote, 15000);
-    }
-
-    function initClock() {
-        const clockEl = document.getElementById('liveClock'), dateEl = document.getElementById('gregorianDate');
-        if (!clockEl && !dateEl) return;
-        function update() {
-            const now = new Date();
-            if (clockEl) clockEl.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
-            if (dateEl) dateEl.textContent = `${now.getFullYear()}年${String(now.getMonth() + 1).padStart(2, '0')}月${String(now.getDate()).padStart(2, '0')}日`;
-        }
-        update(); setInterval(update, 1000);
-    }
-
-    function initBurstButton() {
-        const btn = document.getElementById('burstParticlesBtn');
-        if (btn) btn.addEventListener('click', e => { e.stopPropagation(); if (window.CyberParticles?.burst) window.CyberParticles.burst(e.clientX, e.clientY, 24); });
-    }
-
-    function initBackToTop() {
-        const btn = document.getElementById('backToTop');
+    function bindBackToTop() {
+        var btn = document.getElementById('backToTop');
         if (!btn) return;
-        window.addEventListener('scroll', () => { btn.style.display = window.scrollY > 400 ? 'flex' : 'none'; });
-        btn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    }
 
-    function loadTopicsData() {
-        var base = window.baseUrl || "";
-        return fetch(base + '/theme/js/data/topics.json').then(r => r.json()).then(d => { topicsData = d; return d; }).catch(() => { console.warn('JSON 加载失败'); return []; });
-    }
+        window.addEventListener('scroll', function () {
+            btn.style.display = window.scrollY > 500 ? 'flex' : 'none';
+        }, { passive: true });
 
-    function init() { 
-        loadTopicsData().then(data => {
-            updateCategoryStats();
-            applyFiltersAndSort();
+        btn.addEventListener('click', function () {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         });
-        initCategoryFilters();
-        initSortButtons();
-        initSearch();
-        initQuotes();
-        initClock();
-        initBurstButton();
-        initBackToTop();
     }
 
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-    window.CyberHome = { renderCards, topicsData, quotes };
+    /* ---------- 数据加载 ---------- */
+    function loadData() {
+        var url = base() + '/theme/js/data/topics.json';
+        return fetch(url, { cache: 'no-cache' })
+            .then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            })
+            .catch(function (err) {
+                console.warn('[home] 知识库数据加载失败：', err);
+                return [];
+            });
+    }
+
+    function init() {
+        bindChips();
+        bindSorts();
+        bindSearch();
+        bindBackToTop();
+
+        loadData().then(function (data) {
+            topics = Array.isArray(data) ? data : [];
+            updateStats();
+            apply();
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 })();

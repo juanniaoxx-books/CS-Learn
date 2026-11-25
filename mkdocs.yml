@@ -1,44 +1,28 @@
 site_name: Weary Bird
 site_url: https://juanniaoxx.github.io/Algorithm-notes/
-site_description: 代码学习文档 · 现代开发技术栈
+site_description: 学习笔记 · 算法 · 系统 · C++
 site_author: Weary Bird
 
-# ----- 主题配置 -----
+# ----- 主题 -----
 theme:
   name: material
-  custom_dir: docs/overrides                      # 自定义模板覆盖目录
+  custom_dir: theme-overrides
   language: zh
-  
-  icon:
-    repo: fontawesome/brands/github
-  
-  palette:
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: black
-      accent: cyan
-      toggle:
-        icon: material/toggle-switch-off-outline
-        name: 切换至日间模式
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: custom
-      accent: cyan
-      toggle:
-        icon: material/toggle-switch
-        name: 切换至夜间模式
 
-  font:
-    text: Inter
-    code: JetBrains Mono
+  # 不加载 Google Fonts，使用系统字体栈（见 theme/css/core/variables.css）
+  font: false
+  logo: assets/logo.svg
+
+  palette:
+    scheme: default          # 亮色主题（唯一主题）
+    primary: white           # 顶栏白底深字
+    accent: indigo
 
   features:
-    # - navigation.instant
     - navigation.tracking
-    # - navigation.tabs
     - navigation.top
     - navigation.indexes
-    - navigation.expand
+    - toc.follow
     - search.suggest
     - search.highlight
     - search.share
@@ -47,17 +31,136 @@ theme:
     - content.tabs.link
     - content.tooltips
 
-# ----- 仓库信息 -----
+# ----- 仓库 -----
 repo_url: https://github.com/juanniaoxx/Algorithm-notes
-repo_name: Weary Bird
+repo_name: juanniaoxx/Algorithm-notes
 edit_uri: edit/main/docs
 
 # ----- 版权 -----
 copyright: Copyright &copy; 2025~2026 Weary Bird
 
-# ----- 额外配置 -----
 extra:
   generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/juanniaoxx
+      name: GitHub
+
+# ----- 导航（只收录已成稿的页面，占位章节不进侧栏） -----
+nav:
+  - 首页: index.md
+  - 算法:
+      - AcWing 算法基础班: 
+          - 导读与十二周计划: algorithms/Acwing-Basic.md
+          - 学习法与验收: algorithms/acwing-basic/00_Method_and_Review.md
+          - 第 1 章 · 基础算法: algorithms/acwing-basic/01_Basic_Algorithms.md
+          - 第 2 章 · 数据结构: algorithms/acwing-basic/02_Data_Structures.md
+          - 第 3 章 · 搜索与图论: algorithms/acwing-basic/03_Search_and_Graph.md
+          - 第 4 章 · 数学知识: algorithms/acwing-basic/04_Number_Theory.md
+          - 第 5 章 · 动态规划: algorithms/acwing-basic/05_Dynamic_Programming.md
+          - 第 6 章 · 贪心与时空复杂度: algorithms/acwing-basic/06_Greedy_and_Complexity.md
+      - AcWing 算法进阶班:
+          - 导读与二十一周计划: algorithms/Acwing-Advanced.md
+          - 学习法与验收: algorithms/acwing-advanced/00_Study_Plan.md
+          - 第 1 章 · 动态规划: algorithms/acwing-advanced/01_Dynamic_Programming.md
+          - 第 2 章 · 搜索: algorithms/acwing-advanced/02_Search.md
+          - 第 3 章 · 图论: algorithms/acwing-advanced/03_Graph_Theory.md
+          - 第 4 章 · 高级数据结构: algorithms/acwing-advanced/04_Advanced_Data_Structures.md
+          - 第 5 章 · 数学知识: algorithms/acwing-advanced/05_Mathematics.md
+          - 第 6 章 · 基础算法: algorithms/acwing-advanced/06_Basic_Algorithms.md
+  - CSAPP:
+      - 导读与 21 天计划: systems/csapp.md
+      - 第 1 章 · 计算机系统漫游: systems/csapp/01_A_Tour_of_Computer_Systems.md
+      - 第 2.1 节 · 信息存储: systems/csapp/02_2.1_Information_Storage.md
+      - 实验 · 环境配置: systems/csapp/Lab/0-配置环境.md
+      - 第 2 章 · 作业: systems/csapp/Homework/chapter_2.md
+  - C++:
+      - A Tour of C++ 导读: languages/cpp/tour.md
+      - Introducing C++ 导读: languages/cpp/introducing.md
+      - C++ Primer 5th:
+          - 导读与 8 周计划: languages/cpp/primer.md
+          - 第 1 章 · 开始: languages/cpp/primer/01_Getting_Started.md
+          - 第 2 章 · 变量和基本类型: languages/cpp/primer/02_Variables_and_Basic_Types.md
+          - 第 3 章 · 字符串、向量和数组: languages/cpp/primer/03_Strings_Vectors_and_Arrays.md
+          - 第 4 章 · 表达式: languages/cpp/primer/04_Expressions.md
+          - 第 5 章 · 语句: languages/cpp/primer/05_Statements.md
+          - 第 6 章 · 函数: languages/cpp/primer/06_Functions.md
+          - 第 7 章 · 类: languages/cpp/primer/07_Classes.md
+          - 第 8 章 · IO 库: languages/cpp/primer/08_The_IO_Library.md
+          - 第 9 章 · 顺序容器: languages/cpp/primer/09_Sequential_Containers.md
+          - 第 10 章 · 泛型算法: languages/cpp/primer/10_Generic_Algorithms.md
+          - 第 11 章 · 关联容器: languages/cpp/primer/11_Associative_Containers.md
+          - 第 12 章 · 动态内存: languages/cpp/primer/12_Dynamic_Memory.md
+          - 第 13 章 · 拷贝控制: languages/cpp/primer/13_Copy_Control.md
+          - 第 14 章 · 重载运算与类型转换: languages/cpp/primer/14_Overloaded_Operations_and_Conversions.md
+          - 第 15 章 · 面向对象程序设计: languages/cpp/primer/15_Object_Oriented_Programming.md
+          - 第 16 章 · 模板与泛型编程: languages/cpp/primer/16_Templates_and_Generic_Programming.md
+          - 项目与实验:
+              - Lab 0 · 环境与测试: languages/cpp/primer/Lab/0_Setup_and_Testing.md
+              - Lab 1 · 书店账单 CLI: languages/cpp/primer/Lab/1_Bookstore_CLI.md
+              - Lab 2 · TextQuery: languages/cpp/primer/Lab/2_TextQuery.md
+              - Lab 3 · StrVec: languages/cpp/primer/Lab/3_StrVec.md
+              - Lab 4 · 迷你智能指针: languages/cpp/primer/Lab/4_SmartPointers.md
+              - Lab 5 · 表达式解释器: languages/cpp/primer/Lab/5_Expression_Interpreter.md
+              - Lab 6 · 泛型 MiniVector: languages/cpp/primer/Lab/6_MiniVector.md
+  - 大厂面试:
+      - 面试总览: 大厂面试/index.md
+      - C++后端:
+          - 总览: 大厂面试/C++后端/index.md
+          - 腾讯:
+              - 概览: 大厂面试/C++后端/腾讯/index.md
+              - C++基础与STL: 大厂面试/C++后端/腾讯/cpp基础与STL.md
+              - 网络与操作系统: 大厂面试/C++后端/腾讯/网络与操作系统.md
+              - 并发与系统设计: 大厂面试/C++后端/腾讯/并发与系统设计.md
+              - 算法手撕: 大厂面试/C++后端/腾讯/算法手撕.md
+              - 项目深挖: 大厂面试/C++后端/腾讯/项目深挖.md
+          - 字节跳动:
+              - 概览: 大厂面试/C++后端/字节跳动/index.md
+              - C++基础与STL: 大厂面试/C++后端/字节跳动/cpp基础与STL.md
+              - 网络与操作系统: 大厂面试/C++后端/字节跳动/网络与操作系统.md
+              - 并发与系统设计: 大厂面试/C++后端/字节跳动/并发与系统设计.md
+              - 算法手撕: 大厂面试/C++后端/字节跳动/算法手撕.md
+              - 项目深挖: 大厂面试/C++后端/字节跳动/项目深挖.md
+          - 阿里巴巴:
+              - 概览: 大厂面试/C++后端/阿里巴巴/index.md
+              - C++基础与STL: 大厂面试/C++后端/阿里巴巴/cpp基础与STL.md
+              - 网络与操作系统: 大厂面试/C++后端/阿里巴巴/网络与操作系统.md
+              - 并发与系统设计: 大厂面试/C++后端/阿里巴巴/并发与系统设计.md
+              - 算法手撕: 大厂面试/C++后端/阿里巴巴/算法手撕.md
+              - 项目深挖: 大厂面试/C++后端/阿里巴巴/项目深挖.md
+          - 美团:
+              - 概览: 大厂面试/C++后端/美团/index.md
+              - C++基础与STL: 大厂面试/C++后端/美团/cpp基础与STL.md
+              - 网络与操作系统: 大厂面试/C++后端/美团/网络与操作系统.md
+              - 并发与系统设计: 大厂面试/C++后端/美团/并发与系统设计.md
+              - 算法手撕: 大厂面试/C++后端/美团/算法手撕.md
+              - 项目深挖: 大厂面试/C++后端/美团/项目深挖.md
+          - 通用题库:
+              - 概览: 大厂面试/C++后端/通用题库/index.md
+              - 操作系统: 大厂面试/C++后端/通用题库/操作系统.md
+              - 计算机网络: 大厂面试/C++后端/通用题库/计算机网络.md
+              - 数据库与Redis: 大厂面试/C++后端/通用题库/数据库与Redis.md
+              - 系统设计: 大厂面试/C++后端/通用题库/系统设计.md
+      - 项目:
+          - kvcore 内存 KV 内核:
+              - 为什么做（WHY）: 大厂面试/项目/kvcore/WHY.md
+              - 架构决策（ADR）: 大厂面试/项目/kvcore/ARCHITECTURE.md
+              - 路线图（ROADMAP）: 大厂面试/项目/kvcore/ROADMAP.md
+              - 代码规范（CODE_STYLE）: 大厂面试/项目/kvcore/CODE_STYLE.md
+              - 测试策略（TESTING）: 大厂面试/项目/kvcore/TESTING.md
+              - 面试地图（INTERVIEW_MAP）: 大厂面试/项目/kvcore/INTERVIEW_MAP.md
+  - CS61A:
+      - 课程总览: cs-diy/cs61a.md
+      - 01 · Welcome: cs-diy/cs61a/lectures/01_Welcome.md
+  - 链接与装载: systems/link-load.md
+  - 杂记:
+      - 学习计划: blog/学习计划.md
+      - 绘画: blog/绘画.md
+      - 读书笔记 · 光影推理: blog/画/读书笔记/CG造型与设计基础/5-光影推理.md
+      - 读书笔记 · 人体支架: blog/画/读书笔记/人体结构原理与绘画教学/人体支架.md
+      - 如何上好第一门编程课: blog/HSYFPC.md
+      - VSCode 配置: blog/vscode.md
+  - 站点说明: 备注.md
 
 # ----- 插件 -----
 plugins:
@@ -101,14 +204,11 @@ markdown_extensions:
   - toc:
       permalink: true
 
-# ----- 自定义 CSS（CyberDev 主题） -----
+# ----- 自定义样式与脚本 -----
 extra_css:
   - theme/css/main.css
-  - https://cdn.staticfile.org/font-awesome/4.7.0/css/font-awesome.css
 
-# ----- 自定义 JS（CyberDev 主题） -----
 extra_javascript:
   - theme/js/main.js
   - theme/js/video-player.js
-  - https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js
   - theme/js/pdf-viewer.js

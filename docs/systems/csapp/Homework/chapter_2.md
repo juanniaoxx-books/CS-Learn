@@ -1,7 +1,4 @@
 ---
-hide:
-    - toc
-    - navigation
 title: Chapter 2 Homework
 ---
 

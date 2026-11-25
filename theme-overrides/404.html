@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{#
+  404 页面：继承 Material 外壳，只覆写内容区。
+#}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+    <div class="notfound">
+
+        <p class="notfound__code">404</p>
+        <h1 class="notfound__title">这个页面不在笔记里</h1>
+        <p class="notfound__desc">
+            链接可能已经调整，或者这条笔记还在计划中。<br>
+            试试从下面重新进入。
+        </p>
+
+        <div class="notfound__actions">
+            <a class="btn btn--primary" href="{{ base_url }}/">回到首页</a>
+            <a class="btn" href="{{ base_url }}/systems/csapp/">CSAPP 目录</a>
+            <a class="btn" href="{{ base_url }}/languages/cpp/tour/">C++ Tour</a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

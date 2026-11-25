@@ -86,7 +86,4 @@
     progressBar.parentElement.addEventListener('click', handleClick);
     updateProgress();
 
-    console.log('%c📊 Scroll Progress %cinitialized',
-        'color:#00ff88;',
-        'color:#606090;font-size:0.8rem;');
 })();

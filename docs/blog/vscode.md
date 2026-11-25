@@ -1,9 +1,7 @@
 ---
-hide:
-    - toc
-    - navigation
 title: Vscode 配置｜快捷键
 ---
+
 ## 🎯 核心查找与导航快捷键
 
 | 功能分类 | Windows / Linux | Mac | 说明 |

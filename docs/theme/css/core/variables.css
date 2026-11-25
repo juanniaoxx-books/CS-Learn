@@ -1,77 +1,120 @@
 /* ========================================
-   CyberDev Theme - CSS Variables
-   霓虹赛博朋克风格 · 代码学习文档
+   设计令牌 Design Tokens
+   亮色 · 简约 · 以阅读为中心
    ======================================== */
 
 :root {
-    /* ===== 背景系统 ===== */
-    --bg-deep: #06060f;                    /* 最深背景（Canvas 底色） */
-    --bg-primary: #0c0c1d;                 /* 主背景 */
-    --bg-card: rgba(18, 18, 42, 0.7);      /* 卡片 / 面板背景 */
-    --bg-elevated: rgba(26, 26, 58, 0.5);  /* 悬浮层背景 */
-    --bg-glass: rgba(14, 14, 32, 0.75);    /* 玻璃拟态背景 */
+    /* ---------- 底色与描边 ---------- */
+    --bg:              #ffffff;
+    --bg-subtle:       #fafbfc;
+    --bg-muted:        #f4f5f7;
+    --bg-inset:        #f7f8fa;
+    --border:          #e8eaef;
+    --border-strong:   #d8dce4;
 
-    /* ===== 霓虹主色 ===== */
-    --neon-blue: #00d4ff;                  /* 主强调色：链接、高亮 */
-    --neon-purple: #b347ea;                /* 辅强调色：标题、装饰 */
-    --neon-green: #00ff88;                 /* 成功 / 代码正确 */
-    --neon-pink: #ff2d95;                  /* 警告 / 错误 */
-    --neon-amber: #ffb347;                 /* 提示 / 装饰 */
-    --neon-cyan: #00e5ff;                  /* 悬停亮色 */
+    /* ---------- 文字 ---------- */
+    --text:            #16181d;
+    --text-2:          #4b5563;
+    --text-3:          #8a919e;
+    --text-invert:     #ffffff;
 
-    /* ===== 文字系统 ===== */
-    --text-primary: #e2e2f0;               /* 正文主色 */
-    --text-secondary: #9898c0;             /* 次要文字 */
-    --text-muted: #606090;                 /* 弱化文字 */
+    /* ---------- 强调色（全站唯一主色） ---------- */
+    --accent:          #2f6df6;
+    --accent-hover:    #1f5ae0;
+    --accent-soft:     #eff4ff;
+    --accent-border:   #c9dafd;
 
-    /* ===== 代码区 ===== */
-    --code-bg: rgba(8, 8, 24, 0.92);       /* 代码块背景 */
-    --code-border: rgba(0, 212, 255, 0.15);/* 代码块边框 */
-    --code-text: #e2e2f0;                  /* 代码文字 */
-    --code-keyword: #c792ea;               /* 关键字 */
-    --code-string: #c3e88d;                /* 字符串 */
-    --code-comment: #546e7a;              /* 注释 */
-    --code-function: #82aaff;              /* 函数名 */
-    --code-number: #f78c6c;                /* 数字 */
-    --code-type: #ffcb6b;                  /* 类型 */
-    --code-operator: #89ddff;              /* 运算符 */
+    /* ---------- 语义色 ---------- */
+    --green:           #0f9d76;
+    --green-soft:      #e9f8f2;
+    --amber:           #b45309;
+    --amber-soft:      #fdf3e5;
+    --red:             #cf3128;
+    --red-soft:        #fdeceb;
+    --violet:          #6d4aff;
+    --violet-soft:     #f1eeff;
 
-    /* ===== 边框与分割线 ===== */
-    --border-subtle: rgba(255, 255, 255, 0.06);   /* 微妙边框 */
-    --border-glow: rgba(0, 212, 255, 0.25);       /* 发光边框 */
+    /* ---------- 形状 ---------- */
+    --radius-xs:       6px;
+    --radius-sm:       8px;
+    --radius:          12px;
+    --radius-lg:       16px;
+    --radius-full:     999px;
 
-    /* ===== 阴影 ===== */
-    --glow-blue: 0 0 20px rgba(0, 212, 255, 0.25);
-    --glow-purple: 0 0 20px rgba(179, 71, 234, 0.25);
-    --glow-green: 0 0 15px rgba(0, 255, 136, 0.2);
-    --glow-pink: 0 0 15px rgba(255, 45, 149, 0.2);
-    --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-    --card-hover-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 212, 255, 0.1);
+    /* ---------- 阴影（克制） ---------- */
+    --shadow-xs:       0 1px 2px rgba(16, 24, 40, .05);
+    --shadow-sm:       0 2px 8px rgba(16, 24, 40, .06);
+    --shadow:          0 8px 24px rgba(16, 24, 40, .08);
+    --shadow-lg:       0 16px 48px rgba(16, 24, 40, .12);
 
-    /* ===== 圆角系统 ===== */
-    --radius-sm: 6px;
-    --radius-md: 12px;
-    --radius-lg: 20px;
-    --radius-full: 9999px;
+    /* ---------- 字体 ---------- */
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+                 "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
+                 Menlo, Consolas, "Liberation Mono", monospace;
 
-    /* ===== 间距系统 ===== */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2rem;
-    --space-2xl: 3rem;
+    /* ---------- 布局 ---------- */
+    --maxw-content:    860px;
+    --header-h:        60px;
+    --transition:      .18s cubic-bezier(.4, 0, .2, 1);
+}
 
-    /* ===== 字体系统 ===== */
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    --font-code: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+/* ========================================
+   覆写 Material 变量：让原生组件自动变亮色简约
+   ======================================== */
+[data-md-color-scheme="default"] {
+    /* 文字 */
+    --md-default-fg-color:            var(--text);
+    --md-default-fg-color--light:     var(--text-2);
+    --md-default-fg-color--lighter:   var(--text-3);
+    --md-default-fg-color--lightest:  var(--border);
 
-    /* ===== 导航栏 ===== */
-    --header-height: 64px;
+    /* 背景 */
+    --md-default-bg-color:            var(--bg);
+    --md-default-bg-color--light:     var(--bg-subtle);
+    --md-default-bg-color--lighter:   var(--bg-muted);
+    --md-default-bg-color--lightest:  var(--bg-inset);
 
-    /* ===== 过渡 ===== */
-    --transition-fast: 0.15s ease;
-    --transition-base: 0.25s ease;
-    --transition-slow: 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    /* 主色（白色顶栏 + 深色文字） */
+    --md-primary-fg-color:            #ffffff;
+    --md-primary-fg-color--light:     #ffffff;
+    --md-primary-fg-color--dark:      var(--bg-subtle);
+    --md-primary-bg-color:            var(--text);
+    --md-primary-bg-color--light:     var(--text-2);
+
+    /* 强调色 */
+    --md-accent-fg-color:             var(--accent);
+    --md-accent-fg-color--transparent: rgba(47, 109, 246, .12);
+    --md-accent-bg-color:             #ffffff;
+    --md-accent-bg-color--light:      #ffffff;
+
+    /* 正文 */
+    --md-typeset-color:               var(--text);
+    --md-typeset-a-color:             var(--accent);
+
+    /* 代码 */
+    --md-code-fg-color:               #24292f;
+    --md-code-bg-color:               var(--bg-inset);
+    --md-code-hl-color:               rgba(47, 109, 246, .10);
+
+    /* 表格 */
+    --md-typeset-table-color:         var(--border);
+    --md-typeset-table-color--light:  var(--bg-subtle);
+
+    /* 提示框 */
+    --md-admonition-fg-color:         var(--text-2);
+    --md-admonition-bg-color:         var(--bg-subtle);
+
+    /* 页脚 */
+    --md-footer-fg-color:             var(--text-2);
+    --md-footer-fg-color--light:      var(--text-3);
+    --md-footer-fg-color--lighter:    var(--text-3);
+    --md-footer-bg-color:             var(--bg-subtle);
+    --md-footer-bg-color--dark:       var(--bg-subtle);
+
+    /* 阴影 */
+    --md-shadow-z1: 0 1px 2px rgba(16, 24, 40, .05);
+    --md-shadow-z2: 0 4px 16px rgba(16, 24, 40, .08);
+    --md-shadow-z3: 0 12px 32px rgba(16, 24, 40, .12);
 }

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{#
+  首页模板：继承 Material 外壳（顶栏 / 搜索 / 页脚），
+  只覆写内容容器，渲染 Hero + 知识库卡片网格。
+#}
+
+{% block container %}
+<div class="md-content" data-md-component="content">
+    <div class="home">
+
+        <!-- ===== Hero ===== -->
+        <section class="hero">
+            <span class="hero__eyebrow">学习记录 · 持续更新</span>
+            <h1 class="hero__title">把学过的，<em>留下来</em></h1>
+            <p class="hero__desc">
+                CSAPP、C++、CS61A —— 读书笔记、实验过程与踩过的坑，
+                整理成一份可检索的个人知识库。
+            </p>
+            <div class="hero__actions">
+                <a class="btn btn--primary" href="{{ base_url }}/systems/csapp/">从 CSAPP 开始</a>
+                <a class="btn" href="{{ base_url }}/blog/学习计划/">查看学习计划</a>
+            </div>
+        </section>
+
+        <!-- ===== 数据条 ===== -->
+        <div class="stats-row">
+            <div class="stat">
+                <div class="stat__num" id="topicCount">—</div>
+                <div class="stat__label">书目</div>
+            </div>
+            <div class="stat">
+                <div class="stat__num" id="categoryCount">—</div>
+                <div class="stat__label">分类</div>
+            </div>
+            <div class="stat">
+                <div class="stat__num" id="readyCount">—</div>
+                <div class="stat__label">已整理</div>
+            </div>
+        </div>
+
+        <!-- ===== 知识库 ===== -->
+        <section class="section">
+            <div class="section__head">
+                <div>
+                    <h2 class="section__title">知识库</h2>
+                    <p class="section__sub">虚线灰显的条目为规划中，笔记尚未撰写。</p>
+                </div>
+                <div class="sorts">
+                    <button class="sort-btn active" data-sort="default">默认</button>
+                    <button class="sort-btn" data-sort="difficulty-asc">难度 ↑</button>
+                    <button class="sort-btn" data-sort="difficulty-desc">难度 ↓</button>
+                    <button class="sort-btn" data-sort="stars-desc">评分</button>
+                    <button class="sort-btn" data-sort="name-asc">A–Z</button>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="m20 20-3.5-3.5"></path>
+                    </svg>
+                    <input id="homeSearchInput" type="text" placeholder="搜索书名、简介或分类…" autocomplete="off"
+                        aria-label="搜索知识库">
+                </div>
+                <div class="chips" id="categorySection">
+                    <button class="chip active" data-category="all">全部</button>
+                    <button class="chip" data-category="languages">编程语言</button>
+                    <button class="chip" data-category="systems">系统与体系</button>
+                    <button class="chip" data-category="algorithms">算法</button>
+                    <button class="chip" data-category="math">数学与理论</button>
+                    <button class="chip" data-category="database">数据库</button>
+                    <button class="chip" data-category="ai-ml">AI / ML</button>
+                    <button class="chip" data-category="network">计算机网络</button>
+                    <button class="chip" data-category="distributed">分布式</button>
+                    <button class="chip" data-category="code-quality">代码质量</button>
+                    <button class="chip" data-category="tools">工具</button>
+                    <button class="chip" data-category="cs-diy">CS 自学</button>
+                    <button class="chip" data-category="blog">杂谈</button>
+                </div>
+            </div>
+
+            <div class="topic-grid" id="topicContainer"></div>
+        </section>
+
+        <!-- ===== 页脚 ===== -->
+        <footer class="home-footer">
+            <span>© 2026 Weary Bird · Built with MkDocs Material</span>
+            <span>
+                <a href="{{ base_url }}/备注/">站点说明</a>
+                &nbsp;·&nbsp;
+                <a href="https://github.com/juanniaoxx/Algorithm-notes">GitHub</a>
+            </span>
+        </footer>
+
+    </div>
+
+    <button id="backToTop" title="回到顶部" aria-label="回到顶部">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 14 6-6 6 6"></path>
+        </svg>
+    </button>
+</div>
+
+<script>
+    window.baseUrl = "{{ base_url }}";
+</script>
+{% endblock %}

@@ -25,3 +25,7 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# C++ 实验编译产物（源码在 src/，产物不入库）
+docs/languages/cpp/tour/Project/Let's Go/cwc
+docs/languages/cpp/tour/Project/Let's Go/test_runner

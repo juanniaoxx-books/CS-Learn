@@ -1,94 +1,100 @@
+/**
+ * ========================================
+ * 主题入口：按需加载页面模块
+ * 只负责加载，不含任何视觉逻辑
+ * ========================================
+ */
+
 (function () {
     'use strict';
-    // ========================================
-    // 自动检测基础路径（从当前脚本的 URL 反推）
-    // ========================================
-    function getBasePath() {
-        // 获取当前正在执行的脚本的 URL
-        var scripts = document.getElementsByTagName('script');
-        var currentScript = scripts[scripts.length - 1];
-        var src = currentScript.src;
-        
-        // 从脚本 URL 中提取路径
-        // 例如：https://juanniaoxx.github.io/Algorithm-notes/theme/js/main.js
-        // 提取出：/Algorithm-notes/theme/js/
-        var match = src.match(/^(https?:)?\/\/[^\/]+(.*?)\/theme\/js\/main\.js/);
-        if (match && match[2]) {
-            return match[2] + '/theme/js/';
+
+    if (window.__themeBooted) return;
+    window.__themeBooted = true;
+
+    /* ---------- 1. 定位 theme/js/ 目录 ---------- */
+    function resolveBasePath() {
+        var script = document.currentScript;
+        if (!script) {
+            var scripts = document.getElementsByTagName('script');
+            for (var i = scripts.length - 1; i >= 0; i--) {
+                if (/\/theme\/js\/main\.js(\?|$)/.test(scripts[i].src)) {
+                    script = scripts[i];
+                    break;
+                }
+            }
         }
-        
-        // 降级：本地预览
-        if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-            return '/theme/js/';
+        if (script && script.src) {
+            // script.src 已被浏览器解析为绝对地址，直接截断即可
+            return script.src.replace(/theme\/js\/main\.js(\?.*)?$/, 'theme/js/');
         }
-        
-        // 最终降级
         return '/theme/js/';
     }
-    var basePath = getBasePath();
 
+    var basePath = resolveBasePath();
+
+    /* ---------- 2. 页面判定 ---------- */
+    function hasHomeContainer() {
+        return !!document.getElementById('topicContainer');
+    }
+
+    function hasDocContent() {
+        // 注意：Material 里 .md-content__inner 与 .md-typeset 是同一个元素
+        return !!document.querySelector('.md-content .md-typeset, .md-content__inner');
+    }
+
+    /* ---------- 3. 模块清单 ---------- */
     var commonModules = [
-        'core/background.js',
-        'core/cursor-glow.js',
-        'core/utils.js',
-        'components/header.js',
         'components/scroll-progress.js',
-        'components/particles-click.js',
+        'components/scroll-memory.js',
+        'components/gallery.js'
     ];
 
-    function isHomePage() {
-        var path = window.location.pathname;
-        var pathname = path.endsWith('/') ? path.slice(0, -1) : path;
-        return path === '/' || path === '' || path.endsWith('/index.html') || pathname.endsWith('/Algorithm-notes') || path === '/Algorithm-notes' || path === '/Algorithm-notes/';
-    }
-
-    function isDocsPage() {
-        return !isHomePage() && !!document.querySelector('.md-content');
-    }
-
-    function getPageModules() {
-        var modules = [];
-        if (isHomePage()) {
-            modules.push('components/splash-screen.js');
-            modules.push('pages/home.js');
+    function pageModules() {
+        var list = [];
+        if (hasHomeContainer()) {
+            list.push('pages/home.js');
         }
-        if (isDocsPage()) {
-            modules.push('components/code-copy.js');
-            modules.push('components/toc-highlight.js');
-            modules.push('components/video-bookmark.js');
-            modules.push('pages/docs.js');
-            modules.push('components/collapsible.js');
+        if (hasDocContent()) {
+            list.push('components/collapsible.js');
+            list.push('components/checklist.js');
+            list.push('components/video-bookmark.js');
+            list.push('pages/docs.js');
         }
-        return modules;
+        return list;
     }
 
-    function loadScript(src) {
+    /* ---------- 4. 顺序加载 ---------- */
+    function loadScript(relativePath) {
         return new Promise(function (resolve) {
-            var fullSrc = basePath + src;
-            if (document.querySelector('script[src="' + fullSrc + '"]')) return resolve();
-            var s = document.createElement('script');
-            s.src = fullSrc;
-            s.onload = resolve;
-            s.onerror = function () { console.warn('404:', fullSrc); resolve(); };
-            document.body.appendChild(s);
+            var src = basePath + relativePath;
+            if (document.querySelector('script[src="' + src + '"]')) return resolve();
+
+            var el = document.createElement('script');
+            el.src = src;
+            el.onload = resolve;
+            el.onerror = function () {
+                console.warn('[theme] 模块加载失败：', src);
+                resolve();
+            };
+            document.body.appendChild(el);
         });
     }
 
     function loadAll(list) {
-        return list.reduce(function (p, mod) { return p.then(function () { return loadScript(mod); }); }, Promise.resolve());
+        return list.reduce(function (chain, item) {
+            return chain.then(function () { return loadScript(item); });
+        }, Promise.resolve());
     }
 
-    function init() {
+    function boot() {
         loadAll(commonModules).then(function () {
-            return loadAll(getPageModules());
-        }).then(function () {
-            console.log('%c⚡ CyberDev %cReady', 'color:#00d4ff;', 'color:#9898c0;');
+            return loadAll(pageModules());
         });
     }
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
+        document.addEventListener('DOMContentLoaded', boot);
     } else {
-        init();
+        boot();
     }
 })();

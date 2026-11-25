@@ -1,7 +1,4 @@
 ---
-hide:
-    - toc
-    - navigation
 title: "Computer System: A Programmer's Perspective"
 ---
 

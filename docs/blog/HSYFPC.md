@@ -1,7 +1,4 @@
 ---
-hide:
-    - toc
-    - navigation
 title: How to Succeed in Your First Programming Course
 ---
 
