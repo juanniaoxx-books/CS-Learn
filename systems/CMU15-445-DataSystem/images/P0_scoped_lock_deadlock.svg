@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720">
+  <defs>
+    <marker id="dRed" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c62828"/></marker>
+    <marker id="dGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker>
+    <marker id="dGray" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#78909c"/></marker>
+  </defs>
+  <style>
+    .title { font: 700 24px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#1a237e; }
+    .sub { font: 14px "Consolas","Noto Sans CJK SC",monospace; fill:#37474f; }
+    .body { font: 15px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#263238; }
+    .small { font: 13px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#546e7a; }
+    .code { font: 14px "Consolas",monospace; }
+    .blue { fill:#1565c0; } .green { fill:#2e7d32; } .red { fill:#c62828; } .gray { fill:#78909c; }
+  </style>
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <text x="550" y="36" text-anchor="middle" class="title">scoped_lock：一次锁住多把锁，避免“互相等待”</text>
+
+  <!-- left: deadlock -->
+  <rect x="30" y="70" width="500" height="540" rx="14" fill="#fff5f5" stroke="#c62828" stroke-width="2"/>
+  <text x="280" y="104" text-anchor="middle" class="body red">手动按不同顺序 lock → 可能死锁</text>
+
+  <rect x="70" y="140" width="160" height="70" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="150" y="170" text-anchor="middle" class="body">线程 A</text>
+  <text x="150" y="194" text-anchor="middle" class="small">已持有 m1</text>
+
+  <rect x="330" y="140" width="160" height="70" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="410" y="170" text-anchor="middle" class="body">线程 B</text>
+  <text x="410" y="194" text-anchor="middle" class="small">已持有 m2</text>
+
+  <rect x="70" y="300" width="160" height="70" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="2"/>
+  <text x="150" y="330" text-anchor="middle" class="body gray">m2</text>
+  <text x="150" y="354" text-anchor="middle" class="small gray">被 B 持有</text>
+
+  <rect x="330" y="300" width="160" height="70" rx="10" fill="#eceff1" stroke="#78909c" stroke-width="2"/>
+  <text x="410" y="330" text-anchor="middle" class="body gray">m1</text>
+  <text x="410" y="354" text-anchor="middle" class="small gray">被 A 持有</text>
+
+  <!-- A waits m2 -->
+  <path d="M 150 210 L 150 295" stroke="#c62828" stroke-width="3" marker-end="url(#dRed)"/>
+  <text x="165" y="255" class="small red">A 等 m2</text>
+  <!-- B waits m1 -->
+  <path d="M 410 210 L 410 295" stroke="#c62828" stroke-width="3" marker-end="url(#dRed)"/>
+  <text x="425" y="255" class="small red">B 等 m1</text>
+
+  <!-- cycle -->
+  <path d="M 230 175 C 280 175, 280 335, 230 335" fill="none" stroke="#c62828" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#dRed)"/>
+  <path d="M 330 335 C 280 335, 280 175, 330 175" fill="none" stroke="#c62828" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#dRed)"/>
+  <text x="280" y="430" text-anchor="middle" class="body red">循环等待：谁也不释放，谁也不前进</text>
+  <text x="280" y="462" text-anchor="middle" class="small">这就是死锁的四个必要条件之一：循环等待</text>
+
+  <!-- right: scoped_lock -->
+  <rect x="570" y="70" width="500" height="540" rx="14" fill="#f1f8e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="820" y="104" text-anchor="middle" class="body green">std::scoped_lock(m1, m2) → 一次锁住</text>
+
+  <rect x="610" y="145" width="180" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="700" y="175" text-anchor="middle" class="body">线程 A</text>
+  <text x="700" y="199" text-anchor="middle" class="small green">同时持有 m1, m2</text>
+
+  <rect x="850" y="145" width="180" height="70" rx="10" fill="#eceff1" stroke="#90a4ae" stroke-width="2"/>
+  <text x="940" y="175" text-anchor="middle" class="body gray">线程 B</text>
+  <text x="940" y="199" text-anchor="middle" class="small gray">等待，不会抢一半</text>
+
+  <rect x="610" y="300" width="130" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="675" y="330" text-anchor="middle" class="body green">m1</text>
+  <text x="675" y="354" text-anchor="middle" class="small green">已锁</text>
+  <rect x="760" y="300" width="130" height="70" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="825" y="330" text-anchor="middle" class="body green">m2</text>
+  <text x="825" y="354" text-anchor="middle" class="small green">已锁</text>
+
+  <path d="M 700 215 L 700 295" stroke="#2e7d32" stroke-width="3" marker-end="url(#dGreen)"/>
+  <path d="M 820 215 L 820 295" stroke="#2e7d32" stroke-width="3" marker-end="url(#dGreen)"/>
+  <text x="820" y="430" text-anchor="middle" class="body green">要么两把都拿到，要么一把都不拿</text>
+  <text x="820" y="462" text-anchor="middle" class="small">内部用 try_lock 回退，而不是银行家算法</text>
+
+  <!-- bottom -->
+  <text x="550" y="655" text-anchor="middle" class="body">记忆：std::scoped_lock 是“多把锁的 lock_guard”；单把锁时等价，多把锁时直接替代 std::lock + adopt_lock。</text>
+  <text x="550" y="685" text-anchor="middle" class="small gray">它只解决“加锁顺序”造成的死锁；业务逻辑里的循环等待仍要自己避免。</text>
+</svg>

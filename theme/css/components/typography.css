@@ -1,280 +1,218 @@
 /* ========================================
-   CyberDev Theme - Typography
-   标题 · 正文 · 链接 · 行内代码 · 引用块
+   正文排版 Typography
    ======================================== */
 
-/* ----- 正文区域容器 ----- */
-.md-content {
-    color: var(--text-primary);
+/* ---------- 标题层级 ---------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-weight: 650;
+    letter-spacing: -.012em;
+    line-height: 1.35;
 }
 
-.md-content__inner {
-    padding: 2rem 2rem;
-}
-
-/* ----- H1 标题 ----- */
-.md-content h1 {
-    font-family: var(--font-display);
-    font-size: 2.4rem;
+.md-typeset h1 {
+    font-size: 1.75rem;
     font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 0.5rem;
-    letter-spacing: -0.02em;
-    position: relative;
-    display: inline-block;
+    letter-spacing: -.022em;
+    margin: 0 0 1.6rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
 }
 
-/* H1 霓虹下划线 */
-.md-content h1::after {
-    content: '';
-    position: absolute;
-    bottom: -6px;
-    left: 0;
-    width: 60%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), transparent);
-    border-radius: 2px;
-    box-shadow: var(--glow-blue);
+.md-typeset h2 {
+    font-size: 1.3rem;
+    margin: 2.4rem 0 .9rem;
+    padding-top: .2rem;
 }
 
-/* ----- H2 标题 ----- */
-.md-content h2 {
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 2.5rem 0 1rem;
-    padding-left: 1rem;
-    border-left: 3px solid var(--neon-blue);
-    box-shadow: -4px 0 12px rgba(0, 212, 255, 0.15);
-}
-
-/* ----- H3 标题 ----- */
-.md-content h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--neon-purple);
-    margin: 1.5rem 0 0.75rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.md-content h3::before {
-    content: '▸';
-    font-size: 0.8rem;
-    color: var(--neon-purple);
-}
-
-/* ----- H4 标题 ----- */
-.md-content h4 {
-    font-family: var(--font-display);
+.md-typeset h3 {
     font-size: 1.05rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 1.25rem 0 0.5rem;
+    margin: 1.8rem 0 .6rem;
 }
 
-/* ----- H5 / H6 ----- */
-.md-content h5,
-.md-content h6 {
-    font-family: var(--font-display);
-    font-weight: 600;
-    color: var(--text-secondary);
-    margin: 1rem 0 0.5rem;
+.md-typeset h4 {
+    font-size: .92rem;
+    margin: 1.4rem 0 .5rem;
 }
 
-.md-content h5 { font-size: 0.95rem; }
-.md-content h6 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; }
-
-/* ----- 段落 ----- */
-.md-content p {
-    margin: 1rem 0;
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.75;
+.md-typeset h5,
+.md-typeset h6 {
+    font-size: .84rem;
+    color: var(--text-2);
+    margin: 1.2rem 0 .4rem;
 }
 
-/* 技术文档不需要首行缩进 */
-.md-typeset p {
-    text-indent: 0;
+/* ---------- 锚点 ---------- */
+.md-typeset .headerlink {
+    color: var(--text-3);
+    opacity: 0;
+    margin-left: .35em;
+    transition: opacity var(--transition), color var(--transition);
 }
 
-/* ----- 链接 ----- */
-.md-content a {
-    color: var(--neon-blue);
+.md-typeset h1:hover .headerlink,
+.md-typeset h2:hover .headerlink,
+.md-typeset h3:hover .headerlink,
+.md-typeset h4:hover .headerlink,
+.md-typeset h5:hover .headerlink,
+.md-typeset h6:hover .headerlink,
+.md-typeset .headerlink:focus {
+    opacity: 1;
+    color: var(--accent);
+}
+
+/* ---------- 链接 ---------- */
+.md-typeset a {
+    color: var(--accent);
     text-decoration: none;
-    border-bottom: 1px dashed rgba(0, 212, 255, 0.3);
-    transition: all var(--transition-fast);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition), color var(--transition);
 }
 
-.md-content a:hover {
-    color: var(--neon-cyan);
-    border-bottom-color: var(--neon-cyan);
-    text-shadow: 0 0 8px rgba(0, 212, 255, 0.4);
+.md-typeset a:hover {
+    color: var(--accent-hover);
+    border-bottom-color: var(--accent-border);
 }
 
-/* ----- 行内代码 ----- */
-.md-content code:not(pre code) {
-    background: rgba(0, 212, 255, 0.08);
-    color: var(--neon-blue);
-    padding: 0.15em 0.4em;
-    border-radius: 4px;
-    font-family: var(--font-code);
-    font-size: 0.85em;
-    border: 1px solid rgba(0, 212, 255, 0.1);
-    white-space: nowrap;
+.md-typeset a.md-button {
+    border-bottom: none;
 }
 
-/* ----- 粗体 ----- */
-.md-content strong {
-    color: var(--text-primary);
-    font-weight: 600;
+/* ---------- 列表 ---------- */
+.md-typeset ul,
+.md-typeset ol {
+    padding-left: 1.4em;
 }
 
-/* ----- 斜体 ----- */
-.md-content em {
-    color: var(--neon-amber);
-    font-style: italic;
+.md-typeset ul li::marker {
+    color: var(--text-3);
 }
 
-/* ----- 删除线 ----- */
-.md-content del {
-    color: var(--text-muted);
-    text-decoration: line-through;
+.md-typeset ol li::marker {
+    color: var(--text-3);
+    font-weight: 500;
 }
 
-/* ----- 水平线 ----- */
-.md-content hr {
-    border: none;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--border-glow), transparent);
-    margin: 2rem 0;
+.md-typeset li > ul,
+.md-typeset li > ol {
+    margin: .25em 0;
 }
 
-/* ----- 引用块----- */
-.md-content blockquote {
-    margin: 1.5rem 0;
-    padding: 1rem 1.5rem;
-    background: rgba(179, 71, 234, 0.05);
-    border-left: 3px solid var(--neon-purple);
+/* ---------- 引用 ---------- */
+.md-typeset blockquote {
+    color: var(--text-2);
+    border-left: 3px solid var(--border-strong);
+    background: var(--bg-subtle);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    box-shadow: -4px 0 16px rgba(179, 71, 234, 0.08);
+    padding: .65rem 1rem;
+    margin: 1.2em 0;
 }
 
-.md-content blockquote p {
-    margin: 0.3rem 0;
-    color: var(--text-secondary);
+.md-typeset blockquote > :first-child {
+    margin-top: 0;
 }
 
-.md-content blockquote strong {
-    color: var(--neon-purple);
+.md-typeset blockquote > :last-child {
+    margin-bottom: 0;
 }
 
-/* ----- 列表 ----- */
-.md-content ul,
-.md-content ol {
-    margin: 0.75rem 0;
-    padding-left: 1.5rem;
-    color: var(--text-secondary);
+/* ---------- 强调 ---------- */
+.md-typeset strong {
+    color: var(--text);
+    font-weight: 650;
 }
 
-.md-content li {
-    margin: 0.3rem 0;
-    font-size: 0.95rem;
-    line-height: 1.7;
-}
-
-.md-content li::marker {
-    color: var(--neon-blue);
-}
-
-/* ----- 任务列表 ----- */
-.md-content .task-list-item {
-    list-style: none;
-}
-
-.md-content .task-list-item input[type="checkbox"] {
-    accent-color: var(--neon-blue);
-    margin-right: 0.5rem;
-}
-
-/* ----- 脚注 ----- */
-.md-content .footnote {
-    border-top: 1px solid var(--border-subtle);
-    margin-top: 2rem;
-    padding-top: 1rem;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-}
-
-.md-content .footnote a {
-    color: var(--neon-purple);
-}
-
-/* ----- 图片说明文字 ----- */
-.md-content figure figcaption {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    text-align: center;
-    margin-top: 0.5rem;
-}
-
-/* ----- Mark 高亮 ----- */
-.md-content mark {
-    background: rgba(255, 179, 71, 0.2);
-    color: var(--neon-amber);
-    padding: 0.1em 0.3em;
+.md-typeset mark {
+    background: #fff3c4;
+    color: inherit;
     border-radius: 3px;
+    padding: 0 .15em;
 }
 
-/* ----- 缩写词 ----- */
-.md-content abbr {
-    border-bottom: 1px dotted var(--text-muted);
-    cursor: help;
-    text-decoration: none;
+.md-typeset del {
+    color: var(--text-3);
 }
 
-/* ----- 键盘按键 ----- */
-.md-content kbd {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid var(--border-subtle);
-    border-radius: 4px;
-    padding: 0.15em 0.4em;
-    font-family: var(--font-code);
-    font-size: 0.85em;
-    color: var(--text-secondary);
-    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+/* ---------- 行内代码 ---------- */
+.md-typeset code {
+    font-family: var(--font-mono);
+    font-size: .84em;
+    background: var(--bg-inset);
+    color: #b3325a;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: .1em .35em;
 }
 
-/* ----- 暗色模式微调 ----- */
-[data-md-color-scheme="slate"] .md-content {
-    color: var(--text-primary);
+.md-typeset a > code {
+    color: var(--accent);
 }
 
-/* ----- 响应式 ----- */
-@media (max-width: 768px) {
-    .md-content__inner {
-        padding: 1.5rem 1rem;
-    }
+/* ---------- 键帽 ---------- */
+.md-typeset kbd {
+    font-family: var(--font-mono);
+    font-size: .72em;
+    background: #fff;
+    color: var(--text-2);
+    border: 1px solid var(--border-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-xs);
+    box-shadow: var(--shadow-xs);
+    padding: .12em .4em;
+}
 
-    .md-content h1 {
-        font-size: 1.8rem;
-    }
+/* ---------- 按钮 ---------- */
+.md-typeset .md-button {
+    color: var(--text-2);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: .74rem;
+    font-weight: 500;
+    padding: .45em 1em;
+    transition: all var(--transition);
+}
 
-    .md-content h2 {
-        font-size: 1.3rem;
-    }
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+    color: var(--accent);
+    border-color: var(--accent-border);
+    background: var(--accent-soft);
+}
 
-    .md-content h3 {
-        font-size: 1.05rem;
-    }
+.md-typeset .md-button--primary {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+}
 
-    .md-content p,
-    .md-content li {
-        font-size: 0.9rem;
-    }
+.md-typeset .md-button--primary:hover {
+    color: #fff;
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
+
+/* ---------- 脚注 ---------- */
+.md-typeset .footnote {
+    color: var(--text-3);
+    font-size: .74rem;
+    border-top: 1px solid var(--border);
+    padding-top: .8rem;
+}
+
+/* ---------- 定义列表 ---------- */
+.md-typeset dt {
+    font-weight: 600;
+    color: var(--text);
+}
+
+.md-typeset dd {
+    color: var(--text-2);
+    margin-left: 1.2em;
 }

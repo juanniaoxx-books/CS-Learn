@@ -1,156 +1,145 @@
 /* ========================================
-   CyberDev Theme - Sidebar & TOC
-   左侧导航栏 · 右侧目录
+   侧栏导航 Sidebar
    ======================================== */
 
-/* ----- 左侧导航侧边栏容器 ----- */
 .md-sidebar {
-    background: var(--bg-glass);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    padding-top: .8rem;
 }
 
-.md-sidebar--primary {
-    border-right: 1px solid var(--border-subtle);
-}
-
-/* ----- 侧边栏滚动条 ----- */
-.md-sidebar__scrollwrap::-webkit-scrollbar {
-    width: 4px;
-}
-
-.md-sidebar__scrollwrap::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.md-sidebar__scrollwrap::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.06);
-    border-radius: 2px;
-}
-
-/* ----- 导航标题 ----- */
+/* ---------- 导航标题 ---------- */
 .md-nav__title {
-    color: var(--text-primary) !important;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 0.8rem;
+    color: var(--text-3);
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .06em;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--border-subtle);
+    padding: .5rem .6rem;
 }
 
-/* ----- 导航项 ----- */
-.md-nav__item {
-    padding: 0;
+.md-nav__title .md-nav__button {
+    color: var(--text-2);
 }
 
+/* 侧栏根标题（站名）不做成小标签样式 */
+.md-nav--primary > .md-nav__title {
+    font-size: .78rem;
+    font-weight: 650;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--text);
+    padding: .5rem .6rem .6rem;
+}
+
+/* ---------- 链接 ---------- */
 .md-nav__link {
-    color: var(--text-secondary) !important;
-    font-size: 0.85rem;
-    padding: 0.4rem 0.75rem;
-    border-left: 2px solid transparent;
-    transition: all var(--transition-fast);
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    color: var(--text-2);
+    font-size: .74rem;
+    border-radius: var(--radius-xs);
+    padding: .22rem .5rem;
+    margin: .05rem 0;
+    transition: color var(--transition), background-color var(--transition);
 }
 
 .md-nav__link:hover {
-    color: var(--text-primary) !important;
-    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    background: var(--bg-muted);
 }
 
-/* ----- 选中项 ----- */
 .md-nav__link--active,
+.md-nav__item--active > .md-nav__link,
+.md-nav__link--passed {
+    color: var(--accent);
+}
+
 .md-nav__item--active > .md-nav__link {
-    color: var(--neon-blue) !important;
-    background: rgba(0, 212, 255, 0.06);
-    border-left-color: var(--neon-blue);
+    font-weight: 600;
+    background: var(--accent-soft);
+}
+
+/* 带子项的分组标题 */
+.md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* 嵌套层级：左侧细线 */
+.md-nav__item .md-nav__list {
+    margin-left: .55rem;
+    padding-left: .55rem;
+    border-left: 1px solid var(--border);
+}
+
+/* ---------- 右侧目录 ---------- */
+.md-nav--secondary .md-nav__title {
+    font-size: .6rem;
+    color: var(--text-3);
+    background: transparent;
+    box-shadow: none;
+}
+
+.md-nav--secondary .md-nav__link {
+    font-size: .71rem;
+    color: var(--text-3);
+    border-left: 2px solid transparent;
+    border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    margin-left: -2px;
+    padding-left: .6rem;
+}
+
+.md-nav--secondary .md-nav__link:hover {
+    color: var(--text-2);
+    background: transparent;
+}
+
+.md-nav--secondary .md-nav__link--active {
+    color: var(--accent);
+    border-left-color: var(--accent);
     font-weight: 500;
+    background: transparent;
 }
 
-/* ----- 嵌套导航 ----- */
-.md-nav__item--nested > .md-nav__link {
-    font-weight: 500;
-}
+/* ---------- 移动端抽屉 ---------- */
+@media screen and (max-width: 76.1875em) {
+    .md-nav--primary .md-nav__title {
+        background: var(--bg-subtle);
+        border-bottom: 1px solid var(--border);
+        color: var(--text);
+    }
 
-/* ----- 展开/折叠箭头 ----- */
-.md-nav__icon {
-    color: var(--text-muted);
-    transition: transform var(--transition-fast);
-}
-
-.md-nav__item--nested .md-nav__toggle:checked ~ .md-nav__link .md-nav__icon {
-    color: var(--neon-blue);
+    [data-md-component="sidebar"] .md-nav__link {
+        padding: .45rem .6rem;
+    }
 }
 
 /* ========================================
-   右侧目录（TOC）
+   桌面端：左右栏可折叠
+   html 上的类名由 theme-overrides/main.html（首屏前）与
+   theme/js/components/sidebar-toggle.js（点击时）维护。
+   没有 JS 时不会加类，侧栏保持 Material 默认的展开状态。
    ======================================== */
-.md-sidebar--secondary {
-    border-left: 1px solid var(--border-subtle);
-    background: rgba(12, 12, 29, 0.3);
-}
-
-/* ----- TOC 标题 ----- */
-.md-sidebar--secondary .md-nav__title {
-    font-size: 0.7rem;
-    color: var(--text-muted) !important;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    border-bottom: none;
-    padding-bottom: 0.25rem;
-}
-
-/* ----- TOC 链接 ----- */
-.md-sidebar--secondary .md-nav__link {
-    color: var(--text-muted) !important;
-    font-size: 0.8rem;
-    padding: 0.25rem 0.75rem;
-    border-left: 2px solid transparent;
-}
-
-.md-sidebar--secondary .md-nav__link:hover {
-    color: var(--text-primary) !important;
-    border-left-color: rgba(255, 255, 255, 0.2);
-}
-
-/* ----- TOC 当前高亮 ----- */
-.md-sidebar--secondary .md-nav__link--active,
-.md-sidebar--secondary .md-nav__link[aria-current] {
-    color: var(--neon-purple) !important;
-    border-left-color: var(--neon-purple);
-    background: transparent;
-    font-weight: 500;
-}
-
-/* ----- TOC 嵌套层级缩进 ----- */
-.md-sidebar--secondary .md-nav__item--nested .md-nav {
-    padding-left: 0.5rem;
-}
-
-/* ----- 响应式 ----- */
-@media (max-width: 1200px) {
-    .md-sidebar--secondary {
+@media screen and (min-width: 76.25em) {
+    /* 折叠后彻底退出布局，把宽度还给正文 */
+    html.nav-collapsed .md-sidebar--primary,
+    html.toc-collapsed .md-sidebar--secondary {
         display: none;
     }
-}
 
-@media (max-width: 960px) {
-    .md-sidebar--primary {
-        position: fixed;
-        top: var(--header-height);
-        left: 0;
-        z-index: 100;
-        transform: translateX(-100%);
-        transition: transform var(--transition-base);
-        width: 280px;
-        height: calc(100vh - var(--header-height));
-        box-shadow: var(--card-shadow);
+    /*
+      侧栏折叠后，Material 的相邻选择器仍会给正文留下 1.2rem 的单边
+      margin，导致正文不居中；这里恢复 auto 居中。
+    */
+    html.nav-collapsed .md-content > .md-content__inner,
+    html.toc-collapsed .md-content > .md-content__inner {
+        margin-left: auto !important;
+        margin-right: auto !important;
     }
 
-    .md-sidebar--primary.md-sidebar--open {
-        transform: translateX(0);
+    /* 折叠状态下放宽到 84vw，扣掉内边距后正文文字区约占浏览器宽度的 80% */
+    html.nav-collapsed.toc-collapsed .md-grid {
+        max-width: var(--maxw-content-wide);
+    }
+
+    html.nav-collapsed.toc-collapsed .md-content__inner {
+        max-width: var(--maxw-content-wide);
     }
 }

@@ -1,5 +1,5 @@
 /* ========================================
-   CyberDev Theme - CSS Entry Point
+   Theme Entry Point
    汇总所有 CSS 模块，MkDocs 只引用这一个文件
    ======================================== */
 
@@ -11,18 +11,21 @@
 
 /* ----- 3. 组件样式 ----- */
 @import url('components/header.css');
+@import url('components/sidebar.css');
 @import url('components/typography.css');
-@import url('components/cards.css');
 @import url('components/code-block.css');
-@import url('components/admonition.css');
 @import url('components/table.css');
+@import url('components/admonition.css');
+@import url('components/collapsible.css');
+@import url('components/checklist.css');
+@import url('components/schedule.css');
+@import url('components/cards.css');
 @import url('components/scroll-progress.css');
 @import url('components/video-player.css');
-@import url('components/sidebar.css');
-@import url('components/footer.css');
-@import url('components/collapsible.css');
+@import url('components/algo-player.css');
 @import url('components/pdf-viewer.css');
-@import url('components/schedule.css');
+@import url('components/gallery.css');
+@import url('components/footer.css');
 
 /* ----- 4. 页面专属样式 ----- */
 @import url('pages/home.css');

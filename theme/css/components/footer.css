@@ -1,87 +1,88 @@
 /* ========================================
-   CyberDev Theme - Footer
-   页脚样式
+   页脚 Footer
    ======================================== */
 
-/* ----- 页脚容器 ----- */
 .md-footer {
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    color: var(--text-3);
+}
+
+.md-footer-meta {
     background: transparent;
-    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+    padding: .4rem 0;
 }
 
-/* ----- 页脚导航（上一页/下一页） ----- */
-.md-footer-nav {
-    background: rgba(255, 255, 255, 0.02);
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-    padding: 0.75rem 0;
+.md-footer,
+.md-footer-meta,
+.md-footer__inner {
+    font-family: var(--font-sans);
 }
 
-.md-footer-nav__link {
-    color: var(--text-secondary);
-    transition: color var(--transition-fast);
-    padding: 0.5rem 1rem;
-    border-radius: var(--radius-sm);
+.md-copyright {
+    color: var(--text-3);
+    font-size: .68rem;
+    padding: .6rem 0;
 }
 
-.md-footer-nav__link:hover {
-    color: var(--neon-blue);
-    background: rgba(0, 212, 255, 0.05);
+.md-copyright__highlight {
+    color: var(--text-2);
 }
 
-.md-footer-nav__direction {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+.md-copyright a {
+    color: var(--text-2);
+    text-decoration: none;
 }
 
-.md-footer-nav__title {
-    font-size: 0.85rem;
+.md-copyright a:hover {
+    color: var(--accent);
+}
+
+.md-social__link {
+    color: var(--text-3);
+    opacity: 1;
+    transition: color var(--transition);
+}
+
+.md-social__link:hover {
+    color: var(--accent);
+}
+
+.md-social__link svg {
+    max-height: 1rem;
+}
+
+/* ---------- 上一页 / 下一页 ---------- */
+.md-footer__link {
+    opacity: 1;
+    padding: .9rem 0;
+    transition: background-color var(--transition);
+}
+
+.md-footer__link:hover {
+    opacity: 1;
+    background: var(--bg-muted);
+}
+
+.md-footer__title {
+    font-size: .72rem;
+    color: var(--text-3);
+}
+
+.md-footer__direction {
+    font-size: .6rem;
+    letter-spacing: .06em;
+    color: var(--text-3);
+    opacity: .9;
+}
+
+.md-footer__link .md-ellipsis {
+    color: var(--text);
+    font-size: .8rem;
     font-weight: 500;
 }
 
-/* ----- 页脚元信息 ----- */
-.md-footer-meta {
-    background: rgba(0, 0, 0, 0.3);
-    border-top: 1px solid var(--border-subtle);
-}
-
-.md-footer-copyright {
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    padding: 1rem 0;
-}
-
-.md-footer-copyright a {
-    color: var(--neon-blue);
-    border-bottom: 1px dashed rgba(0, 212, 255, 0.3);
-}
-
-.md-footer-copyright a:hover {
-    color: var(--neon-cyan);
-    border-bottom-color: var(--neon-cyan);
-}
-
-/* ----- 页脚社交图标 ----- */
-.md-footer-social {
-    padding: 0.75rem 0;
-}
-
-.md-footer-social__link {
-    color: var(--text-muted);
-    transition: all var(--transition-fast);
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 0.25rem;
-}
-
-.md-footer-social__link:hover {
-    color: var(--neon-blue);
-    background: rgba(0, 212, 255, 0.08);
-    box-shadow: var(--glow-blue);
+.md-footer__button {
+    color: var(--text-3);
 }

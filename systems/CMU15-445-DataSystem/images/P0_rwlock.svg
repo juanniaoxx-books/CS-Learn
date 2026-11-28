@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720">
+  <defs>
+    <marker id="rGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker>
+    <marker id="rRed" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c62828"/></marker>
+    <marker id="rGray" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#78909c"/></marker>
+  </defs>
+  <style>
+    .title { font: 700 24px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#1a237e; }
+    .sub { font: 14px "Consolas","Noto Sans CJK SC",monospace; fill:#37474f; }
+    .body { font: 15px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#263238; }
+    .small { font: 13px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#546e7a; }
+    .code { font: 14px "Consolas",monospace; }
+    .blue { fill:#1565c0; } .green { fill:#2e7d32; } .red { fill:#c62828; } .gray { fill:#78909c; }
+  </style>
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <text x="550" y="36" text-anchor="middle" class="title">读写锁：读者共享，写者独占</text>
+  <text x="550" y="64" text-anchor="middle" class="sub">std::shared_mutex + std::shared_lock（读） / std::unique_lock（写）</text>
+
+  <!-- readers active -->
+  <rect x="30" y="90" width="500" height="500" rx="14" fill="#f1f8e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="280" y="122" text-anchor="middle" class="body green">读模式：多个读者可同时进入</text>
+
+  <rect x="70" y="160" width="110" height="55" rx="9" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="125" y="194" text-anchor="middle" class="small">读者 R1</text>
+  <rect x="200" y="160" width="110" height="55" rx="9" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="255" y="194" text-anchor="middle" class="small">读者 R2</text>
+  <rect x="330" y="160" width="110" height="55" rx="9" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="385" y="194" text-anchor="middle" class="small">读者 R3</text>
+
+  <path d="M 125 215 L 200 300" stroke="#2e7d32" stroke-width="3" marker-end="url(#rGreen)"/>
+  <path d="M 255 215 L 255 300" stroke="#2e7d32" stroke-width="3" marker-end="url(#rGreen)"/>
+  <path d="M 385 215 L 310 300" stroke="#2e7d32" stroke-width="3" marker-end="url(#rGreen)"/>
+
+  <rect x="140" y="300" width="230" height="65" rx="10" fill="#c8e6c9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="255" y="326" text-anchor="middle" class="body green">共享锁（读锁）</text>
+  <text x="255" y="348" text-anchor="middle" class="small">读者计数 +1，读者之间不互斥</text>
+
+  <rect x="140" y="410" width="230" height="65" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="255" y="436" text-anchor="middle" class="body">共享数据</text>
+  <text x="255" y="458" text-anchor="middle" class="small">只读，不修改</text>
+  <path d="M 255 365 L 255 405" stroke="#2e7d32" stroke-width="3" marker-end="url(#rGreen)"/>
+
+  <rect x="390" y="300" width="110" height="65" rx="10" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="445" y="326" text-anchor="middle" class="small red">写者 W</text>
+  <text x="445" y="348" text-anchor="middle" class="small red">被阻塞</text>
+  <text x="280" y="520" text-anchor="middle" class="small">写者必须等所有读者离开；读锁不排斥其他读锁。</text>
+
+  <!-- writer active -->
+  <rect x="570" y="90" width="500" height="500" rx="14" fill="#fff5f5" stroke="#c62828" stroke-width="2"/>
+  <text x="820" y="122" text-anchor="middle" class="body red">写模式：写者独占，读者全部等待</text>
+
+  <rect x="620" y="160" width="110" height="55" rx="9" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="675" y="194" text-anchor="middle" class="small">写者 W</text>
+  <rect x="800" y="160" width="110" height="55" rx="9" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/>
+  <text x="855" y="194" text-anchor="middle" class="small gray">读者 R1</text>
+  <rect x="930" y="160" width="110" height="55" rx="9" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/>
+  <text x="985" y="194" text-anchor="middle" class="small gray">读者 R2</text>
+
+  <path d="M 675 215 L 675 300" stroke="#c62828" stroke-width="3" marker-end="url(#rRed)"/>
+  <path d="M 855 215 L 855 300" stroke="#78909c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#rGray)"/>
+  <path d="M 985 215 L 985 300" stroke="#78909c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#rGray)"/>
+
+  <rect x="610" y="300" width="290" height="65" rx="10" fill="#ffcdd2" stroke="#c62828" stroke-width="2"/>
+  <text x="755" y="326" text-anchor="middle" class="body red">独占锁（写锁）</text>
+  <text x="755" y="348" text-anchor="middle" class="small">同一时刻只允许一个写者</text>
+
+  <rect x="610" y="410" width="290" height="65" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="2"/>
+  <text x="755" y="436" text-anchor="middle" class="body">共享数据</text>
+  <text x="755" y="458" text-anchor="middle" class="small">可读可写</text>
+  <path d="M 755 365 L 755 405" stroke="#c62828" stroke-width="3" marker-end="url(#rRed)"/>
+
+  <text x="820" y="520" text-anchor="middle" class="small">写锁与任何读锁/写锁互斥；写者之间也互斥。</text>
+
+  <!-- bottom -->
+  <rect x="30" y="610" width="1040" height="80" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="55" y="640" class="small">注意 1：读者持有共享锁时不能修改共享数据；“只读”是约定，编译器不会替你检查。</text>
+  <text x="55" y="666" class="small">注意 2：实现不一定“写者优先”；读者源源不断时，写者可能饥饿（writer starvation）。C++17 起可用。</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720">
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1565c0"/></marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker>
+    <marker id="arrowGray" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#78909c"/></marker>
+  </defs>
+  <style>
+    .title { font: 700 24px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#1a237e; }
+    .sub { font: 14px "Consolas","Noto Sans CJK SC",monospace; fill:#37474f; }
+    .box { fill:#f7f9fc; stroke:#90a4ae; stroke-width:2; rx:12; }
+    .boxTitle { font: 700 18px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#263238; }
+    .body { font: 15px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#263238; }
+    .small { font: 13px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#546e7a; }
+    .code { font: 14px "Consolas",monospace; }
+    .blue { fill:#1565c0; } .green { fill:#2e7d32; } .gray { fill:#78909c; } .red { fill:#c62828; }
+    .tag { font: 700 13px "Noto Sans CJK SC",sans-serif; fill:#ffffff; }
+  </style>
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <text x="550" y="38" text-anchor="middle" class="title">值类别、std::move 与引用绑定</text>
+  <text x="550" y="68" text-anchor="middle" class="sub">std::move(x) 不移动数据，只是把表达式 static_cast&lt;T&amp;&amp;&gt;(x)，得到将亡值（xvalue）</text>
+
+  <!-- lvalue -->
+  <rect x="40" y="110" width="300" height="210" class="box"/>
+  <rect x="40" y="110" width="300" height="38" rx="12" fill="#e3f2fd"/>
+  <text x="190" y="136" text-anchor="middle" class="boxTitle blue">lvalue（左值）</text>
+  <text x="60" y="180" class="body">有名字、可取地址的表达式</text>
+  <text x="60" y="210" class="code">int x = 42;   // x 是 lvalue</text>
+  <text x="60" y="240" class="code">int* p = &amp;x; // 可以取地址</text>
+  <text x="60" y="275" class="small">可以出现在赋值号左边（非常量时）</text>
+  <text x="60" y="300" class="small">“用它的身份 / 位置”</text>
+
+  <!-- xvalue -->
+  <rect x="400" y="110" width="300" height="210" class="box"/>
+  <rect x="400" y="110" width="300" height="38" rx="12" fill="#e8f5e9"/>
+  <text x="550" y="136" text-anchor="middle" class="boxTitle green">xvalue（将亡值）</text>
+  <text x="420" y="180" class="body">有身份、但资源可以被“窃取”</text>
+  <text x="420" y="210" class="code">std::move(x)</text>
+  <text x="420" y="240" class="code">static_cast&lt;T&amp;&amp;&gt;(x)</text>
+  <text x="420" y="275" class="small">函数返回 T&amp;&amp; 时也常得到 xvalue</text>
+  <text x="420" y="300" class="small">移动构造/移动赋值会绑定它</text>
+
+  <!-- prvalue -->
+  <rect x="760" y="110" width="300" height="210" class="box"/>
+  <rect x="760" y="110" width="300" height="38" rx="12" fill="#fff8e1"/>
+  <text x="910" y="136" text-anchor="middle" class="boxTitle" fill="#b26a00">prvalue（纯右值）</text>
+  <text x="780" y="180" class="body">纯“值”，没有名字</text>
+  <text x="780" y="210" class="code">42 · std::string("hi")</text>
+  <text x="780" y="240" class="code">x + 1 · make_unique&lt;T&gt;()</text>
+  <text x="780" y="275" class="small">可以物化（materialize）成临时对象</text>
+  <text x="780" y="300" class="small">“用它的值”</text>
+
+  <!-- arrows -->
+  <line x1="340" y1="215" x2="395" y2="215" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <text x="367" y="198" text-anchor="middle" class="small green">std::move</text>
+  <line x1="700" y1="215" x2="755" y2="215" stroke="#78909c" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrowGray)"/>
+  <text x="728" y="198" text-anchor="middle" class="small gray">物化</text>
+
+  <!-- binding rules -->
+  <rect x="40" y="370" width="1020" height="300" rx="14" fill="#fbfcfe" stroke="#cfd8dc" stroke-width="2"/>
+  <text x="70" y="405" class="boxTitle">引用绑定规则（记这三行就够）</text>
+
+  <text x="70" y="455" class="code blue">T&amp;          ← 只能绑定 lvalue</text>
+  <text x="70" y="490" class="code blue">const T&amp;    ← 可以绑定 lvalue / xvalue / prvalue（只读）</text>
+  <text x="70" y="525" class="code green">T&amp;&amp;         ← 只能绑定 xvalue / prvalue（右值引用）</text>
+
+  <rect x="620" y="425" width="410" height="120" rx="10" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="645" y="455" class="small green">移动构造 / 移动赋值的参数是 T&amp;&amp;</text>
+  <text x="645" y="485" class="small green">所以它们只接管“将亡”的对象</text>
+  <text x="645" y="515" class="small green">对 lvalue 要显式 std::move 才能绑定</text>
+
+  <text x="70" y="590" class="body">常见误区：</text>
+  <text x="70" y="620" class="small"><tspan class="code red">✗ std::move 会移动数据</tspan>（错）← 它只是类型转换，真正移动发生在移动构造/移动赋值。</text>
+  <text x="70" y="650" class="small">移动之后源对象仍然“有效但未指定”，通常指针被置空；不要依赖它的值。</text>
+</svg>

@@ -1,0 +1,107 @@
+/* ========================================
+   画廊 Lightbox
+   ======================================== */
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    background: rgba(16, 24, 40, .55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: min(1100px, 100%);
+    max-height: 100%;
+    background: #fff;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    transform: scale(.98);
+    transition: transform .2s ease;
+}
+
+.lightbox.active .lightbox-content {
+    transform: scale(1);
+}
+
+.lightbox-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 9rem);
+    object-fit: contain;
+    background: var(--bg-muted);
+}
+
+.lightbox-info {
+    padding: .7rem 1rem;
+    border-top: 1px solid var(--border);
+    font-size: .74rem;
+    color: var(--text-2);
+    background: var(--bg-subtle);
+}
+
+.lightbox-hint {
+    position: absolute;
+    left: 1rem;
+    bottom: -1.9rem;
+    font-size: .7rem;
+    color: rgba(255, 255, 255, .7);
+}
+
+.lightbox-close {
+    position: absolute;
+    top: .6rem;
+    right: .6rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, .9);
+    color: var(--text-2);
+    font-size: .9rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: all var(--transition);
+}
+
+.lightbox-close:hover {
+    background: #fff;
+    color: var(--text);
+}
+
+/* ---------- 可点击的画廊图片 ---------- */
+.md-typeset img.gallery-img {
+    cursor: zoom-in;
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.md-typeset img.gallery-img:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+@media screen and (max-width: 44.9375em) {
+    .lightbox {
+        padding: 1rem;
+    }
+
+    .lightbox-img {
+        max-height: calc(100vh - 7rem);
+    }
+}

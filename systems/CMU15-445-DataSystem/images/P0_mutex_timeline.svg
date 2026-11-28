@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720">
+  <defs>
+    <marker id="mArrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#1565c0"/></marker>
+    <marker id="mGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#2e7d32"/></marker>
+    <marker id="mRed" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c62828"/></marker>
+  </defs>
+  <style>
+    .title { font: 700 24px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#1a237e; }
+    .sub { font: 14px "Consolas","Noto Sans CJK SC",monospace; fill:#37474f; }
+    .body { font: 15px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#263238; }
+    .small { font: 13px "Noto Sans CJK SC","Microsoft YaHei",sans-serif; fill:#546e7a; }
+    .code { font: 14px "Consolas",monospace; }
+    .lane { fill:#f7f9fc; stroke:#90a4ae; stroke-width:2; }
+    .crit { fill:#c8e6c9; stroke:#2e7d32; stroke-width:2; }
+    .wait { fill:#eceff1; stroke:#b0bec5; stroke-width:2; stroke-dasharray:6 4; }
+    .run { fill:#e3f2fd; stroke:#1565c0; stroke-width:2; }
+    .blue { fill:#1565c0; } .green { fill:#2e7d32; } .red { fill:#c62828; } .gray { fill:#78909c; }
+  </style>
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <text x="550" y="36" text-anchor="middle" class="title">mutex：同一时刻只有一个线程进入临界区</text>
+  <text x="550" y="64" text-anchor="middle" class="sub">m.lock() … count += 1 … m.unlock()   // P / V 操作</text>
+
+  <!-- timeline -->
+  <text x="70" y="110" class="small">时间 →</text>
+  <line x1="220" y1="110" x2="1030" y2="110" stroke="#cfd8dc" stroke-width="2"/>
+  <g class="small gray">
+    <text x="230" y="100">t0</text><text x="420" y="100">t1</text><text x="620" y="100">t2</text><text x="820" y="100">t3</text>
+  </g>
+
+  <!-- T1 lane -->
+  <rect x="40" y="140" width="150" height="70" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="115" y="170" text-anchor="middle" class="body">线程 T1</text>
+  <text x="115" y="194" text-anchor="middle" class="small">add_count()</text>
+  <rect x="220" y="140" width="120" height="70" class="run"/>
+  <text x="280" y="172" text-anchor="middle" class="small blue">尝试 lock</text>
+  <text x="280" y="194" text-anchor="middle" class="small">P(m)</text>
+  <rect x="340" y="140" width="280" height="70" class="crit"/>
+  <text x="480" y="170" text-anchor="middle" class="body green">临界区：count += 1</text>
+  <text x="480" y="194" text-anchor="middle" class="small green">同一时刻只允许一个线程</text>
+  <rect x="620" y="140" width="150" height="70" class="run"/>
+  <text x="695" y="172" text-anchor="middle" class="small blue">unlock</text>
+  <text x="695" y="194" text-anchor="middle" class="small">V(m)</text>
+  <line x1="770" y1="175" x2="900" y2="175" stroke="#78909c" stroke-width="2.5" marker-end="url(#mArrow)"/>
+  <text x="835" y="160" text-anchor="middle" class="small gray">继续执行</text>
+
+  <!-- T2 lane -->
+  <rect x="40" y="260" width="150" height="70" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+  <text x="115" y="290" text-anchor="middle" class="body">线程 T2</text>
+  <text x="115" y="314" text-anchor="middle" class="small">add_count()</text>
+  <rect x="220" y="260" width="120" height="70" class="run"/>
+  <text x="280" y="292" text-anchor="middle" class="small blue">尝试 lock</text>
+  <text x="280" y="314" text-anchor="middle" class="small">P(m)</text>
+  <rect x="340" y="260" width="280" height="70" class="wait"/>
+  <text x="480" y="290" text-anchor="middle" class="body gray">阻塞等待：T1 还持有锁</text>
+  <text x="480" y="314" text-anchor="middle" class="small gray">线程睡眠，不占用 CPU 空转</text>
+  <rect x="620" y="260" width="150" height="70" class="crit"/>
+  <text x="695" y="290" text-anchor="middle" class="body green">获得锁</text>
+  <text x="695" y="314" text-anchor="middle" class="small green">进入临界区</text>
+  <path d="M 770 295 L 900 295" stroke="#2e7d32" stroke-width="2.5" marker-end="url(#mGreen)"/>
+
+  <!-- lock ownership arrow -->
+  <path d="M 280 210 L 280 240" stroke="#1565c0" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mArrow)"/>
+  <text x="295" y="232" class="small blue">锁被 T1 持有</text>
+
+  <!-- bottom: no lock -->
+  <rect x="40" y="400" width="1020" height="120" rx="12" fill="#ffebee" stroke="#c62828" stroke-width="2"/>
+  <text x="65" y="432" class="body red">如果没有 mutex：两个线程可能同时读-改-写 count</text>
+  <text x="65" y="462" class="small">T1 读到 0 → T2 读到 0 → 都写回 1：两次自增只生效一次；C++ 中这是数据竞争，属于未定义行为。</text>
+  <text x="65" y="492" class="small">加锁后，读-改-写变成一个不可分割的临界区，T2 必须等 T1 unlock 后才能进入。</text>
+
+  <!-- bottom: rules -->
+  <rect x="40" y="545" width="1020" height="130" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="65" y="577" class="body green">三条实践规则</text>
+  <text x="65" y="607" class="small">① 临界区越短越好：只保护共享数据，不要把 I/O、sleep、复杂计算放进去。</text>
+  <text x="65" y="635" class="small">② 优先 RAII：std::lock_guard / std::scoped_lock / std::unique_lock，避免异常时忘记 unlock。</text>
+  <text x="65" y="663" class="small">③ 锁保护“数据”，不是“代码”：所有访问同一份共享数据的路径都必须用同一把锁。</text>
+</svg>

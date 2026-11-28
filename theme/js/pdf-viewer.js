@@ -1,136 +1,153 @@
-// PDF 内嵌阅读器 - CyberDev Theme
-document.addEventListener('DOMContentLoaded', function() {
-  if (typeof pdfjsLib === 'undefined') {
-    console.warn('PDF.js 未加载，跳过 PDF 阅读器初始化');
-    return;
-  }
+/**
+ * ========================================
+ * PDF 内嵌阅读器
+ * 按需加载 pdf.js，点击 .pdf 链接时弹出阅读层
+ * ========================================
+ */
 
-  const pdfLinks = document.querySelectorAll('a[href$=".pdf"]');
-  
-  pdfLinks.forEach(link => {
-    if (link.classList.contains('pdf-processed')) return;
-    link.classList.add('pdf-processed');
-    
-    const container = document.createElement('div');
-    container.className = 'pdf-viewer-container';
-    container.style.display = 'none';
-    
-    const canvas = document.createElement('canvas');
-    canvas.id = `pdf-canvas-${Date.now()}-${Math.random().toString(36).substr(2, 6)}`;
-    container.appendChild(canvas);
-    
-    const controls = document.createElement('div');
-    controls.className = 'pdf-controls';
-    controls.innerHTML = `
-      <button class="pdf-prev" disabled>◀ 上一页</button>
-      <span class="pdf-page-info">第 <span class="pdf-current-page">1</span> / <span class="pdf-total-pages">0</span> 页</span>
-      <button class="pdf-next" disabled>下一页 ▶</button>
-      <button class="pdf-close">✕ 关闭</button>
-    `;
+(function () {
+    'use strict';
 
-    container.appendChild(controls);
-    container.appendChild(canvas);
-    
-    link.insertAdjacentElement('afterend', container);
-    
-    let pdfDoc = null;
-    let currentPage = 1;
-    let totalPages = 0;
-    const scale = 1.5;
-    const canvasContext = canvas.getContext('2d');
-    
-    function renderPage(pageNum) {
-      if (!pdfDoc) return;
-      pdfDoc.getPage(pageNum).then(page => {
-        const viewport = page.getViewport({ scale: scale });
-        canvas.height = viewport.height;
-        canvas.width = viewport.width;
-        
-        const renderContext = {
-          canvasContext: canvasContext,
-          viewport: viewport
-        };
-        page.render(renderContext);
-        
-        container.querySelector('.pdf-current-page').textContent = pageNum;
-        
-        const prevBtn = container.querySelector('.pdf-prev');
-        const nextBtn = container.querySelector('.pdf-next');
-        if (prevBtn) prevBtn.disabled = (pageNum <= 1);
-        if (nextBtn) nextBtn.disabled = (pageNum >= totalPages);
-      }).catch(err => {
-        console.error('PDF 页面渲染失败:', err);
-      });
+    if (window.__pdfViewerBooted) return;
+    window.__pdfViewerBooted = true;
+
+    var PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js';
+    var loadingPromise = null;
+
+    var overlay = null;
+    var canvas = null;
+    var currentDoc = null;
+    var currentPage = 1;
+    var totalPages = 0;
+    var scale = 1.4;
+
+    function ensurePdfJs() {
+        if (window.pdfjsLib) return Promise.resolve();
+        if (loadingPromise) return loadingPromise;
+
+        loadingPromise = new Promise(function (resolve, reject) {
+            var script = document.createElement('script');
+            script.src = PDFJS_URL;
+            script.onload = resolve;
+            script.onerror = function () { reject(new Error('pdf.js 加载失败')); };
+            document.head.appendChild(script);
+        });
+
+        return loadingPromise;
     }
-    
-    function loadPDF(url) {
-      container.querySelector('.pdf-total-pages').textContent = '...';
-      
-      pdfjsLib.getDocument(url).promise.then(function(pdfDoc_) {
-        pdfDoc = pdfDoc_;
-        totalPages = pdfDoc.numPages;
-        container.querySelector('.pdf-total-pages').textContent = totalPages;
-        renderPage(currentPage);
-        
-        const prevBtn = container.querySelector('.pdf-prev');
-        const nextBtn = container.querySelector('.pdf-next');
-        if (prevBtn) prevBtn.disabled = false;
-        if (nextBtn) nextBtn.disabled = (totalPages <= 1);
-      }).catch(function(error) {
-        console.error('PDF 加载失败:', error);
-        container.innerHTML = '<div class="pdf-error">PDF 加载失败，请检查文件路径或网络连接。</div>';
-      });
-    }
-    
-    link.addEventListener('click', function(e) {
-      e.preventDefault();
-      
-      document.querySelectorAll('.pdf-viewer-container.show').forEach(c => {
-        c.classList.remove('show');
-        c.style.display = 'none';
-      });
-      
-      container.classList.add('show');
-      container.style.display = 'block';
-      
-      if (!pdfDoc) {
-        loadPDF(link.href);
-      } else {
-        renderPage(currentPage);
-        container.style.display = 'block';
-      }
-    });
-    
-    container.querySelector('.pdf-prev').addEventListener('click', function() {
-      if (currentPage > 1) {
-        currentPage--;
-        renderPage(currentPage);
-      }
-    });
-    
-    container.querySelector('.pdf-next').addEventListener('click', function() {
-      if (currentPage < totalPages) {
-        currentPage++;
-        renderPage(currentPage);
-      }
-    });
-    
-    container.querySelector('.pdf-close').addEventListener('click', function() {
-      container.style.display = 'none';
-      container.classList.remove('show');
-    });
 
-    // 键盘左右键翻页（仅在 PDF 可见时）
-    document.addEventListener('keydown', function(e) {
-      if (!container.classList.contains('show')) return;
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        if (currentPage > 1) { currentPage--; renderPage(currentPage); }
-      }
-      if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        if (currentPage < totalPages) { currentPage++; renderPage(currentPage); }
-      }
-    });
-  });
-});
+    function buildOverlay() {
+        overlay = document.createElement('div');
+        overlay.className = 'pdf-viewer-container';
+        overlay.innerHTML =
+            '<div class="pdf-stage"><canvas class="pdf-canvas"></canvas></div>' +
+            '<div class="pdf-controls">' +
+                '<button class="pdf-prev" type="button">上一页</button>' +
+                '<span class="pdf-page-info"><span class="pdf-current-page">1</span> / <span class="pdf-total-pages">0</span></span>' +
+                '<button class="pdf-next" type="button">下一页</button>' +
+                '<button class="pdf-close" type="button" aria-label="关闭">✕</button>' +
+            '</div>';
+
+        document.body.appendChild(overlay);
+        canvas = overlay.querySelector('.pdf-canvas');
+
+        overlay.querySelector('.pdf-prev').addEventListener('click', function () {
+            if (currentPage > 1) { currentPage--; paint(); }
+        });
+
+        overlay.querySelector('.pdf-next').addEventListener('click', function () {
+            if (currentPage < totalPages) { currentPage++; paint(); }
+        });
+
+        overlay.querySelector('.pdf-close').addEventListener('click', close);
+
+        overlay.addEventListener('click', function (e) {
+            if (e.target === overlay) close();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (!overlay.classList.contains('show')) return;
+            if (e.key === 'Escape') close();
+            if (e.key === 'ArrowLeft' && currentPage > 1) { currentPage--; paint(); }
+            if (e.key === 'ArrowRight' && currentPage < totalPages) { currentPage++; paint(); }
+        });
+    }
+
+    function close() {
+        if (!overlay) return;
+        overlay.classList.remove('show');
+        document.body.style.overflow = '';
+    }
+
+    function paint() {
+        if (!currentDoc) return;
+
+        currentDoc.getPage(currentPage).then(function (page) {
+            var viewport = page.getViewport({ scale: scale });
+            var ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+            canvas.width = viewport.width * ratio;
+            canvas.height = viewport.height * ratio;
+            canvas.style.width = viewport.width + 'px';
+            canvas.style.height = viewport.height + 'px';
+
+            var ctx = canvas.getContext('2d');
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+            page.render({ canvasContext: ctx, viewport: viewport });
+
+            overlay.querySelector('.pdf-current-page').textContent = currentPage;
+            overlay.querySelector('.pdf-total-pages').textContent = totalPages;
+            overlay.querySelector('.pdf-prev').disabled = currentPage <= 1;
+            overlay.querySelector('.pdf-next').disabled = currentPage >= totalPages;
+        });
+    }
+
+    function open(url) {
+        ensurePdfJs().then(function () {
+            if (!overlay) buildOverlay();
+            overlay.classList.add('show');
+            document.body.style.overflow = 'hidden';
+
+            if (currentDoc && currentDoc.__src === url) {
+                paint();
+                return;
+            }
+
+            overlay.querySelector('.pdf-total-pages').textContent = '…';
+
+            window.pdfjsLib.getDocument(url).promise.then(function (doc) {
+                doc.__src = url;
+                currentDoc = doc;
+                totalPages = doc.numPages;
+                currentPage = 1;
+                paint();
+            }).catch(function () {
+                overlay.querySelector('.pdf-stage').innerHTML =
+                    '<div class="pdf-error">这个 PDF 没能加载出来，检查一下文件路径或网络。</div>';
+            });
+        }).catch(function () {
+            var stage = overlay && overlay.querySelector('.pdf-stage');
+            if (stage) stage.innerHTML = '<div class="pdf-error">pdf.js 加载失败，请检查网络。</div>';
+        });
+    }
+
+    function bind() {
+        document.querySelectorAll('a[href$=".pdf"]').forEach(function (link) {
+            if (link.dataset.pdfBound) return;
+            link.dataset.pdfBound = '1';
+            link.addEventListener('click', function (e) {
+                // 允许按住修饰键时走浏览器默认行为
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                open(link.href);
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bind);
+    } else {
+        bind();
+    }
+})();

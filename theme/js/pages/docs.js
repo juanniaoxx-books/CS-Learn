@@ -142,10 +142,6 @@
                 }, 200);
             });
         }
-
-        console.log('%c📄 Docs Page %cinitialized',
-            'color:#b347ea;font-size:1rem;',
-            'color:#606090;font-size:0.8rem;');
     }
 
     // 等待 DOM 就绪

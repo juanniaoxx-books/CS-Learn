@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="470" viewBox="0 0 760 470" role="img" aria-labelledby="rt rtd">
+<title id="rt">快排的两种递归树</title>
+<desc id="rtd">左边是平衡分区：每层总代价 O(n)，共 log n 层，总计 O(n log n)。右边是极端分区：每次只切掉一个元素，共 n 层，每层 O(n)，总计 O(n 的平方)。</desc>
+<rect x="0" y="0" width="760" height="470" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="40" y="42" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="19" font-weight="600" fill="#16181d" text-anchor="start">快排的两种递归树</text>
+<text x="40" y="66" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="400" fill="#4b5563" text-anchor="start">同一份代码，分区的平衡程度决定复杂度；期望看左边，最坏看右边</text>
+<text x="60" y="105" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#2f6df6" text-anchor="start">平衡（期望）</text>
+<rect x="155.0" y="117.0" width="60" height="30" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<rect x="106.0" y="182.0" width="58" height="28" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<rect x="206.0" y="182.0" width="58" height="28" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<rect x="80.0" y="249.0" width="50" height="26" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<rect x="130.0" y="249.0" width="50" height="26" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<rect x="180.0" y="249.0" width="50" height="26" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<rect x="230.0" y="249.0" width="50" height="26" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<line x1="185" y1="147.0" x2="135" y2="182.0" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="185" y1="147.0" x2="235" y2="182.0" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="135" y1="210.0" x2="105" y2="249.0" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="135" y1="210.0" x2="155" y2="249.0" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="235" y1="210.0" x2="205" y2="249.0" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="235" y1="210.0" x2="255" y2="249.0" stroke="#8a919e" stroke-width="1.3" stroke-linecap="round"/>
+<text x="185" y="137" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n</text>
+<text x="135" y="201" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n/2</text>
+<text x="235" y="201" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n/2</text>
+<text x="105" y="267" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n/4</text>
+<text x="155" y="267" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n/4</text>
+<text x="205" y="267" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n/4</text>
+<text x="255" y="267" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n/4</text>
+<line x1="105" y1="282" x2="105" y2="300" stroke="#e8eaef" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="155" y1="282" x2="155" y2="300" stroke="#e8eaef" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="205" y1="282" x2="205" y2="300" stroke="#e8eaef" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<line x1="255" y1="282" x2="255" y2="300" stroke="#e8eaef" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="185" y="318" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="400" fill="#8a919e" text-anchor="middle">…</text>
+<text x="60" y="345" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="400" fill="#4b5563" text-anchor="start">共 log n 层，每层 O(n)</text>
+<line x1="60" y1="352" x2="310" y2="352" stroke="#e8eaef" stroke-width="1.2" stroke-linecap="round"/>
+<text x="62" y="378" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="500" fill="#16181d" text-anchor="start">T(n) = 2T(n/2) + O(n)  →  O(n log n)</text>
+<text x="410" y="105" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="600" fill="#b45309" text-anchor="start">退化（最坏）</text>
+<line x1="470" y1="147" x2="500" y2="171" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="500" y1="201" x2="530" y2="225" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="530" y1="255" x2="560" y2="279" stroke="#b45309" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="436" y="117" width="68" height="30" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<text x="470" y="137" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n</text>
+<rect x="466" y="171" width="68" height="30" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<text x="500" y="191" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n−1</text>
+<rect x="496" y="225" width="68" height="30" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<text x="530" y="245" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">n−2</text>
+<rect x="526" y="279" width="68" height="30" rx="9" fill="#fafbfc" stroke="#e8eaef" stroke-width="1"/>
+<text x="560" y="299" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13.5" font-weight="500" fill="#16181d" text-anchor="middle">…</text>
+<text x="600" y="270" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="400" fill="#4b5563" text-anchor="start">每次只切掉</text>
+<text x="600" y="290" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="400" fill="#4b5563" text-anchor="start">一个元素</text>
+<text x="410" y="345" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="400" fill="#4b5563" text-anchor="start">共 n 层，每层 O(n)</text>
+<line x1="410" y1="352" x2="700" y2="352" stroke="#e8eaef" stroke-width="1.2" stroke-linecap="round"/>
+<text x="412" y="378" font-family="'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="500" fill="#16181d" text-anchor="start">T(n) = T(n−1) + O(n)  →  O(n²)</text>
+<rect x="40" y="402" width="680" height="46" rx="10" fill="#fdf3e5" stroke="none" stroke-width="1"/>
+<text x="56" y="421" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="400" fill="#b45309" text-anchor="start">中点 pivot 能挡住「已排序 / 逆序」这类常见退化，但挡不住人为构造；</text>
+<text x="56" y="440" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif" font-size="13.2" font-weight="400" fill="#b45309" text-anchor="start">工程上再叠随机化，或像 std::sort 一样用 introsort（快排 + 堆排 + 插入）兜底。</text>
+</svg>

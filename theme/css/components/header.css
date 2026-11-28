@@ -1,271 +1,176 @@
 /* ========================================
-   CyberDev Theme - Header / Navigation
-   玻璃拟态导航栏 · 搜索框 · 主题切换
+   顶栏 Header
    ======================================== */
-/* ----- 强制导航栏固定并覆盖 Material 默认行为 ----- */
+
 .md-header {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    z-index: 1000 !important;
-    background: var(--bg-glass) !important;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    height: var(--header-height);
+    background: rgba(255, 255, 255, .86);
+    border-bottom: 1px solid var(--border);
+    box-shadow: none;
+    color: var(--text);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    transition: box-shadow var(--transition), border-color var(--transition);
 }
 
-/* 给 body 加顶部 padding，防止内容被导航栏遮挡 */
-.md-main {
-    padding-top: var(--header-height);
+.md-header[data-md-state="shadow"],
+.md-header--shadow {
+    border-bottom-color: transparent;
+    box-shadow: 0 1px 0 var(--border), 0 6px 20px rgba(16, 24, 40, .06);
 }
 
-/* 确保移动端也固定 */
-@media (max-width: 768px) {
-    .md-header {
-        position: fixed !important;
-        top: 0 !important;
-    }
-    .md-main {
-        padding-top: 56px; /* 移动端导航栏稍矮 */
-    }
-}
-
-/* ----- MkDocs Material 导航栏覆盖 ----- */
-.md-header {
-    background: var(--bg-glass) !important;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid var(--border-subtle);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-    height: var(--header-height);
-    z-index: 1000;
-}
-
-/* 导航栏内部容器 */
 .md-header__inner {
-    height: var(--header-height);
-    padding: 0 1.5rem;
+    height: var(--header-h);
+    padding: 0 1rem;
 }
 
-/* ----- Logo / 站点名称 ----- */
-.md-header__topic,
+@media screen and (min-width: 60em) {
+    .md-header__inner {
+        padding: 0 1.2rem;
+    }
+}
+
+/* ---------- 站点标题 ---------- */
 .md-header__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.3rem;
-    letter-spacing: -0.02em;
-    color: var(--text-primary) !important;
+    font-family: var(--font-sans);
+    font-weight: 650;
+    letter-spacing: -.01em;
+    font-size: .95rem;
+    color: var(--text);
 }
 
-.md-header__topic .md-ellipsis {
-    color: var(--text-primary) !important;
+.md-header__topic:first-child {
+    font-weight: 650;
 }
 
-/* Logo 图标包装 */
-.md-header__button.md-logo {
-    margin: 0;
-    padding: 0.25rem;
+.md-header__topic + .md-header__topic {
+    color: var(--text);
+}
+
+/* ---------- 顶栏按钮 ---------- */
+.md-header__button {
+    color: var(--text-2);
+    opacity: 1;
+    transition: color var(--transition), background-color var(--transition);
+    border-radius: var(--radius-sm);
+}
+
+.md-header__button:hover {
+    color: var(--accent);
+    background: var(--bg-muted);
 }
 
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    transition: box-shadow var(--transition-base);
+    width: 1.6rem;
+    height: 1.6rem;
 }
 
-.md-header__button.md-logo:hover img,
-.md-header__button.md-logo:hover svg {
-    box-shadow: var(--glow-blue);
-}
-
-/* ----- 顶部导航选项卡 ----- */
-.md-tabs {
-    background: rgba(14, 14, 32, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-subtle);
-}
-
-.md-tabs__link {
-    color: var(--text-secondary) !important;
-    font-size: 0.85rem;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    transition: color var(--transition-base);
-    position: relative;
-}
-
-.md-tabs__link:hover {
-    color: var(--text-primary) !important;
-}
-
-.md-tabs__link--active {
-    color: var(--neon-blue) !important;
-}
-
-/* 选中态下划线 */
-.md-tabs__link--active::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 24px;
-    height: 2px;
-    background: var(--neon-blue);
-    border-radius: 2px;
-    box-shadow: 0 0 10px var(--neon-blue);
-}
-
-/* ----- 搜索框 ----- */
+/* ---------- 搜索 ---------- */
 .md-search__form {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border-subtle);
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
-    transition: all var(--transition-base);
+    box-shadow: none;
+    height: 2.2rem;
+    transition: background-color var(--transition), border-color var(--transition);
 }
 
 .md-search__form:hover {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: var(--border-glow);
-    box-shadow: var(--glow-blue);
+    background: var(--bg-inset);
+    border-color: var(--border-strong);
 }
 
 .md-search__input {
-    color: var(--text-primary) !important;
-    font-family: var(--font-body);
-    font-size: 0.85rem;
+    color: var(--text);
+    font-size: .74rem;
 }
 
 .md-search__input::placeholder {
-    color: var(--text-muted) !important;
+    color: var(--text-3);
 }
 
 .md-search__icon {
-    color: var(--text-muted);
-}
-
-/* 搜索弹窗 */
-.md-search__overlay {
-    background: rgba(6, 6, 15, 0.8);
-    backdrop-filter: blur(8px);
+    color: var(--text-3);
 }
 
 .md-search__output {
-    background: var(--bg-elevated);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    box-shadow: var(--card-shadow);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
 }
 
-.md-search-result__link {
-    transition: background var(--transition-fast);
+.md-search__scrollwrap {
+    border-radius: var(--radius);
 }
 
-.md-search-result__link:hover {
-    background: rgba(0, 212, 255, 0.06);
+.md-search-result__meta {
+    background: var(--bg-subtle);
+    color: var(--text-3);
+    border-bottom: 1px solid var(--border);
 }
 
-.md-search-result__link[data-selected] {
-    background: rgba(0, 212, 255, 0.1);
+.md-search-result__link:hover,
+.md-search-result__link:focus {
+    background: var(--accent-soft);
 }
 
-/* 搜索高亮 */
-.md-search-result__highlight {
-    color: var(--neon-blue);
-    text-shadow: 0 0 8px rgba(0, 212, 255, 0.3);
+/* ---------- 仓库链接 ---------- */
+.md-source {
+    border-radius: var(--radius-sm);
+    color: var(--text-2);
+    font-size: .7rem;
+    transition: background-color var(--transition);
 }
 
-/* ----- 主题切换按钮 ----- */
-.md-header__button.md-icon .md-icon {
-    color: var(--text-secondary);
-    transition: all var(--transition-base);
+.md-source:hover {
+    background: var(--bg-muted);
+    opacity: 1;
 }
 
-.md-header__button.md-icon:hover .md-icon {
-    color: var(--neon-amber);
-    filter: drop-shadow(0 0 6px rgba(255, 179, 71, 0.4));
+.md-source__icon svg {
+    fill: currentColor;
 }
 
-/* ----- 仓库按钮 ----- */
-.md-header__source {
-    color: var(--text-secondary);
-    transition: color var(--transition-base);
+/* ---------- 顶栏 Tabs（未启用，占位保持整洁） ---------- */
+.md-tabs {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-2);
 }
 
-.md-header__source:hover {
-    color: var(--neon-blue);
+.md-tabs__link {
+    opacity: .78;
+    font-size: .72rem;
 }
 
-/* ----- 移动端菜单按钮 ----- */
-.md-header .md-header__button {
-    color: var(--text-secondary) !important;
-    transition: color var(--transition-base);
+.md-tabs__link--active,
+.md-tabs__link:hover {
+    color: var(--accent);
+    opacity: 1;
 }
 
-.md-header .md-header__button:hover {
-    color: var(--neon-blue) !important;
+/* ---------- 左右栏开关（仅桌面端） ---------- */
+.md-header__button.md-sidebar-toggle {
+    display: none;
 }
 
-/* ----- 移动端抽屉导航 ----- */
-.md-nav--primary .md-nav__title {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: var(--font-display);
-    font-weight: 600;
-}
-
-.md-nav--primary .md-nav__link {
-    color: var(--text-secondary);
-    transition: all var(--transition-fast);
-}
-
-.md-nav--primary .md-nav__link:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.04);
-}
-
-.md-nav--primary .md-nav__link--active {
-    color: var(--neon-blue);
-    background: rgba(0, 212, 255, 0.08);
-    border-left: 3px solid var(--neon-blue);
-}
-
-/* ----- 滚动时导航栏阴影增强 ----- */
-.md-header[data-md-state="shadow"] {
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-/* ----- 响应式 ----- */
-@media (max-width: 768px) {
-    .md-header__inner {
-        padding: 0 0.75rem;
-    }
-
-    .md-header__topic,
-    .md-header__title {
-        font-size: 1.1rem;
-    }
-
-    .md-search__form {
-        min-width: 180px;
+@media screen and (min-width: 76.25em) {
+    .md-header__button.md-sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
     }
 }
 
-@media (max-width: 480px) {
-    .md-header__topic,
-    .md-header__title {
-        font-size: 1rem;
-    }
+/* 侧栏展开时按钮高亮，折叠时保持普通图标色 */
+html:not(.nav-collapsed) .md-header__button[data-sidebar-toggle="nav"],
+html:not(.toc-collapsed) .md-header__button[data-sidebar-toggle="toc"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
 
-    .md-search__form {
-        min-width: 140px;
-        padding: 0.3rem 0.75rem;
-    }
+html:not(.nav-collapsed) .md-header__button[data-sidebar-toggle="nav"]:hover,
+html:not(.toc-collapsed) .md-header__button[data-sidebar-toggle="toc"]:hover {
+    color: var(--accent-hover);
 }

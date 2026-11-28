@@ -32,13 +32,13 @@
         const bar = document.createElement('div');
         bar.className = 'video-controls-bar';
         bar.innerHTML = `
-            <button class="video-btn" data-action="play"><i class="fa fa-play"></i></button>
+            <button class="video-btn" data-action="play">▶</button>
             <div class="video-progress" data-action="seek">
                 <div class="video-progress-fill" style="width:0%"></div>
             </div>
             <span class="video-time">0:00 / 0:00</span>
             <button class="video-btn" data-action="speed">1x</button>
-            <button class="video-btn" data-action="fullscreen"><i class="fa fa-expand"></i></button>
+            <button class="video-btn" data-action="fullscreen">⤢</button>
         `;
         wrapper.appendChild(bar);
 
@@ -59,8 +59,8 @@
         // 播放/暂停
         function updatePlayBtn() {
             playBtn.innerHTML = video.paused
-                ? '<i class="fa fa-play"></i>'
-                : '<i class="fa fa-pause"></i>';
+                ? '▶'
+                : '❚❚';
         }
         playBtn.addEventListener('click', () => {
             video.paused ? video.play() : video.pause();

@@ -1,135 +1,124 @@
 /* ========================================
-   CyberDev Theme - PDF Viewer
+   PDF 阅读器 PDF Viewer
    ======================================== */
 
 .pdf-viewer-container {
+    position: fixed;
+    inset: 0;
+    z-index: 310;
     display: none;
-    margin: 1.5rem 0;
-    padding: 0;
-    background: transparent;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    text-align: center;
-    transition: border-color var(--transition-base);
-}
-
-.pdf-viewer-container:hover {
-    border-color: var(--border-glow);
+    flex-direction: column;
+    background: rgba(16, 24, 40, .55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 2.5rem 1.5rem;
 }
 
 .pdf-viewer-container.show {
-    display: block;
-    animation: pdfReveal 0.3s ease;
-}
-
-@keyframes pdfReveal {
-    from { opacity: 0; transform: translateY(-5px); }
-    to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ----- 控制栏 ----- */
-.pdf-controls {
     display: flex;
+}
+
+/* ---------- 阅读区 ---------- */
+.pdf-stage {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;
     justify-content: center;
+    overflow: auto;
+    padding: .5rem 0 4rem;
+}
+
+.pdf-canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    background: #fff;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+}
+
+/* ---------- 控制条 ---------- */
+.pdf-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0.6rem 1rem;
-    background: rgba(0, 212, 255, 0.04);
-    border-bottom: 1px solid var(--border-subtle);
-    flex-wrap: wrap;
-}
-
-.pdf-controls button {
-    padding: 0.35rem 1rem;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-subtle);
+    gap: .5rem;
+    padding: .45rem .6rem;
+    background: #fff;
+    border: 1px solid var(--border);
     border-radius: var(--radius-full);
+    box-shadow: var(--shadow);
+    font-size: .74rem;
+    color: var(--text-2);
+    z-index: 320;
+}
+
+.pdf-prev,
+.pdf-next,
+.pdf-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.8rem;
+    height: 1.8rem;
+    padding: 0 .5rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: .74rem;
     cursor: pointer;
-    font-size: 0.78rem;
-    font-family: var(--font-body);
-    transition: all var(--transition-fast);
+    transition: all var(--transition);
 }
 
-.pdf-controls button:hover:not(:disabled) {
-    background: rgba(0, 212, 255, 0.1);
-    color: var(--neon-blue);
-    border-color: var(--border-glow);
-    box-shadow: var(--glow-blue);
+.pdf-prev:hover,
+.pdf-next:hover {
+    background: var(--bg-muted);
+    color: var(--text);
 }
 
-.pdf-controls button:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
+.pdf-close {
+    margin-left: .3rem;
+    color: var(--text-3);
 }
 
-.pdf-controls .pdf-close:hover:not(:disabled) {
-    background: rgba(255, 45, 149, 0.15);
-    color: var(--neon-pink);
-    border-color: var(--neon-pink);
-    box-shadow: 0 0 12px rgba(255, 45, 149, 0.3);
+.pdf-close:hover {
+    background: var(--red-soft);
+    color: var(--red);
 }
 
 .pdf-page-info {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    font-family: var(--font-code);
-    background: rgba(255, 255, 255, 0.03);
-    padding: 0.25rem 0.8rem;
-    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    gap: .25rem;
+    padding: 0 .4rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-2);
 }
 
-.pdf-page-info span {
-    color: var(--neon-blue);
+.pdf-current-page,
+.pdf-total-pages {
     font-weight: 600;
+    color: var(--text);
 }
 
-/* ----- Canvas ----- */
-.pdf-viewer-container canvas {
-    display: block;
-    margin: 1rem auto;
-    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
-    background: #fff;
-    border-radius: 4px;
-    max-width: 100%;
-    height: auto !important;
-}
-
-/* ----- 加载 ----- */
-.pdf-loading {
-    text-align: center;
-    padding: 1.5rem;
-    color: var(--text-muted);
-    font-size: 0.85rem;
-    font-family: var(--font-body);
-}
-
-.pdf-loading::before {
-    content: "📖";
-    margin-right: 0.5rem;
-    animation: pdfPageFlip 1s ease infinite;
-    display: inline-block;
-}
-
-@keyframes pdfPageFlip {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(10deg); }
-}
-
-/* ----- 错误 ----- */
+/* ---------- 错误提示 ---------- */
 .pdf-error {
-    text-align: center;
-    padding: 1rem;
-    color: var(--neon-pink);
-    background: rgba(255, 45, 149, 0.05);
-    border-left: 3px solid var(--neon-pink);
-    font-size: 0.8rem;
-    margin: 0.5rem 0;
-}
-
-@media (max-width: 768px) {
-    .pdf-controls { gap: 6px; }
-    .pdf-controls button { padding: 0.3rem 0.75rem; font-size: 0.7rem; }
-    .pdf-page-info { font-size: 0.7rem; }
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    padding: 1rem 1.4rem;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--red);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: .78rem;
+    color: var(--text-2);
+    max-width: 26rem;
 }

@@ -1,0 +1,6278 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="学习笔记 · 算法 · 系统 · C++">
+      
+      
+        <meta name="author" content="Weary Bird">
+      
+      
+        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/systems/CS162-OperatingSystem/CS162/">
+      
+      
+        <link rel="prev" href="../../CMU15-445-DataSystem/L1/L1/">
+      
+      
+        <link rel="next" href="../Project/P0/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Operating Systems: CS 162 - Weary Bird</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../theme/css/main.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var nav = null;
+      var toc = null;
+
+      try {
+        nav = window.localStorage.getItem('wb-sidebar-nav');
+        toc = window.localStorage.getItem('wb-sidebar-toc');
+      } catch (e) {
+        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+      }
+
+      if (nav !== 'open') root.classList.add('nav-collapsed');
+      if (toc !== 'open') root.classList.add('toc-collapsed');
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#prerequisites" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weary Bird
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Operating Systems: CS 162
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+      </button>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Weary Bird" class="md-nav__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Weary Bird
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法基础班
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法基础班
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/Acwing-Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与十二周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-basic/01_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-basic/02_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-basic/03_Search_and_Graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 搜索与图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-basic/04_Number_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-basic/05_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-basic/06_Greedy_and_Complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 贪心与时空复杂度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法进阶班
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法进阶班
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/Acwing-Advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与二十一周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-advanced/01_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-advanced/02_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-advanced/03_Graph_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-advanced/04_Advanced_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 高级数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-advanced/05_Mathematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/acwing-advanced/06_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题解动画
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    题解动画
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/player/two-sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSAPP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSAPP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../csapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 21 天计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../csapp/01_A_Tour_of_Computer_Systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 计算机系统漫游
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../csapp/02_2.1_Information_Storage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2.1 节 · 信息存储
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../csapp/Lab/0-%E9%85%8D%E7%BD%AE%E7%8E%AF%E5%A2%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    实验 · 环境配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../csapp/Homework/chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 作业
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMU 15-445 数据库系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CMU 15-445 数据库系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/CMU15-445/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L0 · SQL 与 C++ 容器
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    L0 · SQL 与 C++ 容器
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/L0/SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/L0/P0-note-C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/L0/P0-note-HLL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 HLL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/L0/Containers_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 容器库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · C++ Primer（HyperLogLog）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · Buffer Pool Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Query Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/Project/P4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 · Concurrency Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/Homework/HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445-DataSystem/L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 关系模型与代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS162 操作系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS162 操作系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先修与衔接
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10 周日程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        课程讲次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pintos 项目
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homeworks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        课后作业
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#official" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        官方讲次索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        考试与验收
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="学习法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每天 3 小时怎么切
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每讲笔记模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卡住时的降级方案
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考资源
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · Pregame（GDB 热身）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · User Programs（用户程序）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Threads（线程与调度）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · File Systems（文件系统）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS144 计算机网络
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS144 计算机网络
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CS144-ComputerNetwork/cs144/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ Primer 5th
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/01_Getting_Started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/02_Variables_and_Basic_Types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 变量和基本类型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/03_Strings_Vectors_and_Arrays/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 字符串、向量和数组
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/04_Expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 表达式
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/05_Statements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 语句
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/06_Functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 函数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/07_Classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 · 类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/08_The_IO_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 · IO 库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/09_Sequential_Containers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 9 章 · 顺序容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/10_Generic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 10 章 · 泛型算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/11_Associative_Containers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 · 关联容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/12_Dynamic_Memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 · 动态内存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/13_Copy_Control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 · 拷贝控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/14_Overloaded_Operations_and_Conversions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 · 重载运算与类型转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/15_Object_Oriented_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 15 章 · 面向对象程序设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/16_Templates_and_Generic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 16 章 · 模板与泛型编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1_18" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1_18" id="__nav_8_1_18_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目与实验
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_1_18_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1_18">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目与实验
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/Lab/0_Setup_and_Testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 0 · 环境与测试
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/Lab/1_Bookstore_CLI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1 · 书店账单 CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/Lab/2_TextQuery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 · TextQuery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/Lab/3_StrVec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 · StrVec
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/Lab/4_SmartPointers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 · 迷你智能指针
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/Lab/5_Expression_Interpreter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 5 · 表达式解释器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/primer/Lab/6_MiniVector/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 6 · 泛型 MiniVector
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大厂面试
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    大厂面试
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++后端
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++后端
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%85%BE%E8%AE%AF/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    腾讯
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_2" id="__nav_9_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    腾讯
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%85%BE%E8%AE%AF/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++基础与STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%85%BE%E8%AE%AF/%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络与操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%85%BE%E8%AE%AF/%E5%B9%B6%E5%8F%91%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发与系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%85%BE%E8%AE%AF/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%85%BE%E8%AE%AF/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    字节跳动
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_3" id="__nav_9_2_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    字节跳动
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++基础与STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络与操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E5%B9%B6%E5%8F%91%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发与系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%AD%97%E8%8A%82%E8%B7%B3%E5%8A%A8/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阿里巴巴
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_4" id="__nav_9_2_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    阿里巴巴
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++基础与STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4/%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络与操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4/%E5%B9%B6%E5%8F%91%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发与系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%98%BF%E9%87%8C%E5%B7%B4%E5%B7%B4/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%BE%8E%E5%9B%A2/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    美团
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_5" id="__nav_9_2_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    美团
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%BE%8E%E5%9B%A2/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++基础与STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%BE%8E%E5%9B%A2/%E7%BD%91%E7%BB%9C%E4%B8%8E%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    网络与操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%BE%8E%E5%9B%A2/%E5%B9%B6%E5%8F%91%E4%B8%8E%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发与系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%BE%8E%E5%9B%A2/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%BE%8E%E5%9B%A2/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%80%9A%E7%94%A8%E9%A2%98%E5%BA%93/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    通用题库
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_2_6" id="__nav_9_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    通用题库
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%80%9A%E7%94%A8%E9%A2%98%E5%BA%93/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%80%9A%E7%94%A8%E9%A2%98%E5%BA%93/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%80%9A%E7%94%A8%E9%A2%98%E5%BA%93/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%80%9A%E7%94%A8%E9%A2%98%E5%BA%93/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_3" id="__nav_9_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kvcore 内存 KV 内核
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9_3_1" id="__nav_9_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_9_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    kvcore 内存 KV 内核
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/DEV_ENV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境（DEV_ENV）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_3_1_3" id="__nav_9_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_9_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 任务书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0_Learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 复盘
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/WHY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    为什么做（WHY）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构决策（ADR）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路线图（ROADMAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/CODE_STYLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码规范（CODE_STYLE）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试策略（TESTING）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/INTERVIEW_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面试地图（INTERVIEW_MAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/RESUME/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简历话术（RESUME）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS61A
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS61A
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs-diy/cs61a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../cs-diy/cs61a/lectures/01_Welcome/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 · Welcome
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../link-load/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    链接与装载
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/%E7%BB%98%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绘画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/CG%E9%80%A0%E5%9E%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80/5-%E5%85%89%E5%BD%B1%E6%8E%A8%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 光影推理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E4%BA%BA%E4%BD%93%E7%BB%93%E6%9E%84%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%98%E7%94%BB%E6%95%99%E5%AD%A6/%E4%BA%BA%E4%BD%93%E6%94%AF%E6%9E%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 人体支架
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/HSYFPC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何上好第一门编程课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blog/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode 配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../%E5%A4%87%E6%B3%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    站点说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        先修与衔接
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10 周日程
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#lectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        课程讲次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pintos 项目
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#homeworks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        课后作业
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#official" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        官方讲次索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exams" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        考试与验收
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#method" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学习法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="学习法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每天 3 小时怎么切
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        每讲笔记模板
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        卡住时的降级方案
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考资源
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>导读与 10 周计划</h1>
+
+<div class="admonition tip">
+<p class="admonition-title">UC Berkeley CS 162 · Operating Systems and System Programming (Fall 2026)</p>
+<p><em>John Kubiatowicz · 28 讲 · 4 个 Pintos 项目 · 7 次作业 + 1 个 RPC Lab · 3 次期中（无期末）</em></p>
+<p>自定节奏 <strong>10 周 / 70 天</strong>，每天约 3 小时：视频 / PPT 1h ＋ A&amp;D 教材 1h ＋ Pintos 1h。
+这是一门<strong>项目驱动</strong>的课：只看视频能过期中，不写 Pintos 等于没学。官方给分 <strong>期中 36% · 项目 36% · 作业 18% · 参与 10%</strong>。</p>
+<p>课程主页：<a href="https://cs162.org/calendar/">Calendar</a> ｜ <a href="https://cs162.org/policies/">Policies</a> ｜ <a href="https://cs162.org/resources/">Resources</a> ｜ <a href="https://cs162.org/staff/">Staff</a></p>
+<p>教材：<a href="http://ospp.cs.washington.edu/"><em>Operating Systems: Principles and Practice</em> (2<sup>nd</sup> Ed.)</a>（下文简称 <strong>A&amp;D</strong>） ｜ 辅助：<a href="http://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>（免费）
+代码：<a href="https://cs162.org/static/proj/pintos-docs/">Pintos 文档</a> ｜ 归档：<a href="https://inst.eecs.berkeley.edu/~cs162/archives.html">inst.eecs</a> ｜ 视频需 Berkeley 账号，见 Calendar 每讲的 Lecture Video</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">图例</p>
+<p>官方讲次 <strong>L1–L28</strong> · 项目 <strong>P0–P3</strong> · 作业 <strong>HW0–HW6</strong> ＋ <strong>RPC Lab</strong> · <strong>⭐</strong> = 公认难点</p>
+<ul>
+<li>灰底胶囊 = 讲次 / 项目；蓝色胶囊 = 当天的产出或里程碑；红色徽标 = 项目 / 考试等高投入节点。</li>
+<li>「课程讲次」「Pintos 项目」「课后作业」三张清单里的 <strong>❌ 可直接点击打卡</strong>（<code>❌ 🔒</code> 表示笔记还没写、暂不可点）；进度存在本机浏览器，刷新与换页都不丢。</li>
+<li>官方视频在 <strong>bCourses</strong>，需要 Berkeley 账号；没有权限时用 <strong>PPT + A&amp;D 教材 + 讨论课 worksheet</strong> 自学，路径完全够用。</li>
+</ul>
+</div>
+<h2 id="prerequisites">先修与衔接<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h2>
+<p>官方先修是 <strong>CS 61A / 61B / 61C + CS 70</strong>，并且默认你会 <strong>C 与 GDB</strong>、debug 过大型程序。开工前请确认：</p>
+<ul>
+<li><strong>C 与调试</strong>：指针、<code>malloc</code>、结构体与函数指针、<code>gdb</code>（<code>bt</code> / <code>x</code> / <code>watch</code>）、<code>make</code>。P0 就是一道纯 GDB 题。</li>
+<li><strong>系统基础</strong>：cache 与内存层次、虚拟内存、汇编与栈帧、线程与锁。对应本仓库 <a href="../../csapp/">CSAPP 导读</a>，可先花半天按下面的映射复习。</li>
+<li><strong>概率</strong>：CS 70 的随机变量与期望，用于 L20 的排队论与 L23 的可靠性分析。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>你已经会的</th>
+<th>在 CS 162 里变成了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS61C 缓存 · 虚拟内存</td>
+<td><strong>L14–L17 内存</strong>：多级页表、TLB、缺页处理、置换策略（OPT / LRU / Clock）</td>
+</tr>
+<tr>
+<td>CS61C 汇编 · 流水线</td>
+<td><strong>L1–L4</strong>：中断与陷入、上下文切换、用户栈 / 内核栈的切换</td>
+</tr>
+<tr>
+<td>CSAPP Ch.8 异常控制流</td>
+<td><strong>L3–L5</strong>：进程、系统调用、信号、IPC</td>
+</tr>
+<tr>
+<td>CSAPP Ch.12 并发</td>
+<td><strong>L6–L9</strong>：锁实现、原子指令、futex、信号量、监视器与读者写者</td>
+</tr>
+<tr>
+<td>CMU 15-445 Buffer Pool</td>
+<td><strong>L23 + P3</strong>：buffer cache、写回、崩溃一致性</td>
+</tr>
+<tr>
+<td>CMU 15-445 事务 · 2PC</td>
+<td><strong>L24–L25</strong>：分布式事务、RPC 语义、端到端原则</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">课程定位与自学者取舍</p>
+<ul>
+<li><strong>4 人组队 + Design Review</strong>：官方项目按 4 人设计，每个项目先交 ≤15 页设计文档、再和 TA 过一遍设计，然后才写代码。
+  自学者没有组，但<strong>不要跳过设计文档</strong>——它是这类大型 C 项目最有效的调试工具。</li>
+<li><strong>3 次期中、没有期末</strong>：每次覆盖约 &#8531; 课程，闭卷 + 少量 cheat sheet；官方明确说「项目投入不够，考试大概率也考不好」。</li>
+<li><strong>项目是累积的</strong>：P0 → P1 → P2，P3 只依赖 P1。官方 autograder 与本地 <code>make check</code> 用同一套测试，本地全绿基本就是满分起点。</li>
+</ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">在 macOS 上、没有 Berkeley 账号能做完吗？</p>
+<p><strong>能做完，但不能「交」</strong>。拆开看：</p>
+<ul>
+<li><strong>环境：能。</strong> 官方 Docker Workspace 镜像（<code>cs162/pintospace</code>）同时提供 <strong>ARM 与 x86</strong> 版本，macOS（Intel / Apple Silicon）装 Docker Desktop 后
+  clone <a href="https://github.com/Berkeley-CS162/cs162-workspace">cs162-workspace</a>，<code>docker-compose up -d</code>，再 <code>ssh workspace@127.0.0.1 -p 16222</code> 即可，
+  不需要 VPN，也不需要 EECS 教学机。</li>
+<li><strong>代码：能。</strong> 骨架仓库是<strong>公开</strong>的：项目骨架 <a href="https://github.com/Berkeley-CS162/group0">group0</a>、作业骨架 <a href="https://github.com/Berkeley-CS162/student0">student0</a>，
+  可直接 <code>git clone</code>；工作区的 <code>staff</code> remote 就指向它们。</li>
+<li><strong>自测：能。</strong> 官方明确说 <code>make check</code> 跑的就是 autograder 那套测试，本地全绿等价于自测通过。</li>
+<li><strong>「提交与评分」：不能。</strong> 私有的 personal / group 仓库由课程按名单发放，autograder 注册也绑定课程；design review、组队与 participation 同样无法复现。</li>
+<li><strong>视频：不能。</strong> 讲义 PDF、考试与答案、讨论课 worksheet 都是公开的，但课堂录像在 bCourses，需要 Berkeley 账号。</li>
+</ul>
+<p>两个实际体验上的注意点：Apple Silicon 上 Pintos 仍是 x86 内核，跑在容器里的模拟器上，<strong>能跑但编译与测试会慢</strong>；
+官方镜像首次拉取体积较大，建议给 Docker 留出足够的磁盘，并把代码 push 到自己的 GitHub 私有仓库做备份。</p>
+</div>
+<h2 id="schedule">10 周日程<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
+<div class="schedule-wrapper">
+<table class="schedule-table schedule-table--fluid" style="table-layout: fixed; min-width: 600px">
+  <thead>
+    <tr><th style="width: 13%">日期</th><th style="width: 14%">讲次</th><th style="width: 42%">学习内容与任务</th><th style="width: 31%">阅读 · 产出</th></tr>
+  </thead>
+  <tbody>
+    <!-- ==================== WEEK 1 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 1</span> 导论与抽象 · Day 1-7 · 验收：画出 trap → 内核 → iret 的完整路径</td></tr>
+    <tr><td>第1天</td><td><span class="schedule-chap">L1</span></td><td>什么是操作系统：内核与用户态 · 系统调用入口 · OS 的四大职责 · Pintos 代码地图</td><td>读 A&amp;D Ch.1 · <span class="schedule-lab">HW0 开</span></td></tr>
+    <tr><td>第2天</td><td><span class="schedule-chap">L2</span></td><td>四个基本概念：线程 · 地址空间 · 进程 · 双模式与中断；为什么需要陷入指令</td><td>读 Ch.2 · <span class="schedule-lab">HW0 环境</span></td></tr>
+    <tr><td>第3天</td><td><span class="schedule-chap">L3</span></td><td>抽象 1：线程与进程 · TCB / PCB · 上下文切换保存了什么</td><td>读 Ch.4</td></tr>
+    <tr><td>第4天</td><td><span class="schedule-chap">L4</span></td><td>抽象 2：进程管理 · fork / exec / wait · 文件描述符与 I/O</td><td>读 Ch.3-4</td></tr>
+    <tr><td>第5天</td><td><span class="schedule-chap">L5</span></td><td>抽象 3：文件 I/O · socket · IPC（pipe / 共享内存 / 消息）</td><td>手写 socket 回显</td></tr>
+    <tr><td>第6天</td><td><span class="schedule-chap">HW0</span></td><td>环境与工具：VM / Git / GDB / <code>make check</code>；读 Pintos 文档的 threads 与 synch 两节</td><td><span class="schedule-lab">HW0 ✓</span> <span class="schedule-lab">P0 开</span></td></tr>
+    <tr><td>第7天</td><td><span class="schedule-chap">P0</span></td><td>Pregame：用 GDB 定位 <code style="white-space: nowrap">do-nothing</code> 崩溃 · 单步 boot→exec→iret · 实现 <code>practice(i)=i+1</code></td><td><span class="schedule-lab">P0 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
+
+    <!-- ==================== WEEK 2 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 2</span> 并发与同步 · Day 8-14 · 验收：手写自旋锁 / 睡眠锁 + 有界缓冲区</td></tr>
+    <tr><td>第8天</td><td><span class="schedule-chap">L6</span></td><td>并发与互斥：临界区 · 竞态 · 原子性 · 为什么单靠 flag 不行</td><td>读 note · <span class="schedule-lab">HW1 开</span></td></tr>
+    <tr><td>第9天</td><td><span class="schedule-chap">L7</span></td><td>锁实现：关中断 · 测试并设置 · 自旋 vs 睡眠 · 丢失唤醒问题</td><td>读 Ch.5.1-5.3</td></tr>
+    <tr><td>第10天</td><td><span class="schedule-chap">L8</span></td><td>原子指令 · futex · 信号量 · 监视器；用信号量写生产者消费者</td><td>读 Ch.5.4-5.6</td></tr>
+    <tr><td>第11天</td><td><span class="schedule-chap">L9</span></td><td>条件变量 · Hoare vs Mesa 语义 · 读者写者 · 死锁预告</td><td>读 Ch.5.4-5.6</td></tr>
+    <tr><td>第12天</td><td><span class="schedule-chap">HW1</span></td><td>HW1 List：侵入式链表 · 内存分配 · 并发安全的插入删除</td><td><span class="schedule-lab">HW1 ✓</span></td></tr>
+    <tr><td>第13天</td><td><span class="schedule-chap">设计</span></td><td>P1 设计文档：参数如何从用户栈搬到内核 · 系统调用分派表 · 文件描述符表</td><td><span class="schedule-lab">设计文档</span> <span class="schedule-lab">P1 开</span></td></tr>
+    <tr><td>第14天</td><td><span class="schedule-chap">P1</span></td><td>User Programs：<code>argc/argv</code> 压栈 · 用户指针合法性校验 · 缺页时的退出语义</td><td><span class="schedule-lab">P1 参数传递</span></td></tr>
+
+    <!-- ==================== WEEK 3 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 3</span> 调度与死锁 · Day 15-21 · 验收：说清优先级反转与捐赠，判定死锁四条件</td></tr>
+    <tr><td>第15天</td><td><span class="schedule-chap">L10</span></td><td>调度 1：目标与指标 · FCFS / SJF / RR · MLFQ 与多级反馈</td><td>读 Ch.6-7</td></tr>
+    <tr><td>第16天</td><td><span class="schedule-chap">L11</span></td><td>调度 2：优先级调度 · 公平性 · Linux O(1) 与 CFS · 多核负载均衡</td><td>读 Ch.7.1-7.2, 7.6</td></tr>
+    <tr><td>第17天</td><td><span class="schedule-chap">L12 ⭐</span></td><td>调度 3：饥饿 · 优先级反转 · 优先级继承 / 捐赠 · 实时调度（RM / EDF）</td><td>读 Ch.7.4, 7.6</td></tr>
+    <tr><td>第18天</td><td><span class="schedule-chap">L13</span></td><td>调度 4：实时调度续 · 死锁四条件 · 预防 / 避免 / 检测（银行家算法）</td><td>读 note</td></tr>
+    <tr><td>第19天</td><td><span class="schedule-chap">期中一</span></td><td>自测期中 1：抽象、同步、调度（L1-L13）＋ 一套往期卷，限时 3 小时</td><td>订正 + 错题 <span class="schedule-badge badge-hard">考试</span></td></tr>
+    <tr><td>第20天</td><td><span class="schedule-chap">P1</span></td><td><code>halt / exit / exec / wait / fork</code>：退出码打印 · 父子同步 · 资源回收</td><td><span class="schedule-lab">P1 系统调用</span></td></tr>
+    <tr><td>第21天</td><td><span class="schedule-chap">P1</span></td><td>9 个文件系统调用 · <code>file_deny_write</code> · 让 <code>rox-*</code> 系列通过</td><td><span class="schedule-lab">P1 文件 syscall</span></td></tr>
+
+    <!-- ==================== WEEK 4 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 4</span> 内存管理 · Day 22-28 · 验收：手算三级页表翻译 + 三种置换策略缺页率</td></tr>
+    <tr><td>第22天</td><td><span class="schedule-chap">L14</span></td><td>内存 1：地址空间 · 分段 · 页表 · 地址翻译的全过程</td><td>读 Ch.8</td></tr>
+    <tr><td>第23天</td><td><span class="schedule-chap">L15</span></td><td>内存 2：多级页表 · 页表项格式 · 缓存与 TLB 的配合</td><td>读 Ch.9</td></tr>
+    <tr><td>第24天</td><td><span class="schedule-chap">L16</span></td><td>内存 3：TLB 命中/缺失路径 · 请求调页 · 缺页处理的开销</td><td>读 Ch.10, 12</td></tr>
+    <tr><td>第25天</td><td><span class="schedule-chap">L17 ⭐</span></td><td>内存 4：置换策略 OPT / FIFO / LRU / Clock · Belady 异常 · 工作集</td><td>手算 3 种策略</td></tr>
+    <tr><td>第26天</td><td><span class="schedule-chap">HW2</span></td><td>HW2 Shell：fork / exec / wait · 管道与重定向 · 作业控制</td><td><span class="schedule-lab">HW2 ✓</span></td></tr>
+    <tr><td>第27天</td><td><span class="schedule-chap">P1</span></td><td>自写 2 个测试 · 跑全量 userprog · 修内存泄漏与竞态</td><td><span class="schedule-lab">P1 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
+    <tr><td>第28天</td><td><span class="schedule-chap">回炉</span></td><td>并发 / 调度 / 内存三张图默写；对比自旋锁与睡眠锁、进程与线程</td><td>对比表 <span class="schedule-badge badge-core">回炉</span></td></tr>
+
+    <!-- ==================== WEEK 5 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 5</span> I/O 与存储 · Day 29-35 · 验收：说清一次磁盘读的排队与延迟构成</td></tr>
+    <tr><td>第29天</td><td><span class="schedule-chap">L18</span></td><td>通用 I/O：设备抽象 · 中断 · DMA · 缓冲与双缓冲 · 驱动模型</td><td>读 Ch.12</td></tr>
+    <tr><td>第30天</td><td><span class="schedule-chap">L19</span></td><td>设备驱动 · 磁盘与 SSD · 访问时间分解 · IOPS 与吞吐 · 性能度量</td><td>读 Ch.12 · <span class="schedule-lab">HW3 开</span></td></tr>
+    <tr><td>第31天</td><td><span class="schedule-chap">L20</span></td><td>文件系统 1：性能 · 排队论（M/M/1）· 磁盘调度 · FS 设计目标</td><td>读 Ch.11, 13</td></tr>
+    <tr><td>第32天</td><td><span class="schedule-chap">L21</span></td><td>特别讲座：Raft 与分布式共识 · leader 选举 · 日志复制 · 与 Paxos 的关系</td><td>看 PPT + Raft 论文 §5-6</td></tr>
+    <tr><td>第33天</td><td><span class="schedule-chap">HW3</span></td><td>HW3 HTTP：socket · HTTP/1.1 解析 · 并发服务器 · 错误处理</td><td><span class="schedule-lab">HW3 ✓</span></td></tr>
+    <tr><td>第34天</td><td><span class="schedule-chap">设计</span></td><td>P2 设计文档：睡眠唤醒的数据结构 · 就绪队列 · 优先级捐赠的锁设计</td><td><span class="schedule-lab">设计文档</span> <span class="schedule-lab">P2 开</span></td></tr>
+    <tr><td>第35天</td><td><span class="schedule-chap">P2</span></td><td>Efficient Alarm：<code>timer_sleep</code> 去忙等 · 严格优先级 0-63 · 同级轮转</td><td><span class="schedule-lab">P2 调度</span></td></tr>
+
+    <!-- ==================== WEEK 6 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 6</span> 文件系统与 P2 · Day 36-42 · 验收：默写 inode 三级索引 + 说清崩溃一致性</td></tr>
+    <tr><td>第36天</td><td><span class="schedule-chap">L22</span></td><td>文件系统 2：inode 与目录 · 多级索引 · FFS 与 LFS 案例 · 分配策略</td><td>读 Ch.14</td></tr>
+    <tr><td>第37天</td><td><span class="schedule-chap">L23 ⭐</span></td><td>文件系统 3：buffer cache · 写回顺序 · 崩溃一致性 · 日志与软更新</td><td>读 note</td></tr>
+    <tr><td>第38天</td><td><span class="schedule-chap">期中二</span></td><td>自测期中 2：内存与 I/O（L14-L20）＋ 一套往期卷，限时 3 小时</td><td>订正 + 错题 <span class="schedule-badge badge-hard">考试</span></td></tr>
+    <tr><td>第39天</td><td><span class="schedule-chap">P2 ⭐</span></td><td>优先级捐赠：多源捐赠 · 撤销 · 嵌套继承；锁释放时选最高优先级线程</td><td><span class="schedule-lab">P2 捐赠</span></td></tr>
+    <tr><td>第40天</td><td><span class="schedule-chap">P2</span></td><td>6 个用户级同步 syscall · 用户线程与内核线程 1:1 · 各自内核栈</td><td><span class="schedule-lab">P2 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
+    <tr><td>第41天</td><td><span class="schedule-chap">HW4</span></td><td>HW4 Memory：页表大小计算 · 缺页率 · 置换策略对比</td><td><span class="schedule-lab">HW4 ✓</span></td></tr>
+    <tr><td>第42天</td><td><span class="schedule-chap">设计</span></td><td>P3 设计文档：cache 数据结构 · 写回时机 · inode 布局 · 目录项格式</td><td><span class="schedule-lab">设计文档</span> <span class="schedule-lab">P3 开</span></td></tr>
+
+    <!-- ==================== WEEK 7 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 7</span> 分布式系统 · Day 43-49 · 验收：说清 2PC 阻塞与 RPC 的三种语义</td></tr>
+    <tr><td>第43天</td><td><span class="schedule-chap">L24</span></td><td>分布式 1：可靠性 · 事务 · 端到端原则 · 分布式决策（两军 / 拜占庭）</td><td><a href="https://cs162.org/static/readings/endtoend.pdf">End-to-End 论文</a></td></tr>
+    <tr><td>第44天</td><td><span class="schedule-chap">L25</span></td><td>分布式 2：2PC · 协调者故障 · RPC 的 at-most-once / at-least-once</td><td>读 note</td></tr>
+    <tr><td>第45天</td><td><span class="schedule-chap">L26</span></td><td>分布式 3：分布式存储 · VFS · NFS / AFS 缓存一致性 · TCP/IP 分层</td><td><a href="http://pages.cs.wisc.edu/~remzi/OSTEP/dist-nfs.pdf">OSTEP: NFS</a></td></tr>
+    <tr><td>第46天</td><td><span class="schedule-chap">L27</span></td><td>分布式 4：TCP/IP 续 · 拥塞控制 · 可靠传输与重传</td><td>看 PPT</td></tr>
+    <tr><td>第47天</td><td><span class="schedule-chap">L28</span></td><td>特别讲座（TBD）：按当期主题补一场，串起全课的系统视角</td><td>看 PPT · 自画总图</td></tr>
+    <tr><td>第48天</td><td><span class="schedule-chap">HW5</span></td><td>HW5 MapReduce：map / reduce 框架 · 容错 · 分区与合并</td><td><span class="schedule-lab">HW5 ✓</span></td></tr>
+    <tr><td>第49天</td><td><span class="schedule-chap">RPC</span></td><td>RPC Lab：stub / skeleton · 序列化 · 超时与重试 · 幂等性设计</td><td><span class="schedule-lab">Lab ✓</span></td></tr>
+
+    <!-- ==================== WEEK 8 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 8</span> P3 文件系统 · Day 50-56 · 验收：fsck 能修好你制造的崩溃</td></tr>
+    <tr><td>第50天</td><td><span class="schedule-chap">P3</span></td><td>Buffer cache：≤64 块 · 写回策略 · clock / LRU · 去掉 bounce buffer</td><td><span class="schedule-lab">P3 缓存</span></td></tr>
+    <tr><td>第51天</td><td><span class="schedule-chap">P3</span></td><td>索引 inode：直接 / 一级 / 二级间接 · 8 MiB 上限 · 写越界补零 · <code>inumber()</code></td><td><span class="schedule-lab">P3 inode</span></td></tr>
+    <tr><td>第52天</td><td><span class="schedule-chap">P3</span></td><td>目录：<code>chdir / mkdir / readdir / isdir</code> · <code>.</code> 与 <code>..</code> · 每进程 cwd</td><td><span class="schedule-lab">P3 目录</span></td></tr>
+    <tr><td>第53天</td><td><span class="schedule-chap">P3 ⭐</span></td><td>并发：细粒度锁 · 持锁不做阻塞 I/O · 2 个 cache 测试放进 <code>filesys/extended</code></td><td><span class="schedule-lab">P3 并发</span></td></tr>
+    <tr><td>第54天</td><td><span class="schedule-chap">P3</span></td><td>全量 filesys · 断电/崩溃模拟 · 写最终报告</td><td><span class="schedule-lab">P3 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
+    <tr><td>第55天</td><td><span class="schedule-chap">HW6</span></td><td>HW6 KV + Raft（上）：leader 选举 · 心跳 · 任期与投票</td><td><span class="schedule-lab">HW6 选举</span></td></tr>
+    <tr><td>第56天</td><td><span class="schedule-chap">HW6</span></td><td>HW6 KV + Raft（下）：日志复制 · 持久化 · 快照 · 线性一致读</td><td><span class="schedule-lab">HW6 ✓</span></td></tr>
+
+    <!-- ==================== WEEK 9 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 9</span> 真题与项目加固 · Day 57-63 · 验收：三套期中卷 80 分以上</td></tr>
+    <tr><td>第57天</td><td><span class="schedule-chap">期中三</span></td><td>自测期中 3：文件系统与分布式（L21-L28）＋ 一套往期卷，限时 3 小时</td><td>订正 + 错题 <span class="schedule-badge badge-hard">考试</span></td></tr>
+    <tr><td>第58天</td><td><span class="schedule-chap">二刷</span></td><td>P1 二刷：wait 竞态 · 用户内存越界 · 文件锁 · 进程退出时的资源回收</td><td>针对历史失败用例 <span class="schedule-badge badge-core">回炉</span></td></tr>
+    <tr><td>第59天</td><td><span class="schedule-chap">二刷</span></td><td>P2 二刷：捐赠链 · 调度不变量 · 关中断边界 · 压力测试</td><td>压力测试 <span class="schedule-badge badge-core">回炉</span></td></tr>
+    <tr><td>第60天</td><td><span class="schedule-chap">二刷</span></td><td>P3 二刷：崩溃一致性 · fsck · 扩展测试 · 无全局大锁</td><td>断电模拟 <span class="schedule-badge badge-core">回炉</span></td></tr>
+    <tr><td>第61天</td><td><span class="schedule-chap">往期卷</span></td><td>往期期中 1（sp26）：限时做完 + 对照答案打分</td><td>错题归因</td></tr>
+    <tr><td>第62天</td><td><span class="schedule-chap">往期卷</span></td><td>往期期中 2（fa25 / fa24）：换一位出题人的风格</td><td>错题归因</td></tr>
+    <tr><td>第63天</td><td><span class="schedule-chap">复盘</span></td><td>知识图谱：进程 / 线程 / 内存 / 文件系统 / 分布式，各画一张一页纸</td><td>一页总图 <span class="schedule-badge badge-core">回炉</span></td></tr>
+
+    <!-- ==================== WEEK 10 ==================== -->
+    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 10</span> 代码走读与收尾 · Day 64-70 · 验收：能讲清 Pintos 从 boot 到 shell 的全过程</td></tr>
+    <tr><td>第64天</td><td><span class="schedule-chap">走读</span></td><td>Pintos 源码：中断入口 · 线程切换 · 页表 · 文件系统初始化</td><td>画调用链</td></tr>
+    <tr><td>第65天</td><td><span class="schedule-chap">复盘</span></td><td>把 HW2 的 shell 与 HW3 的 HTTP server 合成一个小项目，补测试</td><td>代码复盘</td></tr>
+    <tr><td>第66天</td><td><span class="schedule-chap">扩展</span></td><td>Raft 小实验：选举超时 · 网络分区 · 日志压缩</td><td>小实验</td></tr>
+    <tr><td>第67天</td><td><span class="schedule-chap">对照</span></td><td>读 xv6 / OSTEP 的同一机制：xv6 的进程切换、页表与文件系统</td><td>读 xv6 对应章</td></tr>
+    <tr><td>第68天</td><td><span class="schedule-chap">作品集</span></td><td>把三个项目的设计文档压缩成三页，写成简历里的项目描述</td><td>三页作品集</td></tr>
+    <tr><td>第69天</td><td><span class="schedule-chap">模拟面试</span></td><td>口述 20 问：进程 vs 线程 · 锁实现 · VM · FS · RPC · 一致性</td><td>录音自查</td></tr>
+    <tr><td>第70天</td><td><span class="schedule-chap">🎉 完成</span></td><td>复盘整条主线：从一个 boot sector 到分布式 KV；写一页总结</td><td>庆祝！</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="lectures">课程讲次<a class="headerlink" href="#lectures" title="Permanent link">&para;</a></h2>
+<p>按官方 28 讲分六个模块。<strong>模块顺序就是依赖顺序</strong>：抽象 → 同步 → 调度 → 内存 → I/O 与文件系统 → 分布式；
+Pintos 的三个项目分别落在「抽象」「调度」「文件系统」三块上，所以那几周要边学边写。</p>
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">📚</span>模块 A · 导论与抽象<span class="collapsible-count">(5)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L1 · What is an Operating System?</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L2 · Four Fundamental OS Concepts</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L3 · Abstractions 1: Threads and Processes</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L4 · Abstractions 2: Process Management, Files and I/O</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L5 · Abstractions 3: Files, Sockets, and IPC</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+    </div>
+</div>
+
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">📚</span>模块 B · 并发与同步<span class="collapsible-count">(4)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L6 · Concurrency and Mutual Exclusion</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L7 · Synchronization 1: Lock Implementation</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L8 · Synchronization 2: Atomics, Futex, Semaphores, Monitors</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L9 · Synchronization 3: Monitors and Readers/Writers</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+    </div>
+</div>
+
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">📚</span>模块 C · 调度与死锁<span class="collapsible-count">(4)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L10 · Scheduling 1: Core Concepts and Classic Policies</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L11 · Scheduling 2: Policies and Case Studies</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L12 · Scheduling 3: Starvation, Priority Inversion, Realtime</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L13 · Scheduling 4: Realtime and Deadlock</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+    </div>
+</div>
+
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">📚</span>模块 D · 内存管理<span class="collapsible-count">(4)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L14 · Memory 1: Virtual Memory, Segments, Page Tables</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L15 · Memory 2: Multi-Level Page Tables, Caching and TLBs</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L16 · Memory 3: TLBs and Demand Paging</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L17 · Memory 4: Demand Paging Policies</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+    </div>
+</div>
+
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">📚</span>模块 E · I/O 与文件系统<span class="collapsible-count">(6)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L18 · General I/O</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L19 · Device Drivers, Storage Devices, Performance</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L20 · File Systems 1: Performance and Queueing Theory</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L21 · Special: Raft and More</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L22 · Filesystems 2: Design and Case Studies</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L23 · Filesystems 3: Buffer Cache, Reliability, Transactions</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+    </div>
+</div>
+
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">📚</span>模块 F · 分布式系统<span class="collapsible-count">(5)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L24 · Distributed 1: Reliability, Transactions, End-to-End</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L25 · Distributed 2: 2PC and RPC</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L26 · Distributed 3: Distributed Storage, VFS, NFS/AFS, TCP/IP</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L27 · Distributed 4: TCP/IP (Con't)</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+        <a class="collapsible-item is-planned">
+            <span><span class="item-icon">📖</span>L28 · Special Lecture (TBD)</span>
+            <span class="item-badge item-badge-incomplete">❌ 🔒</span>
+        </a>
+    </div>
+</div>
+
+<h2 id="projects">Pintos 项目<a class="headerlink" href="#projects" title="Permanent link">&para;</a></h2>
+<p>Fall 2026 的四个项目：<strong>P0 个人热身 → P1 用户程序 → P2 线程与调度 → P3 文件系统</strong>（P3 只依赖 P1）。
+每个项目都要先交 <strong>≤15 页设计文档</strong>、和 TA 做一次 design review，再交代码与报告；autograder 用的就是本地那套测试。</p>
+<p>四个项目页面已按原文顺序全文译为中文（Introduction / Tasks / Deliverables / Plan / FAQ 合并为一篇）：
+<a href="../Project/P0/">P0 · Pregame</a> ｜ <a href="../Project/P1/">P1 · User Programs</a> ｜ <a href="../Project/P2/">P2 · Threads</a> ｜ <a href="../Project/P3/">P3 · File Systems</a></p>
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">🔬</span>Pintos 项目打卡<span class="collapsible-count">(4)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a href="https://cs162.org/static/proj/proj-pregame/" class="collapsible-item">
+            <span><span class="item-icon">🧪</span>P0 · Pregame（GDB 热身）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/proj/proj-userprog/" class="collapsible-item">
+            <span><span class="item-icon">🧪</span>P1 · User Programs</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/proj/proj-threads/" class="collapsible-item">
+            <span><span class="item-icon">🧪</span>P2 · Threads</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/proj/proj-filesys/" class="collapsible-item">
+            <span><span class="item-icon">🧪</span>P3 · File Systems</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+    </div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>要写的东西</th>
+<th>验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td><strong>Pregame</strong>（个人，算一次作业）：用 GDB 定位 <code>do-nothing</code> 崩溃 · 单步 boot→exec→iret · 改 <code>process.c</code> 一处让三个测试通过 · 实现 <code>practice(i)=i+1</code></td>
+<td>三个 P0 测试 + Gradescope 书面题</td>
+</tr>
+<tr>
+<td>P1</td>
+<td><strong>User Programs</strong>：<code>argc/argv</code> 压栈 · 用户指针校验 · <code>practice/halt/exit/exec/wait/fork</code>（exit 打印 <code>名: exit(码)</code>）· 9 个文件 syscall · <code>file_deny_write</code> 支持 <code>rox-*</code></td>
+<td>userprog 全套 + 自写 2 个测试</td>
+</tr>
+<tr>
+<td>P2</td>
+<td><strong>Threads</strong>：<code>timer_sleep</code> 去忙等 · 严格优先级 0–63 + 同级轮转 · 优先级捐赠（多源 / 撤销 / 嵌套）· 6 个用户级同步 syscall（用户线程与内核线程 1:1）</td>
+<td>threads 全套 + 自写 1 个测试</td>
+</tr>
+<tr>
+<td>P3</td>
+<td><strong>File Systems</strong>：≤64 块写回 cache（clock / LRU、去 bounce buffer）· 索引 inode（双间接、8 MiB、越界补零）· <code>chdir/mkdir/readdir/isdir</code> + <code>.</code> / <code>..</code> · 细粒度锁</td>
+<td>filesys 全套 + 2 个 cache 测试</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Pintos 调试四件套</p>
+<ul>
+<li><strong>测试</strong>：<code>make check</code> 跑档位；单个测试用 <code>pintos -- -q run &lt;test&gt;</code>，加 <code>-v</code> 看详细输出。</li>
+<li><strong>GDB</strong>：<code>pintos --gdb -- -q run &lt;test&gt;</code>，另一个终端 <code>target remote :1234</code>；<code>debug_backtrace()</code>、<code>bt</code>、<code>x/10i $pc</code> 是定位崩溃的三板斧。</li>
+<li><strong>内核打印</strong>：<code>printf</code> / <code>hex_dump</code> / <code>ASSERT</code>；Pintos 的 <code>ASSERT</code> 失败会打印文件名与行号，比盲改快得多。</li>
+<li><strong>设计先行</strong>：先写设计文档再写代码——官方要求如此，更实际的原因是它会逼你想清楚锁的层次与数据结构的拥有者。</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">自学者做「四人项目」的减法</p>
+<p>官方按 4 人组队，自学者独自做时请按下面的最小闭环推进，扩展项选做：</p>
+<ul>
+<li><strong>P1</strong>：先做参数传递与 <code>write</code>，再做 <code>exit/exec/wait</code>，<code>fork</code> 最后；<code>wait</code> 是最难的一个。</li>
+<li><strong>P2</strong>：先 <code>create-simple</code>，再做 alarm 与严格优先级，最后做捐赠（多源与嵌套最容易漏）。</li>
+<li><strong>P3</strong>：先 buffer cache，再 inode 与目录；并发部分至少做到「持锁不做阻塞 I/O」。</li>
+</ul>
+</div>
+<h2 id="homeworks">课后作业<a class="headerlink" href="#homeworks" title="Permanent link">&para;</a></h2>
+<div class="collapsible">
+    <div class="collapsible-header">
+        <strong><span class="collapsible-icon">📝</span>作业清单<span class="collapsible-count">(8)</span></strong>
+        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
+    </div>
+    <div class="collapsible-content">
+        <a href="https://cs162.org/static/hw/hw-intro/" class="collapsible-item">
+            <span><span class="item-icon">✏️</span>HW0 · Introduction（VM / Git / GDB）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/hw/hw-list/" class="collapsible-item">
+            <span><span class="item-icon">✏️</span>HW1 · List（侵入式链表）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/hw/hw-shell/" class="collapsible-item">
+            <span><span class="item-icon">✏️</span>HW2 · Shell</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/hw/hw-http/" class="collapsible-item">
+            <span><span class="item-icon">✏️</span>HW3 · HTTP（C / Rust 两版）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/hw/hw-memory/" class="collapsible-item">
+            <span><span class="item-icon">✏️</span>HW4 · Memory（页表与置换）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/hw/hw-map-reduce/" class="collapsible-item">
+            <span><span class="item-icon">✏️</span>HW5 · MapReduce（C / Rust 两版）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/hw/hw-kvsrv/" class="collapsible-item">
+            <span><span class="item-icon">✏️</span>HW6 · KV Server + Raft（C / Rust 两版）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+        <a href="https://cs162.org/static/hw/lab-rpc/" class="collapsible-item">
+            <span><span class="item-icon">🧪</span>RPC Lab（stub / 序列化 / 重试）</span>
+            <span class="item-badge item-badge-incomplete">❌</span>
+        </a>
+    </div>
+</div>
+
+<p>作业占 18%，但它们是<strong>期中的题库来源</strong>：链表、shell、HTTP、页表计算、MapReduce、Raft 都在考试范围里。
+官方还提供 <strong>讨论课 worksheet 0–10（含答案）</strong>，是往期真题的最佳热身，链接在 <a href="https://cs162.org/calendar/">Calendar</a> 每周五那一行。</p>
+<h2 id="official">官方讲次索引<a class="headerlink" href="#official" title="Permanent link">&para;</a></h2>
+<p>视频在 bCourses，需要 Berkeley 账号（见官方 Calendar 每讲的 "Lecture Video"）。下表给的是<strong>公开 PDF</strong>：<code>PPT</code> 是完整版，<code>1up</code> 适合打印做笔记。</p>
+<div class="schedule-wrapper">
+<table class="schedule-table schedule-table--fluid" style="table-layout: fixed; min-width: 600px">
+  <thead>
+    <tr><th style="width: 9%">讲次</th><th style="width: 38%">主题</th><th style="width: 25%">阅读</th><th style="width: 28%">资料</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>L1</td><td>What is an Operating System?</td><td>Ch.1</td><td><a href="https://cs162.org/static/lectures/1.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/1-1up.pdf">1up</a></td></tr>
+    <tr><td>L2</td><td>Four Fundamental OS Concepts</td><td>Ch.2</td><td><a href="https://cs162.org/static/lectures/2.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/2-1up.pdf">1up</a></td></tr>
+    <tr><td>L3</td><td>Abstractions 1: Threads and Processes</td><td>Ch.4</td><td><a href="https://cs162.org/static/lectures/3.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/3-1up.pdf">1up</a></td></tr>
+    <tr><td>L4</td><td>Abstractions 2: Process Management, Files and I/O</td><td>Ch.3, Ch.4</td><td><a href="https://cs162.org/static/lectures/4.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/4-1up.pdf">1up</a></td></tr>
+    <tr><td>L5</td><td>Abstractions 3: Files and I/O, Sockets, and IPC</td><td>—</td><td><a href="https://cs162.org/static/lectures/5.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/5-1up.pdf">1up</a></td></tr>
+    <tr><td>L6</td><td>Concurrency and Mutual Exclusion</td><td>—</td><td><a href="https://cs162.org/static/lectures/6.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/6-1up.pdf">1up</a></td></tr>
+    <tr><td>L7</td><td>Synchronization 1: Lock Implementation</td><td>Ch.5.1–5.3</td><td><a href="https://cs162.org/static/lectures/7.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/7-1up.pdf">1up</a></td></tr>
+    <tr><td>L8</td><td>Synchronization 2: Atomics, Futex, Semaphores, Monitors</td><td>Ch.5.4–5.6</td><td><a href="https://cs162.org/static/lectures/8.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/8-1up.pdf">1up</a></td></tr>
+    <tr><td>L9</td><td>Synchronization 3: Monitors and Readers/Writers</td><td>Ch.5.4–5.6</td><td><a href="https://cs162.org/static/lectures/9.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/9-1up.pdf">1up</a></td></tr>
+    <tr><td>L10</td><td>Scheduling 1: Core Concepts and Classic Policies</td><td>Ch.6, Ch.7</td><td><a href="https://cs162.org/static/lectures/10.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/10-1up.pdf">1up</a></td></tr>
+    <tr><td>L11</td><td>Scheduling 2: Classic Policies and Case Studies</td><td>Ch.7.1–7.2, 7.6</td><td><a href="https://cs162.org/static/lectures/11.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/11-1up.pdf">1up</a></td></tr>
+    <tr><td>L12</td><td>Scheduling 3: Starvation, Priority Inversion, Realtime</td><td>Ch.7.4, 7.6</td><td><a href="https://cs162.org/static/lectures/12.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/12-1up.pdf">1up</a></td></tr>
+    <tr><td>L13</td><td>Scheduling 4: Realtime and Deadlock</td><td>—</td><td><a href="https://cs162.org/static/lectures/13.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/13-1up.pdf">1up</a></td></tr>
+    <tr><td>L14</td><td>Memory 1: Virtual Memory, Segments, Page Tables</td><td>Ch.8</td><td><a href="https://cs162.org/static/lectures/14.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/14-1up.pdf">1up</a></td></tr>
+    <tr><td>L15</td><td>Memory 2: Multi-Level Page Tables, Caching and TLBs</td><td>Ch.9</td><td><a href="https://cs162.org/static/lectures/15.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/15-1up.pdf">1up</a></td></tr>
+    <tr><td>L16</td><td>Memory 3: TLBs and Demand Paging Policies</td><td>Ch.10, Ch.12</td><td><a href="https://cs162.org/static/lectures/16.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/16-1up.pdf">1up</a></td></tr>
+    <tr><td>L17</td><td>Memory 4: Demand Paging Policies (Con't)</td><td>—</td><td><a href="https://cs162.org/static/lectures/17.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/17-1up.pdf">1up</a></td></tr>
+    <tr><td>L18</td><td>General I/O</td><td>Ch.12</td><td><a href="https://cs162.org/static/lectures/18.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/18-1up.pdf">1up</a></td></tr>
+    <tr><td>L19</td><td>Device Drivers, Storage Devices, Performance</td><td>Ch.12</td><td><a href="https://cs162.org/static/lectures/19.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/19-1up.pdf">1up</a></td></tr>
+    <tr><td>L20</td><td>File Systems 1: Performance, Queueing Theory, Design</td><td>Ch.11, Ch.13</td><td><a href="https://cs162.org/static/lectures/20.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/20-1up.pdf">1up</a></td></tr>
+    <tr><td>L21</td><td>Special Lecture: Raft and More</td><td>—</td><td><a href="https://cs162.org/static/lectures/21.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/21-1up.pdf">1up</a></td></tr>
+    <tr><td>L22</td><td>Filesystems 2: Design and Case Studies</td><td>Ch.14</td><td><a href="https://cs162.org/static/lectures/22.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/22-1up.pdf">1up</a></td></tr>
+    <tr><td>L23</td><td>Filesystems 3: Buffer Cache, Reliability, Transactions</td><td>—</td><td><a href="https://cs162.org/static/lectures/23.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/23-1up.pdf">1up</a></td></tr>
+    <tr><td>L24</td><td>Distributed 1: Reliability, Transactions, End-to-End</td><td><a href="https://cs162.org/static/readings/endtoend.pdf">End-to-End 论文</a></td><td><a href="https://cs162.org/static/lectures/24.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/24-1up.pdf">1up</a></td></tr>
+    <tr><td>L25</td><td>Distributed 2: 2PC and RPC</td><td>—</td><td><a href="https://cs162.org/static/lectures/25.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/25-1up.pdf">1up</a></td></tr>
+    <tr><td>L26</td><td>Distributed 3: Distributed Storage, VFS, NFS/AFS, TCP/IP</td><td><a href="http://pages.cs.wisc.edu/~remzi/OSTEP/dist-nfs.pdf">OSTEP: NFS</a></td><td><a href="https://cs162.org/static/lectures/26.pdf">PPT</a> · <a href="https://cs162.org/static/lectures/26-1up.pdf">1up</a></td></tr>
+    <tr><td>L27</td><td>Distributed 4: TCP/IP (Con't)</td><td>—</td><td>—</td></tr>
+    <tr><td>L28</td><td>Special Lecture (TBD)</td><td>—</td><td>—</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="exams">考试与验收<a class="headerlink" href="#exams" title="Permanent link">&para;</a></h2>
+<p>Fall 2026 是<strong>三次期中、没有期末</strong>：每次覆盖约三分之一的课程，闭卷，只允许规定张数的 cheat sheet；三次等权，共占 36%。
+官方原话是「项目做不够，考试大概率也考不好」，所以复习时优先回顾项目里踩过的坑。</p>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>官方时间</th>
+<th>覆盖</th>
+<th>自学者对应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>期中 1</td>
+<td>10/02</td>
+<td>L1–L13：抽象、同步、调度</td>
+<td>第 19 天</td>
+</tr>
+<tr>
+<td>期中 2</td>
+<td>10/30</td>
+<td>L14–L20：内存、I/O</td>
+<td>第 38 天</td>
+</tr>
+<tr>
+<td>期中 3</td>
+<td>12/04</td>
+<td>L21–L28：文件系统、分布式</td>
+<td>第 57 天</td>
+</tr>
+</tbody>
+</table>
+<p><strong>往期真题（官方带答案）</strong>：</p>
+<ul>
+<li>sp26：<a href="https://cs162.org/static/exams/sp26-mt1.pdf">MT1</a> · <a href="https://cs162.org/static/exams/sp26-mt1-solutions.pdf">解</a> ｜ <a href="https://cs162.org/static/exams/sp26-mt2.pdf">MT2</a> · <a href="https://cs162.org/static/exams/sp26-mt2-solutions.pdf">解</a> ｜ <a href="https://cs162.org/static/exams/sp26-mt3.pdf">MT3</a> · <a href="https://cs162.org/static/exams/sp26-mt3-solutions.pdf">解</a></li>
+<li>fa25：<a href="https://cs162.org/static/exams/fa25-mt1.pdf">MT1</a> · <a href="https://cs162.org/static/exams/fa25-mt1-solutions.pdf">解</a></li>
+<li>fa24：<a href="https://cs162.org/static/exams/fa24-mt1.pdf">MT1</a> · <a href="https://cs162.org/static/exams/fa24-mt1-solutions.pdf">解</a> ｜ <a href="https://cs162.org/static/exams/fa24-mt2.pdf">MT2</a> · <a href="https://cs162.org/static/exams/fa24-mt2-solutions.pdf">解</a> ｜ <a href="https://cs162.org/static/exams/fa24-mt3.pdf">MT3</a> · <a href="https://cs162.org/static/exams/fa24-mt3-solutions.pdf">解</a></li>
+<li>更多年份：<a href="https://cs162.org/resources/#exams-and-solutions-current-and-previous-terms">Resources 页</a>（一直回溯到 fa99）</li>
+</ul>
+<p><strong>能独立做到下面这几条，才算真的学完：</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 画出 <code>trap → syscall handler → iret</code> 的完整路径，说明用户栈 / 内核栈与寄存器如何切换</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 用 test-and-set 与关中断各写一个锁，并说清为什么还需要睡眠锁</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 用信号量或条件变量写有界缓冲区，证明不会丢失唤醒</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 讲清优先级捐赠的多源、撤销与嵌套，并说明何时恢复原优先级</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 手走三级页表 + TLB 的地址翻译，算出一次缺页的总开销</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 对比 OPT / LRU / Clock 的缺页率，解释 Belady 异常与工作集</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 说清 buffer cache 的写回顺序、崩溃一致性，以及日志 / 软更新如何补救</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 讲清 2PC 的阻塞窗口、RPC 的三种语义、NFS 的缓存一致性</li>
+</ul>
+<h2 id="method">学习法<a class="headerlink" href="#method" title="Permanent link">&para;</a></h2>
+<h3 id="3">每天 3 小时怎么切<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>1h 看课</strong>：有 bCourses 权限就 1.25 倍速看视频；没有就用 PPT（每页都有关键提问，先暂停自答再看答案）。</li>
+<li><strong>1h 读 A&amp;D</strong>：只读当讲对应的章节，读的时候把「机制 + 不变量 + 代价」记成三行。</li>
+<li><strong>1h 写 Pintos</strong>：放在精力最好的时段；项目优先于作业，作业可以在碎片时间想。</li>
+<li><strong>额外的 0.5h</strong>：每周五做一份讨论课 worksheet，比二刷视频有用。</li>
+</ul>
+<h3 id="_1">每讲笔记模板<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>这一讲解决什么问题</strong>（一句话，比如「让多个线程安全地共享一个计数器」）。</li>
+<li><strong>机制与不变量</strong>（数据结构、锁的层次、谁拥有什么）。</li>
+<li><strong>关键路径</strong>（trap 入口 → 处理 → 返回；或一次缺页的完整流程）。</li>
+<li><strong>代价</strong>（上下文切换多少周期、一次 I/O 多少延迟、锁的争用）。</li>
+<li><strong>trade-off</strong>（自旋 vs 睡眠、进程 vs 线程、写穿 vs 写回、2PC vs Paxos）。</li>
+<li><strong>三个自测问题</strong>（下一轮复习只看这三问）。</li>
+</ol>
+<h3 id="_2">卡住时的降级方案<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>调整</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每天只有 2 小时</td>
+<td>拉到 <strong>14 周</strong>：28 讲不砍，P1/P3 做核心任务，P2 的捐赠与 HW6 选做</td>
+</tr>
+<tr>
+<td>没有 C / GDB 基础</td>
+<td>先停 3 天：读 <a href="https://cs162.org/ladder/">C Ladder</a>，用 GDB 调一个故意崩溃的小程序</td>
+</tr>
+<tr>
+<td>项目卡住超过 2 天</td>
+<td>回到设计文档，检查锁的层次与数据结构拥有者；先写一个最小复现测试，再动代码</td>
+</tr>
+<tr>
+<td>只想应付考试</td>
+<td>保 L1–L17 + L20–L23；项目做 P1 的 syscall 与 P3 的 cache，考试足够</td>
+</tr>
+<tr>
+<td>想深入内核</td>
+<td>做完 Pintos 后读 xv6 的对应章节，比较两者对同一机制的实现</td>
+</tr>
+</tbody>
+</table>
+<h2 id="resources">参考资源<a class="headerlink" href="#resources" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>主教材</strong>：A&amp;D, <em>Operating Systems: Principles and Practice</em>（2<sup>nd</sup> Ed.），<a href="http://ospp.cs.washington.edu/">ospp.cs.washington.edu</a>。</li>
+<li><strong>辅助教材</strong>：<em>Operating Systems: Three Easy Pieces</em>（免费），<a href="http://pages.cs.wisc.edu/~remzi/OSTEP/">pages.cs.wisc.edu/~remzi/OSTEP</a>。</li>
+<li><strong>代码与文档</strong>：<a href="https://cs162.org/static/proj/pintos-docs/">Pintos 文档</a> · 骨架仓库 <a href="https://github.com/Berkeley-CS162/group0">group0</a> / <a href="https://github.com/Berkeley-CS162/student0">student0</a> · <a href="https://github.com/Berkeley-CS162/cs162-workspace">Docker 工作区</a> · <a href="https://inst.eecs.berkeley.edu/~cs162/archives.html">课程归档</a>（可能需 Berkeley 网络）。</li>
+<li><strong>经典论文</strong>：Therac-25 · End-to-End Arguments · FFS · LFS · RAID · Dynamo · Chord · Byzantine Generals · Raft。</li>
+<li><strong>真题</strong>：<a href="https://cs162.org/resources/#exams-and-solutions-current-and-previous-terms">官方历年期中与答案</a>，从 fa99 到 sp26。</li>
+<li><strong>前置</strong>：本仓库 <a href="../../csapp/">CSAPP 导读</a>；内存与缓冲区部分可对照 <a href="../../CMU15-445-DataSystem/CMU15-445/">CMU 15-445 导读</a> 的 L6–L7 与 L23。</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025~2026 Weary Bird
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/juanniaoxx" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../theme/js/main.js"></script>
+      
+        <script src="../../../theme/js/video-player.js"></script>
+      
+        <script src="../../../theme/js/pdf-viewer.js"></script>
+      
+    
+  </body>
+</html>

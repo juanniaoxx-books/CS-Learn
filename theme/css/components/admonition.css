@@ -1,104 +1,143 @@
 /* ========================================
-   CyberDev Theme - Admonition Colors
-   只改颜色，不改图标和布局
+   提示框 Admonition
+   克制配色：浅底 + 左描边 + 无重阴影
    ======================================== */
 
-/* Info */
-.md-typeset .admonition.info,
-.md-typeset details.info {
-    border-color: #00d4ff;
-}
-.md-typeset .admonition.info > .admonition-title,
-.md-typeset details.info > summary {
-    background: rgba(0, 212, 255, 0.06);
-}
-
-/* Warning */
-.md-typeset .admonition.warning,
-.md-typeset details.warning {
-    border-color: #ffb347;
-}
-.md-typeset .admonition.warning > .admonition-title,
-.md-typeset details.warning > summary {
-    background: rgba(255, 179, 71, 0.06);
+.md-typeset .admonition,
+.md-typeset details {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    box-shadow: none;
+    font-size: .78rem;
+    margin: 1.2em 0;
+    padding: 0;
+    overflow: hidden;
 }
 
-/* Tip */
-.md-typeset .admonition.tip,
-.md-typeset details.tip {
-    border-color: #00ff88;
-}
-.md-typeset .admonition.tip > .admonition-title,
-.md-typeset details.tip > summary {
-    background: rgba(0, 255, 136, 0.06);
-}
-
-/* Danger / Error */
-.md-typeset .admonition.danger,
-.md-typeset .admonition.error,
-.md-typeset details.danger,
-.md-typeset details.error {
-    border-color: #ff2d95;
-}
-.md-typeset .admonition.danger > .admonition-title,
-.md-typeset .admonition.error > .admonition-title,
-.md-typeset details.danger > summary,
-.md-typeset details.error > summary {
-    background: rgba(255, 45, 149, 0.06);
+.md-typeset .admonition-title,
+.md-typeset summary {
+    background: transparent;
+    color: var(--text);
+    font-weight: 600;
+    font-size: .78rem;
+    margin: 0;
+    padding: .6rem .9rem .6rem 1.9rem;
+    border: none;
 }
 
-/* Note */
-.md-typeset .admonition.note,
-.md-typeset details.note {
-    border-color: #b347ea;
-}
-.md-typeset .admonition.note > .admonition-title,
-.md-typeset details.note > summary {
-    background: rgba(179, 71, 234, 0.06);
-}
-
-/* Success */
-.md-typeset .admonition.success,
-.md-typeset .admonition.check,
-.md-typeset details.success,
-.md-typeset details.check {
-    border-color: #00ff88;
-}
-.md-typeset .admonition.success > .admonition-title,
-.md-typeset .admonition.check > .admonition-title,
-.md-typeset details.success > summary,
-.md-typeset details.check > summary {
-    background: rgba(0, 255, 136, 0.06);
+.md-typeset .admonition-title::before,
+.md-typeset summary::before {
+    left: .7rem;
+    top: .62rem;
+    width: .9rem;
+    height: .9rem;
+    background-color: currentColor;
 }
 
-/* Question */
-.md-typeset .admonition.question,
-.md-typeset .admonition.faq,
-.md-typeset details.question,
-.md-typeset details.faq {
-    border-color: #00e5ff;
-}
-.md-typeset .admonition.question > .admonition-title,
-.md-typeset .admonition.faq > .admonition-title,
-.md-typeset details.question > summary,
-.md-typeset details.faq > summary {
-    background: rgba(0, 229, 255, 0.06);
+.md-typeset .admonition > :not(.admonition-title),
+.md-typeset details > :not(summary) {
+    margin-left: .9rem;
+    margin-right: .9rem;
 }
 
-/* Abstract */
-.md-typeset .admonition.abstract,
-.md-typeset .admonition.summary,
-.md-typeset .admonition.tldr,
-.md-typeset details.abstract,
-.md-typeset details.summary,
-.md-typeset details.tldr {
-    border-color: #606090;
+.md-typeset .admonition > :last-child,
+.md-typeset details > :last-child {
+    margin-bottom: .8rem;
 }
-.md-typeset .admonition.abstract > .admonition-title,
-.md-typeset .admonition.summary > .admonition-title,
-.md-typeset .admonition.tldr > .admonition-title,
-.md-typeset details.abstract > summary,
-.md-typeset details.summary > summary,
-.md-typeset details.tldr > summary {
-    background: rgba(96, 96, 144, 0.06);
+
+.md-typeset .admonition > p:first-of-type {
+    margin-top: 0;
+}
+
+/* ---------- 语义配色 ---------- */
+.md-typeset .note,
+.md-typeset .info,
+.md-typeset .abstract,
+.md-typeset .todo {
+    border-left-color: var(--accent);
+}
+
+.md-typeset .note > .admonition-title,
+.md-typeset .info > .admonition-title,
+.md-typeset .abstract > .admonition-title,
+.md-typeset .todo > .admonition-title {
+    color: var(--accent);
+}
+
+.md-typeset .tip,
+.md-typeset .hint,
+.md-typeset .success,
+.md-typeset .check {
+    border-left-color: var(--green);
+    background: var(--green-soft);
+}
+
+.md-typeset .tip > .admonition-title,
+.md-typeset .hint > .admonition-title,
+.md-typeset .success > .admonition-title {
+    color: var(--green);
+}
+
+.md-typeset .warning,
+.md-typeset .caution,
+.md-typeset .attention {
+    border-left-color: var(--amber);
+    background: var(--amber-soft);
+}
+
+.md-typeset .warning > .admonition-title,
+.md-typeset .caution > .admonition-title,
+.md-typeset .attention > .admonition-title {
+    color: var(--amber);
+}
+
+.md-typeset .danger,
+.md-typeset .error,
+.md-typeset .failure,
+.md-typeset .bug {
+    border-left-color: var(--red);
+    background: var(--red-soft);
+}
+
+.md-typeset .danger > .admonition-title,
+.md-typeset .error > .admonition-title,
+.md-typeset .failure > .admonition-title,
+.md-typeset .bug > .admonition-title {
+    color: var(--red);
+}
+
+.md-typeset .example,
+.md-typeset .question {
+    border-left-color: var(--violet);
+    background: var(--violet-soft);
+}
+
+.md-typeset .example > .admonition-title,
+.md-typeset .question > .admonition-title {
+    color: var(--violet);
+}
+
+.md-typeset .quote,
+.md-typeset .cite {
+    border-left-color: var(--text-3);
+}
+
+/* ---------- 可折叠 details ---------- */
+.md-typeset details > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.md-typeset details > summary::after {
+    top: .72rem;
+    right: .8rem;
+    height: .7rem;
+    width: .7rem;
+    color: var(--text-3);
+}
+
+.md-typeset details[open] > summary {
+    border-bottom: 1px solid var(--border);
 }
