@@ -61,8 +61,3 @@
 
 - 不说"实现了高性能 KV"，说"在 X 核 / Y 连接 / Z pipeline 下达到 QPS，p99 为 N，瓶颈是 M"。
 - 不说"参考了 Redis"，说"复用了 Redis 的惰性删除 + 抽样过期思路，但把持久化换成 WAL + group commit，理由是 A/B 两组数据"。
-
-<!-- kvcore-sync -->
----
-
-> 本文由项目仓库 `Code/kvcore/docs/大厂面试/项目/kvcore/WHY.md` 同步生成，请勿在站点目录直接修改；改动后运行 `python3 scripts/sync_kvcore_docs.py`。

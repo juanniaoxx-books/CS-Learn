@@ -22,16 +22,19 @@
 **产物**：`./build/kvcore-server --port 6380` 起得来，`nc` 打字有回显。
 
 **学习目标（提示，不给结论）**
+
 - 读 `man 7 epoll` 的 Q&A 一节：ET 模式下如果这次没把数据读干净，下一次还会通知你吗？
 - `accept` 出来的 fd 不设 `O_NONBLOCK` 时，阻塞会发生在哪一行？
 - 客户端突然断开，`write` 会发生什么？`SIGPIPE` 默认行为是什么？
 
 **最小实现**
+
 - `socket / bind / listen`，`epoll_create1(EPOLL_CLOEXEC)`，注册 listen fd；
 - `accept4(SOCK_NONBLOCK | SOCK_CLOEXEC)`，读 1 字节、写 1 字节；
 - 不做缓冲、不做协议、不做连接管理。
 
 **验证方式**
+
 ```bash
 ./scripts/build.sh && ./build/kvcore-server --port 6380 &
 printf 'a' | nc 127.0.0.1 6380          # 应回显 a
@@ -152,8 +155,3 @@ truncate -s -7 <segment>
 **验证方式**：2/4/8 核扩展比；热点 key 下的 p99 抖动；与单线程版本的对照表。
 
 **出口**：数据写进 `ARCHITECTURE.md` 的 D2 重估条件，分支归档不合并。
-
-<!-- kvcore-sync -->
----
-
-> 本文由项目仓库 `Code/kvcore/docs/大厂面试/项目/kvcore/ROADMAP.md` 同步生成，请勿在站点目录直接修改；改动后运行 `python3 scripts/sync_kvcore_docs.py`。

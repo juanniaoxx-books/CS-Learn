@@ -44,6 +44,7 @@
 
     /* ---------- 3. 模块清单 ---------- */
     var commonModules = [
+        'components/sidebar-toggle.js',
         'components/scroll-progress.js',
         'components/scroll-memory.js',
         'components/gallery.js'
@@ -58,6 +59,7 @@
             list.push('components/collapsible.js');
             list.push('components/checklist.js');
             list.push('components/video-bookmark.js');
+            list.push('components/algo-player.js');
             list.push('pages/docs.js');
         }
         return list;

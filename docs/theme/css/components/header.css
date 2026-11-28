@@ -149,3 +149,28 @@
     color: var(--accent);
     opacity: 1;
 }
+
+/* ---------- 左右栏开关（仅桌面端） ---------- */
+.md-header__button.md-sidebar-toggle {
+    display: none;
+}
+
+@media screen and (min-width: 76.25em) {
+    .md-header__button.md-sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* 侧栏展开时按钮高亮，折叠时保持普通图标色 */
+html:not(.nav-collapsed) .md-header__button[data-sidebar-toggle="nav"],
+html:not(.toc-collapsed) .md-header__button[data-sidebar-toggle="toc"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+html:not(.nav-collapsed) .md-header__button[data-sidebar-toggle="nav"]:hover,
+html:not(.toc-collapsed) .md-header__button[data-sidebar-toggle="toc"]:hover {
+    color: var(--accent-hover);
+}

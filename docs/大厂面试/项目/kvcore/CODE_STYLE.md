@@ -152,8 +152,3 @@ class OutputBuffer {
 - [ ] `ctest` 全绿（允许 skip 的用例必须写明原因）
 - [ ] 新增 public 声明有 Doxygen
 - [ ] 新增 `[TODO]` 带阶段号
-
-<!-- kvcore-sync -->
----
-
-> 本文由项目仓库 `Code/kvcore/docs/大厂面试/项目/kvcore/CODE_STYLE.md` 同步生成，请勿在站点目录直接修改；改动后运行 `python3 scripts/sync_kvcore_docs.py`。

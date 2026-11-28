@@ -44,8 +44,3 @@ D1 ET ──> 写侧缓冲（buffer.cpp 的 write_remaining）
 | 日期 | 决策 | 触发数据 | 结论 |
 | --- | --- | --- | --- |
 | — | — | [TODO: 需在实现阶段补充 — P4 压测后回填] | — |
-
-<!-- kvcore-sync -->
----
-
-> 本文由项目仓库 `Code/kvcore/docs/大厂面试/项目/kvcore/ARCHITECTURE.md` 同步生成，请勿在站点目录直接修改；改动后运行 `python3 scripts/sync_kvcore_docs.py`。

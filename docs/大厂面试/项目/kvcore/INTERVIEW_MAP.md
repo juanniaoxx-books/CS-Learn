@@ -50,8 +50,3 @@
 
 - "你们线上缓存层的 p99 主要花在过期扫描还是网络栈？"——把话题拉回自己的锚点。
 - "这个岗位更看重单机性能优化还是分布式一致性？"——判断要不要展开 P5。
-
-<!-- kvcore-sync -->
----
-
-> 本文由项目仓库 `Code/kvcore/docs/大厂面试/项目/kvcore/INTERVIEW_MAP.md` 同步生成，请勿在站点目录直接修改；改动后运行 `python3 scripts/sync_kvcore_docs.py`。

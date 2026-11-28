@@ -50,7 +50,7 @@ extra:
 nav:
   - 首页: index.md
   - 算法:
-      - AcWing 算法基础班: 
+      - AcWing 算法基础班:
           - 导读与十二周计划: algorithms/Acwing-Basic.md
           - 学习法与验收: algorithms/acwing-basic/00_Method_and_Review.md
           - 第 1 章 · 基础算法: algorithms/acwing-basic/01_Basic_Algorithms.md
@@ -68,15 +68,40 @@ nav:
           - 第 4 章 · 高级数据结构: algorithms/acwing-advanced/04_Advanced_Data_Structures.md
           - 第 5 章 · 数学知识: algorithms/acwing-advanced/05_Mathematics.md
           - 第 6 章 · 基础算法: algorithms/acwing-advanced/06_Basic_Algorithms.md
+  - 题解动画:
+      - 两数之和 · 哈希表: algorithms/player/two-sum.md
   - CSAPP:
       - 导读与 21 天计划: systems/csapp.md
       - 第 1 章 · 计算机系统漫游: systems/csapp/01_A_Tour_of_Computer_Systems.md
       - 第 2.1 节 · 信息存储: systems/csapp/02_2.1_Information_Storage.md
       - 实验 · 环境配置: systems/csapp/Lab/0-配置环境.md
       - 第 2 章 · 作业: systems/csapp/Homework/chapter_2.md
+  - CMU 15-445 数据库系统:
+      - 导读与 8 周计划: systems/CMU15-445-DataSystem/CMU15-445.md
+      - L0 · SQL 与 C++ 容器:
+          - SQL: systems/CMU15-445-DataSystem/L0/SQL.md
+          - P0 C++: systems/CMU15-445-DataSystem/L0/P0-note-C++.md
+          - P0 HLL: systems/CMU15-445-DataSystem/L0/P0-note-HLL.md
+          - C++ 容器库: systems/CMU15-445-DataSystem/L0/Containers_Library.md
+      - 项目:
+          - P0 · C++ Primer（HyperLogLog）: systems/CMU15-445-DataSystem/Project/P0.md
+          - P1 · Buffer Pool Manager: systems/CMU15-445-DataSystem/Project/P1.md
+          - P2 · B+Tree: systems/CMU15-445-DataSystem/Project/P2.md
+          - P3 · Query Execution: systems/CMU15-445-DataSystem/Project/P3.md
+          - P4 · Concurrency Control: systems/CMU15-445-DataSystem/Project/P4.md
+      - 作业:
+          - HW1 · SQL: systems/CMU15-445-DataSystem/Homework/HW1.md
+      - L1 · 关系模型与代数: systems/CMU15-445-DataSystem/L1/L1.md
+  - CS162 操作系统:
+      - 导读与 10 周计划: systems/CS162-OperatingSystem/CS162.md
+      - 项目:
+          - P0 · Pregame（GDB 热身）: systems/CS162-OperatingSystem/Project/P0.md
+          - P1 · User Programs（用户程序）: systems/CS162-OperatingSystem/Project/P1.md
+          - P2 · Threads（线程与调度）: systems/CS162-OperatingSystem/Project/P2.md
+          - P3 · File Systems（文件系统）: systems/CS162-OperatingSystem/Project/P3.md
+  - CS144 计算机网络:
+      - 导读与 8 周计划: systems/CS144-ComputerNetwork/cs144.md
   - C++:
-      - A Tour of C++ 导读: languages/cpp/tour.md
-      - Introducing C++ 导读: languages/cpp/introducing.md
       - C++ Primer 5th:
           - 导读与 8 周计划: languages/cpp/primer.md
           - 第 1 章 · 开始: languages/cpp/primer/01_Getting_Started.md
@@ -143,12 +168,18 @@ nav:
               - 系统设计: 大厂面试/C++后端/通用题库/系统设计.md
       - 项目:
           - kvcore 内存 KV 内核:
+              - 文档总览: 大厂面试/项目/kvcore/README.md
+              - 开发环境（DEV_ENV）: 大厂面试/项目/kvcore/DEV_ENV.md
+              - 笔记:
+                  - 阶段0 · P0 任务书: 大厂面试/项目/kvcore/Note/P0.md
+                  - 阶段0 · P0 复盘: 大厂面试/项目/kvcore/Note/P0_Learn.md
               - 为什么做（WHY）: 大厂面试/项目/kvcore/WHY.md
               - 架构决策（ADR）: 大厂面试/项目/kvcore/ARCHITECTURE.md
               - 路线图（ROADMAP）: 大厂面试/项目/kvcore/ROADMAP.md
               - 代码规范（CODE_STYLE）: 大厂面试/项目/kvcore/CODE_STYLE.md
               - 测试策略（TESTING）: 大厂面试/项目/kvcore/TESTING.md
               - 面试地图（INTERVIEW_MAP）: 大厂面试/项目/kvcore/INTERVIEW_MAP.md
+              - 简历话术（RESUME）: 大厂面试/项目/kvcore/RESUME.md
   - CS61A:
       - 课程总览: cs-diy/cs61a.md
       - 01 · Welcome: cs-diy/cs61a/lectures/01_Welcome.md
@@ -165,6 +196,10 @@ nav:
 # ----- 插件 -----
 plugins:
   - search
+
+# ----- 构建钩子（algo-player 围栏 → 播放器 HTML）-----
+hooks:
+  - hooks/algo_player.py
 
 # ----- Markdown 扩展 -----
 markdown_extensions:
@@ -192,8 +227,9 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: false
-      linenums: false
-      auto_title: true
+      linenums: true
+      linenums_style: table
+      auto_title: false
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg

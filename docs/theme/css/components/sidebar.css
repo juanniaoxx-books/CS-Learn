@@ -110,3 +110,36 @@
         padding: .45rem .6rem;
     }
 }
+
+/* ========================================
+   桌面端：左右栏可折叠
+   html 上的类名由 theme-overrides/main.html（首屏前）与
+   theme/js/components/sidebar-toggle.js（点击时）维护。
+   没有 JS 时不会加类，侧栏保持 Material 默认的展开状态。
+   ======================================== */
+@media screen and (min-width: 76.25em) {
+    /* 折叠后彻底退出布局，把宽度还给正文 */
+    html.nav-collapsed .md-sidebar--primary,
+    html.toc-collapsed .md-sidebar--secondary {
+        display: none;
+    }
+
+    /*
+      侧栏折叠后，Material 的相邻选择器仍会给正文留下 1.2rem 的单边
+      margin，导致正文不居中；这里恢复 auto 居中。
+    */
+    html.nav-collapsed .md-content > .md-content__inner,
+    html.toc-collapsed .md-content > .md-content__inner {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* 折叠状态下放宽到 84vw，扣掉内边距后正文文字区约占浏览器宽度的 80% */
+    html.nav-collapsed.toc-collapsed .md-grid {
+        max-width: var(--maxw-content-wide);
+    }
+
+    html.nav-collapsed.toc-collapsed .md-content__inner {
+        max-width: var(--maxw-content-wide);
+    }
+}

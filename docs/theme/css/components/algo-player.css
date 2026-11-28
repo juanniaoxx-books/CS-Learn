@@ -1,0 +1,757 @@
+/* ========================================
+   题解动画播放器 Algo Player
+   Markdown: ```algo-player  →  hooks/algo_player.py 渲染
+   运行期: theme/js/components/algo-player.js
+   ======================================== */
+
+.algo-player {
+    --algo-cell: 46px;
+    --algo-ptr-h: 20px;
+
+    position: relative;
+    margin: 1.6rem 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+}
+
+.algo-player:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.algo-player [hidden] {
+    display: none !important;
+}
+
+/* ---------- 头部 ---------- */
+.algo-player .algo-player__head {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .7rem .9rem;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+}
+
+.algo-player .algo-player__tag {
+    flex: none;
+    padding: .1rem .45rem;
+    border-radius: var(--radius-full);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: .58rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.algo-player .algo-player__title {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text);
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.algo-player .algo-player__meta {
+    flex: none;
+    margin-left: auto;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+}
+
+/* ---------- 主体：画布 + 代码 ---------- */
+.algo-player .algo-player__body {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+}
+
+.algo-player .algo-player__canvas {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .95rem;
+    min-width: 0;
+    min-height: 232px;
+    padding: 1.1rem 1rem 2.3rem;
+    background: var(--bg-subtle);
+}
+
+.algo-player .algo-player__code {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border-left: 1px solid var(--border);
+    background: var(--bg);
+}
+
+.algo-player .algo-player__codebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .4rem .85rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .55rem;
+    letter-spacing: .03em;
+}
+
+.algo-player .algo-code__hint {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Material 的 .md-typeset pre 特异性更高，这里统一前缀 .algo-player */
+.algo-player .algo-code__pre {
+    flex: 1;
+    margin: 0;
+    padding: .55rem 0;
+    overflow: auto;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: .6rem;
+    line-height: 1.85;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.algo-player .algo-line {
+    display: block;
+    position: relative;
+    padding-right: .9rem;
+    border-left: 2px solid transparent;
+    color: var(--text-2);
+    transition: background-color .18s var(--ease, ease), color .18s var(--ease, ease),
+                border-color .18s var(--ease, ease);
+}
+
+.algo-player .algo-line::before {
+    content: attr(data-line);
+    display: inline-block;
+    width: 2.2em;
+    margin-right: .55em;
+    padding-left: .45rem;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    opacity: .6;
+}
+
+.algo-player .algo-line.is-visited {
+    color: var(--text-3);
+}
+
+.algo-player .algo-line.is-current {
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+    color: var(--text);
+}
+
+.algo-player .algo-line.is-current::before {
+    color: var(--accent);
+    opacity: 1;
+}
+
+/* ---------- 画布顶部 ---------- */
+.algo-player .algo-canvas__bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.algo-player .algo-canvas__label {
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .56rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.algo-player .algo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .2rem;
+    padding: .12rem .45rem;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-full);
+    color: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.algo-player .algo-chip--target {
+    margin-left: auto;
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--accent);
+}
+
+.algo-player .algo-chip--need {
+    background: var(--amber-soft);
+    border-color: #f0cf9e;
+    color: var(--amber);
+    animation: algo-chip-in .22s ease;
+}
+
+@keyframes algo-chip-in {
+    from { opacity: 0; transform: translateY(-2px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 数组 ---------- */
+.algo-player .algo-array-wrap {
+    position: relative;
+    width: max-content;
+    max-width: 100%;
+    padding-top: var(--algo-ptr-h);
+}
+
+.algo-player .algo-array {
+    display: flex;
+    padding-bottom: 1.05rem;
+}
+
+.algo-player .algo-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--algo-cell);
+    height: var(--algo-cell);
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-left-width: 0;
+    transition: background-color .28s var(--ease, ease), border-color .28s var(--ease, ease),
+                box-shadow .28s var(--ease, ease), transform .28s var(--ease, ease);
+}
+
+.algo-player .algo-cell:first-child {
+    border-left-width: 1px;
+    border-radius: var(--radius-xs) 0 0 var(--radius-xs);
+}
+
+.algo-player .algo-cell:last-child {
+    border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+}
+
+.algo-player .algo-cell__val {
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    font-variant-numeric: tabular-nums;
+    transition: color .28s var(--ease, ease);
+}
+
+.algo-player .algo-cell__idx {
+    position: absolute;
+    right: 0;
+    bottom: -1rem;
+    left: 0;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .55rem;
+    text-align: center;
+}
+
+.algo-player .algo-cell.is-visited {
+    background: var(--bg-muted);
+}
+
+.algo-player .algo-cell.is-visited .algo-cell__val {
+    color: var(--text-2);
+}
+
+.algo-player .algo-cell[data-ptr-tone="0"] {
+    --cell-tone: var(--accent);
+    --cell-tone-soft: var(--accent-soft);
+    --cell-tone-border: var(--accent-border);
+}
+
+.algo-player .algo-cell[data-ptr-tone="1"] {
+    --cell-tone: var(--violet);
+    --cell-tone-soft: var(--violet-soft);
+    --cell-tone-border: #cdc2ff;
+}
+
+.algo-player .algo-cell[data-ptr-tone="2"] {
+    --cell-tone: var(--green);
+    --cell-tone-soft: var(--green-soft);
+    --cell-tone-border: #a7dfcd;
+}
+
+.algo-player .algo-cell[data-ptr-tone="3"] {
+    --cell-tone: var(--amber);
+    --cell-tone-soft: var(--amber-soft);
+    --cell-tone-border: #f0cf9e;
+}
+
+.algo-player .algo-cell[data-ptr-tone] {
+    z-index: 1;
+    background: var(--cell-tone-soft);
+    border-color: var(--cell-tone-border);
+    box-shadow: inset 0 0 0 1px var(--cell-tone);
+}
+
+.algo-player .algo-cell[data-ptr-tone] .algo-cell__val {
+    color: var(--cell-tone);
+    font-weight: 600;
+}
+
+.algo-player .algo-cell.is-result {
+    z-index: 1;
+    background: var(--green-soft);
+    border-color: var(--green);
+    box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.algo-player .algo-cell.is-result .algo-cell__val {
+    color: var(--green);
+    font-weight: 600;
+}
+
+/* ---------- 指针 ---------- */
+.algo-player .algo-pointers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--algo-ptr-h);
+}
+
+.algo-player .algo-pointer {
+    --ptr: var(--accent);
+    position: absolute;
+    bottom: 5px;
+    padding: 0 .3rem;
+    height: 14px;
+    background: var(--ptr);
+    border-radius: var(--radius-xs);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: .52rem;
+    font-weight: 600;
+    line-height: 14px;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    transition: left .34s cubic-bezier(.4, 0, .2, 1), background-color .2s ease;
+}
+
+.algo-player .algo-pointer::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -3px;
+    border: 3px solid transparent;
+    border-top-color: var(--ptr);
+}
+
+.algo-player .algo-pointer[data-tone="1"] { --ptr: var(--violet); }
+.algo-player .algo-pointer[data-tone="2"] { --ptr: var(--green); }
+.algo-player .algo-pointer[data-tone="3"] { --ptr: var(--amber); }
+
+/* ---------- 哈希表 ---------- */
+.algo-player .algo-canvas__bottom {
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    flex-wrap: wrap;
+}
+
+.algo-player .algo-map {
+    min-width: 148px;
+    max-width: 240px;
+}
+
+.algo-player .algo-map__title {
+    margin-bottom: .28rem;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .55rem;
+    letter-spacing: .04em;
+}
+
+.algo-player .algo-map__rows {
+    overflow: hidden;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-xs);
+}
+
+.algo-player .algo-map__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: .6rem;
+    border-top: 1px solid var(--border);
+    transition: background-color .25s ease;
+}
+
+.algo-player .algo-map__row:first-child {
+    border-top: 0;
+}
+
+.algo-player .algo-map__row > span {
+    padding: .16rem .5rem;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.algo-player .algo-map__k {
+    background: var(--bg-subtle);
+    border-right: 1px solid var(--border);
+    color: var(--text-2);
+}
+
+.algo-player .algo-map__row.is-new {
+    animation: algo-row-in .5s ease;
+}
+
+.algo-player .algo-map__row.is-hit {
+    background: var(--green-soft);
+}
+
+.algo-player .algo-map__row.is-hit .algo-map__k {
+    background: transparent;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.algo-player .algo-map__row.is-hit .algo-map__v {
+    color: var(--green);
+    font-weight: 600;
+}
+
+@keyframes algo-row-in {
+    from { opacity: 0; transform: translateY(-4px); background: var(--amber-soft); }
+    to   { opacity: 1; transform: none; }
+}
+
+.algo-player .algo-map__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 0 .5rem;
+    background: var(--bg);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-xs);
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+}
+
+/* ---------- 结果 ---------- */
+.algo-player .algo-result {
+    display: flex;
+    flex-direction: column;
+    gap: .1rem;
+    padding: .45rem .7rem;
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    border-radius: var(--radius-sm);
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: .62rem;
+    animation: algo-pop .35s cubic-bezier(.2, .8, .3, 1.2);
+}
+
+.algo-player .algo-result__label {
+    color: var(--green);
+    font-family: var(--font-sans);
+    font-size: .54rem;
+    letter-spacing: .05em;
+    opacity: .8;
+}
+
+@keyframes algo-pop {
+    from { opacity: 0; transform: scale(.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 字幕 ---------- */
+.algo-player .algo-player__caption {
+    display: flex;
+    gap: .6rem;
+    align-items: flex-start;
+    min-height: 3.1rem;
+    padding: .7rem .9rem;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+}
+
+.algo-player .algo-player__caption::before {
+    content: "";
+    flex: none;
+    align-self: stretch;
+    width: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: background-color .25s ease;
+}
+
+.algo-player[data-tone="ok"] .algo-player__caption::before   { background: var(--green); }
+.algo-player[data-tone="warn"] .algo-player__caption::before { background: var(--amber); }
+
+.algo-player .algo-player__note {
+    margin: 0;
+    color: var(--text-2);
+    font-size: .7rem;
+    line-height: 1.7;
+}
+
+.algo-player .algo-player__note code {
+    padding: .05em .3em;
+    background: var(--bg-muted);
+    border-radius: 4px;
+    color: var(--text);
+    font-size: .92em;
+}
+
+/* ---------- 控件 ---------- */
+.algo-player .algo-player__controls {
+    display: flex;
+    align-items: center;
+    gap: .1rem;
+    padding: .4rem .55rem;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+}
+
+.algo-player .algo-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background-color .16s ease, color .16s ease;
+}
+
+.algo-player .algo-btn svg {
+    width: 15px;
+    height: 15px;
+}
+
+.algo-player .algo-btn:hover {
+    background: var(--bg-muted);
+    color: var(--text);
+}
+
+.algo-player .algo-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.algo-player .algo-btn--play {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.algo-player .algo-btn--play:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.algo-player .algo-btn--speed {
+    width: auto;
+    min-width: 34px;
+    padding: 0 .35rem;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .55rem;
+}
+
+.algo-player .algo-progress {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    min-width: 40px;
+    margin: 0 .5rem;
+    background: var(--border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+}
+
+.algo-player .algo-progress::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+}
+
+.algo-player .algo-progress__fill {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    border-radius: var(--radius-full);
+    transition: width .25s linear;
+}
+
+.algo-player .algo-counter {
+    flex: none;
+    min-width: 3.6em;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .55rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+/* ---------- 播放遮罩 ---------- */
+.algo-player .algo-veil {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .18rem .7rem .18rem .18rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-2);
+    font-family: inherit;
+    font-size: .58rem;
+    line-height: 1.7;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: translateX(-50%);
+    transition: opacity .25s ease, border-color .18s ease, box-shadow .18s ease;
+}
+
+.algo-player .algo-veil__btn {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    background: var(--accent);
+    border-radius: 50%;
+    color: #fff;
+}
+
+.algo-player .algo-veil__btn svg {
+    width: 11px;
+    height: 11px;
+    margin-left: 1px;
+}
+
+.algo-player .algo-veil:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow);
+}
+
+.algo-player .algo-veil:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.algo-player.is-started .algo-veil {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.algo-player .algo-player__noscript {
+    margin: 0;
+    padding: .5rem .9rem;
+    background: var(--amber-soft);
+    border-top: 1px solid #f0cf9e;
+    color: var(--amber);
+    font-size: .62rem;
+}
+
+/* ---------- 响应式 ---------- */
+@media screen and (max-width: 1100px) {
+    .algo-player .algo-player__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .algo-player .algo-player__code {
+        border-top: 1px solid var(--border);
+        border-left: 0;
+    }
+
+    .algo-player .algo-player__canvas {
+        min-height: 210px;
+    }
+
+    .algo-player .algo-code__hint {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .algo-player {
+        --algo-cell: 40px;
+    }
+
+    .algo-player .algo-player__caption {
+        padding: .65rem .75rem;
+    }
+
+    .algo-player .algo-player__note {
+        font-size: .66rem;
+    }
+
+    .algo-player .algo-player__controls {
+        gap: 0;
+        padding: .35rem .4rem;
+    }
+}
+
+/* ---------- 动效降级 ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .algo-player *,
+    .algo-player *::before,
+    .algo-player *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ---------- 打印 ---------- */
+@media print {
+    .algo-player {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .algo-player .algo-player__controls,
+    .algo-player .algo-veil {
+        display: none !important;
+    }
+
+    .algo-player .algo-code__pre {
+        overflow: visible;
+    }
+}

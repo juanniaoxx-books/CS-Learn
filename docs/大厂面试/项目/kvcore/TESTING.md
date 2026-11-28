@@ -81,8 +81,3 @@
 
 - [TODO: 需在实现阶段补充] P3 的断电容错测试是否引入 `dm-flakey` / `libeatmydata` 模拟写丢失。
 - [TODO: 需在实现阶段补充] 压测结论的基线数字（QPS / p99 / RSS）在 P4 回填本文件与 `WHY.md`。
-
-<!-- kvcore-sync -->
----
-
-> 本文由项目仓库 `Code/kvcore/docs/大厂面试/项目/kvcore/TESTING.md` 同步生成，请勿在站点目录直接修改；改动后运行 `python3 scripts/sync_kvcore_docs.py`。

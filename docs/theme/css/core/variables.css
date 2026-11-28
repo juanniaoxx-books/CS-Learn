@@ -56,6 +56,7 @@
 
     /* ---------- 布局 ---------- */
     --maxw-content:    860px;
+    --maxw-content-wide: 84vw;   /* 左右栏折叠后：容器 84vw，扣掉内边距后文字区约 80% */
     --header-h:        60px;
     --transition:      .18s cubic-bezier(.4, 0, .2, 1);
 }
