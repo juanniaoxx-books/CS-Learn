@@ -98,6 +98,16 @@ nav:
       - 导读与 10 周计划: systems/CSAPP/csapp.md
   - CMU 15-445 数据库系统:
       - 导读与 8 周计划: systems/CMU15-445-DataSystem/CMU15-445.md
+      - 教材中译（第 7 版）:
+          - 第 1 章 引言: systems/CMU15-445-DataSystem/Book_Chinese/c1.md
+          - 第 2 章 关系模型简介: systems/CMU15-445-DataSystem/Book_Chinese/c2.md
+          - 第 3 章 SQL 简介: systems/CMU15-445-DataSystem/Book_Chinese/c3.md
+          - 第 4 章 中级 SQL: systems/CMU15-445-DataSystem/Book_Chinese/c4.md
+          - 第 11 章 数据分析: systems/CMU15-445-DataSystem/Book_Chinese/c11.md
+          - 第 12 章 物理存储系统: systems/CMU15-445-DataSystem/Book_Chinese/c12.md
+          - 第 13 章 数据存储结构: systems/CMU15-445-DataSystem/Book_Chinese/c13.md
+          - 第 14 章 索引: systems/CMU15-445-DataSystem/Book_Chinese/c14.md
+          - 第 24 章 高级索引技术: systems/CMU15-445-DataSystem/Book_Chinese/c24.md
       - 项目:
           - P0 · C++ Primer: systems/CMU15-445-DataSystem/Project/P0.md
           - P1 · Buffer Pool Manager: systems/CMU15-445-DataSystem/Project/P1.md
@@ -142,6 +152,15 @@ nav:
              - 第八章 IO库: languages/cpp/primer/Book_chinese/c8.md
              - 第九章 顺序容器: languages/cpp/primer/Book_chinese/c9.md
              - 第十章 泛型算法: languages/cpp/primer/Book_chinese/c10.md
+             - 第十一章 关联容器: languages/cpp/primer/Book_chinese/c11.md
+             - 第十二章 动态内存: languages/cpp/primer/Book_chinese/c12.md
+             - 第十三章 拷贝控制: languages/cpp/primer/Book_chinese/c13.md
+             - 第十四章 重载运算与类型转换: languages/cpp/primer/Book_chinese/c14.md
+             - 第十五章 面向对象程序设计: languages/cpp/primer/Book_chinese/c15.md
+             - 第十六章 模板与泛型编程: languages/cpp/primer/Book_chinese/c16.md
+             - 第十七章 标准库特殊设施: languages/cpp/primer/Book_chinese/c17.md
+             - 第十八章 用于大型程序的工具: languages/cpp/primer/Book_chinese/c18.md
+             - 第十九章 特殊工具与技术: languages/cpp/primer/Book_chinese/c19.md
           - 类: languages/cpp/primer/07_Classes.md
           - IO库: languages/cpp/primer/08_IO_Library.md
   - 杂记:
