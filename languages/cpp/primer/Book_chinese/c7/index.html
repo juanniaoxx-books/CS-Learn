@@ -6898,7 +6898,7 @@
 <p>正如可以把函数的声明与定义分开（§ 6.1.2），我们也可以只声明一个类而不定义它：</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Screen</span><span class="p">;</span><span class="w"> </span><span class="c1">// Screen 类的声明</span>
 </code></pre></div></td></tr></table></div>
-<p>这种声明有时被称为<strong>前向声明（forward declaration）</strong>，它把名字 <code>Screen</code> 引入程序，并表明 <code>Screen</code> 指的是一个类类型。在声明之后、定义出现之前，类型 <code>Screen</code> 是一个<strong>不完全类型（incomplete type）</strong>——我们知道 <code>Screen</code> 是个类类型，但不知道它包含哪些成员。</p>
+<p>这种声明有时被称为<strong>前向声明（forward declaration）</strong>，它把名字 <code>Screen</code> 引入程序，并表明 <code>Screen</code> 指的是一个类类型。在声明之后、定义出现之前，类型 <code>Screen</code> 是一个<span id="incomplete-type"><strong>不完全类型</strong></span> ——我们知道 <code>Screen</code> 是个类类型，但不知道它包含哪些成员。</p>
 <p><strong>不完全类型只能以有限的方式使用</strong>：可以定义指向这种类型的指针或引用；可以声明（但不能定义）以不完全类型作为形参或返回类型的函数。</p>
 <p>要写「创建该类型对象」的代码，类必须已经<strong>定义</strong>（而不仅仅是声明），否则编译器不知道这样的对象需要多少存储空间。同理，在用引用或指针访问该类型的成员之前，类也必须已经定义——毕竟类还没定义的话，编译器根本不知道它有哪些成员。</p>
 <p>除 § 7.6 要讲的一种例外情况外，<strong>只有在类已经定义之后</strong>，数据成员才能被指定为这个类类型。类型必须是完整的，因为编译器需要知道这个数据成员需要多少存储空间。又因为类体写完才算定义完成，所以<strong>类不能含有自身类型的数据成员</strong>。不过，只要看到过类名，这个类就算「已声明（但尚未定义）」。因此，类可以含有指向自身类型的指针或引用作为数据成员：</p>
