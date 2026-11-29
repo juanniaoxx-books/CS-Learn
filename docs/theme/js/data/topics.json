@@ -10,7 +10,7 @@
         "books": 1,
         "stars": 5,
         "link": "/cs-diy/cs61a/",
-        "ready": true
+        "ready": false
     },
     {
         "cate": "cs-diy",
@@ -62,7 +62,7 @@
         "books": 1,
         "stars": 5,
         "link": "/systems/csapp/",
-        "ready": true
+        "ready": false
     },
     {
         "cate": "systems",
@@ -75,7 +75,7 @@
         "books": 1,
         "stars": 4,
         "link": "/systems/link-load/",
-        "ready": true
+        "ready": false
     },
     {
         "cate": "languages",
@@ -114,7 +114,7 @@
         "books": 1,
         "stars": 5,
         "link": "/languages/cpp/introducing/",
-        "ready": true
+        "ready": false
     },
     {
         "cate": "languages",
@@ -127,7 +127,7 @@
         "books": 1,
         "stars": 4,
         "link": "/languages/cpp/tour/",
-        "ready": true
+        "ready": false
     },
     {
         "cate": "systems",
@@ -1270,8 +1270,21 @@
         "difficulty": "intermediate",
         "books": 1,
         "stars": 5,
-        "link": "/cs-diy/cs162/",
-        "ready": false
+        "link": "/systems/CS162-OperatingSystem/CS162",
+        "ready": true
+    },
+    {
+        "cate": "cs-diy",
+        "title": "cs144: 计算机网络",
+        "icon": "🛜",
+        "iconBg": "rgba(0,200,200,0.15)",
+        "desc": "CS144 计算机网络",
+        "intro": "与其说是一个计算机网络课程,不如说是一个Morden C++ 项目",
+        "difficulty": "intermediate",
+        "books": 1,
+        "stars": 5,
+        "link": "/systems/CS144-ComputerNetwork/cs144",
+        "ready": true
     },
     {
         "cate": "cs-diy",
@@ -1296,8 +1309,8 @@
         "difficulty": "intermediate",
         "books": 1,
         "stars": 5,
-        "link": "/cs-diy/15-445/",
-        "ready": false
+        "link": "/systems/CMU15-445-DataSystem/CMU15-445",
+        "ready": true
     },
     {
         "cate": "cs-diy",

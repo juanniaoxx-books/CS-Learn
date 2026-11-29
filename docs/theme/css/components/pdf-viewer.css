@@ -94,17 +94,78 @@
 .pdf-page-info {
     display: inline-flex;
     align-items: center;
-    gap: .25rem;
+    gap: .3rem;
     padding: 0 .4rem;
     font-variant-numeric: tabular-nums;
     color: var(--text-2);
 }
 
-.pdf-current-page,
+.pdf-page-input {
+    width: 2.7rem;
+    height: 1.55rem;
+    padding: 0 .3rem;
+    text-align: center;
+    font: inherit;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    outline: none;
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.pdf-page-input:hover {
+    border-color: var(--border-strong);
+}
+
+.pdf-page-input:focus {
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* 去掉数字输入框的上下箭头，保持控制条干净 */
+.pdf-page-input::-webkit-outer-spin-button,
+.pdf-page-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.pdf-page-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
 .pdf-total-pages {
     font-weight: 600;
     color: var(--text);
 }
+
+@media screen and (max-width: 44.9375em) {
+    .pdf-controls {
+        gap: .25rem;
+        padding: .35rem .4rem;
+        font-size: .7rem;
+    }
+
+    .pdf-prev,
+    .pdf-next {
+        padding: 0 .35rem;
+    }
+
+    .pdf-page-info {
+        gap: .2rem;
+        padding: 0 .2rem;
+    }
+
+    .pdf-page-input {
+        width: 2.3rem;
+    }
+}
+
+
 
 /* ---------- 错误提示 ---------- */
 .pdf-error {
