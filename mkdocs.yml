@@ -137,7 +137,13 @@ nav:
   - C++:
       - C++ Primer 5th:
           - 导读与 8 周计划: languages/cpp/primer.md
-          - 第 7 章 · 类: languages/cpp/primer/07_Classes.md
+          - 中文翻译:
+             - 第七章 类: languages/cpp/primer/Book_chinese/c7.md
+             - 第八章 IO库: languages/cpp/primer/Book_chinese/c8.md
+             - 第九章 顺序容器: languages/cpp/primer/Book_chinese/c9.md
+             - 第十章 泛型算法: languages/cpp/primer/Book_chinese/c10.md
+          - 类: languages/cpp/primer/07_Classes.md
+          - IO库: languages/cpp/primer/08_IO_Library.md
   - 杂记:
       - 学习计划: blog/学习计划.md
       - 绘画: blog/绘画.md
