@@ -143,3 +143,19 @@
         max-width: var(--maxw-content-wide);
     }
 }
+
+/* ========================================
+   navigation.indexes：带索引页的分组
+   Material 会把分组标题渲染成
+   div.md-nav__link.md-nav__container > (a.md-nav__link + label.md-nav__link)，
+   容器本身也带 .md-nav__link，padding / margin 会在内外两层叠加，
+   导致文字比普通分组右移、整行变高。这里把容器自身的内边距清零，
+   由内部的 a / label 承担间距，与其它分组保持一致。
+   ======================================== */
+.md-nav__container.md-nav__link {
+    padding: 0;
+}
+
+.md-nav__container > .md-nav__link {
+    margin: 0;
+}
