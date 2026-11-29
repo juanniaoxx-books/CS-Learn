@@ -103,7 +103,7 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/01_A_Tour_of_Computer_Systems" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>1. A Tour of Computer Systems</span>
             <span class="item-badge item-badge-complete">✅</span>
         </a>
@@ -116,23 +116,23 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/02_2.1_Information_Storage" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>2.1 Information Storage</span>
             <span class="item-badge item-badge-incomplete">❌ </span>
         </a>
-        <a href="../csapp/02_2.2_Integer_Representations" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>2.2 Integer Representations</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/02_2.3_Integer_Arithmetic" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>2.3 Integer Arithmetic</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/02_2.4_Floating_Point" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>2.4 Floating Point</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/02_2.5_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>2.5 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -145,51 +145,51 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/03_3.1_A_Historical_Perspective" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.1 A Historical Perspective</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.2_Program_Encodings" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.2 Program Encodings</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.3_Data_Formats" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.3 Data Formats</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.4_Accessing_Information" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.4 Accessing Information</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.5_Arithmetic_and_Logical_Operations" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.5 Arithmetic and Logical Operations</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.6_Control" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.6 Control</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.7_Procedures" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.7 Procedures</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.8_Array_Allocation_and_Access" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.8 Array Allocation and Access</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.9_Heterogeneous_Data_Structures" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.9 Heterogeneous Data Structures</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.10_Combining_Control_and_Data" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.10 Combining Control and Data in Machine-Level Programs</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.11_Floating_Point_Code" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.11 Floating-Point Code</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/03_3.12_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>3.12 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -202,27 +202,27 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/04_4.1_Y86_64_ISA" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>4.1 The Y86-64 Instruction Set Architecture</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/04_4.2_Logic_Design_and_HCL" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>4.2 Logic Design and the Hardware Control Language HCL</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/04_4.3_Sequential_Y86_64_Implementations" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>4.3 Sequential Y86-64 Implementations</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/04_4.4_General_Principles_of_Pipelining" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>4.4 General Principles of Pipelining</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/04_4.5_Pipelined_Y86_64_Implementations" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>4.5 Pipelined Y86-64 Implementations</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/04_4.6_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>4.6 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -235,63 +235,63 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/05_5.1_Capabilities_and_Limitations" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.1 Capabilities and Limitations of Optimizing Compilers</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.2_Expressing_Program_Performance" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.2 Expressing Program Performance</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.3_Program_Example" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.3 Program Example</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.4_Eliminating_Loop_Inefficiencies" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.4 Eliminating Loop Inefficiencies</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.5_Reducing_Procedure_Calls" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.5 Reducing Procedure Calls</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.6_Eliminating_Unneeded_Memory_References" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.6 Eliminating Unneeded Memory References</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.7_Understanding_Modern_Processors" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.7 Understanding Modern Processors</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.8_Loop_Unrolling" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.8 Loop Unrolling</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.9_Enhancing_Parallelism" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.9 Enhancing Parallelism</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.10_Summary_of_Results" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.10 Summary of Results for Optimizing Combining Code</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.11_Some_Limiting_Factors" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.11 Some Limiting Factors</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.12_Understanding_Memory_Performance" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.12 Understanding Memory Performance</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.13_Performance_Improvement_Techniques" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.13 Life in the Real World: Performance Improvement Techniques</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.14_Identifying_Bottlenecks" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.14 Identifying and Eliminating Performance Bottlenecks</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/05_5.15_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>5.15 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -304,31 +304,31 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/06_6.1_Storage_Technologies" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>6.1 Storage Technologies</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/06_6.2_Locality" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>6.2 Locality</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/06_6.3_The_Memory_Hierarchy" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>6.3 The Memory Hierarchy</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/06_6.4_Cache_Memories" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>6.4 Cache Memories</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/06_6.5_Writing_Cache_Friendly_Code" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>6.5 Writing Cache-Friendly Code</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/06_6.6_Impact_of_Caches_on_Performance" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>6.6 Putting It Together: The Impact of Caches on Program Performance</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/06_6.7_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>6.7 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -341,63 +341,63 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/07_7.1_Compiler_Drivers" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.1 Compiler Drivers</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.2_Static_Linking" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.2 Static Linking</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.3_Object_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.3 Object Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.4_Relocatable_Object_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.4 Relocatable Object Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.5_Symbols_and_Symbol_Tables" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.5 Symbols and Symbol Tables</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.6_Symbol_Resolution" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.6 Symbol Resolution</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.7_Relocation" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.7 Relocation</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.8_Executable_Object_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.8 Executable Object Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.9_Loading_Executable_Object_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.9 Loading Executable Object Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.10_Dynamic_Linking_with_Shared_Libraries" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.10 Dynamic Linking with Shared Libraries</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.11_Loading_and_Linking_Shared_Libraries" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.11 Loading and Linking Shared Libraries from Applications</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.12_Position_Independent_Code" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.12 Position-Independent Code (PIC)</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.13_Library_Interpositioning" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.13 Library Interpositioning</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.14_Tools_for_Manipulating_Object_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.14 Tools for Manipulating Object Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/07_7.15_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>7.15 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -410,35 +410,35 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/08_8.1_Exceptions" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.1 Exceptions</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/08_8.2_Processes" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.2 Processes</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/08_8.3_System_Call_Error_Handling" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.3 System Call Error Handling</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/08_8.4_Process_Control" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.4 Process Control</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/08_8.5_Signals" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.5 Signals</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/08_8.6_Nonlocal_Jumps" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.6 Nonlocal Jumps</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/08_8.7_Tools_for_Manipulating_Processes" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.7 Tools for Manipulating Processes</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/08_8.8_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>8.8 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -451,51 +451,51 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/09_9.1_Physical_and_Virtual_Addressing" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.1 Physical and Virtual Addressing</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.2_Address_Spaces" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.2 Address Spaces</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.3_VM_as_a_Tool_for_Caching" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.3 VM as a Tool for Caching</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.4_VM_as_a_Tool_for_Memory_Management" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.4 VM as a Tool for Memory Management</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.5_VM_as_a_Tool_for_Memory_Protection" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.5 VM as a Tool for Memory Protection</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.6_Address_Translation" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.6 Address Translation</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.7_Case_Study_Intel_Core_i7_Linux" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.7 Case Study: The Intel Core i7/Linux Memory System</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.8_Memory_Mapping" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.8 Memory Mapping</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.9_Dynamic_Memory_Allocation" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.9 Dynamic Memory Allocation</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.10_Garbage_Collection" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.10 Garbage Collection</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.11_Common_Memory_Related_Bugs" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.11 Common Memory-Related Bugs in C Programs</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/09_9.12_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>9.12 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -508,51 +508,51 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/10_10.1_Unix_I_O" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.1 Unix I/O</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.2_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.2 Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.3_Opening_and_Closing_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.3 Opening and Closing Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.4_Reading_and_Writing_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.4 Reading and Writing Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.5_Robust_Reading_and_Writing_with_Rio" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.5 Robust Reading and Writing with the Rio Package</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.6_Reading_File_Metadata" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.6 Reading File Metadata</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.7_Reading_Directory_Contents" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.7 Reading Directory Contents</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.8_Sharing_Files" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.8 Sharing Files</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.9_I_O_Redirection" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.9 I/O Redirection</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.10_Standard_I_O" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.10 Standard I/O</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.11_Which_I_O_Functions_Should_I_Use" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.11 Putting It Together: Which I/O Functions Should I Use?</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/10_10.12_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>10.12 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -565,31 +565,31 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/11_11.1_Client_Server_Model" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>11.1 The Client-Server Programming Model</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/11_11.2_Networks" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>11.2 Networks</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/11_11.3_The_Global_IP_Internet" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>11.3 The Global IP Internet</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/11_11.4_The_Sockets_Interface" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>11.4 The Sockets Interface</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/11_11.5_Web_Servers" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>11.5 Web Servers</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/11_11.6_Putting_It_Together_Tiny_Web_Server" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>11.6 Putting It Together: The Tiny Web Server</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/11_11.7_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>11.7 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -602,35 +602,35 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/12_12.1_Concurrent_Programming_with_Processes" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.1 Concurrent Programming with Processes</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/12_12.2_Concurrent_Programming_with_I_O_Multiplexing" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.2 Concurrent Programming with I/O Multiplexing</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/12_12.3_Concurrent_Programming_with_Threads" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.3 Concurrent Programming with Threads</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/12_12.4_Shared_Variables_in_Threaded_Programs" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.4 Shared Variables in Threaded Programs</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/12_12.5_Synchronizing_Threads_with_Semaphores" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.5 Synchronizing Threads with Semaphores</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/12_12.6_Using_Threads_for_Parallelism" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.6 Using Threads for Parallelism</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/12_12.7_Other_Concurrency_Issues" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.7 Other Concurrency Issues</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
-        <a href="../csapp/12_12.8_Summary" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>12.8 Summary</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -643,7 +643,7 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/Lab/0-配置环境" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>实验相关配置与备注</span>
             <span class="item-badge item-badge-incomplete">❌ 🔒</span>
         </a>
@@ -684,7 +684,7 @@ title: "Computer System: A Programmer's Perspective"
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="../csapp/Homework/chapter_2" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>第二章课后习题</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>

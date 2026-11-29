@@ -7,7 +7,7 @@ title: C++ Primer 5th
 
     16 章 · 8 周（56 天）· 每天 1.5–2h：**读一节 → 写一个最小示例 → 做本节练习 → 填笔记**。
     导航页只放「计划 + 目录」；每章页是**空白模板**（本章地图 + 小节提示 + 自测），边读边填。
-    教材：[C++.Primer.5th.Edition_2013.pdf](primer/C++.Primer.5th.Edition_2013.pdf)
+    教材：*C++ Primer, 5th Edition*（自备纸质书或电子版）
 
 <div class="schedule-wrapper">
 <table class="schedule-table schedule-table--fluid">
@@ -98,15 +98,15 @@ title: C++ Primer 5th
     </div>
     <div class="collapsible-content">
         <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">语言的地基：类型、变量、复合类型、string/vector/数组</p>
-        <a href="01_Getting_Started/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 1 章 · 开始</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="02_Variables_and_Basic_Types/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 2 章 · 变量和基本类型</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="03_Strings_Vectors_and_Arrays/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 3 章 · 字符串、向量和数组</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
@@ -120,15 +120,15 @@ title: C++ Primer 5th
     </div>
     <div class="collapsible-content">
         <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">表达式 / 语句 / 函数 / 类，写「像样代码」的必需品</p>
-        <a href="04_Expressions/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 4 章 · 表达式</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="05_Statements/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 5 章 · 语句</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="06_Functions/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 6 章 · 函数</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
@@ -146,23 +146,23 @@ title: C++ Primer 5th
     </div>
     <div class="collapsible-content">
         <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">IO、容器、泛型算法、关联容器、动态内存</p>
-        <a href="08_The_IO_Library/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 8 章 · IO 库</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="09_Sequential_Containers/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 9 章 · 顺序容器</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="10_Generic_Algorithms/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 10 章 · 泛型算法</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="11_Associative_Containers/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 11 章 · 关联容器</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="12_Dynamic_Memory/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 12 章 · 动态内存</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
@@ -176,19 +176,19 @@ title: C++ Primer 5th
     </div>
     <div class="collapsible-content">
         <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">拷贝控制与移动、运算符重载、OOP、模板</p>
-        <a href="13_Copy_Control/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 13 章 · 拷贝控制</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="14_Overloaded_Operations_and_Conversions/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 14 章 · 重载运算与类型转换</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="15_Object_Oriented_Programming/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 15 章 · 面向对象程序设计</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="16_Templates_and_Generic_Programming/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 16 章 · 模板与泛型编程</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
@@ -201,31 +201,31 @@ title: C++ Primer 5th
         <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
     </div>
     <div class="collapsible-content">
-        <a href="Lab/0_Setup_and_Testing/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>Lab 0 · 环境与测试（先做）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="Lab/1_Bookstore_CLI/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>Lab 1 · 书店账单 CLI（§1–2、7、9–10、14）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="Lab/2_TextQuery/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>Lab 2 · TextQuery 文本查询器（§8–12）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="Lab/3_StrVec/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>Lab 3 · StrVec 手写动态数组（§12–13）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="Lab/4_SmartPointers/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>Lab 4 · 迷你智能指针（§12–13）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="Lab/5_Expression_Interpreter/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>Lab 5 · 表达式解释器（§9–10、15）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
-        <a href="Lab/6_MiniVector/" class="collapsible-item">
+        <a href="#" class="collapsible-item">
             <span><span class="item-icon">🧪</span>Lab 6 · 泛型 MiniVector + 算法（§9–10、16）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>

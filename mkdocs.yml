@@ -95,7 +95,7 @@ nav:
           - 第 5 章 · 数学知识: algorithms/acwing-advanced/05_Mathematics.md
           - 第 6 章 · 基础算法: algorithms/acwing-advanced/06_Basic_Algorithms.md
   - CSAPP:
-      - 导读与 21 天计划: systems/csapp.md
+      - 导读与 21 天计划: systems/CSAPP/csapp.md
   - CMU 15-445 数据库系统:
       - 导读与 8 周计划: systems/CMU15-445-DataSystem/CMU15-445.md
       - 项目:
@@ -111,7 +111,9 @@ nav:
           - P0 C++: systems/CMU15-445-DataSystem/L0/P0-note-C++.md
           - P0 HLL: systems/CMU15-445-DataSystem/L0/P0-note-HLL.md
           - C++ 容器库: systems/CMU15-445-DataSystem/L0/Containers_Library.md
+          - RAII: systems/CMU15-445-DataSystem/L0/RAII.md
       - L1 · 关系模型与代数: systems/CMU15-445-DataSystem/L1/L1.md
+      - L2 · Modern SQL: systems/CMU15-445-DataSystem/L2/L2.md
       - L3 · Files & Pages: systems/CMU15-445-DataSystem/L3/L3.md
   - CS162 操作系统:
       - 导读与 10 周计划: systems/CS162-OperatingSystem/CS162.md
@@ -145,6 +147,11 @@ nav:
       - VSCode 配置: blog/vscode.md
       - 题解动画示意-两数之和 · 哈希表: algorithms/player/two-sum.md
   - 站点说明: 备注.md
+
+# 不在侧栏展示的页面（占位页 / 临时笔记），保留可访问，但不算进 nav
+not_in_nav: |
+  tag.md
+  systems/CMU15-445-DataSystem/L2/HW1-note.md
 
 # ----- 插件 -----
 plugins:

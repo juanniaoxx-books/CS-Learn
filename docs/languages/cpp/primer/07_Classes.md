@@ -7,10 +7,9 @@ title: 第 7 章 · 类
 
     本章解决的问题：**（读完用一句话补上）**
 
-!!! note "相关章节" 
-    [Chapter 13 Copy Control: Learn how to control what happens when objects are copied, moved, assigned, or destroyed.](13_Copy_Control.md)
-
-    [Chapter14 Operations_and_Conversions: Learn how to deﬁne our own operators.](14_Overloaded_Operations_and_Conversions.md)
+!!! note "相关章节"
+    - Chapter 13 Copy Control：对象拷贝、移动、赋值与销毁（笔记待补）
+    - Chapter 14 Overloaded Operations and Conversions：自定义运算符与类型转换（笔记待补）
 ## 本章地图
 
 - [ ] 7.1 定义抽象数据类型
@@ -67,9 +66,9 @@ std::string Sales_data::isbn(const Sales_data *const this) {return this->isbn; }
 > 
 > [Chapter 7.5 Constructors Revisited](07_Classes.md)
 > 
-> [Chapter 15.7 Constructors and Copy Control](15_Object_Oriented_Programming.md), 
+> Chapter 15.7 Constructors and Copy Control（笔记待补），
 > 
-> [Chapter 18.1.3 Function try Blocks and Constructos]()
+> Chapter 18.1.3 Function try Blocks and Constructors
 
 - 构造函数的作用: 指明类如何初始化(initialize)
 - 在类中构造函数可以有复数个也可能不含(默认初始化(Default initialized <- default Constructo))
