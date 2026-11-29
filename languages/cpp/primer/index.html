@@ -92,6 +92,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -143,6 +148,10 @@
     
     
     
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+      </button>
     
     
       
@@ -3377,6 +3386,24 @@
       
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -3393,6 +3420,34 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        笔记打卡
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -3930,6 +3985,25 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        笔记打卡
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3953,9 +4027,6 @@
 <div class="admonition tip">
 <p class="admonition-title">C++ Primer 5<sup>th</sup></p>
 <p><em>Stanley B. Lippman / Josée Lajoie / Barbara E. Moo · 5<sup>th</sup> Edition · 基于 C++11</em></p>
-<p>16 章 · 8 周（56 天）· 每天 1.5–2h：<strong>读一节 → 写一个最小示例 → 做本节练习 → 填笔记</strong>。
-导航页只放「计划 + 目录」；每章页是<strong>空白模板</strong>（本章地图 + 小节提示 + 自测），边读边填。
-教材：<em>C++ Primer, 5<sup>th</sup> Edition</em>（自备纸质书或电子版）</p>
 </div>
 <div class="schedule-wrapper">
 <table class="schedule-table schedule-table--fluid">
@@ -4031,17 +4102,7 @@
 </table>
 </div>
 
-<div class="admonition note">
-<p class="admonition-title">怎么用这份模板</p>
-<ul>
-<li><strong>本章地图</strong>：每读完一节勾掉一行；勾选状态存在浏览器本地，刷新不丢。</li>
-<li><strong>小节提示</strong>：每节就三行——<code>要点</code> 用自己的话写 3–5 条，<code>示例</code> 贴最小可编译代码，<code>易错 / 疑问</code> 记卡住的地方。</li>
-<li><strong>本章作业</strong>：每章 3 道小题，做完勾掉；做不动就回到对应小节，别抄答案。</li>
-<li><strong>自测</strong>：章末三条是过关标准；答不上来就回读对应小节。</li>
-<li><strong>项目与实验</strong>：7 个 Lab 按章节覆盖，对应章学完后做（Lab 0 先做，配好环境与测试流水线）。</li>
-<li>目录里每章右侧的 ❌ 也可以直接点，标记「这一章学完了」。</li>
-</ul>
-</div>
+<h2 id="_1">笔记打卡<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <div class="collapsible">
     <div class="collapsible-header">
         <strong><span class="collapsible-icon">📚</span>第 I 部分 · 基础<span class="collapsible-count">(3)</span></strong>
@@ -4097,7 +4158,7 @@
     </div>
     <div class="collapsible-content">
         <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">IO、容器、泛型算法、关联容器、动态内存</p>
-        <a href="#" class="collapsible-item">
+        <a href="08_IO_Library/" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 8 章 · IO 库</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
@@ -4141,43 +4202,6 @@
         </a>
         <a href="#" class="collapsible-item">
             <span><span class="item-icon">📖</span>第 16 章 · 模板与泛型编程</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">🧪</span>项目与实验（按章做）<span class="collapsible-count">(7)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Lab 0 · 环境与测试（先做）</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Lab 1 · 书店账单 CLI（§1–2、7、9–10、14）</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Lab 2 · TextQuery 文本查询器（§8–12）</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Lab 3 · StrVec 手写动态数组（§12–13）</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Lab 4 · 迷你智能指针（§12–13）</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Lab 5 · 表达式解释器（§9–10、15）</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Lab 6 · 泛型 MiniVector + 算法（§9–10、16）</span>
             <span class="item-badge item-badge-incomplete">❌</span>
         </a>
     </div>
