@@ -95,7 +95,7 @@ nav:
           - 第 5 章 · 数学知识: algorithms/acwing-advanced/05_Mathematics.md
           - 第 6 章 · 基础算法: algorithms/acwing-advanced/06_Basic_Algorithms.md
   - CSAPP:
-      - 导读与 21 天计划: systems/CSAPP/csapp.md
+      - 导读与 10 周计划: systems/CSAPP/csapp.md
   - CMU 15-445 数据库系统:
       - 导读与 8 周计划: systems/CMU15-445-DataSystem/CMU15-445.md
       - 项目:
