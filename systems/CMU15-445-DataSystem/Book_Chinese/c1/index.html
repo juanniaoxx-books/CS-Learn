@@ -1,0 +1,5339 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="学习笔记 · 算法 · 系统 · C++">
+      
+      
+        <meta name="author" content="Weary Bird">
+      
+      
+        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/systems/CMU15-445-DataSystem/Book_Chinese/c1/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第1章 引言 - Weary Bird</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../theme/css/main.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var nav = null;
+      var toc = null;
+
+      try {
+        nav = window.localStorage.getItem('wb-sidebar-nav');
+        toc = window.localStorage.getItem('wb-sidebar-toc');
+      } catch (e) {
+        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+      }
+
+      if (nav !== 'open') root.classList.add('nav-collapsed');
+      if (toc !== 'open') root.classList.add('toc-collapsed');
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weary Bird
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第1章 引言
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+      </button>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Weary Bird" class="md-nav__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Weary Bird
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大厂面试
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    大厂面试
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++后端(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++后端(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 基础与 STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与 Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_1" id="__nav_2_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/DEV_ENV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境（DEV_ENV）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_3" id="__nav_2_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 任务书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0_Learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 复盘
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/WHY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    为什么做（WHY）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构决策（ADR）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路线图（ROADMAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/CODE_STYLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码规范（CODE_STYLE）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试策略（TESTING）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/INTERVIEW_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面试地图（INTERVIEW_MAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/RESUME/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简历话术（RESUME）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与十二周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/01_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/02_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/03_Search_and_Graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 搜索与图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/04_Number_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/05_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/06_Greedy_and_Complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 贪心与时空复杂度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法进阶班(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法进阶班(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与二十一周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/01_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/02_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/03_Graph_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/04_Advanced_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 高级数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/05_Mathematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/06_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSAPP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSAPP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CSAPP/csapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMU 15-445 数据库系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CMU 15-445 数据库系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · C++ Primer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · Buffer Pool Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Query Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 · Concurrency Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L0 · SQL 与 C++ 容器
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    L0 · SQL 与 C++ 容器
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/P0-note-C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/P0-note-HLL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 HLL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/Containers_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 容器库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/RAII/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAII
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 关系模型与代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L2/L2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2 · Modern SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L3/L3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3 · Files & Pages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS162 操作系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS162 操作系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/CS162/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · Pregame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · User Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Threads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · File Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 什么是操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS144 计算机网络
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS144 计算机网络
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/cs144/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Checkpoints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C0 · networking warmup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C1 · stitching substrings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C2 · the TCP receiver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C3 · the TCP sender
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C4 · measuring the real world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C5 · the network interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C6 · building an IP router
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C7 · making an Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ Primer 5th
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1_2" id="__nav_8_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文翻译
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    中文翻译
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第七章 类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第八章 IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第九章 顺序容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十章 泛型算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/07_Classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/08_IO_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%BB%98%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绘画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/CG%E9%80%A0%E5%9E%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80/5-%E5%85%89%E5%BD%B1%E6%8E%A8%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 光影推理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E4%BA%BA%E4%BD%93%E7%BB%93%E6%9E%84%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%98%E7%94%BB%E6%95%99%E5%AD%A6/%E4%BA%BA%E4%BD%93%E6%94%AF%E6%9E%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 人体支架
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/HSYFPC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何上好第一门编程课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode 配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/two-sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%87%E6%B3%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    站点说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 数据库系统应用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 数据库系统的目的
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 数据视图
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.3 数据视图">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#131" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.1 数据模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#132" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.2 关系数据模型
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#133" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.3 数据抽象
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#134" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3.4 实例与模式
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 数据库语言
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4 数据库语言">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1 数据定义语言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2 SQL 数据定义语言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.3 数据操纵语言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#144-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.4 SQL 数据操纵语言
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#145" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.5 从应用程序访问数据库
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 数据库设计
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 数据库引擎
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.6 数据库引擎">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 存储管理器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.2 查询处理器
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.3 事务管理
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 数据库与应用体系结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 数据库用户与管理员
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.8 数据库用户与管理员">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#181" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8.1 数据库用户与用户界面
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#182" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8.2 数据库管理员
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 数据库系统的历史
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.10 本章小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工具
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        术语表
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="1">第1章 引言<a class="headerlink" href="#1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>原书章节：第 1 章 Introduction（《Database System Concepts》第 7 版）
+术语约定：专业术语首次出现时以“中文（English）”标注，其后按章末术语表统一；SQL、伪代码、变量名、系统名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章围绕四个问题展开：</p>
+<ol>
+<li><strong>解决什么问题</strong>：1.1 介绍应用场景，1.2 对比文件处理系统的七类缺陷。</li>
+<li><strong>如何抽象数据</strong>：1.3 介绍数据模型、三层抽象以及实例与模式。</li>
+<li><strong>如何定义与操纵数据</strong>：1.4 介绍 DDL、DML 与 SQL。</li>
+<li><strong>系统由什么构成、谁在使用</strong>：1.5–1.9 覆盖数据库设计、引擎、体系结构、用户与历史。</li>
+</ol>
+</div>
+<p><strong>数据库管理系统</strong>（database-management system, DBMS）由相互关联的数据集合与一组用于访问这些数据的程序组成。这个数据集合通常称为<strong>数据库</strong>（database），其中包含与某个企业相关的信息。DBMS 的首要目标是提供一种既方便又高效的数据库信息存储与检索方式。</p>
+<p>数据库系统旨在管理大量信息。数据管理既包括定义信息的存储结构，也包括提供信息的操纵机制。此外，数据库系统还必须保证所存信息的安全，即使发生系统崩溃或有人试图未经授权访问。如果数据要在多个用户之间共享，系统还必须避免可能出现的异常结果。</p>
+<div class="admonition warning">
+<p class="admonition-title">DBMS、数据库、数据库系统不是同义词</p>
+<ul>
+<li><strong>数据库</strong>：相互关联的数据集合。</li>
+<li><strong>DBMS</strong>：管理这些数据、并对外提供访问接口的软件。</li>
+<li><strong>数据库系统</strong>：DBMS、数据库，以及使用它们的人员、应用与程序的整体。</li>
+</ul>
+<p>日常口语常把三者混用；阅读规范文献时，留意作者指的是哪一个。</p>
+</div>
+<p>由于信息在大多数组织中如此重要，计算机科学家已经发展出一整套用于管理数据的概念与技术。这些概念与技术正是本书的核心内容。本章简要介绍数据库系统的原理。</p>
+<h2 id="11">1.1 数据库系统应用<a class="headerlink" href="#11" title="Permanent link">&para;</a></h2>
+<p>最早的数据库系统出现于 20 世纪 60 年代，是商业数据计算机化管理的产物。与现代数据库应用相比，那些早期应用相对简单。现代应用则包括高度复杂、业务遍及全球的企业。</p>
+<p>无论新旧，所有数据库应用都共享一些重要的共同要素。应用的核心并不是执行某种计算的程序，而是数据本身。今天，一些最有价值的公司之所以有价值，并不是因为其实物资产，而是因为它们拥有的信息。想象一家没有账户与客户数据的银行，或者一个失去了用户之间联系关系的社交网站：在这种情况下，这些公司的价值几乎会荡然无存。</p>
+<p>数据库系统用于管理满足以下条件的数据集合：</p>
+<ul>
+<li>价值极高；</li>
+<li>规模相对较大；</li>
+<li>被多个用户和应用访问，而且往往同时访问。</li>
+</ul>
+<p>最早的数据库应用只涉及简单的、格式精确的结构化数据。今天，数据库应用可能包含关系复杂、结构更加多变的数据。作为结构化数据应用的一个例子，考虑一所大学关于课程、学生和选课注册的记录。大学保存每门课程的同类信息：课程标识、课程名称、系名、课程编号等；对学生也同样保存学生标识、姓名、地址、电话等信息。选课注册则是一组配对：一个课程标识和一个学生标识。这类信息具有标准的、重复的结构，代表了可追溯到 20 世纪 60 年代的那类数据库应用。把这个简单的大学数据库应用与社交网站对比：网站用户发布关于自己的各种信息，从姓名、出生日期这样的简单条目，到由文本、图像、视频以及其他用户链接构成的复杂帖子。这些数据之间只有有限的共同结构。然而，这两种应用都具有数据库的基本特征。</p>
+<p>现代数据库系统利用数据结构中的共性来提高效率，同时也允许弱结构化的数据以及格式高度可变的数据。因此，数据库系统是一个庞大而复杂的软件系统，其任务是管理庞大而复杂的数据集合。</p>
+<p>管理复杂性是一项挑战，这不仅体现在数据管理上，也体现在任何领域。管理复杂性的关键在于抽象（abstraction）这一概念。抽象使人可以使用复杂的设备或系统，而不必了解该设备或系统是如何构造的细节。例如，一个人只要知道如何操作汽车的控制装置就能开车；驾驶员不需要知道发动机是如何制造的，也不需要知道它如何运转，他需要知道的只是发动机功能的一种抽象。类似地，对于庞大而复杂的数据集合，数据库系统提供一种更简单的、抽象的信息视图，使最终用户和应用程序员不必了解数据如何存储和组织的底层细节。通过提供高层次的抽象，数据库系统使企业能够把各种类型的数据汇集到一个统一的存储库中，其中包含运行企业所需的信息。</p>
+<p>以下是一些有代表性的应用：</p>
+<ul>
+<li>企业信息<ul>
+<li>销售：客户、产品和购买信息。</li>
+<li>会计：付款、收款、账户余额、资产及其他会计信息。</li>
+<li>人力资源：员工、工资、工资税和福利信息，以及工资单的生成。</li>
+</ul>
+</li>
+<li>制造业：用于供应链管理，跟踪工厂中产品的生产、仓库和商店中物品的库存，以及物品订单。</li>
+<li>银行与金融<ul>
+<li>银行：客户信息、账户、贷款和银行交易。</li>
+<li>信用卡交易：信用卡购物以及月度账单的生成。</li>
+<li>金融：存储股票和债券等金融工具的持有、卖出与买入信息；也存储实时市场数据，以支持客户的在线交易和公司的自动交易。</li>
+</ul>
+</li>
+<li>大学：学生信息、选课注册和成绩（此外还有人力资源和会计等标准企业信息）。</li>
+<li>航空：预订和航班时刻信息。航空业是最早以地理分布式方式使用数据库的行业之一。</li>
+<li>电信：保存通话、短信和数据使用记录，生成月度账单，维护预付费电话卡余额，以及存储通信网络的信息。</li>
+<li>基于 Web 的服务<ul>
+<li>社交媒体：保存用户记录、用户之间的联系（如好友/关注信息）、用户发布的帖子、对帖子的评分/点赞信息等。</li>
+<li>在线零售商：像任何零售商一样保存销售数据和订单记录，同时还跟踪用户浏览过的产品、搜索词等，以便确定向该用户推荐的最佳商品。</li>
+<li>在线广告：保存点击历史记录，以支持定向广告、商品推荐、新闻文章等。人们每次进行 Web 搜索、在线购物或访问社交网站时，都在访问这类数据库。</li>
+</ul>
+</li>
+<li>文档数据库：维护新闻文章、专利、已发表研究论文等的集合。</li>
+<li>导航系统：维护各个兴趣点的位置，以及道路、铁路系统、公交线路等的精确路线。</li>
+</ul>
+<p>正如这份清单所示，数据库不仅构成每个企业必不可少的一部分，也构成个人日常活动很大一部分。</p>
+<p>人们与数据库交互的方式随时间而变化。早期的数据库作为后台办公系统来维护，用户通过打印报表和纸质表格输入与之交互。随着数据库系统日益复杂，出现了更好的语言供程序员与数据交互，同时也出现了允许企业内最终用户查询和更新数据的用户界面。</p>
+<p>随着对程序员与数据库交互的支持不断改进，以及计算机硬件性能提高、成本下降，出现了更复杂的应用，使数据库数据不仅更直接地接触企业内的最终用户，也接触普通公众。过去，银行客户办理每笔交易都必须与出纳员交互；自动取款机（automated-teller machine, ATM）则允许客户直接交互。今天，几乎每个企业都采用 Web 应用或移动应用，让其客户直接与企业的数据库交互，从而与企业本身交互。</p>
+<p>用户或客户可以专注于产品或服务，而不必了解使这种交互得以实现的大型数据库的细节。例如，当你阅读一条社交媒体帖子，或访问一家在线书店浏览图书或音乐合集时，你访问的是存储在数据库中的数据。当你在网上提交订单时，你的订单被存储在数据库中。当你访问银行网站并查询账户余额和交易信息时，这些信息是从银行的数据库系统中检索出来的。当你访问一个网站时，可能会从数据库中检索关于你的信息，以决定向你展示哪些广告。几乎每一次与智能手机的交互都会导致某种形式的数据库访问。此外，关于你 Web 访问的数据也可能被存储在数据库中。</p>
+<p>因此，尽管用户界面隐藏了访问数据库的细节，而且大多数人甚至没有意识到自己在与数据库打交道，但访问数据库已成为今天几乎每个人生活中必不可少的一部分。</p>
+<p>从广义上讲，数据库有两种使用模式。</p>
+<ul>
+<li>第一种模式是支持联机事务处理（online transaction processing），大量用户使用数据库，每个用户检索相对少量的数据，并执行少量更新。对于前面列举的大多数数据库应用用户来说，这是主要的使用模式。</li>
+<li>第二种模式是支持数据分析（data analytics），即处理数据以得出结论，并推断规则或决策过程，再用这些规则或过程来驱动业务决策。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>使用模式</th>
+<th>访问特征</th>
+<th>典型应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>联机事务处理（OLTP）</td>
+<td>大量用户并发，每次读写少量数据，频繁执行小更新</td>
+<td>银行柜面、订票、电商下单</td>
+</tr>
+<tr>
+<td>数据分析</td>
+<td>对大量历史数据做聚合与推断，产出规则或预测模型</td>
+<td>贷款审批、定向广告、补货决策</td>
+</tr>
+</tbody>
+</table>
+<p>例如，银行需要决定是否向贷款申请人发放贷款，在线广告商需要决定向某个特定用户展示哪条广告。这些任务分两步处理。首先，数据分析技术尝试从数据中自动发现规则和模式，并建立预测模型。这些模型以个体的属性（“特征”）为输入，输出诸如偿还贷款或点击广告的可能性等预测，再用这些预测做出业务决策。</p>
+<p>再举一例，制造商和零售商需要决定生产或订购哪些商品、数量多少；这些决策在很大程度上由分析历史数据、预测趋势的技术驱动。错误决策的代价可能非常高，因此组织愿意投入大量资金来收集或购买所需数据，并构建能够利用这些数据做出准确预测的系统。</p>
+<p>数据挖掘（data mining）领域将人工智能研究者和统计分析人员发明的知识发现技术与高效实现技术结合起来，使这些技术能够用于规模极其庞大的数据库。</p>
+<h2 id="12">1.2 数据库系统的目的<a class="headerlink" href="#12" title="Permanent link">&para;</a></h2>
+<p>为了理解数据库系统的目的，考虑某大学组织的一部分：除其他数据外，它还保存所有教师、学生、系和开课信息。把这些信息保存在计算机上的一种方法是，将其存储在操作系统文件中。为了让用户操纵这些信息，系统有一批操纵这些文件的应用程序，包括用于以下任务的程序：</p>
+<ul>
+<li>添加新的学生、教师和课程。</li>
+<li>为学生注册课程并生成班级名册。</li>
+<li>给学生评定成绩，计算平均绩点（grade point average, GPA），并生成成绩单。</li>
+</ul>
+<p>程序员开发这些应用程序以满足大学的需求。新的应用程序随着需求的出现而加入系统。例如，假设某大学决定设立一个新专业。为此，大学创建一个新系，并创建新的永久文件（或向已有文件添加信息），以记录该系所有教师、该专业学生、开课情况、学位要求等信息。大学可能不得不编写新的应用程序来处理该专业特有的规则；也可能需要编写新的应用程序来处理大学的新规则。因此，随着时间推移，系统会积累越来越多的文件和应用程序。</p>
+<p>这种典型的文件处理系统（file-processing system）由传统操作系统支持。系统把永久记录存储在各种文件中，并需要不同的应用程序从相应文件中提取记录、向其中添加记录。</p>
+<p>把组织的信息保存在文件处理系统中有若干重大缺点：</p>
+<ul>
+<li>
+<p><strong>数据冗余与不一致。</strong> 由于不同的程序员在很长一段时间内创建文件和应用程序，各种文件很可能具有不同的结构，程序也可能用多种编程语言编写。此外，同样的信息可能在多个地方（文件）重复。例如，如果一名学生有双专业（比如音乐和数学），那么该学生的地址和电话号码可能既出现在由音乐系学生记录组成的文件中，也出现在由数学系学生记录组成的文件中。这种冗余导致更高的存储与访问开销；此外，它还可能导致数据不一致，即同一数据的多个副本不再一致。例如，学生地址的变更可能反映在音乐系的记录中，却没有反映在系统的其他地方。</p>
+</li>
+<li>
+<p><strong>访问数据困难。</strong> 假设大学的一名职员需要找出住在某个邮政编码区域内的所有学生的姓名。该职员请数据处理部门生成这样一份名单。由于原系统的设计者没有预见到这一需求，手头没有满足该需求的应用程序。不过，有一个生成所有学生名单的应用程序。于是该职员有两个选择：要么取得所有学生的名单再手工提取所需信息，要么请程序员编写必要的应用程序。这两种选择显然都不能令人满意。假设这样的程序写好了，几天后同一位职员又需要把名单缩减为只包含已修满至少 60 个学分的学生。如你所料，并不存在生成这种名单的程序。这名职员再次面临前面两种选择，而两者都不理想。</p>
+<p>这里的关键在于，传统的文件处理环境不允许以方便、高效的方式检索所需数据。为了满足一般用途，需要响应能力更强的数据检索系统。</p>
+</li>
+<li>
+<p><strong>数据隔离。</strong> 由于数据分散在各种文件中，而且文件可能采用不同的格式，编写新的应用程序来检索相应数据是困难的。</p>
+</li>
+<li>
+<p><strong>完整性问题。</strong> 数据库中存储的数据值必须满足某些类型的一致性约束。假设大学为每个系维护一个账户，并记录每个账户的余额。又假设大学要求某个系的账户余额永远不得低于零。开发人员通过在各应用程序中加入适当的代码来实施这些约束。然而，当加入新的约束时，很难修改程序来实施它们。当约束涉及来自不同文件的多个数据项时，问题更加严重。</p>
+</li>
+<li>
+<p><strong>原子性问题。</strong> 计算机系统与任何其他设备一样，都可能发生故障。在许多应用中，至关重要的是：一旦发生故障，数据要恢复到故障发生之前存在的一致状态。考虑一个银行系统，其中有一个程序负责从账户 A 向账户 B 转账 500 美元。如果程序执行期间发生系统故障，可能出现 500 美元已从账户 A 的余额中扣除、却未计入账户 B 的余额的情况，从而导致数据库处于不一致状态。显然，对于数据库一致性而言，贷方与借方要么都发生，要么都不发生，这一点至关重要。也就是说，资金转账必须是原子的（atomic）——要么完整发生，要么完全不发生。在传统的文件处理系统中，很难保证原子性。</p>
+</li>
+<li>
+<p><strong>并发访问异常。</strong> 为了系统整体性能和更快的响应，许多系统允许多个用户同时更新数据。事实上，今天最大的互联网零售商每天可能有数百万次购物者对其数据的访问。在这种环境中，并发更新之间的相互作用是可能发生的，并可能导致数据不一致。考虑账户 A，其余额为 10,000 美元。如果两名银行职员几乎同时从账户 A 中扣款（比如分别扣 500 美元和 100 美元），并发执行的结果可能使账户余额处于不正确的（或不一致的）状态。假设代表每笔取款执行的程序读取旧余额，将该值减去取款金额，再把结果写回。如果两个程序并发运行，它们可能都读到 10,000 美元，并分别写回 9500 美元和 9900 美元。根据哪一个最后写入，账户 A 的余额可能是 9500 美元或 9900 美元，而不是正确的 9400 美元。为防止这种情况，系统必须保持某种形式的监督。但监督很难提供，因为数据可能被许多此前并未协调过的不同应用程序访问。</p>
+<p>再举一例，假设一个选课注册程序维护某门课程的已注册学生计数，以实施注册人数上限。当学生注册时，程序读取该课程的当前计数，核实计数尚未达到上限，将计数加一，再把计数写回数据库。假设两名学生在计数为 39 时并发注册。两个程序执行可能都读到 39，于是都写回 40，导致计数只增加了 1，尽管两名学生都成功注册了该课程，计数本应为 41。此外，假设该课程的注册上限是 40；在上述情形中，两名学生都能注册成功，从而违反了 40 人的上限。</p>
+</li>
+<li>
+<p><strong>安全性问题。</strong> 并非数据库系统的每个用户都应该能够访问所有数据。例如，在大学里，工资部门的人员只需要看到数据库中与财务信息有关的那一部分，他们不需要访问学业记录信息。但是，由于应用程序是以临时的方式加入文件处理系统的，实施这类安全约束是困难的。</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>典型症状</th>
+<th>原文例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据冗余与不一致</td>
+<td>同一信息在多处重复，副本之间可能不再一致</td>
+<td>双专业学生的地址同时出现在两个系的文件中</td>
+</tr>
+<tr>
+<td>访问数据困难</td>
+<td>新查询没有现成程序，只能手工筛选或另写程序</td>
+<td>按邮编、按已修学分筛选学生</td>
+</tr>
+<tr>
+<td>数据隔离</td>
+<td>数据分散在格式各异的文件中，新程序难以取数</td>
+<td>——</td>
+</tr>
+<tr>
+<td>完整性问题</td>
+<td>约束散落在各程序里，新增约束难以统一实施</td>
+<td>系账户余额不得为负</td>
+</tr>
+<tr>
+<td>原子性问题</td>
+<td>故障可能让一组操作只完成一半</td>
+<td>转账扣款成功、入账失败</td>
+</tr>
+<tr>
+<td>并发访问异常</td>
+<td>并发更新互相覆盖，结果丢失更新</td>
+<td>两人同时取款，余额由 10000 变成 9900 而非 9400</td>
+</tr>
+<tr>
+<td>安全性问题</td>
+<td>难以限制不同人员只能访问各自所需的数据</td>
+<td>工资人员不应看到学业记录</td>
+</tr>
+</tbody>
+</table>
+<p>这些困难以及其他一些困难，促使人们在 20 世纪 60 年代和 70 年代开始开发数据库系统，并推动基于文件的应用向数据库系统迁移。</p>
+<p>在下文中，我们将看到使数据库系统能够解决文件处理系统种种问题的概念与算法。在本书的大部分内容中，我们以一个大学组织作为典型数据处理应用的贯穿示例。</p>
+<h2 id="13">1.3 数据视图<a class="headerlink" href="#13" title="Permanent link">&para;</a></h2>
+<p>数据库系统是相互关联的数据的集合，以及一组允许用户访问和修改这些数据的程序。数据库系统的一个主要目的是为用户提供数据的抽象视图。也就是说，系统隐藏了数据如何存储和维护的某些细节。</p>
+<h3 id="131">1.3.1 数据模型<a class="headerlink" href="#131" title="Permanent link">&para;</a></h3>
+<p>数据库结构的基础是<strong>数据模型</strong>（data model）：一组用于描述数据、数据关系、数据语义和一致性约束的概念性工具。</p>
+<p>书中将介绍多种不同的数据模型。这些数据模型可以分为四个不同的类别：</p>
+<ul>
+<li>
+<p><strong>关系模型（relational model）。</strong> 关系模型使用一组表来表示数据以及数据之间的关系。每个表有多个列，每列都有一个唯一的名称。表也称为关系（relation）。关系模型是基于记录的模型（record-based model）的一个例子。之所以称为基于记录的模型，是因为数据库被组织成若干类型的固定格式记录。每个表包含某一特定类型的记录。每种记录类型定义固定数量的字段（field）或属性（attribute）。表的列对应于记录类型的属性。关系数据模型是使用最广泛的数据模型，当前绝大多数数据库系统都基于关系模型。第 2 章和第 7 章将详细讨论关系模型。</p>
+</li>
+<li>
+<p><strong>实体-联系模型（entity-relationship model）。</strong> 实体-联系（E-R）数据模型使用一组称为实体（entity）的基本对象以及这些对象之间的联系。实体是现实世界中可与其他对象区分开来的“事物”或“对象”。实体-联系模型广泛用于数据库设计。第 6 章将详细探讨它。</p>
+</li>
+<li>
+<p><strong>半结构化数据模型（semi-structured data model）。</strong> 半结构化数据模型允许这样的数据：同一类型的各个数据项可以具有不同的属性集合。这与前面提到的数据模型形成对比——在那些模型中，某一特定类型的每个数据项都必须具有相同的属性集合。JSON 和可扩展标记语言（Extensible Markup Language, XML）是广泛使用的半结构化数据表示。第 8 章将详细探讨半结构化数据模型。</p>
+</li>
+<li>
+<p><strong>基于对象的数据模型（object-based data model）。</strong> 面向对象编程（尤其是 Java、C++ 或 C# 中的面向对象编程）已成为占主导地位的软件开发方法学。这最初导致了独立的面向对象数据模型的发展，但今天对象的概念已经很好地融入了关系数据库。已有标准可以将对象存储在关系表中。数据库系统允许把过程存储在数据库系统中，并由数据库系统执行。这可以看作是用封装、方法和对象标识等概念对关系模型的扩展。第 8 章将概述基于对象的数据模型。</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>数据模型</th>
+<th>核心思想</th>
+<th>本书位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关系模型</td>
+<td>用表（关系）表示数据及其联系；基于固定格式记录</td>
+<td>第 2、7 章</td>
+</tr>
+<tr>
+<td>实体-联系模型</td>
+<td>用实体及实体间的联系建模，广泛用于数据库设计</td>
+<td>第 6 章</td>
+</tr>
+<tr>
+<td>半结构化数据模型</td>
+<td>同类数据项可以有不同属性集合，如 JSON、XML</td>
+<td>第 8 章</td>
+</tr>
+<tr>
+<td>基于对象的数据模型</td>
+<td>把封装、方法、对象标识融入关系数据库</td>
+<td>第 8 章</td>
+</tr>
+</tbody>
+</table>
+<p>本书很大一部分内容聚焦于关系模型，因为它构成了大多数数据库应用的基础。</p>
+<h3 id="132">1.3.2 关系数据模型<a class="headerlink" href="#132" title="Permanent link">&para;</a></h3>
+<p>在关系模型中，数据以表的形式表示。每个表有多个列，每列都有一个唯一的名称。表的每一行表示一条信息。图 1.1 给出了一个示例关系数据库，它由两个表组成：一个表展示大学教师的详细信息，另一个表展示大学各系的详细信息。</p>
+<p>第一个表是 instructor 表，例如它表明：ID 为 22222、名为 Einstein 的教师属于物理系，年薪为 95,000 美元。第二个表是 department 表，例如它表明：生物系位于 Watson 楼，预算为 90,000 美元。当然，现实世界中的大学会有多得多的系和教师。在本书中，我们使用较小的表来说明概念。同一模式的更大示例可以在网上获得。</p>
+<p><img alt="图 1.1 示例关系数据库" src="../images/ch01/fig-1-1.png" /></p>
+<p><em>图 1.1　示例关系数据库</em></p>
+<h3 id="133">1.3.3 数据抽象<a class="headerlink" href="#133" title="Permanent link">&para;</a></h3>
+<p>为使系统可用，它必须高效地检索数据。对效率的需求促使数据库系统开发者使用复杂的数据结构来表示数据库中的数据。由于许多数据库系统用户并未受过计算机专业训练，开发者通过若干层次的数据抽象（data abstraction）向用户隐藏复杂性，以简化用户与系统的交互：</p>
+<ul>
+<li>
+<p><strong>物理层（physical level）。</strong> 最低的抽象层次描述数据实际如何存储。物理层详细描述复杂的底层数据结构。</p>
+</li>
+<li>
+<p><strong>逻辑层（logical level）。</strong> 再高一层抽象描述数据库中存储了什么数据，以及这些数据之间存在什么关系。因此，逻辑层用少量相对简单的结构来描述整个数据库。尽管逻辑层上这些简单结构的实现可能涉及复杂的物理层结构，逻辑层的用户并不需要了解这种复杂性。这称为物理数据独立性（physical data independence）。数据库管理员必须决定在数据库中保留哪些信息，他们使用逻辑层的抽象。</p>
+</li>
+<li>
+<p><strong>视图层（view level）。</strong> 最高的抽象层次只描述整个数据库的一部分。尽管逻辑层使用了较简单的结构，但由于大型数据库中存储的信息种类繁多，复杂性依然存在。数据库系统的许多用户并不需要所有这些信息，他们只需要访问数据库的一部分。视图层的抽象正是为了简化这些用户与系统的交互。系统可以为同一个数据库提供许多视图。图 1.2 展示了三个抽象层次之间的关系。</p>
+</li>
+</ul>
+<p><img alt="图 1.2 数据抽象的三种层次" src="../images/ch01/fig-1-2.png" /></p>
+<p><em>图 1.2　数据抽象的三种层次</em></p>
+<table>
+<thead>
+<tr>
+<th>抽象层次</th>
+<th>描述内容</th>
+<th>主要使用者</th>
+<th>关键性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>物理层</td>
+<td>数据实际如何存储，涉及底层数据结构</td>
+<td>系统实现者</td>
+<td>——</td>
+</tr>
+<tr>
+<td>逻辑层</td>
+<td>数据库中存了什么数据、彼此有何关系</td>
+<td>数据库管理员、程序员</td>
+<td>物理数据独立性</td>
+</tr>
+<tr>
+<td>视图层</td>
+<td>只描述整个数据库的一部分</td>
+<td>最终用户</td>
+<td>按视图隔离数据，兼作安全机制</td>
+</tr>
+</tbody>
+</table>
+<p>关系模型等数据模型的一个重要特征是：它们不仅向数据库用户、甚至向数据库应用开发者隐藏了这类底层实现细节。数据库系统允许应用开发者使用数据模型的抽象来存储和检索数据，并把抽象操作转换为对底层实现的操作。</p>
+<p>用编程语言中数据类型的概念作类比，可以更清楚地说明各抽象层次之间的区别。许多高级编程语言都支持结构化类型的概念。我们可以抽象地描述一个记录类型，如下所示：<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>type instructor = record
+    ID : char (5);
+    name : char (20);
+    dept_name : char (20);
+    salary : numeric (8,2);
+end;
+</code></pre></div></td></tr></table></div>
+<p>这段代码定义了一个名为 instructor 的新记录类型，它包含四个字段。每个字段都有一个名称和一个与之关联的类型。例如，char(20) 表示一个 20 字符的字符串，而 numeric(8,2) 表示一个 8 位数字，其中两位位于小数点右侧。大学组织可能有好几种这样的记录类型，包括：</p>
+<ul>
+<li>department，字段为 dept_name、building 和 budget。</li>
+<li>course，字段为 course_id、title、dept_name 和 credits。</li>
+<li>student，字段为 ID、name、dept_name 和 tot_cred。</li>
+</ul>
+<p>在物理层，一条 instructor、department 或 student 记录可以描述为一块连续的字节。编译器向程序员隐藏了这一层次的细节。类似地，数据库系统向数据库程序员隐藏了许多最低层的存储细节。另一方面，数据库管理员可能了解数据物理组织的某些细节。例如，把表存储在文件中可以有许多种方式。一种方式是把表作为文件中的记录序列来存储，用一个特殊字符（如逗号）分隔一条记录的不同属性，用另一个特殊字符（如换行符）分隔记录。如果所有属性都是定长的，可以单独存储属性长度，并在文件中省略分隔符。变长属性可以通过先存储长度、再存储数据来处理。数据库使用一种称为索引（index）的数据结构来支持高效的记录检索；索引也构成物理层的一部分。</p>
+<p>在逻辑层，每条这样的记录由一个类型定义来描述，如前面的代码段所示。这些记录类型之间的相互关系也在逻辑层定义；例如，“instructor 记录的 dept_name 值必须出现在 department 表中”这一要求就是这种相互关系的一个例子。使用编程语言的程序员在这个抽象层次上工作。类似地，数据库管理员通常也在这个层次上工作。</p>
+<p>最后，在视图层，计算机用户看到一组隐藏了数据类型细节的应用程序。在视图层，数据库的若干视图被定义，数据库用户看到其中部分或全部视图。除了隐藏数据库逻辑层的细节之外，视图还提供一种安全机制，防止用户访问数据库的某些部分。例如，大学注册办公室的职员只能看到数据库中与学生信息有关的部分，不能访问教师工资信息。</p>
+<h3 id="134">1.3.4 实例与模式<a class="headerlink" href="#134" title="Permanent link">&para;</a></h3>
+<p>随着信息的插入和删除，数据库会随时间变化。在某一时刻存储在数据库中的信息集合称为数据库的一个<strong>实例</strong>（instance）。数据库的整体设计称为数据库<strong>模式</strong>（schema）。通过与用编程语言编写的程序作类比，可以理解数据库模式与实例的概念。数据库模式对应于程序中的变量声明（以及相关的类型定义）。每个变量在某一时刻都有一个特定的值。程序在某一时间点上各变量的值，对应于数据库模式的一个实例。</p>
+<div class="admonition note">
+<p class="admonition-title">一句话记住：模式是类型，实例是值</p>
+<p>模式（schema）对应程序中的变量声明与类型定义，相对稳定；实例（instance）对应某一时刻各变量的取值，随插入、删除不断变化。</p>
+</div>
+<p>数据库系统有多个模式，按抽象层次划分。物理模式（physical schema）描述物理层的数据库设计，逻辑模式（logical schema）描述逻辑层的数据库设计。数据库在视图层还可以有多个模式，有时称为子模式（subschema），它们描述数据库的不同视图。</p>
+<p>其中，逻辑模式对应用程序的影响最大，因为程序员是使用逻辑模式来构造应用程序的，所以它是最重要的。物理模式隐藏在逻辑模式之下，通常可以在不影响应用程序的情况下轻松修改。如果应用程序不依赖于物理模式，从而在物理模式改变时无需重写，则称这些应用程序具有物理数据独立性。</p>
+<p>我们还要指出，可能创建出存在问题的模式，例如包含不必要的重复信息。假设我们把系的预算作为 instructor 记录的一个属性来存储。那么，每当某个系（比如物理系）的预算值发生变化时，这一变化都必须反映到与该系关联的所有教师记录中。第 7 章将研究如何区分好的模式设计与坏的模式设计。</p>
+<p>传统上，逻辑模式很少改变，甚至根本不改变。然而，许多较新的数据库应用要求更灵活的逻辑模式，例如，单个关系中的不同记录可以具有不同的属性。</p>
+<h2 id="14">1.4 数据库语言<a class="headerlink" href="#14" title="Permanent link">&para;</a></h2>
+<p>数据库系统提供<strong>数据定义语言</strong>（data-definition language, DDL）来指定数据库模式，并提供<strong>数据操纵语言</strong>（data-manipulation language, DML）来表达数据库查询和更新。在实践中，数据定义语言和数据操纵语言并不是两种独立的语言，它们只是同一种数据库语言（如 SQL 语言）的组成部分。几乎所有关系数据库系统都采用 SQL 语言，我们将在第 3 章、第 4 章和第 5 章中详细讨论它。</p>
+<h3 id="141">1.4.1 数据定义语言<a class="headerlink" href="#141" title="Permanent link">&para;</a></h3>
+<p>我们通过一组由数据定义语言（DDL）这一特殊语言表达的定义来指定数据库模式。DDL 还用于指定数据的附加属性。</p>
+<p>我们通过一种特殊类型的 DDL（称为数据存储与定义语言）中的一组语句，来指定数据库系统所使用的存储结构和访问方法。这些语句定义数据库模式的实现细节，而这些细节通常对用户隐藏。</p>
+<p>数据库中存储的数据值必须满足某些一致性约束。例如，假设大学要求某个系的账户余额永远不得为负。DDL 提供设施来指定这类约束。数据库系统在每次更新数据库时检查这些约束。一般而言，约束可以是关于数据库的任意谓词。然而，任意谓词可能难以检验。因此，数据库系统只实现那些能够以最小开销检验的完整性约束：</p>
+<ul>
+<li>
+<p><strong>域约束（domain constraint）。</strong> 每个属性都必须关联一个可能值的域（例如整数类型、字符类型、日期/时间类型）。把一个属性声明为某个特定域，就构成了对该属性可取值的一种约束。域约束是最基本的完整性约束形式。每当有新数据项进入数据库时，系统都很容易检验它们。</p>
+</li>
+<li>
+<p><strong>参照完整性（referential integrity）。</strong> 有些情况下，我们希望确保一个关系中某组属性上出现的值，也出现在另一个关系的某组属性中（参照完整性）。例如，每门课程所列的系必须是大学中真实存在的系。更准确地说，course 记录中的 dept_name 值必须出现在 department 关系某条记录的 dept_name 属性中。数据库修改可能导致违反参照完整性。当违反参照完整性约束时，通常的处理方式是拒绝导致违反的操作。</p>
+</li>
+<li>
+<p><strong>授权（authorization）。</strong> 我们可能希望区分不同用户对数据库中各种数据值所允许的访问类型。这些区分以授权来表达，最常见的是：读授权，允许读取但不修改数据；插入授权，允许插入新数据但不修改已有数据；更新授权，允许修改但不删除数据；删除授权，允许删除数据。我们可以赋予用户全部、没有或这些授权类型的某种组合。</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>约束类型</th>
+<th>检验内容</th>
+<th>何时检验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>域约束</td>
+<td>属性取值是否属于其域</td>
+<td>新数据项进入数据库时</td>
+</tr>
+<tr>
+<td>参照完整性</td>
+<td>外码值是否存在于被参照关系中</td>
+<td>数据库被修改时</td>
+</tr>
+<tr>
+<td>授权</td>
+<td>用户拥有何种读、插、改、删权限</td>
+<td>用户访问数据时</td>
+</tr>
+</tbody>
+</table>
+<p>DDL 语句的处理与任何其他编程语言一样，会产生某种输出。DDL 的输出存放在数据字典（data dictionary）中，其中包含元数据（metadata），即关于数据的数据。数据字典被视为一种特殊的表，只能由数据库系统本身（而不是普通用户）访问和更新。数据库系统在读取或修改实际数据之前会查询数据字典。</p>
+<h3 id="142-sql">1.4.2 SQL 数据定义语言<a class="headerlink" href="#142-sql" title="Permanent link">&para;</a></h3>
+<p>SQL 提供丰富的 DDL，允许定义带数据类型和完整性约束的表。</p>
+<p>例如，下面的 SQL DDL 语句定义了 department 表：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">create</span><span class="w"> </span><span class="k">table</span><span class="w"> </span><span class="n">department</span>
+<span class="p">(</span><span class="n">dept_name</span><span class="w"> </span><span class="nb">char</span><span class="w"> </span><span class="p">(</span><span class="mi">20</span><span class="p">),</span>
+<span class="w"> </span><span class="n">building</span><span class="w"> </span><span class="nb">char</span><span class="w"> </span><span class="p">(</span><span class="mi">15</span><span class="p">),</span>
+<span class="w"> </span><span class="n">budget</span><span class="w"> </span><span class="nb">numeric</span><span class="w"> </span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="mi">2</span><span class="p">));</span>
+</code></pre></div></td></tr></table></div>
+<p>执行上述 DDL 语句会创建具有三个列的 department 表：dept_name、building 和 budget，每一列都关联一个特定的数据类型。第 3 章将更详细地讨论数据类型。</p>
+<p>SQL DDL 还支持多种完整性约束。例如，可以指定 dept_name 属性值为主码，从而确保没有两个系具有相同的系名。再如，可以指定任何 instructor 记录中出现的 dept_name 属性值，也必须出现在 department 表某条记录的 dept_name 属性中。第 3 章和第 4 章将讨论 SQL 对完整性约束和授权的支持。</p>
+<h3 id="143">1.4.3 数据操纵语言<a class="headerlink" href="#143" title="Permanent link">&para;</a></h3>
+<p>数据操纵语言（DML）是一种使用户能够按照相应数据模型所组织的方式访问或操纵数据的语言。访问类型包括：</p>
+<ul>
+<li>检索数据库中所存的信息。</li>
+<li>向数据库中插入新信息。</li>
+<li>从数据库中删除信息。</li>
+<li>修改数据库中存储的信息。</li>
+</ul>
+<p>数据操纵语言基本上有两类：</p>
+<ul>
+<li>过程化 DML 要求用户指定需要什么数据以及如何取得这些数据。</li>
+<li>声明式 DML（也称为非过程化 DML）要求用户只指定需要什么数据，而不指定如何取得这些数据。</li>
+</ul>
+<p>声明式 DML 通常比过程化 DML 更易于学习和使用。然而，由于用户不必指定如何取得数据，数据库系统必须找出一种高效的数据访问方式。</p>
+<p>查询（query）是请求检索信息的语句。DML 中涉及信息检索的部分称为查询语言（query language）。尽管严格说来并不准确，但通常把“查询语言”和“数据操纵语言”这两个术语当作同义词使用。</p>
+<div class="admonition note">
+<p class="admonition-title">“查询语言”与 DML 并非同义</p>
+<p>严格说来，查询语言只是 DML 中涉及信息检索的那一部分，二者并不等同；把它们当作同义词只是业界习惯。阅读文献时按惯例理解即可，但不要由此认为 DML 只负责查询。</p>
+</div>
+<p>目前有许多数据库查询语言，有的用于商业系统，有的用于实验系统。我们将在第 3 章至第 5 章中研究使用最广泛的查询语言 SQL。</p>
+<p>我们在 1.3 节讨论的抽象层次不仅适用于定义或组织数据，也适用于操纵数据。在物理层，我们必须定义允许高效访问数据的算法。在较高的抽象层次上，我们强调易用性，目标是让人能够高效地与系统交互。数据库系统的查询处理器组件（将在第 15 章和第 16 章中研究）把 DML 查询转换为数据库系统物理层上的动作序列。第 22 章将研究在日益常见的并行与分布式环境中处理查询的问题。</p>
+<h3 id="144-sql">1.4.4 SQL 数据操纵语言<a class="headerlink" href="#144-sql" title="Permanent link">&para;</a></h3>
+<p>SQL 查询语言是非过程化的。查询以若干表（可能只有一个）为输入，并且总是返回一个表。下面是一个 SQL 查询示例，它找出历史系所有教师的姓名：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">instructor</span><span class="p">.</span><span class="n">name</span>
+<span class="k">from</span><span class="w"> </span><span class="n">instructor</span>
+<span class="k">where</span><span class="w"> </span><span class="n">instructor</span><span class="p">.</span><span class="n">dept_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'History'</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>该查询指定：必须从 instructor 表中检索 dept_name 为 History 的那些行，并显示这些行的 name 属性。执行该查询的结果是一个表，它有一列，列名为 name，并有一组行，每一行包含一位 dept_name 为 History 的教师的姓名。如果对图 1.1 中的表运行该查询，结果包含两行，一行的 name 为 El Said，另一行的 name 为 Califieri。</p>
+<p>查询可以涉及来自多个表的信息。例如，下面的查询找出与预算超过 95,000 美元的系相关联的所有教师的 ID 和系名：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">select</span><span class="w"> </span><span class="n">instructor</span><span class="p">.</span><span class="n">ID</span><span class="p">,</span><span class="w"> </span><span class="n">department</span><span class="p">.</span><span class="n">dept_name</span>
+<span class="k">from</span><span class="w"> </span><span class="n">instructor</span><span class="p">,</span><span class="w"> </span><span class="n">department</span>
+<span class="k">where</span><span class="w"> </span><span class="n">instructor</span><span class="p">.</span><span class="n">dept_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">department</span><span class="p">.</span><span class="n">dept_name</span><span class="w"> </span><span class="k">and</span>
+<span class="w">      </span><span class="n">department</span><span class="p">.</span><span class="n">budget</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">95000</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>如果对图 1.1 中的表运行上述查询，系统会发现有两个系的预算超过 95,000 美元——计算机科学系和金融系；这两个系共有五名教师。因此，结果是一个有两列（ID、dept_name）和五行的表：(12121, Finance)、(45565, Computer Science)、(10101, Computer Science)、(83821, Computer Science) 和 (76543, Finance)。</p>
+<h3 id="145">1.4.5 从应用程序访问数据库<a class="headerlink" href="#145" title="Permanent link">&para;</a></h3>
+<p>像 SQL 这样的非过程化查询语言并不像通用图灵机那样强大；也就是说，有些计算用通用编程语言可以实现，用 SQL 却无法实现。SQL 也不支持诸如从用户输入、向显示器输出或通过网络通信之类的动作。这类计算和动作必须用宿主语言（host language）编写，例如 C/C++、Java 或 Python，并在其中嵌入访问数据库中数据的 SQL 查询。应用程序就是这样与数据库交互的程序。在大学系统中，例子包括允许学生注册课程、生成班级名册、计算学生 GPA、生成工资单以及执行其他任务的程序。</p>
+<p>为访问数据库，需要把 DML 语句从宿主发送到数据库并在那里执行。最常用的做法是使用应用程序接口（一组过程），用它把 DML 和 DDL 语句发送到数据库并取回结果。开放数据库连接（Open Database Connectivity, ODBC）标准定义了用于 C 及其他几种语言的应用程序接口。Java 数据库连接（Java Database Connectivity, JDBC）标准定义了 Java 语言相应的接口。</p>
+<h2 id="15">1.5 数据库设计<a class="headerlink" href="#15" title="Permanent link">&para;</a></h2>
+<p>数据库系统旨在管理大量信息。这些大量信息并非孤立存在，它们是某个企业运作的一部分，该企业的最终产品可能是数据库中的信息，也可能是某种设备或服务，而数据库只起支持作用。</p>
+<p>数据库设计主要涉及数据库模式的设计。设计一个满足被建模企业需求的完整数据库应用环境，需要关注更广泛的问题。本书聚焦于数据库查询的编写和数据库模式的设计，应用设计将在第 9 章讨论。</p>
+<p>高层数据模型为数据库设计者提供了一个概念框架，用以说明数据库用户的数据需求以及数据库将如何组织以满足这些需求。因此，数据库设计的初始阶段是完整刻画潜在数据库用户的数据需求。数据库设计者需要与领域专家和用户广泛交互来完成这项任务。这一阶段的成果是用户需求说明。</p>
+<p>接下来，设计者选择一种数据模型，并运用所选数据模型的概念，把这些需求转换为数据库的概念模式。概念设计阶段得到的模式提供了企业的详细概览。设计者审查该模式，以确认所有数据需求确实得到满足，并且彼此不冲突。设计者还可以检查设计，去除任何冗余特性。此时的重点是描述数据及其关系，而不是指定物理存储细节。</p>
+<p>就关系模型而言，概念设计过程涉及决定要在数据库中捕获哪些属性，以及如何对这些属性分组以形成各个表。“捕获什么”基本上是业务决策，本书不再讨论。“如何分组”主要是计算机科学问题，解决该问题主要有两种方式：一是使用实体-联系模型（第 6 章）；二是采用一组统称为规范化（normalization）的算法，它以所有属性的集合为输入，生成一组表（第 7 章）。</p>
+<p>一个充分发展的概念模式还指明了企业的功能需求。在功能需求说明中，用户描述将对数据执行的操作（或事务）种类。示例操作包括修改或更新数据、搜索并检索特定数据，以及删除数据。在概念设计的这一阶段，设计者可以审查模式，确保它满足功能需求。</p>
+<p>从抽象数据模型转向数据库实现，还要经过两个最终的设计阶段。在逻辑设计阶段，设计者把高层概念模式映射到将要使用的数据库系统的实现数据模型上。设计者使用由此得到的、针对特定系统的数据库模式，进入随后的物理设计阶段，在该阶段指定数据库的物理特性。这些特性包括文件组织形式和内部存储结构，将在第 13 章讨论。</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">概念设计</label><label for="__tabbed_1_2">逻辑设计</label><label for="__tabbed_1_3">物理设计</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><strong>目标</strong>：完整刻画用户的数据需求，产出概念模式。</p>
+<p><strong>手段</strong>：选用一种高层数据模型（如 E-R 模型），或使用规范化算法对属性分组。</p>
+<p><strong>产出</strong>：描述企业整体的概念模式，以及功能需求说明。</p>
+</div>
+<div class="tabbed-block">
+<p><strong>目标</strong>：把高层概念模式映射到所选数据库系统的实现数据模型上。</p>
+<p><strong>产出</strong>：针对特定系统的数据库模式，供后续物理设计使用。</p>
+</div>
+<div class="tabbed-block">
+<p><strong>目标</strong>：指定数据库的物理特性。</p>
+<p><strong>内容</strong>：文件组织形式与内部存储结构（详见第 13 章）。</p>
+</div>
+</div>
+</div>
+<h2 id="16">1.6 数据库引擎<a class="headerlink" href="#16" title="Permanent link">&para;</a></h2>
+<p>数据库系统被划分为若干模块，分别处理整个系统的各项职责。数据库系统的功能组件大致可以分为存储管理器、查询处理器组件和事务管理组件。</p>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>主要职责</th>
+<th>关键子模块</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存储管理器</td>
+<td>在底层数据与应用程序、查询之间提供接口</td>
+<td>授权与完整性管理器、事务管理器、文件管理器、缓冲区管理器</td>
+</tr>
+<tr>
+<td>查询处理器</td>
+<td>把 DDL/DML 编译为执行计划并求值</td>
+<td>DDL 解释器、DML 编译器、查询求值引擎</td>
+</tr>
+<tr>
+<td>事务管理</td>
+<td>保证原子性、一致性、持久性，并正确调度并发事务</td>
+<td>恢复管理器、并发控制管理器</td>
+</tr>
+</tbody>
+</table>
+<p>存储管理器之所以重要，是因为数据库通常需要大量存储空间。企业数据库的规模通常从数百 GB 到数 TB 不等。1 GB 约为 10 亿字节，即 1000 MB（更精确地说，是 1024 MB）；1 TB 约为 1 万亿字节，即 100 万 MB（更精确地说，是 1024 GB）。最大的企业的数据库甚至达到数 PB 的量级（1 PB 为 1024 TB）。由于计算机的主存无法存储这么多信息，而且主存的内容在系统崩溃时会丢失，所以信息存储在磁盘上。数据按需在磁盘存储与主存之间移动。由于数据进出磁盘的移动相对于中央处理器的速度而言很慢，数据库系统必须组织数据，以尽量减少磁盘与主存之间移动数据的需要。固态盘（solid-state disk, SSD）正越来越多地用于数据库存储。SSD 比传统磁盘快，但也更昂贵。</p>
+<p>查询处理器之所以重要，是因为它帮助数据库系统简化和方便对数据的访问。查询处理器使数据库用户能够获得良好的性能，同时又能工作在视图层，而不必承受理解系统实现中物理层细节的负担。数据库系统的工作，就是把在逻辑层用非过程化语言编写的更新和查询，转换为物理层上高效的操作序列。</p>
+<p>事务管理器之所以重要，是因为它使应用开发者能够把一系列数据库访问当作一个单一单元来处理：要么整体发生，要么完全不发生。这使应用开发者能够在更高的抽象层次上思考应用，而不必关心管理并发访问数据的影响以及系统故障的底层细节。</p>
+<p>数据库引擎传统上是集中式的计算机系统，但今天并行处理对于高效处理海量数据至关重要。现代数据库引擎非常重视并行数据存储和并行查询处理。</p>
+<h3 id="161">1.6.1 存储管理器<a class="headerlink" href="#161" title="Permanent link">&para;</a></h3>
+<p><strong>存储管理器</strong>是数据库系统中在数据库底层数据与提交给系统的应用程序和查询之间提供接口的组件。存储管理器负责与文件管理器交互。原始数据利用操作系统提供的文件系统存储在磁盘上。存储管理器把各种 DML 语句转换为底层的文件系统命令。因此，存储管理器负责数据库中数据的存储、检索和更新。</p>
+<p>存储管理器的组件包括：</p>
+<ul>
+<li><strong>授权与完整性管理器（authorization and integrity manager）</strong>，检验完整性约束是否得到满足，并检查用户访问数据的权限。</li>
+<li><strong>事务管理器（transaction manager）</strong>，确保数据库在系统故障后仍处于一致（正确）状态，并确保并发事务执行不发生冲突。</li>
+<li><strong>文件管理器（file manager）</strong>，管理磁盘存储空间的分配，以及用于表示磁盘上所存信息的数据结构。</li>
+<li><strong>缓冲区管理器（buffer manager）</strong>，负责把数据从磁盘存储取入主存，并决定在主存中缓存哪些数据。缓冲区管理器是数据库系统的关键部分，因为它使数据库能够处理远大于主存容量的数据规模。</li>
+</ul>
+<p>作为物理系统实现的一部分，存储管理器实现了几种数据结构：</p>
+<ul>
+<li><strong>数据文件（data file）</strong>，存储数据库本身。</li>
+<li><strong>数据字典（data dictionary）</strong>，存储关于数据库结构的元数据，特别是数据库的模式。</li>
+<li><strong>索引（index）</strong>，可以提供对数据项的快速访问。就像本教科书中的索引一样，数据库索引为那些持有特定值的数据项提供指针。例如，我们可以用索引查找具有特定 ID 的 instructor 记录，或查找具有特定姓名的所有 instructor 记录。</li>
+</ul>
+<p>第 12 章和第 13 章讨论存储介质、文件结构和缓冲区管理。第 14 章讨论高效访问数据的方法。</p>
+<h3 id="162">1.6.2 查询处理器<a class="headerlink" href="#162" title="Permanent link">&para;</a></h3>
+<p>查询处理器的组件包括：</p>
+<ul>
+<li><strong>DDL 解释器（DDL interpreter）</strong>，解释 DDL 语句并把定义记录在数据字典中。</li>
+<li>
+<p><strong>DML 编译器（DML compiler）</strong>，把查询语言中的 DML 语句翻译成一个求值计划（evaluation plan），该计划由查询求值引擎能够理解的底层指令组成。</p>
+<p>一个查询通常可以翻译成多种不同的求值计划，它们都给出相同的结果。DML 编译器还执行查询优化（query optimization），即从这些备选计划中选出代价最低的求值计划。</p>
+</li>
+<li>
+<p><strong>查询求值引擎（query evaluation engine）</strong>，执行 DML 编译器生成的底层指令。</p>
+</li>
+</ul>
+<p>第 15 章讨论查询求值，第 16 章讨论查询优化器从各种可能的求值策略中进行选择的方法。</p>
+<h3 id="163">1.6.3 事务管理<a class="headerlink" href="#163" title="Permanent link">&para;</a></h3>
+<p>数据库上的若干操作常常构成一个单一的逻辑工作单元。第 1.2 节中的资金转账就是一个例子：从账户 A 扣款，向账户 B 存款。显然，贷方与借方要么都发生，要么都不发生，这一点至关重要。也就是说，资金转账必须完整发生，或者完全不发生。这种“全有或全无”的要求称为<strong>原子性</strong>（atomicity）。此外，资金转账的执行必须保持数据库的一致性。也就是说，A 与 B 的余额之和必须保持不变。这一正确性要求称为<strong>一致性</strong>（consistency）。最后，资金转账成功执行之后，账户 A 与 B 余额的新值必须持久保留，即使可能发生系统故障。这一持久性要求称为<strong>持久性</strong>（durability）。</p>
+<p>事务（transaction）是数据库应用中执行单一逻辑功能的一组操作。每个事务既是原子性的单位，也是一致性的单位。因此，我们要求事务不违反任何数据库一致性约束。也就是说，如果事务开始时数据库是一致的，那么事务成功终止时数据库也必须是一致的。然而，在事务执行期间，可能有必要暂时允许不一致，因为对 A 的扣款和对 B 的存款必有一方先于另一方执行。这种暂时的不一致虽然是必要的，但如果发生故障，就可能带来困难。</p>
+<p>程序员有责任正确定义各种事务，使每个事务都保持数据库的一致性。例如，从账户 A 向账户 B 转账的事务，可以被定义为由两个独立的程序组成：一个从账户 A 扣款，另一个向账户 B 存款。这两个程序先后执行确实能保持一致性。然而，单独任何一个程序都不能把数据库从一个一致状态转换为一个新的、一致状态。因此，这些程序不是事务。</p>
+<p>确保原子性和持久性这两个特性是数据库系统本身的责任——具体来说，是恢复管理器（recovery manager）的责任。在没有故障的情况下，所有事务都成功完成，原子性很容易实现。然而，由于各种类型的故障，事务不一定总能成功完成其执行。如果要确保原子性，失败的事务必须对数据库状态没有任何影响。因此，必须把数据库恢复到所讨论的事务开始执行之前的状态。所以，数据库系统必须执行故障恢复，也就是检测系统故障，并把数据库恢复到故障发生之前存在的状态。</p>
+<p>最后，当多个事务并发更新数据库时，即使每个单独的事务都是正确的，数据的一致性也可能无法保持。并发控制管理器（concurrency-control manager）负责控制并发事务之间的相互作用，以确保数据库的一致性。事务管理器由并发控制管理器和恢复管理器组成。</p>
+<p>第 17 章讨论事务处理的基本概念。第 18 章讨论并发事务的管理。第 19 章详细讨论故障恢复。</p>
+<p>事务的概念已在数据库系统和应用中得到广泛应用。事务最初用于金融应用，而如今这一概念也用于电信中的实时应用，以及产品设计或行政工作流等长持续时间活动的管理。</p>
+<h2 id="17">1.7 数据库与应用体系结构<a class="headerlink" href="#17" title="Permanent link">&para;</a></h2>
+<p>现在我们可以给出数据库系统各组成部分及其相互连接关系的整体图景。图 1.3 展示了一个运行在集中式服务器机器上的数据库系统的体系结构。该图概括了不同类型的用户如何与数据库交互，以及数据库引擎的不同组件如何彼此连接。</p>
+<p>图 1.3 所示的集中式体系结构适用于共享内存服务器体系结构：这类体系结构有多个 CPU，可利用并行处理，但所有 CPU 访问共同的共享内存。为了扩展到更大的数据量和更高的处理速度，并行数据库被设计为运行在由多台机器组成的集群（cluster）上。此外，分布式数据库允许跨多台地理上分离的机器进行数据存储和查询处理。</p>
+<p><img alt="图 1.3 系统结构" src="../images/ch01/fig-1-3.png" /></p>
+<p><em>图 1.3　系统结构</em></p>
+<p>第 20 章介绍现代计算机系统的一般结构，重点是并行系统体系结构。第 21 章和第 22 章描述如何实现查询处理以利用并行和分布式处理。第 23 章给出在并行或分布式数据库中处理事务时出现的若干问题，并描述如何处理每个问题。这些问题包括：如何存储数据，如何确保在多个站点执行的事务的原子性，如何执行并发控制，以及在发生故障时如何提供高可用性。</p>
+<p>现在我们考虑以数据库为后端的应用体系结构。数据库应用可以划分为两部分或三部分，如图 1.4 所示。早期几代的数据库应用使用<strong>两层体系结构</strong>（two-tier architecture），其中应用驻留在客户端机器上，并通过查询语言语句调用服务器机器上的数据库系统功能。</p>
+<p>相比之下，现代数据库应用使用<strong>三层体系结构</strong>（three-tier architecture），其中客户端机器仅充当前端，不包含任何直接的数据库调用；Web 浏览器和移动应用是当今最常用的应用客户端。前端与应用服务器（application server）通信。应用服务器再与数据库系统通信以访问数据。应用的业务逻辑（business logic），即说明在什么条件下执行什么动作，嵌入在应用服务器中，而不是分布到多个客户端上。三层应用比两层应用提供更好的安全性以及更好的性能。</p>
+<p><img alt="图 1.4 两层与三层体系结构" src="../images/ch01/fig-1-4.png" /></p>
+<p><em>图 1.4　两层与三层体系结构</em></p>
+<table>
+<thead>
+<tr>
+<th>对比项</th>
+<th>两层体系结构</th>
+<th>三层体系结构</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客户端职责</td>
+<td>运行应用，直接调用数据库功能</td>
+<td>仅作前端，不含直接的数据库调用</td>
+</tr>
+<tr>
+<td>服务器构成</td>
+<td>数据库系统</td>
+<td>应用服务器 + 数据库系统</td>
+</tr>
+<tr>
+<td>业务逻辑位置</td>
+<td>客户端应用</td>
+<td>应用服务器</td>
+</tr>
+<tr>
+<td>安全性与性能</td>
+<td>相对较低</td>
+<td>相对较高</td>
+</tr>
+</tbody>
+</table>
+<h2 id="18">1.8 数据库用户与管理员<a class="headerlink" href="#18" title="Permanent link">&para;</a></h2>
+<p>数据库系统的一个主要目标是从数据库中检索信息并向其中存储新信息。与数据库打交道的人可以分为数据库用户和数据库管理员。</p>
+<h3 id="181">1.8.1 数据库用户与用户界面<a class="headerlink" href="#181" title="Permanent link">&para;</a></h3>
+<p>数据库系统有四类不同的用户，其区别在于他们期望与系统交互的方式。针对不同类型的用户，设计了不同类型的用户界面。</p>
+<ul>
+<li>
+<p><strong>普通用户（naïve users）</strong> 是使用预定义用户界面（如 Web 应用或移动应用）与系统交互的非专业用户。普通用户的典型界面是表单界面，用户在其中填写表单的相应字段。普通用户也可以查看由数据库生成的只读报表。</p>
+<p>例如，考虑一名学生，在选课期间希望通过 Web 界面注册一门课程。该用户连接到运行在 Web 服务器上的 Web 应用程序。应用程序首先验证用户身份，然后允许她访问一个表单，并在其中输入所需信息。表单信息被送回服务器上的 Web 应用程序，后者通过从数据库检索信息来判断班级是否还有空位；如果有，就把该学生的信息加入数据库中的班级名册。</p>
+</li>
+<li>
+<p><strong>应用程序员（application programmers）</strong> 是编写应用程序的计算机专业人员。应用程序员可以从许多工具中选择来开发用户界面。</p>
+</li>
+<li>
+<p><strong>熟练用户（sophisticated users）</strong> 不编写程序就与系统交互。他们使用数据库查询语言，或使用数据分析软件之类的工具来构造请求。提交查询以探索数据库中数据的分析人员属于这一类。</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">原文说“四类”，本节只列出三类</p>
+<p>英文原文此处写的是 “four different types of database-system users”，但紧接的项目符号只列出普通用户、应用程序员和熟练用户三类；数据库管理员则在 1.8.2 节单独讨论。此处按原文照译，未补写第四类。</p>
+</div>
+<h3 id="182">1.8.2 数据库管理员<a class="headerlink" href="#182" title="Permanent link">&para;</a></h3>
+<p>使用 DBMS 的主要原因之一，是对数据以及访问这些数据的程序进行集中控制。对系统拥有这种集中控制权的人称为<strong>数据库管理员</strong>（database administrator, DBA）。DBA 的职责包括：</p>
+<ul>
+<li><strong>模式定义。</strong> DBA 通过执行 DDL 中的一组数据定义语句来创建初始数据库模式。</li>
+<li><strong>存储结构与访问方法定义。</strong> DBA 可以指定一些与数据物理组织和要创建的索引有关的参数。</li>
+<li><strong>模式与物理组织的修改。</strong> DBA 对模式和物理组织进行修改，以反映组织不断变化的需求，或改变物理组织以提高性能。</li>
+<li><strong>授予数据访问授权。</strong> 通过授予不同类型的授权，数据库管理员可以规定不同用户可以访问数据库的哪些部分。授权信息保存在一种特殊的系统结构中，每当用户试图访问系统中的数据时，数据库系统都会查询该结构。</li>
+<li><strong>日常维护。</strong> 数据库管理员日常维护活动的例子包括：<ul>
+<li>定期把数据库备份到远程服务器，以防洪水等灾难造成数据丢失。</li>
+<li>确保有足够的空闲磁盘空间用于正常操作，并在需要时升级磁盘空间。</li>
+<li>监视数据库上运行的作业，确保性能不会因某些用户提交的代价极高的任务而下降。</li>
+</ul>
+</li>
+</ul>
+<h2 id="19">1.9 数据库系统的历史<a class="headerlink" href="#19" title="Permanent link">&para;</a></h2>
+<p>信息处理推动计算机的发展，从商用计算机的早期时代起就是如此。事实上，数据处理任务的自动化早于计算机。Herman Hollerith 发明的穿孔卡片在 20 世纪初被用于记录美国人口普查数据，机械系统被用来处理这些卡片并汇总结果。后来，穿孔卡片被广泛用作向计算机输入数据的手段。</p>
+<p>多年来，数据存储与处理技术不断演进：</p>
+<ul>
+<li>
+<p><strong>20 世纪 50 年代和 60 年代初：</strong> 为数据存储开发了磁带。工资发放等数据处理任务实现了自动化，数据存储在磁带上。数据处理包括从一个或多个磁带读取数据，并把数据写到新磁带上。数据也可以从穿孔卡片组输入，并输出到打印机。例如，加薪的处理方式是：把加薪额打在穿孔卡片上，并将穿孔卡片组与包含主工资明细的磁带同步读取。记录必须处于相同的排序顺序。加薪额会被加到从主磁带读出的工资上，并写入新磁带；新磁带将成为新的主磁带。</p>
+<p>磁带（和卡片组）只能顺序读取，而数据规模远大于主存；因此，数据处理程序被迫按特定顺序处理数据，从磁带和卡片组读取并归并数据。</p>
+</li>
+<li>
+<p><strong>20 世纪 60 年代末和 70 年代初：</strong> 20 世纪 60 年代末硬盘的广泛使用极大地改变了数据处理的格局，因为硬盘允许直接访问数据。数据在磁盘上的位置变得无关紧要，因为磁盘上任何位置都可以在几十毫秒内访问。数据由此摆脱了顺序性的桎梏。随着磁盘的出现，网络数据模型和层次数据模型被开发出来，它们允许把链表和树等数据结构存储在磁盘上。程序员可以构造和操纵这些数据结构。</p>
+<p>Edgar Codd 在 1970 年的一篇里程碑式论文中定义了关系模型，以及用非过程化方式查询关系模型数据的方法，关系数据库由此诞生。关系模型的简洁性，以及把实现细节完全对程序员隐藏的可能性，确实令人向往。Codd 后来因其工作获得了享有盛誉的美国计算机学会图灵奖。</p>
+</li>
+<li>
+<p><strong>20 世纪 70 年代末和 80 年代：</strong> 尽管关系模型在学术上很有意义，但由于人们认为它在性能上处于劣势，最初并未在实践中使用；关系数据库的性能无法与已有的网络和层次数据库相比。System R 改变了这一局面。System R 是 IBM 研究院的一个开创性项目，它开发了构建高效关系数据库系统的技术。功能完整的 System R 原型促成了 IBM 的第一个关系数据库产品 SQL/DS。与此同时，Ingres 系统正在加州大学伯克利分校开发，它促成了同名的商业产品。大约同一时期，Oracle 的第一个版本发布。早期的商业关系数据库系统，如 IBM DB2、Oracle、Ingres 和 DEC Rdb，在推进声明式查询高效处理技术方面发挥了重要作用。</p>
+<p>到 20 世纪 80 年代初，关系数据库即使在性能方面也已能与网络和层次数据库系统竞争。关系数据库如此易于使用，以至于最终取代了网络和层次数据库。使用那些较旧模型的程序员被迫处理许多底层实现细节，而且必须以过程化的方式编写查询。最重要的是，他们在设计程序时必须时刻考虑效率，这需要付出大量精力。相比之下，在关系数据库中，几乎所有这类底层任务都由数据库系统自动完成，程序员得以在逻辑层工作。自 20 世纪 80 年代取得主导地位以来，关系模型在数据模型中一直占据至高无上的地位。</p>
+<p>20 世纪 80 年代还出现了大量关于并行和分布式数据库的研究，以及关于面向对象数据库的初步工作。</p>
+</li>
+<li>
+<p><strong>20 世纪 90 年代：</strong> SQL 语言主要是为决策支持应用设计的，这类应用以查询为主；而 20 世纪 80 年代数据库的主体是事务处理应用，这类应用以更新为主。</p>
+<p>20 世纪 90 年代初，决策支持和查询重新成为数据库的主要应用领域。用于分析大量数据的工具使用量大幅增长。许多数据库厂商在这一时期推出了并行数据库产品。数据库厂商也开始为其数据库添加对象-关系支持。</p>
+<p>20 世纪 90 年代的重大事件是万维网的爆炸式增长。数据库的部署范围比以往任何时候都广。数据库系统现在必须支持极高的交易处理速率，以及极高的可靠性和 24×7 可用性（每周 7 天、每天 24 小时可用，意味着计划内维护活动也不停机）。数据库系统还必须支持数据的 Web 接口。</p>
+</li>
+<li>
+<p><strong>2000 年代：</strong> 这一时期，数据库系统中存储的数据类型迅速演变。半结构化数据变得越来越重要。XML 成为数据交换标准。JSON 是一种更紧凑的数据交换格式，非常适合存储来自 JavaScript 或其他编程语言的对象，随后变得越来越重要。随着各大商业系统加入对 XML 和 JSON 格式的支持，这类数据越来越多地存储在关系数据库系统中。空间数据（即包含地理信息的数据）在导航系统和高级应用中得到广泛使用，数据库系统也增加了对此类数据的支持。</p>
+<p>开源数据库系统，尤其是 PostgreSQL 和 MySQL，使用量增加。数据库系统加入了“自动管理”特性，以便自动重新配置以适应不断变化的工作负载。这有助于减少管理数据库的人工工作量。</p>
+<p>社交网络平台快速增长，产生了管理人与人之间联系及其发布数据的需求，而这些数据并不适合表格的行列格式。这导致了图数据库（graph database）的发展。</p>
+<p>在这十年的后半期，数据分析和数据挖掘在企业中的使用变得无处不在。专为这一市场开发的数据库系统应运而生。这些系统的物理数据组织适合分析处理，例如“列存储”（column-store），其中表按列存储，而不是像主要商业数据库系统那样采用传统的行式存储。</p>
+<p>巨大的数据量，以及用于分析的数据大多是文本或半结构化的这一事实，促成了 map-reduce 等编程框架的发展，以便应用程序员在分析数据时利用并行性。随着时间的推移，对这些特性的支持逐渐迁移到传统数据库系统中。即使在 2010 年代后期，数据库研究界仍在争论：是由单一数据库系统同时服务于传统事务处理应用和较新的数据分析应用更好，还是为这些角色分别维护不同的系统更好。</p>
+<p>各种新的数据密集型应用以及快速开发的需求（尤其是创业公司），促成了“NoSQL”系统的出现，它们提供一种轻量级的数据管理形式。这个名称源于这些系统不支持无处不在的数据库查询语言 SQL，尽管如今这个名称常被理解为“not only SQL”（不仅仅是 SQL）。由于缺少基于关系模型的高级查询语言，程序员在处理新型数据时获得了更大的灵活性。由于缺少传统数据库系统对严格数据一致性的支持，应用在使用分布式数据存储时获得了更大的灵活性。NoSQL 的“最终一致性”（eventual consistency）模型允许数据的分布式副本暂时不一致，只要在没有进一步更新的情况下它们最终会收敛。</p>
+</li>
+<li>
+<p><strong>2010 年代：</strong> 许多应用（如社交网络）认为 NoSQL 系统的局限——例如缺乏一致性支持、缺乏声明式查询支持——是可以接受的，以换取它们带来的可扩展性和可用性等好处。然而，到 2010 年代初，人们已经清楚，这些局限使程序员和数据库管理员的工作显著复杂化。因此，这些系统逐步演进，提供支持更严格一致性概念的特性，同时继续支持高可扩展性和可用性。此外，这些系统越来越多地支持更高层次的抽象，以避免程序员不得不重新实现传统数据库系统中的标准特性。</p>
+<p>企业越来越多地将数据的存储和管理外包。企业不再维护内部系统和专业技能，而是把数据存储在“云”服务中，这些服务在多个广泛分布的服务器农场中为各类客户托管数据。数据通过基于 Web 的服务交付给用户。另一些企业不仅外包数据存储，还外包整个应用。在这种情况下，称为“软件即服务”（software as a service），供应商不仅为企业存储数据，还运行（并维护）应用软件。这些趋势带来了显著的成本节约，但也产生了新的问题，不仅涉及安全漏洞的责任，还涉及数据所有权，尤其是在政府要求访问数据的情况下。</p>
+<p>数据和数据分析在日常生活中的巨大影响，使数据管理成为新闻中的常见话题。个人隐私权与社会知情需要之间存在尚未解决的权衡。各国政府已经出台了隐私方面的法规。引人注目的安全漏洞事件让公众认识到网络安全的挑战以及存储数据的风险。</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>时期</th>
+<th>关键进展</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 世纪 50 年代–60 年代初</td>
+<td>磁带存储、批处理，数据只能顺序访问</td>
+</tr>
+<tr>
+<td>60 年代末–70 年代初</td>
+<td>硬盘带来直接访问；网络与层次数据模型；Codd 于 1970 年提出关系模型</td>
+</tr>
+<tr>
+<td>70 年代末–80 年代</td>
+<td>System R、Ingres、Oracle 等推动关系数据库实用化并成为主流</td>
+</tr>
+<tr>
+<td>90 年代</td>
+<td>Web 爆发、决策支持与并行数据库、对象-关系支持</td>
+</tr>
+<tr>
+<td>2000 年代</td>
+<td>半结构化数据与 XML/JSON、开源数据库、图数据库、列存储、NoSQL</td>
+</tr>
+<tr>
+<td>2010 年代</td>
+<td>云与 SaaS、一致性与可扩展性的融合、隐私与数据安全</td>
+</tr>
+</tbody>
+</table>
+<h2 id="110">1.10 本章小结<a class="headerlink" href="#110" title="Permanent link">&para;</a></h2>
+<ul>
+<li>数据库管理系统（DBMS）由一组相互关联的数据和一组访问这些数据的程序组成。这些数据描述某个特定的企业。</li>
+<li>DBMS 的首要目标是提供一个既方便又高效的环境，供人们检索和存储信息。</li>
+<li>数据库系统在今天无处不在，大多数人每天都会直接或间接地与数据库交互许多次。</li>
+<li>数据库系统旨在存储大量信息。数据管理既包括定义信息的存储结构，也包括提供信息的操纵机制。此外，数据库系统还必须保证所存信息的安全，以应对系统崩溃或未经授权的访问。如果数据要在多个用户之间共享，系统必须避免可能出现的异常结果。</li>
+<li>数据库系统的一个主要目的是为用户提供数据的抽象视图。也就是说，系统隐藏了数据如何存储和维护的某些细节。</li>
+<li>数据库结构的基础是数据模型：一组用于描述数据、数据关系、数据语义和数据约束的概念性工具。</li>
+<li>关系数据模型是数据库中存储数据时部署最广泛的模型。其他数据模型包括面向对象模型、对象-关系模型和半结构化数据模型。</li>
+<li>数据操纵语言（DML）是一种使用户能够访问或操纵数据的语言。非过程化 DML 要求用户只指定需要什么数据，而不必精确指定如何取得这些数据，它今天得到广泛使用。</li>
+<li>数据定义语言（DDL）是一种用于指定数据库模式以及数据其他属性的语言。</li>
+<li>数据库设计主要涉及数据库模式的设计。实体-联系（E-R）数据模型是一种广泛使用的数据库设计模型。它提供一种方便的图形化表示，用于查看数据、关系和约束。</li>
+<li>数据库系统有若干子系统。<ul>
+<li>存储管理器子系统在数据库底层数据与提交给系统的应用程序和查询之间提供接口。</li>
+<li>查询处理器子系统编译并执行 DDL 和 DML 语句。</li>
+</ul>
+</li>
+<li>事务管理确保数据库在系统故障后仍处于一致（正确）状态。事务管理器确保并发事务执行不发生冲突。</li>
+<li>数据库系统的体系结构在很大程度上受运行它的底层计算机系统影响。数据库系统可以是集中式的，也可以是涉及多台机器的并行系统。分布式数据库跨越多个地理上分离的机器。</li>
+<li>数据库应用通常分为运行在客户端机器上的前端部分和运行在后端的部分。在两层体系结构中，前端直接与运行在后端的数据库通信。在三层体系结构中，后端部分本身又分为应用服务器和数据库服务器。</li>
+<li>数据库系统有四类不同的用户，其区别在于他们期望与系统交互的方式。针对不同类型的用户，设计了不同类型的用户界面。</li>
+<li>数据分析技术试图从数据中自动发现规则和模式。数据挖掘领域将人工智能研究者和统计分析人员发明的知识发现技术与高效实现技术相结合，使这些技术能够用于规模极其庞大的数据库。</li>
+</ul>
+<h2 id="_1">工具<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>今天有大量商业数据库系统在使用。主要的系统包括：IBM DB2（www.ibm.com/software/data/db2）、Oracle（www.oracle.com）、Microsoft SQL Server（www.microsoft.com/sql）、IBM Informix（www.ibm.com/software/data/informix）、SAP Adaptive Server Enterprise（原 Sybase，www.sap.com/products/sybase-ase.html）以及 SAP HANA（www.sap.com/products/hana.html）。其中一些系统可以免费用于个人或非商业用途，或用于开发，但实际部署并不免费。</p>
+<p>此外还有一些免费或公有领域的数据库系统；广泛使用的包括 MySQL（www.mysql.com）、PostgreSQL（www.postgresql.org）以及嵌入式数据库 SQLite（www.sqlite.org）。</p>
+<p>更完整的厂商网站链接及其他信息，可从本书主页 db-book.com 获得。</p>
+<h2 id="_2">术语表<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>database-management system (DBMS)</td>
+<td>数据库管理系统</td>
+<td>相互关联的数据集合 + 访问这些数据的程序</td>
+</tr>
+<tr>
+<td>database</td>
+<td>数据库</td>
+<td>通常指 DBMS 所管理的数据集合</td>
+</tr>
+<tr>
+<td>instance</td>
+<td>实例</td>
+<td>某一时刻数据库中的信息集合</td>
+</tr>
+<tr>
+<td>schema</td>
+<td>模式</td>
+<td>数据库的整体设计；与程序的变量声明类比</td>
+</tr>
+<tr>
+<td>physical schema</td>
+<td>物理模式</td>
+<td>物理层的数据库设计</td>
+</tr>
+<tr>
+<td>logical schema</td>
+<td>逻辑模式</td>
+<td>逻辑层的数据库设计</td>
+</tr>
+<tr>
+<td>subschema</td>
+<td>子模式</td>
+<td>视图层的模式</td>
+</tr>
+<tr>
+<td>data model</td>
+<td>数据模型</td>
+<td>描述数据、关系、语义与约束的概念工具</td>
+</tr>
+<tr>
+<td>relational model</td>
+<td>关系模型</td>
+<td>用表（关系）表示数据</td>
+</tr>
+<tr>
+<td>entity-relationship model</td>
+<td>实体-联系模型</td>
+<td>用实体及实体间联系建模</td>
+</tr>
+<tr>
+<td>semi-structured data model</td>
+<td>半结构化数据模型</td>
+<td>同类数据项可有不同属性集</td>
+</tr>
+<tr>
+<td>object-based data model</td>
+<td>基于对象的数据模型</td>
+<td>融合封装、方法与对象标识</td>
+</tr>
+<tr>
+<td>data abstraction</td>
+<td>数据抽象</td>
+<td>隐藏存储与维护细节</td>
+</tr>
+<tr>
+<td>physical level</td>
+<td>物理层</td>
+<td>描述数据实际如何存储</td>
+</tr>
+<tr>
+<td>logical level</td>
+<td>逻辑层</td>
+<td>描述存了什么数据及关系</td>
+</tr>
+<tr>
+<td>view level</td>
+<td>视图层</td>
+<td>只描述数据库的一部分</td>
+</tr>
+<tr>
+<td>physical data independence</td>
+<td>物理数据独立性</td>
+<td>应用不依赖物理模式</td>
+</tr>
+<tr>
+<td>data-definition language (DDL)</td>
+<td>数据定义语言</td>
+<td>指定模式与数据属性</td>
+</tr>
+<tr>
+<td>data-manipulation language (DML)</td>
+<td>数据操纵语言</td>
+<td>表达查询与更新</td>
+</tr>
+<tr>
+<td>data dictionary</td>
+<td>数据字典</td>
+<td>存放元数据的系统表</td>
+</tr>
+<tr>
+<td>metadata</td>
+<td>元数据</td>
+<td>关于数据的数据</td>
+</tr>
+<tr>
+<td>domain constraint</td>
+<td>域约束</td>
+<td>属性取值必须属于其域</td>
+</tr>
+<tr>
+<td>referential integrity</td>
+<td>参照完整性</td>
+<td>外码值必须存在于被参照关系中</td>
+</tr>
+<tr>
+<td>authorization</td>
+<td>授权</td>
+<td>规定用户可执行何种访问</td>
+</tr>
+<tr>
+<td>query</td>
+<td>查询</td>
+<td>请求检索信息的语句</td>
+</tr>
+<tr>
+<td>query language</td>
+<td>查询语言</td>
+<td>DML 中涉及检索的部分</td>
+</tr>
+<tr>
+<td>storage manager</td>
+<td>存储管理器</td>
+<td>底层数据与应用程序/查询之间的接口</td>
+</tr>
+<tr>
+<td>query processor</td>
+<td>查询处理器</td>
+<td>编译并执行 DDL/DML</td>
+</tr>
+<tr>
+<td>transaction</td>
+<td>事务</td>
+<td>执行单一逻辑功能的操作集合</td>
+</tr>
+<tr>
+<td>atomicity</td>
+<td>原子性</td>
+<td>全做或全不做</td>
+</tr>
+<tr>
+<td>consistency</td>
+<td>一致性</td>
+<td>事务保持数据库约束</td>
+</tr>
+<tr>
+<td>durability</td>
+<td>持久性</td>
+<td>提交后的结果持久保留</td>
+</tr>
+<tr>
+<td>recovery manager</td>
+<td>恢复管理器</td>
+<td>检测故障并恢复数据库</td>
+</tr>
+<tr>
+<td>concurrency-control manager</td>
+<td>并发控制管理器</td>
+<td>控制并发事务的相互作用</td>
+</tr>
+<tr>
+<td>buffer manager</td>
+<td>缓冲区管理器</td>
+<td>在磁盘与主存间搬运并缓存数据</td>
+</tr>
+<tr>
+<td>file manager</td>
+<td>文件管理器</td>
+<td>管理磁盘空间分配与文件结构</td>
+</tr>
+<tr>
+<td>index</td>
+<td>索引</td>
+<td>指向数据项的辅助数据结构</td>
+</tr>
+<tr>
+<td>evaluation plan</td>
+<td>求值计划</td>
+<td>查询的底层执行指令序列</td>
+</tr>
+<tr>
+<td>query optimization</td>
+<td>查询优化</td>
+<td>选择代价最低的求值计划</td>
+</tr>
+<tr>
+<td>two-tier architecture</td>
+<td>两层体系结构</td>
+<td>客户端应用直接调用数据库</td>
+</tr>
+<tr>
+<td>three-tier architecture</td>
+<td>三层体系结构</td>
+<td>客户端—应用服务器—数据库</td>
+</tr>
+<tr>
+<td>application server</td>
+<td>应用服务器</td>
+<td>承载业务逻辑的中间层</td>
+</tr>
+<tr>
+<td>naive users</td>
+<td>普通用户</td>
+<td>通过预定义界面交互</td>
+</tr>
+<tr>
+<td>sophisticated users</td>
+<td>熟练用户</td>
+<td>用查询语言或分析工具交互</td>
+</tr>
+<tr>
+<td>database administrator (DBA)</td>
+<td>数据库管理员</td>
+<td>对系统拥有集中控制权</td>
+</tr>
+<tr>
+<td>online transaction processing</td>
+<td>联机事务处理</td>
+<td>大量用户、小量读写</td>
+</tr>
+<tr>
+<td>data analytics</td>
+<td>数据分析</td>
+<td>处理数据以得出结论</td>
+</tr>
+<tr>
+<td>data mining</td>
+<td>数据挖掘</td>
+<td>知识发现与大规模高效实现</td>
+</tr>
+<tr>
+<td>file-processing system</td>
+<td>文件处理系统</td>
+<td>用操作系统文件保存记录</td>
+</tr>
+<tr>
+<td>data redundancy</td>
+<td>数据冗余</td>
+<td>同一信息在多地重复</td>
+</tr>
+<tr>
+<td>data inconsistency</td>
+<td>数据不一致</td>
+<td>同一数据的多个副本不相符</td>
+</tr>
+<tr>
+<td>eventual consistency</td>
+<td>最终一致性</td>
+<td>副本最终收敛</td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>实际的类型声明取决于所用的语言。C 和 C++ 使用 struct 声明。Java 没有这样的声明，但可以定义一个简单的类来达到相同的效果。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025~2026 Weary Bird
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/juanniaoxx" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../theme/js/main.js"></script>
+      
+        <script src="../../../../theme/js/video-player.js"></script>
+      
+        <script src="../../../../theme/js/pdf-viewer.js"></script>
+      
+    
+  </body>
+</html>

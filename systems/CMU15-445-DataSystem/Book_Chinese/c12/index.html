@@ -1,0 +1,5019 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="学习笔记 · 算法 · 系统 · C++">
+      
+      
+        <meta name="author" content="Weary Bird">
+      
+      
+        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/systems/CMU15-445-DataSystem/Book_Chinese/c12/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第12章 物理存储系统 - Weary Bird</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../theme/css/main.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var nav = null;
+      var toc = null;
+
+      try {
+        nav = window.localStorage.getItem('wb-sidebar-nav');
+        toc = window.localStorage.getItem('wb-sidebar-toc');
+      } catch (e) {
+        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+      }
+
+      if (nav !== 'open') root.classList.add('nav-collapsed');
+      if (toc !== 'open') root.classList.add('toc-collapsed');
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#12" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weary Bird
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第12章 物理存储系统
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+      </button>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Weary Bird" class="md-nav__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Weary Bird
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大厂面试
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    大厂面试
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++后端(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++后端(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 基础与 STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与 Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_1" id="__nav_2_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/DEV_ENV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境（DEV_ENV）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_3" id="__nav_2_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 任务书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0_Learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 复盘
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/WHY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    为什么做（WHY）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构决策（ADR）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路线图（ROADMAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/CODE_STYLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码规范（CODE_STYLE）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试策略（TESTING）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/INTERVIEW_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面试地图（INTERVIEW_MAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/RESUME/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简历话术（RESUME）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与十二周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/01_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/02_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/03_Search_and_Graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 搜索与图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/04_Number_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/05_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/06_Greedy_and_Complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 贪心与时空复杂度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法进阶班(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法进阶班(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与二十一周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/01_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/02_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/03_Graph_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/04_Advanced_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 高级数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/05_Mathematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/06_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSAPP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSAPP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CSAPP/csapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMU 15-445 数据库系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CMU 15-445 数据库系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CMU15-445/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · C++ Primer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · Buffer Pool Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Query Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 · Concurrency Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L0 · SQL 与 C++ 容器
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    L0 · SQL 与 C++ 容器
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/P0-note-C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/P0-note-HLL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 HLL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/Containers_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 容器库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L0/RAII/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAII
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 关系模型与代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L2/L2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2 · Modern SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L3/L3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3 · Files & Pages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS162 操作系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS162 操作系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/CS162/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · Pregame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · User Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Threads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · File Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 什么是操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS144 计算机网络
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS144 计算机网络
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/cs144/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Checkpoints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C0 · networking warmup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C1 · stitching substrings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C2 · the TCP receiver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C3 · the TCP sender
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C4 · measuring the real world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C5 · the network interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C6 · building an IP router
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C7 · making an Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ Primer 5th
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1_2" id="__nav_8_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文翻译
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    中文翻译
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第七章 类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第八章 IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第九章 顺序容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十章 泛型算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/07_Classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/08_IO_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%BB%98%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绘画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/CG%E9%80%A0%E5%9E%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80/5-%E5%85%89%E5%BD%B1%E6%8E%A8%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 光影推理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E4%BA%BA%E4%BD%93%E7%BB%93%E6%9E%84%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%98%E7%94%BB%E6%95%99%E5%AD%A6/%E4%BA%BA%E4%BD%93%E6%94%AF%E6%9E%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 人体支架
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/HSYFPC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何上好第一门编程课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode 配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/two-sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%87%E6%B3%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    站点说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#121-物理存储介质概述" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.1 物理存储介质概述
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#122-存储接口" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.2 存储接口
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#123-磁盘" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3 磁盘
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.3 磁盘">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1231" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.1 磁盘的物理特性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1232" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.3.2 磁盘的性能指标
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#124-闪存" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.4 闪存
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#125-raid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5 RAID
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12.5 RAID">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1251" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5.1 通过冗余提高可靠性
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1252" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5.2 通过并行提高性能
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1253-raid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5.3 RAID 级别
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1254" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5.4 硬件问题
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1255-raid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5.5 RAID 级别的选择
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1256-raid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.5.6 RAID 的其他应用
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#126" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.6 磁盘块访问
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#127" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12.7 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        术语表
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="12">第12章 物理存储系统<a class="headerlink" href="#12" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>原书章节：第 12 章 Physical Storage Systems（《Database System Concepts》第 7 版）
+术语约定：专业术语首次出现时以“中文（English）”标注，其后按章末术语表统一；SQL、伪代码、变量名、系统名保留原文。</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>本章从逻辑层下沉到物理层，围绕五个问题展开：</p>
+<ol>
+<li><strong>存储介质如何分层</strong>：12.1 按速度、单位成本与可靠性排出从高速缓存到磁带的层次结构，并区分易失与非易失；12.2 说明磁盘与 SSD 如何接入系统。</li>
+<li><strong>磁盘靠什么机械动作读写、如何衡量</strong>：12.3 先讲盘片、磁道、扇区、柱面，再讲寻道时间、旋转延迟、传输速率与 MTTF。</li>
+<li><strong>闪存与磁盘的差别在哪里</strong>：12.4 讲 NAND 闪存的页、擦除块、磨损均衡，以及 SSD 的性能指标。</li>
+<li><strong>如何用多块磁盘换取可靠性与性能</strong>：12.5 讲镜像、条带化、RAID 级别 0、1、5、6 及其选择依据。</li>
+<li><strong>软件层还能做哪些优化</strong>：12.6 讲缓冲、预读、调度、文件组织与非易失写缓冲，12.7 收束全章。</li>
+</ol>
+</div>
+<p>在此前的章节中，我们着重介绍了数据库的较高层模型。例如，在概念层或逻辑层，我们把关系模型中的数据库看作一组表。确实，数据库的逻辑模型才是数据库用户应当关注的恰当层次。这是因为数据库系统的目标是简化并方便对数据的访问；系统用户不应被实现系统的物理细节无谓地拖累。</p>
+<p>然而在本章以及第 13 章、第 14 章、第 15 章和第 16 章中，我们将深入到较高层次之下，介绍实现前面各章所给出的数据模型和语言的各种方法。我们首先讨论底层存储介质的特性，重点关注<strong>磁盘</strong>（magnetic disk）和基于闪存的固态盘，然后讨论如何利用多个存储设备构建高度可靠的存储结构。</p>
+<h2 id="121-物理存储介质概述">12.1 物理存储介质概述<a class="headerlink" href="#121-物理存储介质概述" title="Permanent link">&para;</a></h2>
+<p>大多数计算机系统中都存在若干种数据存储。这些<strong>存储介质</strong>（storage media）按数据可被访问的速度、购买介质时单位数据的成本，以及介质的可靠性来分类。通常可用的介质包括以下几类：</p>
+<ul>
+<li><strong>高速缓存（cache）。</strong> 高速缓存是最快、最昂贵的存储形式。高速缓存相对较小，其使用由计算机系统硬件管理。我们不会在数据库系统中关心高速缓存的管理。不过值得一提的是，数据库实现在设计查询处理的数据结构和算法时确实会关注高速缓存效应，我们将在后续章节回到这一问题。</li>
+<li><strong>主存（main memory）。</strong> 用于存放可供操作的数据的存储介质是主存。通用机器指令作用于主存。在个人计算机上，主存可容纳数十吉字节的数据，在大型服务器系统中甚至可容纳数百到数千吉字节的数据。对于非常大的数据库，主存通常太小（或太贵），不足以存储整个数据库，但许多企业数据库可以全部放入主存。然而，一旦断电或系统崩溃，主存的内容就会丢失；因此我们说主存是<strong>易失的</strong>（volatile）。</li>
+<li>
+<p><strong>闪存（flash memory）。</strong> 闪存与主存的区别在于，即使断电（或掉电），存储的数据仍然保留——也就是说，它是<strong>非易失的</strong>（non-volatile）。闪存每字节的成本低于主存，但高于磁盘。</p>
+<p>闪存广泛用于照相机、手机等设备的数据存储。闪存也用于在“USB 闪存盘”（又称“U 盘”）中存储数据，这类设备可以插入计算设备的通用串行总线（Universal Serial Bus, USB）插槽。</p>
+<p>在个人计算机和服务器中，闪存还越来越多地取代磁盘。<strong>固态盘</strong>（solid-state drive, SSD）在内部使用闪存存储数据，但提供类似于磁盘的接口，允许以块为单位存储或检索数据；这种接口称为面向块的接口（block-oriented interface）。块大小通常在 512 字节到 8 千字节之间。截至 2018 年，一块 1 太字节的 SSD 价格约为 250 美元。我们将在 12.4 节进一步详细介绍闪存。</p>
+</li>
+<li>
+<p><strong>磁盘存储（magnetic-disk storage）。</strong> 数据长期在线存储的主要介质是磁盘驱动器，也称为硬盘驱动器（hard disk drive, HDD）。磁盘与闪存一样是非易失的：也就是说，磁盘存储能经受断电和系统崩溃。磁盘有时也会发生故障并破坏数据，但与系统崩溃或断电相比，这类故障相当罕见。</p>
+<p>要访问存储在磁盘上的数据，系统必须首先把数据从磁盘移入主存，然后才能访问。系统执行完指定的操作之后，被修改过的数据必须写回磁盘。</p>
+<p>多年来磁盘容量稳步增长。截至 2018 年，磁盘的容量从 500 吉字节到 14 太字节不等，一块 1 太字节的磁盘价格约为 50 美元，而一块 8 太字节的磁盘约为 150 美元。尽管比 SSD 便宜得多，但磁盘在每秒可支持的数据访问操作数方面性能较低。我们将在 12.3 节进一步详细介绍磁盘。</p>
+</li>
+<li>
+<p><strong>光盘存储（optical storage）。</strong> 数字视频光盘（digital video disk, DVD）是一种光盘存储介质，数据的写入和读回都使用激光光源。Blu-ray DVD 格式的容量为 27 吉字节到 128 吉字节，取决于所支持的层数。尽管 DVD 最初（也是目前主要的）用途是存储视频数据，但它们能够存储任何类型的数字数据，包括数据库内容的备份。DVD 不适合存储活动的数据库数据，因为访问某一给定数据所需的时间可能比磁盘长得多。</p>
+<p>有些 DVD 版本是只读的，在生产它们的工厂中写入；另一些版本支持一次写入，即允许写入一次但不能覆写；还有一些版本可以多次重写。只能写入一次的光盘称为一次写入多次读出（write-once, read-many, WORM）光盘。</p>
+<p>光盘库（optical disk jukebox）系统包含几个驱动器和大量光盘，光盘可以按需自动（由机械臂）装入某个驱动器。</p>
+</li>
+<li>
+<p><strong>磁带存储（tape storage）。</strong> 磁带存储主要用于备份和归档数据。归档数据（archival data）是指必须长期安全保存的数据，通常是出于法律原因。磁带比磁盘便宜，并且可以安全地保存数据多年。然而，访问数据要慢得多，因为必须从磁带开头顺序访问；磁带可能很长，访问数据需要数十到数百秒。因此，磁带存储被称为顺序访问存储（sequential-access storage）。相比之下，磁盘和 SSD 存储被称为直接访问存储（direct-access storage），因为可以从磁盘上的任何位置读取数据。</p>
+<p>磁带的容量很高（目前有 1 到 12 太字节的容量），并且可以从磁带机中取出。磁带机往往很昂贵，但单盘磁带通常比同容量的磁盘便宜得多。因此，磁带非常适合廉价的归档存储以及在不同地点之间传输大量数据。大型视频文件的归档存储，以及海量科学数据的存储（可达许多拍字节，1 拍字节 = 10¹⁵ 字节），是磁带的两个常见用例。</p>
+<p>磁带库（jukebox）用于保存大量磁带，实现无需人工干预的磁带自动存取。</p>
+</li>
+</ul>
+<p>各种存储介质可以按其速度和成本组织成层次结构（图 12.1）。较高的层次昂贵但快速。随着我们在层次结构中向下移动，每比特成本降低，而访问时间增加。这种权衡是合理的；如果某个存储系统在各方面都比另一个既快又便宜——其他属性相同——那就没有理由使用更慢、更贵的存储器。</p>
+<p>最快的存储介质——例如高速缓存和主存——称为主存储器（primary storage）。层次结构中下一层的介质——例如闪存和磁盘——称为辅助存储器（secondary storage）或联机存储器（online storage）。层次结构中最低层的介质——例如磁带和光盘库——称为第三级存储器（tertiary storage）或脱机存储器（offline storage）。</p>
+<p><img alt="图 12.1 存储设备层次结构。" src="../images/ch12/fig-12-1.png" /></p>
+<p><em>图 12.1　存储设备层次结构。</em></p>
+<p>除了各种存储系统的速度和成本之外，还有存储易失性的问题。在图 12.1 所示的层次结构中，从主存向上的存储系统是易失的，而从闪存向下的存储系统是非易失的。数据必须写入非易失存储以妥善保存。关于在系统故障面前安全存储数据的问题，我们将在第 19 章讨论。</p>
+<table>
+<thead>
+<tr>
+<th>存储介质</th>
+<th>易失性</th>
+<th>相对速度</th>
+<th>相对成本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高速缓存（cache）</td>
+<td>易失</td>
+<td>层次结构中最快</td>
+<td>最昂贵</td>
+</tr>
+<tr>
+<td>主存（main memory）</td>
+<td>易失</td>
+<td>次于高速缓存</td>
+<td>低于高速缓存、高于闪存</td>
+</tr>
+<tr>
+<td>闪存（flash memory）</td>
+<td>非易失</td>
+<td>次于主存、快于磁盘</td>
+<td>低于主存、高于磁盘</td>
+</tr>
+<tr>
+<td>磁盘（magnetic disk）</td>
+<td>非易失</td>
+<td>次于闪存，随机访问需移动磁盘臂</td>
+<td>低于闪存</td>
+</tr>
+<tr>
+<td>光盘（optical storage）</td>
+<td>非易失</td>
+<td>访问时间比磁盘长得多</td>
+<td>原文未作比较</td>
+</tr>
+<tr>
+<td>磁带（tape storage）</td>
+<td>非易失</td>
+<td>最慢，只能顺序访问（数十到数百秒）</td>
+<td>单盘比同容量磁盘便宜得多</td>
+</tr>
+</tbody>
+</table>
+<h2 id="122-存储接口">12.2 存储接口<a class="headerlink" href="#122-存储接口" title="Permanent link">&para;</a></h2>
+<p>磁盘以及基于闪存的固态盘通过高速互连与计算机系统相连。磁盘通常支持串行 ATA（Serial ATA, SATA）接口或串行连接 SCSI（Serial Attached SCSI, SAS）接口；SAS 接口通常只用于服务器。SATA 的 SATA-3 版本名义上支持每秒 6 吉字节，允许高达每秒 600 兆字节的数据传输速度；而 SAS 版本 3 支持每秒 12 吉比特的数据传输速率。非易失内存 Express（Non-Volatile Memory Express, NVMe）接口是为更好地支持 SSD 而制定的逻辑接口标准，通常与 PCIe 接口配合使用（PCIe 接口提供计算机系统内部的高速数据传输）。</p>
+<p>虽然磁盘通常通过电缆直接连接到计算机系统的磁盘接口，但它们也可以放置在远程位置，通过高速网络连接到计算机。在存储区域网（storage area network, SAN）体系结构中，大量磁盘通过高速网络连接到若干台服务器计算机。磁盘通常在本地使用一种称为<strong>独立磁盘冗余阵列</strong>（redundant arrays of independent disks, RAID）的存储组织技术（稍后将在 12.5 节介绍）来组织，从而为服务器提供一个非常大且非常可靠的磁盘的逻辑视图。存储区域网中使用的互连技术包括 iSCSI（允许通过 IP 网络发送 SCSI 命令）、光纤通道 FC（Fiber Channel，视版本不同支持每秒 1.6 到 12 吉字节的传输速率）和 InfiniBand（提供极低延迟、高带宽的网络通信）。</p>
+<p>网络附加存储（network attached storage, NAS）是 SAN 的一种替代方案。NAS 与 SAN 非常相似，区别在于联网存储不是表现为一个大磁盘，而是使用 NFS 或 CIFS 等网络文件系统协议提供文件系统接口。近年来云存储（cloud storage）也在增长，数据存储在云中并通过 API 访问。如果数据不与数据库同处一地，云存储具有数十到数百毫秒的很高延迟，因此并不适合作为数据库的底层存储。不过，应用程序经常使用云存储来存储对象。基于云的存储系统将在 21.7 节进一步讨论。</p>
+<table>
+<thead>
+<tr>
+<th>接口／组网技术</th>
+<th>所属层次</th>
+<th>原文要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SATA（Serial ATA）</td>
+<td>磁盘接口</td>
+<td>SATA-3 名义上支持每秒 6 吉字节，数据传输速度高达每秒 600 兆字节</td>
+</tr>
+<tr>
+<td>SAS（Serial Attached SCSI）</td>
+<td>磁盘接口，通常只用于服务器</td>
+<td>版本 3 支持每秒 12 吉比特的数据传输速率</td>
+</tr>
+<tr>
+<td>NVMe（Non-Volatile Memory Express）</td>
+<td>逻辑接口标准，通常与 PCIe 配合使用</td>
+<td>为更好地支持 SSD 而制定</td>
+</tr>
+<tr>
+<td>iSCSI</td>
+<td>SAN 互连</td>
+<td>允许通过 IP 网络发送 SCSI 命令</td>
+</tr>
+<tr>
+<td>光纤通道 FC（Fiber Channel）</td>
+<td>SAN 互连</td>
+<td>视版本不同支持每秒 1.6 到 12 吉字节的传输速率</td>
+</tr>
+<tr>
+<td>InfiniBand</td>
+<td>SAN 互连</td>
+<td>提供极低延迟、高带宽的网络通信</td>
+</tr>
+<tr>
+<td>SAN（存储区域网）</td>
+<td>组网</td>
+<td>大量磁盘经高速网络连接多台服务器，通常以 RAID 组织，呈现为一个大而可靠的磁盘</td>
+</tr>
+<tr>
+<td>NAS（网络附加存储）</td>
+<td>组网</td>
+<td>不以一个大磁盘呈现，而用 NFS、CIFS 等协议提供文件系统接口</td>
+</tr>
+<tr>
+<td>云存储</td>
+<td>组网</td>
+<td>通过 API 访问；与数据库不同处一地时延迟达数十到数百毫秒，不适合作为数据库底层存储</td>
+</tr>
+</tbody>
+</table>
+<h2 id="123-磁盘">12.3 磁盘<a class="headerlink" href="#123-磁盘" title="Permanent link">&para;</a></h2>
+<p>磁盘为现代计算机系统提供了大部分辅助存储。磁盘容量逐年稳步增长，但大型应用的存储需求也在非常快速地增长，在某些情况下甚至快于磁盘容量的增长率。“Web 规模”的超大型数据库需要数千到数万块磁盘来存储其数据。<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup></p>
+<p>近年来，SSD 的存储容量迅速增长，SSD 的成本也显著下降；SSD 越来越可负担，加上其性能好得多，使得 SSD 在若干应用中日益成为磁盘存储的竞争者。然而，SSD 上每字节的存储成本约为磁盘每字节存储成本的六到八倍，这意味着在许多应用中磁盘仍然是存储海量数据的首选。这类数据的例子包括视频和图像数据，以及访问频率较低的数据，例如许多 Web 规模应用中的用户生成数据。不过，SSD 已日益成为企业数据的首选。</p>
+<h3 id="1231">12.3.1 磁盘的物理特性<a class="headerlink" href="#1231" title="Permanent link">&para;</a></h3>
+<p>图 12.2 是磁盘的示意图，图 12.3 展示了实际磁盘的内部结构。每张<strong>盘片</strong>（platter）呈扁平的圆形。它的两个表面都覆盖着磁性材料，信息记录在这些表面上。盘片由刚性金属或玻璃制成。</p>
+<p><img alt="图 12.2 磁盘示意图。" src="../images/ch12/fig-12-2.png" /></p>
+<p><em>图 12.2　磁盘示意图。</em></p>
+<p>磁盘使用时，驱动电机以恒定的高速旋转它，视型号不同通常为每分钟 5400 到 10,000 转。有一个读写头（read-write head）位于盘片表面正上方。磁盘表面在逻辑上划分为<strong>磁道</strong>（track），磁道又细分为<strong>扇区</strong>（sector）。扇区是能从磁盘读出或写入磁盘的最小信息单位。扇区大小通常为 512 字节，当前一代磁盘有 20 亿到 240 亿个扇区。内侧磁道（更靠近主轴）的长度比外侧磁道短，外侧磁道包含的扇区比内侧磁道多。</p>
+<p>读写头以磁性材料磁化方向的反转形式，将信息磁性地存储在扇区上。</p>
+<p><img alt="图 12.3 实际磁盘的内部结构。" src="../images/ch12/fig-12-3.png" /></p>
+<p><em>图 12.3　实际磁盘的内部结构。</em></p>
+<p>磁盘盘片的每一面都有一个读写头，读写头在盘片上移动以访问不同的磁道。磁盘通常包含许多盘片，所有磁道的读写头都安装在一个称为磁盘臂（disk arm）的组件上并一起移动。安装在主轴上的盘片和安装在磁盘臂上的磁头合称为磁头盘片组件（head-disk assembly）。由于所有盘片上的磁头一起移动，当一个盘片上的磁头位于第 i 条磁道时，其他所有盘片上的磁头也位于各自盘片的第 i 条磁道上。因此，所有盘片的第 i 条磁道合称为第 i 个<strong>柱面</strong>（cylinder）。</p>
+<p>读写头尽可能贴近磁盘表面，以提高记录密度。磁头通常只在距磁盘表面几微米处漂浮或飞行；磁盘的旋转产生一股小气流，磁头组件的形状使得这股气流把磁头托在磁盘表面正上方。由于磁头漂浮得离表面如此之近，盘片必须经过仔细加工以保证平整。</p>
+<p>磁头碰撞（head crash）可能是个问题。如果磁头接触到磁盘表面，磁头可能把记录介质从磁盘上刮下来，破坏原本在那里的数据。在老一代磁盘中，磁头接触表面会使被刮下的介质飞起，进入其他磁头与其盘片之间，造成更多碰撞；因此一次磁头碰撞可能导致整个磁盘失效。当前一代磁盘驱动器使用磁性金属薄膜作为记录介质。它们对整个磁盘失效的敏感性低得多，但容易出现单个扇区失效。</p>
+<p>磁盘控制器（disk controller）在计算机系统与磁盘驱动器的实际硬件之间起接口作用；在现代磁盘系统中，磁盘控制器实现在磁盘驱动器单元内部。磁盘控制器接受读取或写入一个扇区的高层命令，并发起相应动作，例如把磁盘臂移到正确的磁道，以及实际读取或写入数据。磁盘控制器还为写入的每个扇区附加校验和（checksum）；校验和根据写入该扇区的数据计算。当扇区被读回时，控制器根据检索到的数据重新计算校验和，并与存储的校验和比较；如果数据被破坏，新计算的校验和极大概率不会与存储的校验和匹配。如果发生这种错误，控制器会重试读取若干次；如果错误持续发生，控制器将报告读取失败。</p>
+<p>磁盘控制器执行的另一项有趣任务是坏扇区重映射（remapping of bad sectors）。如果控制器在磁盘初次格式化时检测到某个扇区损坏，或者在尝试写入该扇区时检测到损坏，它可以在逻辑上把该扇区映射到另一个物理位置（从为此目的预留的额外扇区池中分配）。重映射记录在磁盘上或非易失内存中，写入在新的位置执行。</p>
+<h3 id="1232">12.3.2 磁盘的性能指标<a class="headerlink" href="#1232" title="Permanent link">&para;</a></h3>
+<p>衡量磁盘质量的主要指标是容量、访问时间、数据传输速率和可靠性。</p>
+<p>访问时间（access time）是从发出读写请求到数据传输开始之间的时间。要访问（即读取或写入）磁盘上某个给定扇区的数据，磁盘臂首先必须移动，使其定位在正确的磁道上方，然后必须等待该扇区随磁盘旋转出现在其下方。重新定位磁盘臂的时间称为<strong>寻道时间</strong>（seek time），它随磁盘臂必须移动的距离而增加。典型的寻道时间在 2 到 20 毫秒之间，取决于磁道与磁盘臂初始位置的距离。较小的磁盘往往寻道时间更短，因为磁头需要移动的距离更小。</p>
+<p>平均寻道时间是在一系列（均匀分布的）随机请求上测得的寻道时间的平均值。如果所有磁道具有相同数量的扇区，并且忽略磁头开始移动和停止移动所需的时间，我们可以证明平均寻道时间是最坏情况寻道时间的三分之一。把这些因素考虑在内，平均寻道时间约为最大寻道时间的一半。目前平均寻道时间在 4 到 10 毫秒之间，取决于磁盘型号。<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup></p>
+<p>一旦磁头到达所需磁道，等待要访问的扇区出现在磁头下方所花费的时间称为<strong>旋转延迟时间</strong>（rotational latency time）。今天磁盘的转速从每分钟 5400 转（每秒 90 转）到每分钟 15,000 转（每秒 250 转），等价地，每转 4 毫秒到 11.1 毫秒。平均而言，所需扇区的起始部分出现在磁头下方需要磁盘旋转半圈。因此，磁盘的平均延迟时间是磁盘转一整圈所需时间的一半。转速较高的磁盘用于需要最小化延迟的应用。</p>
+<p>于是访问时间是寻道时间与延迟之和；平均访问时间在 5 到 20 毫秒之间，取决于磁盘型号。一旦要访问数据的第一个扇区到达磁头下方，数据传输就开始。数据传输速率（data-transfer rate）是数据从磁盘检索或存储到磁盘的速率。当前的磁盘系统支持每秒 50 到 200 兆字节的最大传输速率；对于磁盘的内侧磁道，传输速率显著低于最大传输速率，因为它们的扇区更少。例如，最大传输速率为每秒 100 兆字节的磁盘，其内侧磁道的持续传输速率可能约为每秒 30 兆字节。</p>
+<p>磁盘 I/O 请求通常由文件系统产生，但也可以由数据库系统直接产生。每个请求指定要引用的磁盘地址；该地址以块号的形式给出。磁盘块（disk block）是存储分配和检索的逻辑单位，今天块大小通常在 4 到 16 千字节之间。数据以块为单位在磁盘与主存之间传输。页（page）一词常用来指块，尽管在少数语境中（例如闪存）两者指不同的东西。</p>
+<p>对磁盘块的请求序列可以归类为顺序访问模式（sequential access pattern）或随机访问模式（random access pattern）。在顺序访问模式中，相继的请求针对相继的块号，这些块位于同一磁道或相邻磁道上。在顺序访问中读取块时，第一个块可能需要一次寻道，但相继的请求要么不需要寻道，要么只需要寻道到相邻磁道，这比寻道到更远的磁道要快。顺序访问模式下的数据传输速率最高，因为寻道时间最少。</p>
+<p>相比之下，在随机访问模式中，相继的请求针对磁盘上随机分布的块。每个这样的请求都需要一次寻道。每秒 I/O 操作数（I/O operations per second, IOPS），即磁盘每秒能满足的随机块访问次数，取决于访问时间、块大小和磁盘的数据传输速率。在 4 千字节块大小下，当前一代磁盘支持 50 到 200 IOPS，取决于型号。由于每次寻道只读取少量数据（一个块），随机访问模式下的数据传输速率显著低于顺序访问模式。</p>
+<p>磁盘最后一项常用指标是<strong>平均无故障时间</strong>（mean time to failure, MTTF）<sup id="fnref:3"><a class="footnote-ref" href="#fn:3">3</a></sup>，它是磁盘可靠性的度量。磁盘（或任何其他系统）的平均无故障时间，是在平均意义上我们可以期望系统连续运行而不发生任何故障的时间量。根据厂商的说法，今天磁盘的平均无故障时间在 500,000 到 1,200,000 小时之间——约 57 到 136 年。实际上，所声称的平均无故障时间是根据磁盘还很新时的故障概率计算的——这个数字意味着，给定 1000 块相对较新的磁盘，如果 MTTF 为 1,200,000 小时，平均每 1200 小时就有一块磁盘发生故障。1,200,000 小时的平均无故障时间并不意味着可以期望磁盘工作 136 年！大多数磁盘的预期寿命约为 5 年，而一旦使用超过几年，其故障率就会显著升高。</p>
+<div class="admonition warning">
+<p class="admonition-title">MTTF 不是可用年限</p>
+<p>厂商宣称的 MTTF 由新盘的故障概率推算而来，宜按“失效率”理解而非按“寿命”理解：</p>
+<ul>
+<li>MTTF = 1,200,000 小时时，1000 块相对较新的磁盘平均每 1200 小时坏一块。</li>
+<li>它并不意味着单块磁盘能连续工作 136 年；多数磁盘的预期寿命约 5 年，超过几年后故障率显著升高。</li>
+<li>因此，MTTF 不能折算成单块磁盘的可用年限，大容量存储的可靠性要靠在多块磁盘上保留冗余来获得（见 12.5 节）。</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>含义（原文表述）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>寻道时间（seek time）</td>
+<td>把磁盘臂重新定位到目标磁道所需的时间，随磁盘臂必须移动的距离而增加；典型 2 到 20 毫秒，平均 4 到 10 毫秒。</td>
+</tr>
+<tr>
+<td>旋转延迟时间（rotational latency time）</td>
+<td>磁头到达目标磁道后，等待要访问的扇区出现在磁头下方所花的时间，平均为磁盘转半圈的时间；转速 5400 到 15,000 转／分，每转 4 到 11.1 毫秒。</td>
+</tr>
+<tr>
+<td>传输速率（data-transfer rate）</td>
+<td>数据从磁盘检索或存储到磁盘的速率；当前最大传输速率为每秒 50 到 200 兆字节，内侧磁道显著低于最大传输速率。</td>
+</tr>
+<tr>
+<td>访问时间（access time）</td>
+<td>从发出读写请求到数据传输开始之间的时间，等于寻道时间与旋转延迟之和；平均 5 到 20 毫秒。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="124-闪存">12.4 闪存<a class="headerlink" href="#124-闪存" title="Permanent link">&para;</a></h2>
+<p>闪存有两种类型：NOR 闪存和 NAND 闪存。NAND 闪存是主要用于数据存储的变体。从 NAND 闪存读取需要把一整页数据（通常为 4096 字节）从 NAND 闪存取到主存中。因此，NAND 闪存中的页类似于磁盘中的扇区。</p>
+<p>固态盘（SSD）使用 NAND 闪存构建，并提供与磁盘存储相同的面向块接口。与磁盘相比，SSD 能提供快得多的随机访问：SSD 检索一页数据的延迟为 20 到 100 微秒，而磁盘上的随机访问需要 5 到 10 毫秒。SSD 的数据传输速率高于磁盘，并且通常受互连技术的限制；传输速率从使用 SATA 接口的约每秒 500 兆字节，到使用 NVMe PCIe 接口的每秒 3 吉字节不等，取决于具体的 SSD 型号，而磁盘最高约为每秒 200 兆字节。SSD 的功耗也显著低于磁盘。</p>
+<p>对闪存的写入要稍复杂一些。写入闪存的一页通常需要约 100 微秒。然而，一页闪存一旦写入，就不能直接覆写。相反，必须先擦除，随后再重新写入。擦除操作必须对一组页（称为擦除块，erase block）执行，擦除该块中的所有页，耗时约 2 到 5 毫秒。擦除块（在闪存文献中常简称为“块”）通常为 256 千字节到 1 兆字节，包含约 128 到 256 页。此外，闪存页可被擦除的次数是有限的，通常约为 100,000 到 1,000,000 次。一旦达到这个限度，存储比特时就可能出现错误。</p>
+<p>闪存系统通过把逻辑页号映射到物理页号，来限制擦除速度慢和更新次数受限这两方面的影响。当一个逻辑页被更新时，它可以被重新映射到任何已擦除的物理页，原来的位置可以稍后擦除。每个物理页有一小块内存区域用于存储其逻辑地址；如果逻辑地址被重映射到另一个物理页，原来的物理页就被标记为已删除。这样，通过扫描物理页，我们就能找到每个逻辑页所在的位置。逻辑页到物理页的映射会在内存中的转换表里复制一份，以便快速访问。</p>
+<p>包含多个已删除页的块会被定期擦除，擦除前要先把这些块中未被删除的页复制到另一个块（并为这些未删除的页更新转换表）。由于每个物理页只能被更新固定次数，被擦除过很多次的物理页被分配给“冷数据”，即很少被更新的数据；而擦除次数不多的页则用于存储“热数据”，即频繁被更新的数据。这种把擦除操作均匀分布到各物理块的原则称为磨损均衡（wear leveling），通常由闪存控制器透明地执行。如果某个物理页因更新次数过多而损坏，可以把它从使用中移除，而不影响整个闪存。</p>
+<p>上述所有动作都由一个称为闪存转换层（flash translation layer）的软件层完成；在该层之上，闪存存储看起来与磁盘存储完全相同，提供相同的面向页/扇区的接口，只是闪存存储快得多。因此，无论底层是闪存还是磁盘存储，文件系统和数据库存储结构看到的都是底层存储结构相同的逻辑视图。</p>
+<div class="admonition note">
+<p class="admonition-title">注 12.1 存储级内存</p>
+<p>尽管闪存是使用最广泛的非易失内存类型，多年来还发展出了若干其他非易失内存技术。其中一些技术允许直接按字节或字进行读写访问，避免了按页读写（也就避免了 NAND 闪存的擦除开销）。这类非易失内存称为存储级内存（storage class memory），因为它们可以被当作一大块非易失内存来对待。由 Intel 和 Micron 开发的 3D-XPoint 内存技术是最近发展起来的一种存储级内存技术。在每字节成本、访问延迟和容量方面，3D-XPoint 内存介于主存和闪存之间。基于 3D-XPoint 的 Intel Optane SSD 于 2017 年开始出货，Optane 持久内存模块于 2018 年发布。</p>
+</div>
+<p>SSD 的性能通常用以下几项来表示：</p>
+<ol>
+<li>
+<p>每秒随机块读取次数，以 4 千字节块为标准。2018 年的典型值约为每秒 10,000 次随机读取（也称为 10,000 IOPS），使用 4 千字节块，不过某些型号支持更高的速率。</p>
+<p>与磁盘不同，SSD 可以并行支持多个随机请求，通常支持 32 个并行请求；采用 SATA 接口的闪存盘在并行发出 32 个请求时，每秒可支持近 100,000 次 4 千字节随机块读取，而使用 NVMe PCIe 连接的 SSD 每秒可支持超过 350,000 次 4 千字节随机块读取。这些数字被规定为 QD-1（无并行）和 QD-n（n 路并行），其中最常用的是 QD-32。</p>
+</li>
+<li>
+<p>顺序读取和顺序写入的数据传输速率。对于采用 SATA 3 接口的 SSD，顺序读取和顺序写入的典型速率均为每秒 400 到 500 兆字节；对于通过 PCIe 3.0x4 接口使用 NVMe 的 SSD，则为每秒 2 到 3 吉字节。</p>
+</li>
+<li>
+<p>每秒随机块写入次数，以 4 千字节块为标准。2018 年的典型值约为：QD-1（无并行）下每秒 40,000 次 4 千字节随机写入，QD-32 下约为 100,000 IOPS，不过某些型号在 QD-1 和 QD-32 下都支持更高的速率。</p>
+</li>
+</ol>
+<p>混合磁盘驱动器（hybrid disk drive）是把磁盘存储与少量闪存结合起来的硬盘系统，其中闪存用作频繁访问数据的缓存。频繁访问而很少更新的数据非常适合缓存在闪存中。现代 SAN 和 NAS 系统支持混合使用磁盘和 SSD，并可以配置为把 SSD 用作驻留在磁盘上的数据的缓存。</p>
+<div class="admonition tip">
+<p class="admonition-title">闪存为什么不能像磁盘那样随意覆写</p>
+<p>本节散落在几段里的三条约束共同决定了闪存的写入方式：</p>
+<ul>
+<li><strong>按页读</strong>：从 NAND 闪存读取要整页（通常 4096 字节）取到主存，因此闪存的页类似于磁盘的扇区。</li>
+<li><strong>写前必须擦除</strong>：一页写入后不能直接覆写，必须先擦除；擦除以擦除块为单位（通常 256 千字节到 1 兆字节，含约 128 到 256 页），耗时约 2 到 5 毫秒。</li>
+<li><strong>擦除次数有限</strong>：每页可被擦除的次数通常约为 100,000 到 1,000,000 次；磨损均衡把擦除操作均匀分布到各物理块，通常由闪存控制器透明地执行。</li>
+</ul>
+</div>
+<h2 id="125-raid">12.5 RAID<a class="headerlink" href="#125-raid" title="Permanent link">&para;</a></h2>
+<p>某些应用（特别是 Web、数据库和多媒体应用）的数据存储需求增长如此之快，以至于即使磁盘驱动器的容量增长非常快，仍需要大量磁盘来存储其数据。</p>
+<p>系统中拥有大量磁盘，如果并行操作这些磁盘，就为提高数据读写速率提供了机会。若干独立的读或写也可以并行执行。此外，这种配置还提供了提高数据存储可靠性的潜力，因为冗余信息可以存储在多个磁盘上。因此，一块磁盘的故障不会导致数据丢失。</p>
+<p>人们提出了多种磁盘组织技术，统称为独立磁盘冗余阵列（RAID），以实现更高的性能和更高的可靠性。</p>
+<p>过去，系统设计者把由若干块小而便宜的磁盘组成的存储系统视为使用大而昂贵磁盘的一种经济有效的替代方案；较小磁盘的每兆字节成本低于较大磁盘。事实上，RAID 中的字母 I 现在代表 independent（独立），最初代表 inexpensive（廉价）。然而今天，所有磁盘在物理上都很小，而容量较大的磁盘实际上每兆字节成本更低。使用 RAID 系统是出于其更高的可靠性和更高的性能，而不是经济原因。使用 RAID 的另一个关键理由在于管理和运维更方便。</p>
+<h3 id="1251">12.5.1 通过冗余提高可靠性<a class="headerlink" href="#1251" title="Permanent link">&para;</a></h3>
+<p>我们先考虑可靠性。一组 N 块磁盘中至少有一块发生故障的概率，远高于某一特定磁盘发生故障的概率。假设一块磁盘的平均无故障时间为 100,000 小时，即略超过 11 年。那么，100 块磁盘组成的阵列中某块磁盘的平均无故障时间为 100,000/100 = 1000 小时，约 42 天，这根本不算长！如果我们只存储一份数据，那么每次磁盘故障都会导致大量数据丢失（如 12.3.1 节所讨论）。如此高的数据丢失频率是不可接受的。</p>
+<p>可靠性问题的解决办法是引入冗余（redundancy）；也就是说，我们存储正常情况下不需要、但在磁盘故障时可用于重建丢失信息的额外信息。这样，即使一块磁盘发生故障，数据也不会丢失，因此只要只把导致数据丢失或数据不可用的故障计算在内，有效平均无故障时间就提高了。</p>
+<p>引入冗余的最简单（但最昂贵）的方法是复制每块磁盘。这种技术称为<strong>镜像</strong>（mirroring，有时也称为影子，shadowing）。此时一个逻辑盘由两块物理盘组成，每次写入都在两块盘上执行。如果其中一块盘发生故障，可以从另一块盘读取数据。只有当第二块盘在第一块故障盘被修复之前也发生故障时，数据才会丢失。</p>
+<p>镜像磁盘的平均无故障时间（这里的故障指数据丢失）既取决于各块磁盘的平均无故障时间，也取决于平均修复时间（mean time to repair），即（平均而言）更换故障磁盘并恢复其上的数据所需的时间。假设两块磁盘的故障是独立的；也就是说，一块磁盘的故障与另一块磁盘的故障之间没有关联。那么，如果单块磁盘的平均无故障时间为 100,000 小时，平均修复时间为 10 小时，则镜像磁盘系统的平均数据丢失时间为 100,000²/(2 ∗ 10) = 500 ∗ 10⁶ 小时，即 57,000 年！（我们不在这里给出推导过程；文献注释中的参考文献提供了细节。）</p>
+<p>你应当意识到，磁盘故障相互独立的假设并不成立。断电以及地震、火灾、洪水等自然灾害可能同时损坏两块磁盘。随着磁盘老化，故障概率增加，从而增加了在第一块盘修复期间第二块盘发生故障的机会。然而，尽管有这些考虑，镜像磁盘系统的可靠性仍远高于单盘系统。如今已有平均数据丢失时间约为 500,000 到 1,000,000 小时（即 55 到 110 年）的镜像磁盘系统。</p>
+<p>断电是特别值得担忧的一个来源，因为断电发生的频率远高于自然灾害。如果断电发生时没有正在进行的数据传输，断电就不成问题。然而，即使采用磁盘镜像，如果正在向两块磁盘上的同一块写入，而两块都未完全写完时断电，这两个块可能处于不一致状态。该问题的解决办法是先写一份，再写另一份，从而使两份副本中总有一份是一致的。断电后重新启动时，需要执行一些额外动作来从写不完整中恢复。这个问题在原书练习 12.6 中考察。</p>
+<h3 id="1252">12.5.2 通过并行提高性能<a class="headerlink" href="#1252" title="Permanent link">&para;</a></h3>
+<p>现在我们考虑并行访问多块磁盘的好处。采用磁盘镜像时，读请求的处理速率加倍，因为读请求可以发送到任意一块磁盘（只要一对磁盘中的两块都能正常工作，而情况几乎总是如此）。每次读取的传输速率与单盘系统相同，但单位时间内的读取次数增加了。</p>
+<p>使用多块磁盘，我们还可以（或转而）通过把数据<strong>条带化</strong>（striping）到多块磁盘上来提高传输速率。在最简单的形式中，数据条带化是把每个字节的各个比特分散到多块磁盘上；这种条带化称为位级条带化（bit-level striping）。例如，如果有一个 8 块磁盘组成的阵列，我们把每个字节的第 i 个比特写到第 i 块磁盘。在这种组织中，每块磁盘都参与每一次访问（读或写），因此每秒可处理的访问次数与单盘大致相同，但每次访问能在与单盘相同的时间内读取 8 倍的数据。</p>
+<p>块级条带化（block-level striping）把块条带化到多块磁盘上。它把磁盘阵列视为一个单一的大磁盘，并为块赋予逻辑编号；我们假定块号从 0 开始。对于 n 块磁盘组成的阵列，块级条带化把磁盘阵列的逻辑块 i 分配到磁盘 (i mod n) + 1；它使用该磁盘的第 ⌊i/n⌋ 个物理块来存储逻辑块 i。例如，对于 8 块磁盘，逻辑块 0 存储在磁盘 1 的物理块 0 中，而逻辑块 11 存储在磁盘 4 的物理块 1 中。读取一个大文件时，块级条带化并行地从 n 块磁盘中一次取 n 个块，从而为大读取提供高数据传输速率。读取单个块时，数据传输速率与单块磁盘相同，但其余 n−1 块磁盘可以空闲出来执行其他动作。</p>
+<p>块级条带化比位级条带化有几个优点，包括能够支持每秒更多数量的块读取，以及单块读取的延迟更低。因此，位级条带化没有在任何实际系统中使用。</p>
+<p>总之，磁盘系统中并行性有两个主要目标：</p>
+<ol>
+<li>
+<p>对多个小访问（块访问）进行负载均衡，从而提高这类访问的吞吐量。</p>
+</li>
+<li>
+<p>并行化大访问，从而缩短大访问的响应时间。</p>
+</li>
+</ol>
+<h3 id="1253-raid">12.5.3 RAID 级别<a class="headerlink" href="#1253-raid" title="Permanent link">&para;</a></h3>
+<p>镜像提供了高可靠性，但代价昂贵。条带化提供了高数据传输速率，但不提高可靠性。各种替代方案旨在通过把磁盘条带化与“奇偶校验块”结合起来，以较低成本提供冗余。</p>
+<p>RAID 系统中的块被划分为若干集合，后面将会看到。对于给定的一组块，可以计算一个奇偶校验块并存储在磁盘上；奇偶校验块的第 i 个比特按该集合中所有块的第 i 个比特的“异或”（exclusive or, XOR）计算。如果集合中任意一个块的内容因故障而丢失，可以通过计算集合中其余块与奇偶校验块的按位异或来恢复该块的内容。</p>
+<p>每当写入一个块时，其所在集合的奇偶校验块必须重新计算并写入磁盘。奇偶校验块的新值可以通过以下两种方式之一计算：(i) 从磁盘读取集合中所有其他块并计算新的奇偶校验块；或 (ii) 计算奇偶校验块的旧值与更新块的旧值和新值的异或。</p>
+<p>这些方案之间有不同的成本-性能权衡。它们被划分为 RAID 级别。<sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup> 图 12.4 图示了实践中使用的四个级别。图中 P 表示纠错比特，C 表示数据的第二份副本。对于所有级别，图中都描绘了相当于四块磁盘的数据量，另外描绘的磁盘用于存储故障恢复所需的冗余信息。</p>
+<p><img alt="图 12.4 RAID 级别。" src="../images/ch12/fig-12-4.png" /></p>
+<p><em>图 12.4　RAID 级别。</em></p>
+<ul>
+<li><strong>RAID 级别 0</strong> 指按块进行条带化、但没有任何冗余（如镜像或奇偶校验比特）的磁盘阵列。图 12.4a 展示了一个大小为 4 的阵列。</li>
+<li>
+<p><strong>RAID 级别 1</strong> 指带块条带化的磁盘镜像。图 12.4b 展示了一个容纳四块磁盘数据量的镜像组织。</p>
+<p>注意，有些厂商使用 RAID 级别 1+0 或 RAID 级别 10 来指带条带化的镜像，而用 RAID 级别 1 指不带条带化的镜像。不带条带化的镜像也可用于磁盘阵列，以呈现为一个单一的大而可靠的磁盘：如果每块磁盘有 M 个块，则逻辑块 0 到 M−1 存储在磁盘 0 上，M 到 2M−1 存储在磁盘 1（第二块磁盘）上，依此类推，并且每块磁盘都被镜像。<sup id="fnref:5"><a class="footnote-ref" href="#fn:5">5</a></sup></p>
+</li>
+<li>
+<p><strong>RAID 级别 5</strong> 指块交叉分布的分布式奇偶校验（block-interleaved distributed parity）。数据和奇偶校验分布在所有 N + 1 块磁盘上。对于每一组 N 个逻辑块，其中一块磁盘存储奇偶校验，其余 N 块磁盘存储这些数据块。对于不同的 N 块组，奇偶校验块存储在不同的磁盘上。因此，所有磁盘都能参与满足读请求。<sup id="fnref:6"><a class="footnote-ref" href="#fn:6">6</a></sup></p>
+</li>
+</ul>
+<p>图 12.4c 展示了这种配置。P 分布在所有磁盘上。例如，对于 5 块磁盘组成的阵列，逻辑块 4k、4k + 1、4k + 2、4k + 3 的奇偶校验块（标记为 P<sub>k</sub>）存储在磁盘 k mod 5 上；其余四块磁盘的对应块存储四个数据块 4k 到 4k + 3。下表说明了前 20 个块（编号 0 到 19）及其奇偶校验块如何布局。所示的模式在后续块上重复。</p>
+<table>
+<thead>
+<tr>
+<th>磁盘 0</th>
+<th>磁盘 1</th>
+<th>磁盘 2</th>
+<th>磁盘 3</th>
+<th>磁盘 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>4</td>
+<td>8</td>
+<td>12</td>
+<td>16</td>
+</tr>
+<tr>
+<td>0</td>
+<td>P1</td>
+<td>9</td>
+<td>13</td>
+<td>17</td>
+</tr>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>P2</td>
+<td>14</td>
+<td>18</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>10</td>
+<td>P3</td>
+<td>19</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>11</td>
+<td>15</td>
+<td>P4</td>
+</tr>
+</tbody>
+</table>
+<p>注意，一个奇偶校验块不能存储同一磁盘上块的奇偶校验，因为那样磁盘故障将同时导致数据和奇偶校验的丢失，从而无法恢复。</p>
+<ul>
+<li>
+<p><strong>RAID 级别 6</strong>，即 P + Q 冗余方案，与 RAID 级别 5 非常相似，但它存储额外的冗余信息以防范多块磁盘故障。级别 6 不使用奇偶校验，而是使用 Reed-Solomon 码之类的纠错码（见文献注释）。在图 12.4d 的方案中，每四个比特的数据存储两个比特的冗余数据——与级别 5 中的一个奇偶校验比特不同——并且系统可以容忍两块磁盘故障。</p>
+<p>图中字母 P 和 Q 表示对给定数据块集合的两个对应纠错块。块的布局是 RAID 5 布局的扩展。例如，对于六块磁盘，逻辑块 4k、4k + 1、4k + 2 和 4k + 3 的两个奇偶校验块（标记为 P<sub>k</sub> 和 Q<sub>k</sub>）存储在磁盘 k mod 6 和 (k + 1) mod 6 上，其余四块磁盘的对应块存储四个数据块 4k 到 4k + 3。</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">RAID 级别 0、1、5、6 对照</p>
+<p>下表把正文中散见的特点汇总在一起，便于横向比较（数值与 12.5.5 节一致）：</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>冗余方式</th>
+<th>容错能力</th>
+<th>随机写开销</th>
+<th>典型取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>块条带化，无冗余</td>
+<td>无</td>
+<td>一次块写</td>
+<td>仅用于数据安全不关键的少量高性能应用</td>
+</tr>
+<tr>
+<td>1</td>
+<td>块条带化 + 镜像</td>
+<td>1 块（修复期间再坏 1 块则丢失）</td>
+<td>写两份</td>
+<td>写性能最好，用于日志文件等</td>
+</tr>
+<tr>
+<td>5</td>
+<td>分布式奇偶校验</td>
+<td>1 块</td>
+<td>2 次块读 + 2 次块写</td>
+<td>读多写少的应用，存储开销低</td>
+</tr>
+<tr>
+<td>6</td>
+<td>P + Q 纠错码</td>
+<td>2 块</td>
+<td>与级别 5 相近</td>
+<td>数据安全非常重要；存储成本高于级别 5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>最后我们指出，人们已对这里描述的基本 RAID 方案提出了若干变体，不同厂商对变体使用不同的术语。有些厂商支持嵌套方案：创建多个独立的 RAID 阵列，然后把数据条带化到这些 RAID 阵列上；各个阵列选用 RAID 级别 1、5 或 6 之一。关于这一想法的更多信息，见原书章末的 Further Reading 一节。</p>
+<h3 id="1254">12.5.4 硬件问题<a class="headerlink" href="#1254" title="Permanent link">&para;</a></h3>
+<p>RAID 可以完全不在硬件层做改动，仅通过软件修改来实现。这样的 RAID 实现称为软件 RAID（software RAID）。然而，构建专门的硬件来支持 RAID 可以带来显著的好处，下面概述；带有专门硬件支持的系统称为硬件 RAID（hardware RAID）系统。</p>
+<p>硬件 RAID 实现可以使用非易失 RAM 在执行写入之前记录写入。一旦断电，系统重新启动时，它从非易失 RAM 中检索任何未完成写入的信息，然后完成这些写入。此后即可开始正常操作。</p>
+<p>相比之下，使用软件 RAID 时，需要做额外的工作来检测断电前可能被部分写入的块。对于 RAID 1，要扫描磁盘的所有块，看两块磁盘上是否有任何一对块的内容不同。对于 RAID 5，需要扫描磁盘，对每组块重新计算奇偶校验，并与存储的奇偶校验比较。这样的扫描耗时很长，它们在后台使用磁盘可用带宽的一小部分来完成。关于检测到不一致时如何把数据恢复到最新值，详见原书练习 12.6；我们将在 19.2.1 节讨论数据库系统恢复时再次讨论这个问题。在这一阶段，称该 RAID 系统正在重新同步（resynchronizing，或 resynching）；重新同步进行期间允许正常的读写，但此阶段若有一块磁盘发生故障，对于写不完整的块可能导致数据丢失。硬件 RAID 没有这一限制。</p>
+<p>即使所有写入都正确完成，磁盘中某个扇区仍可能在某个时刻变得不可读，尽管它此前已被成功写入。单个扇区数据丢失的原因可能从制造缺陷，到相邻磁道被反复写入时对该磁道造成的数据破坏。这种对先前已成功写入的数据的丢失，有时称为潜在故障（latent failure），或称为位衰减（bit rot）。发生这种故障时，如果被及早检测到，可以从 RAID 组织中的其余磁盘恢复数据。然而，如果这种故障一直未被检测到，那么当另一块磁盘的某个扇区存在潜在故障时，单块磁盘的故障就可能导致数据丢失。</p>
+<p>为了尽量减少这种数据丢失的机会，好的 RAID 控制器会执行清洗（scrubbing）；也就是说，在磁盘空闲期间，读取每块磁盘的每个扇区，如果发现任何扇区不可读，就从 RAID 组织中的其余磁盘恢复数据，并写回该扇区。（如果物理扇区已损坏，磁盘控制器会把逻辑扇区地址重映射到磁盘上另一个物理扇区。）</p>
+<p>服务器硬件通常设计为允许热插拔（hot swapping）；也就是说，可以在不断电的情况下取出故障磁盘并换上新磁盘。RAID 控制器能够检测到磁盘被新盘替换，并能立即着手重建旧盘上的数据，并写入新盘。热插拔缩短了平均修复时间，因为更换磁盘不必等到系统可以关闭的时候。事实上，如今许多关键系统按 24 × 7 的日程运行，即每周 7 天、每天 24 小时运行，没有时间停机更换故障磁盘。此外，许多 RAID 实现为每个阵列（或一组磁盘阵列）分配一块备用磁盘。如果某块磁盘发生故障，立即用备用磁盘替换。因此平均修复时间大大缩短，从而把任何数据丢失的机会降到最低。故障磁盘可以从容更换。</p>
+<p>RAID 系统中的电源、磁盘控制器，甚至系统互连，都可能成为单点故障，使 RAID 系统停止工作。为避免这种可能，好的 RAID 实现具有多个冗余电源（带电池备份，以便断电时仍能工作）。这样的 RAID 系统具有多个磁盘接口和多个互连，用以把 RAID 系统连接到计算机系统（或计算机系统网络）。因此，任何单个组件的故障都不会使 RAID 系统停止工作。</p>
+<h3 id="1255-raid">12.5.5 RAID 级别的选择<a class="headerlink" href="#1255-raid" title="Permanent link">&para;</a></h3>
+<p>选择 RAID 级别时需要考虑的因素有：</p>
+<ul>
+<li>额外磁盘存储需求所对应的金钱成本。</li>
+<li>以每秒 I/O 操作数衡量的性能需求。</li>
+<li>磁盘发生故障时的性能。</li>
+<li>重建（即把故障磁盘中的数据重建到新磁盘上）期间的性能。</li>
+</ul>
+<p>重建故障磁盘数据的时间可能相当可观，并且随所用 RAID 级别而变化。RAID 级别 1 的重建最容易，因为数据可以从另一块磁盘复制；对于其他级别，我们需要访问阵列中所有其他磁盘来重建故障磁盘的数据。如果需要数据的持续可用性（高性能数据库系统正是如此），RAID 系统的重建性能可能是一个重要因素。此外，由于重建时间可能构成修复时间的很大一部分，重建性能也影响平均数据丢失时间。</p>
+<p>RAID 级别 0 用于少数数据安全性不关键的高性能应用，除此之外别无他用。</p>
+<p>RAID 级别 1 在数据库系统中存储日志文件这类应用里很受欢迎，因为它提供最好的写性能。RAID 级别 5 的存储开销低于级别 1，但写入的时间开销更高。对于数据频繁读取、很少写入的应用，级别 5 是首选。</p>
+<p>多年来磁盘存储容量一直快速增长。容量一度实际上每 13 个月翻一番；尽管目前的增长率远低于此，容量仍在继续快速增长。磁盘存储每字节成本的下降速度与容量增长速度大致相同。因此，对于许多存储需求适中的现有数据库应用，镜像所需额外磁盘存储的金钱成本已变得相对很小（不过，对于视频数据存储等存储密集型应用，额外的金钱成本仍是一个重要问题）。近年来磁盘访问速度没有显著提高，而每秒所需的 I/O 操作数却急剧增加，尤其是 Web 应用服务器。</p>
+<p>RAID 级别 5 在随机写入方面有显著开销，因为一次随机块写入需要 2 次块读（以取得该块和奇偶校验块的旧值）和 2 次块写来把这些块写回。相比之下，对于大量顺序写入，开销很低，因为在多数情况下奇偶校验块可以由新块计算得出，无需任何读取。因此，对于许多存储需求适中而随机 I/O 需求很高的应用，RAID 级别 1 是首选的 RAID 级别。</p>
+<p>RAID 级别 6 的可靠性优于级别 1 或 5，因为它能在不丢失数据的情况下容忍两块磁盘故障。就正常运行时的性能而言，它与 RAID 级别 5 相似，但存储成本高于 RAID 级别 5。RAID 级别 6 用于数据安全性非常重要的应用。它被视为越来越重要，因为潜在扇区故障并不罕见，而且可能需要很长时间才能被检测和修复。如果在潜在故障被检测和修复之前另一块磁盘发生故障，那么对该扇区而言就类似于两块磁盘故障，从而导致该扇区的数据丢失。在这种情况下，RAID 级别 1 和 5 会遭受数据丢失，而级别 6 不会。</p>
+<p>镜像也可以扩展为在三块磁盘而不是两块磁盘上存储副本，以经受两块磁盘故障。这种三重冗余方案在 RAID 系统中并不常用，尽管它们用于分布式文件系统中，数据存储在多个机器上，因为机器故障的概率显著高于磁盘故障。</p>
+<p>RAID 系统设计者还必须做出其他几个决定。例如，一个阵列中应该有多少块磁盘？每个奇偶校验比特应保护多少比特？如果阵列中磁盘更多，数据传输速率更高，但系统会更昂贵。如果一个奇偶校验比特保护更多比特，则奇偶校验比特带来的空间开销更低，但第二块磁盘在第一块故障磁盘被修复之前发生故障的机会增加，从而导致数据丢失。</p>
+<h3 id="1256-raid">12.5.6 RAID 的其他应用<a class="headerlink" href="#1256-raid" title="Permanent link">&para;</a></h3>
+<p>RAID 的概念已被推广到其他存储设备，包括 SSD 内的闪存设备、磁带阵列，甚至无线系统中的数据广播。单个闪存页的数据丢失率高于磁盘扇区。SSD 等闪存设备在内部实现 RAID，以确保设备不会因某个闪存页的丢失而丢失数据。应用于磁带阵列时，即使磁带阵列中的某一盘磁带损坏，RAID 结构也能恢复数据。应用于数据广播时，一个数据块被分成若干短单元，与一个奇偶校验单元一起广播；如果其中某个单元因任何原因未被接收到，就可以由其他单元重建。</p>
+<h2 id="126">12.6 磁盘块访问<a class="headerlink" href="#126" title="Permanent link">&para;</a></h2>
+<p>磁盘 I/O 请求由数据库系统产生，其中查询处理子系统负责大部分磁盘 I/O。每个请求指定一个磁盘标识符和磁盘上的一个逻辑块号；如果数据库数据存储在操作系统文件中，请求则改为指定文件标识符和文件内的块号。数据以块为单位在磁盘与主存之间传输。</p>
+<p>如前面所见，对磁盘块的请求序列可以归类为顺序访问模式或随机访问模式。在顺序访问模式中，相继的请求针对相继的块号，这些块位于同一磁道或相邻磁道上。相比之下，在随机访问模式中，相继的请求针对磁盘上随机分布的块。每个这样的请求都需要一次寻道，导致更长的访问时间和更低的每秒随机 I/O 操作数。</p>
+<p>人们已经开发出若干技术，通过尽量减少访问次数、特别是尽量减少随机访问次数，来提高块访问的速度。下面介绍这些技术。减少随机访问次数对于存储在磁盘上的数据非常重要；SSD 支持的随机访问比磁盘快得多，因此随机访问对 SSD 的影响较小，但从 SSD 访问数据仍能受益于下面介绍的某些技术。</p>
+<ul>
+<li><strong>缓冲（buffering）。</strong> 从磁盘读出的块暂时存放在内存缓冲区（buffer）中，以满足未来的请求。操作系统和数据库系统都进行缓冲。数据库缓冲将在 13.5 节更详细地讨论。</li>
+<li><strong>预读（read-ahead）。</strong> 当一个磁盘块被访问时，即使没有对相邻块的未决请求，也会把同一磁道上的相邻块读入内存缓冲区。在顺序访问的情况下，这种预读确保许多块在被请求时已经在内存中，并尽量减少每次块读取在磁盘寻道和旋转延迟上浪费的时间。操作系统也通常会对操作系统文件的相邻块执行预读。然而，预读对随机块访问不太有用。</li>
+<li>
+<p><strong>调度（scheduling）。</strong> 如果需要把一个柱面上的若干块从磁盘传输到主存，我们可以按这些块从磁头下方经过的顺序请求它们，从而节省访问时间。如果所需的块位于不同柱面上，按使磁盘臂移动最少的顺序请求这些块是有利的。磁盘臂调度（disk-arm scheduling）算法试图以一种增加可处理访问次数的顺序来安排对磁道的访问。一种常用的算法是电梯算法（elevator algorithm），其工作方式与许多电梯相同。假设最初磁盘臂正从最内侧磁道向外移动。在电梯算法的控制下，对于每个有访问请求的磁道，磁盘臂停在该磁道，处理该磁道的请求，然后继续向外移动，直到没有对更外侧磁道的等待请求为止。此时磁盘臂改变方向向内移动，同样在每个有请求的磁道停下，直到到达一个没有对更靠近中心的磁道请求的磁道。然后它反向，开始新的循环。</p>
+<p>磁盘控制器通常执行重排读请求的任务以提高性能，因为它们非常清楚磁盘上块的组织、盘片的旋转位置以及磁盘臂的位置。为了实现这种重排，磁盘控制器接口必须允许多个请求被加入队列；结果可能以与请求顺序不同的顺序返回。</p>
+</li>
+<li>
+<p><strong>文件组织（file organization）。</strong> 为了减少块访问时间，我们可以按与我们预期数据被访问的方式紧密对应的方式在磁盘上组织块。例如，如果我们预期一个文件被顺序访问，那么理想情况下应把该文件的所有块顺序地保存在相邻柱面上。现代磁盘向操作系统隐藏确切的块位置，但使用块的逻辑编号，使相邻的块具有连续的编号。通过把文件的连续块分配给编号连续的磁盘块，操作系统确保文件被顺序存储。</p>
+<p>把一个大文件存储在单个很长的连续块序列中，会给磁盘块分配带来挑战；于是，操作系统每次为文件分配一定数量的连续块（称为一个区段，extent）。分配给一个文件的不同区段在磁盘上可能彼此不相邻。对文件的顺序访问每个区段需要一次寻道，而不是块被随机分配时每个块需要一次寻道；只要区段足够大，寻道成本相对于数据传输成本就可以降到最低。</p>
+<p>随着时间推移，一个经历多次小追加的顺序文件可能变得碎片化（fragmented）；也就是说，它的块散布到磁盘各处。为了减少碎片，系统可以对磁盘上的数据做备份副本，然后恢复整个磁盘。恢复操作会把每个文件的块连续地（或几乎连续地）写回。有些系统（例如不同版本的 Windows 操作系统）带有实用程序，可以扫描磁盘并移动块以减少碎片。这些技术所带来的性能提升可能相当显著。</p>
+</li>
+<li>
+<p><strong>非易失写缓冲区（non-volatile write buffer）。</strong> 由于主存的内容在断电时会丢失，数据库更新的信息必须记录到磁盘上，以经受可能的系统崩溃。因此，更新密集的数据库应用（如事务处理系统）的性能在很大程度上取决于磁盘写入的延迟。</p>
+<p>我们可以使用非易失随机存取存储器（non-volatile random-access memory, NVRAM）来加速磁盘写入。NVRAM 的内容在断电时不会丢失。早期 NVRAM 用带电池备份的 RAM 实现，但目前闪存是非易失写缓冲的主要介质。其思想是：当数据库系统（或操作系统）请求把一个块写入磁盘时，磁盘控制器先把该块写入非易失写缓冲区，并立即通知操作系统写入已成功完成。控制器随后可以按使磁盘臂移动最少的方式（例如使用电梯算法）把数据写到磁盘上的目的地。如果在不使用非易失写缓冲区的情况下进行这种写重排，数据库状态在系统崩溃时可能变得不一致；我们将在第 19 章学习的恢复算法依赖于写入按指定顺序执行。当数据库系统请求块写入时，只有在 NVRAM 缓冲区已满时才会察觉到延迟。从系统崩溃中恢复时，NVRAM 中任何尚未完成的缓冲写入都会写回磁盘。NVRAM 缓冲区出现在某些高端磁盘中，但更常见于 RAID 控制器中。</p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">五类块访问优化技术的适用面</p>
+<table>
+<thead>
+<tr>
+<th>技术</th>
+<th>起作用的位置</th>
+<th>主要收益</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缓冲 buffering</td>
+<td>操作系统与数据库系统</td>
+<td>用内存中的副本满足后续请求，减少重复读盘</td>
+<td>受缓冲区容量限制</td>
+</tr>
+<tr>
+<td>预读 read-ahead</td>
+<td>数据库系统、操作系统</td>
+<td>顺序访问时提前把同磁道后续块读入内存</td>
+<td>对随机块访问不太有用</td>
+</tr>
+<tr>
+<td>调度 scheduling</td>
+<td>磁盘控制器、操作系统</td>
+<td>按磁头经过顺序或电梯算法排序，减少寻道与旋转等待</td>
+<td>需要请求队列，结果可能乱序返回</td>
+</tr>
+<tr>
+<td>文件组织 file organization</td>
+<td>文件系统</td>
+<td>连续块/区段分配，减少碎片，顺序读时每个区段只需一次寻道</td>
+<td>区段大小受分配策略限制</td>
+</tr>
+<tr>
+<td>非易失写缓冲 NVRAM</td>
+<td>磁盘控制器、RAID 控制器</td>
+<td>写操作即刻确认，后台按最优顺序落盘</td>
+<td>缓冲区满时仍会出现延迟</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>除了上述低层优化之外，还可以在更高层通过精巧地设计查询处理算法来进行尽量减少随机访问的优化。我们将在第 15 章学习高效的查询处理技术。</p>
+<h2 id="127">12.7 小结<a class="headerlink" href="#127" title="Permanent link">&para;</a></h2>
+<ul>
+<li>大多数计算机系统中存在若干种数据存储。它们按访问数据的速度、购买存储器时单位数据的成本以及可靠性来分类。可用的介质包括高速缓存、主存、闪存、磁盘、光盘和磁带。</li>
+<li>磁盘是机械设备，访问数据需要读写头移动到所需的柱面，然后由盘片的旋转把所需的扇区带到读写头下方。因此磁盘的数据访问延迟很高。</li>
+<li>SSD 的数据访问延迟比磁盘低得多，数据传输带宽也比磁盘高。然而，它们每字节的成本也高于磁盘。</li>
+<li>磁盘容易发生故障，这可能导致磁盘上所存数据的丢失。我们可以通过保留数据的多个副本来降低不可恢复的数据丢失的可能性。</li>
+<li>镜像大大降低了数据丢失的概率。基于独立磁盘冗余阵列（RAID）的更精巧方法提供了更多好处。通过把数据条带化到多块磁盘上，这些方法在大访问上提供高吞吐率；通过在多块磁盘上引入冗余，它们大大提高了可靠性。</li>
+<li>可以有若干种不同的 RAID 组织，每种都有不同的成本、性能和可靠性特征。RAID 级别 1（镜像）和 RAID 级别 5 是最常用的。</li>
+<li>人们已经开发出若干技术来优化磁盘块访问，例如预读（read ahead）、缓冲（buffering）、磁盘臂调度（disk arm scheduling）、预取（prefetching）和非易失写缓冲区（non-volatile write buffer）。</li>
+</ul>
+<h2 id="_1">术语表<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>English</th>
+<th>中文</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>storage media</td>
+<td>存储介质</td>
+<td>承载数据的物理介质，按速度、单位数据成本与可靠性分类。</td>
+</tr>
+<tr>
+<td>volatile</td>
+<td>易失</td>
+<td>断电或系统崩溃后内容即丢失的性质，如主存。</td>
+</tr>
+<tr>
+<td>non-volatile</td>
+<td>非易失</td>
+<td>断电后内容仍保留的性质，如闪存、磁盘、光盘、磁带。</td>
+</tr>
+<tr>
+<td>primary storage</td>
+<td>主存储器</td>
+<td>层次结构中最快的存储，如高速缓存与主存。</td>
+</tr>
+<tr>
+<td>secondary storage / online storage</td>
+<td>辅助存储器／联机存储器</td>
+<td>层次结构中的下一层，如闪存与磁盘。</td>
+</tr>
+<tr>
+<td>tertiary storage / offline storage</td>
+<td>第三级存储器／脱机存储器</td>
+<td>层次结构中最低层，如磁带与光盘库。</td>
+</tr>
+<tr>
+<td>magnetic disk</td>
+<td>磁盘</td>
+<td>数据长期在线存储的主要介质，亦称硬盘驱动器（HDD）。</td>
+</tr>
+<tr>
+<td>platter</td>
+<td>盘片</td>
+<td>磁盘中两面均覆有磁性材料的扁平圆形盘片。</td>
+</tr>
+<tr>
+<td>track</td>
+<td>磁道</td>
+<td>盘片表面逻辑划分出的同心圆。</td>
+</tr>
+<tr>
+<td>sector</td>
+<td>扇区</td>
+<td>磁道细分出的最小可读写单位，通常 512 字节。</td>
+</tr>
+<tr>
+<td>cylinder</td>
+<td>柱面</td>
+<td>所有盘片上编号相同的磁道的总称。</td>
+</tr>
+<tr>
+<td>disk head / read-write head</td>
+<td>磁头／读写头</td>
+<td>悬浮于盘片表面上方、用于读写扇区的部件。</td>
+</tr>
+<tr>
+<td>disk arm</td>
+<td>磁盘臂</td>
+<td>承载所有读写头并使其一起移动的组件。</td>
+</tr>
+<tr>
+<td>seek time</td>
+<td>寻道时间</td>
+<td>把磁盘臂重新定位到目标磁道所需的时间。</td>
+</tr>
+<tr>
+<td>rotational latency</td>
+<td>旋转延迟</td>
+<td>等待目标扇区随盘片旋转到达磁头下方的时间，平均为半圈。</td>
+</tr>
+<tr>
+<td>access time</td>
+<td>访问时间</td>
+<td>寻道时间与旋转延迟之和，即从发出请求到数据传输开始的时间。</td>
+</tr>
+<tr>
+<td>transfer rate</td>
+<td>传输速率</td>
+<td>数据从磁盘检索或存入磁盘的速率。</td>
+</tr>
+<tr>
+<td>IOPS</td>
+<td>每秒 I/O 操作数</td>
+<td>磁盘每秒能满足的随机块访问次数。</td>
+</tr>
+<tr>
+<td>MTTF / mean time to failure</td>
+<td>平均无故障时间</td>
+<td>平均可期望系统连续无故障运行的时间。</td>
+</tr>
+<tr>
+<td>flash memory</td>
+<td>闪存</td>
+<td>非易失半导体存储，分为 NOR 与 NAND 两类。</td>
+</tr>
+<tr>
+<td>NAND flash</td>
+<td>NAND 闪存</td>
+<td>主要用于数据存储的闪存变体，按页读取。</td>
+</tr>
+<tr>
+<td>solid-state disk (SSD)</td>
+<td>固态盘</td>
+<td>内部使用 NAND 闪存、对外提供面向块接口的存储设备。</td>
+</tr>
+<tr>
+<td>erase block</td>
+<td>擦除块</td>
+<td>闪存中擦除操作的最小单位，包含若干页。</td>
+</tr>
+<tr>
+<td>wear leveling</td>
+<td>磨损均衡</td>
+<td>把擦除操作均匀分布到各物理块，以延长闪存寿命。</td>
+</tr>
+<tr>
+<td>flash translation layer</td>
+<td>闪存转换层</td>
+<td>完成逻辑页到物理页映射与擦除管理的软件层。</td>
+</tr>
+<tr>
+<td>storage class memory</td>
+<td>存储级内存</td>
+<td>可按字节或字直接访问的非易失内存，如 3D-XPoint。</td>
+</tr>
+<tr>
+<td>RAID</td>
+<td>独立磁盘冗余阵列</td>
+<td>redundant arrays of independent disks，用多盘冗余与并行提升可靠性和性能。</td>
+</tr>
+<tr>
+<td>mirroring</td>
+<td>镜像</td>
+<td>每块盘都复制一份的冗余方式，亦称影子。</td>
+</tr>
+<tr>
+<td>shadowing</td>
+<td>影子</td>
+<td>镜像的另一种叫法。</td>
+</tr>
+<tr>
+<td>striping</td>
+<td>条带化</td>
+<td>把数据分散到多块磁盘上以提高传输速率。</td>
+</tr>
+<tr>
+<td>bit-level striping</td>
+<td>位级条带化</td>
+<td>把每个字节的各个比特分散到多块磁盘上，实践中不再使用。</td>
+</tr>
+<tr>
+<td>block-level striping</td>
+<td>块级条带化</td>
+<td>把逻辑块按 (i mod n) + 1 分散到多块磁盘上。</td>
+</tr>
+<tr>
+<td>parity</td>
+<td>奇偶校验</td>
+<td>由一组块按位异或得到的冗余信息，可恢复单个丢失块。</td>
+</tr>
+<tr>
+<td>hot swapping</td>
+<td>热插拔</td>
+<td>在不断电的情况下更换故障磁盘。</td>
+</tr>
+<tr>
+<td>latent failure / bit rot</td>
+<td>潜在故障／位衰减</td>
+<td>先前写入成功的扇区后来变为不可读。</td>
+</tr>
+<tr>
+<td>scrubbing</td>
+<td>清洗</td>
+<td>空闲时扫描所有扇区，发现不可读扇区即从其余磁盘恢复。</td>
+</tr>
+<tr>
+<td>disk block</td>
+<td>磁盘块</td>
+<td>存储分配和检索的逻辑单位，通常 4 到 16 千字节。</td>
+</tr>
+<tr>
+<td>buffer</td>
+<td>缓冲区</td>
+<td>内存中暂存从磁盘读出的块、以满足后续请求的区域。</td>
+</tr>
+<tr>
+<td>buffering</td>
+<td>缓冲</td>
+<td>把读出的块暂存于内存以服务后续请求的技术。</td>
+</tr>
+<tr>
+<td>read-ahead</td>
+<td>预读</td>
+<td>访问某块时提前把同磁道后续块读入内存。</td>
+</tr>
+<tr>
+<td>prefetching</td>
+<td>预取</td>
+<td>提前取入预期将要访问的数据。</td>
+</tr>
+<tr>
+<td>disk-arm scheduling</td>
+<td>磁盘臂调度</td>
+<td>对访问磁道的顺序排序，以减少磁盘臂移动。</td>
+</tr>
+<tr>
+<td>elevator algorithm</td>
+<td>电梯算法</td>
+<td>磁盘臂像电梯一样来回扫描、沿途服务请求的调度算法。</td>
+</tr>
+<tr>
+<td>extent</td>
+<td>区段</td>
+<td>一次分配给文件的若干连续块。</td>
+</tr>
+<tr>
+<td>fragmentation</td>
+<td>碎片化</td>
+<td>文件的块散布在磁盘各处，导致顺序访问需要多次寻道。</td>
+</tr>
+<tr>
+<td>NVRAM</td>
+<td>非易失随机存取存储器</td>
+<td>断电不丢失的 RAM，用于非易失写缓冲。</td>
+</tr>
+</tbody>
+</table>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:1">
+<p>我们将在第 21 章研究如何在并行计算系统的多个节点之间划分如此大量的数据。&#160;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:2">
+<p>直径较小的 2.5 英寸磁盘的磁盘臂移动距离小于较大的 3.5 英寸磁盘，因此寻道时间更短。因此，在需要最小化延迟的应用中，2.5 英寸磁盘一直是首选，不过这类应用越来越倾向于使用 SSD。直径较大的 3.5 英寸磁盘每字节成本更低，用于成本是重要因素的数据存储应用。&#160;<a class="footnote-backref" href="#fnref:2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3">
+<p>平均无故障间隔时间（mean time between failures, MTBF）一词在磁盘驱动器的语境中常用来指 MTTF，尽管严格来说 MTBF 只应用于故障后可以修复、并且可能再次发生故障的系统；此时 MTBF 是 MTTF 与平均修复时间之和。磁盘一旦发生故障，几乎从不可能被修复。&#160;<a class="footnote-backref" href="#fnref:3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:4">
+<p>共有 7 种不同的 RAID 级别，编号为 0 到 6；级别 2、3、4 已不再在实践中使用，因此正文不予介绍。&#160;<a class="footnote-backref" href="#fnref:4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:5">
+<p>注意，有些厂商用 RAID 0+1 这个术语指 RAID 的一种版本：先用条带化创建一个 RAID 0 阵列，再把这个阵列镜像到另一个阵列上；它与 RAID 1 的区别在于，如果一块磁盘发生故障，包含该磁盘的 RAID 0 阵列就变得不可用。镜像阵列仍可使用，因此数据不会丢失。当一块磁盘已经故障时，这种安排不如 RAID 1，因为在 RAID 1 中 RAID 0 阵列的其他磁盘仍可继续使用，而在 RAID 0+1 中它们却处于空闲状态。&#160;<a class="footnote-backref" href="#fnref:5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:6">
+<p>在 RAID 级别 4（实践中已不再使用）中，所有奇偶校验块都存储在一块磁盘上。那块磁盘在读取方面派不上用场，而且在有许多随机写入时，它的负载也会高于其他磁盘。&#160;<a class="footnote-backref" href="#fnref:6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025~2026 Weary Bird
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/juanniaoxx" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../theme/js/main.js"></script>
+      
+        <script src="../../../../theme/js/video-player.js"></script>
+      
+        <script src="../../../../theme/js/pdf-viewer.js"></script>
+      
+    
+  </body>
+</html>
