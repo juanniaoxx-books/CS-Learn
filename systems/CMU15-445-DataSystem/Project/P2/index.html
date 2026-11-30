@@ -2396,7 +2396,7 @@
   <span class="md-ellipsis">
     
   
-    P0 · C++ Primer
+    P0 · C++ Primer（Count-Min Sketch）
   
 
     
@@ -2697,7 +2697,7 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        竞争基准
+        格式
       
     </span>
   </a>
@@ -2708,17 +2708,6 @@
   <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
-        格式
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         内存泄漏
       
     </span>
@@ -2727,7 +2716,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         开发提示
@@ -2743,7 +2732,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
         评分标准
@@ -2754,7 +2743,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       
         迟交政策
@@ -2765,7 +2754,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       
         提交
@@ -2793,7 +2782,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       
         合作政策
@@ -3085,14 +3074,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../L0/P0-note-HLL/" class="md-nav__link">
+      <a href="../../L0/P0-note-Count-Min/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    P0 HLL
+    P0 Count-Min Sketch
   
 
     
@@ -5107,7 +5096,7 @@
   <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
-        竞争基准
+        格式
       
     </span>
   </a>
@@ -5118,17 +5107,6 @@
   <a href="#_10" class="md-nav__link">
     <span class="md-ellipsis">
       
-        格式
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         内存泄漏
       
     </span>
@@ -5137,7 +5115,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
+  <a href="#_11" class="md-nav__link">
     <span class="md-ellipsis">
       
         开发提示
@@ -5153,7 +5131,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_13" class="md-nav__link">
+  <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
         评分标准
@@ -5164,7 +5142,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_14" class="md-nav__link">
+  <a href="#_13" class="md-nav__link">
     <span class="md-ellipsis">
       
         迟交政策
@@ -5175,7 +5153,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_15" class="md-nav__link">
+  <a href="#_14" class="md-nav__link">
     <span class="md-ellipsis">
       
         提交
@@ -5203,7 +5181,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
+  <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       
         合作政策
@@ -5234,20 +5212,19 @@
 
 
 <h1 id="project-2-btree">Project #2 - B+Tree<a class="headerlink" href="#project-2-btree" title="Permanent link">&para;</a></h1>
-<p>最后更新：2024-10-28</p>
+<p>最后更新：2025-10-03</p>
 <p><strong>记得从 bustub 仓库拉取最新代码。不要将你的代码发布到公开的 GitHub 仓库。</strong></p>
 <div class="admonition info">
 <p class="admonition-title">原文与说明</p>
-<p>本文是 <a href="https://15445.courses.cs.cmu.edu/fall2024/project2/">CMU 15-445/645（Fall 2024）Project #2</a> 的中文翻译，按原文顺序逐节对应，未增删技术内容。
+<p>本文是 <a href="https://15445.courses.cs.cmu.edu/fall2025/project2/">CMU 15-445/645（Fall 2025）Project #2</a> 的中文翻译，按原文顺序逐节对应，未增删技术内容。
 代码标识符、函数名、类名、命令、路径与链接保持原样；如与英文原文有出入，以英文原文为准。
-该页面是 Fall 2024 归档版本，课程站点内容可能随时调整，后续学期也可能修改要求。</p>
+该页面对应 Fall 2025 版本；与 2024 版相比，本学期新增了叶子页墓碑（tombstone）机制。</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">开始前请记住</p>
 <ul>
 <li>本项目<strong>依赖</strong>你在 Project #1 中实现的 buffer pool 与 page guard；如果 Project #1 的解法不正确，你<strong>必须</strong>先修好它才能顺利完成本项目。本项目必须<strong>独立</strong>完成（即不组队）。</li>
 <li>提交前必须通过格式检查（<code>make format</code>、<code>make check-lint</code>、<code>make check-clang-tidy-p2</code>）；<strong>任何一项检查不通过，项目成绩记 0 分</strong>。</li>
-<li>竞争基准（contention benchmark）必须在无 segfault、无死锁的情况下通过，否则所有并发测试用例记 0 分（人工扣分）；contention ratio 一般应在 [2.5, 3.5] 区间内。</li>
 <li><strong>不要</strong>将代码发布到公开的 GitHub 仓库；本项目的所有代码必须是你自己的。</li>
 </ul>
 </div>
@@ -5261,8 +5238,8 @@
 </ul>
 <p>你在 Project #2 中的工作依赖于你在 Project #1 中对 buffer pool 和 page guard 的实现。如果你的 Project #1 解法不正确，你<strong>必须</strong>修正它才能顺利完成本项目。本项目必须<strong>独立</strong>完成（即不组队）。</p>
 <ul>
-<li><strong>发布日期：</strong> Sep 30, 2024</li>
-<li><strong>截止日期：</strong> Oct 27, 2024 @ 11:59pm</li>
+<li><strong>发布日期：</strong> 2025-09-29</li>
+<li><strong>截止日期：</strong> 2025-10-26 @ 11:59pm</li>
 </ul>
 <blockquote>
 <p><strong>本项目比之前的项目/作业更难！我们强烈建议你尽早开始（START EARLY），否则你将遇到麻烦。</strong></p>
@@ -5313,12 +5290,17 @@
 <p>你必须仅修改内部页面的头文件（<a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/page/b_plus_tree_internal_page.h"><code>src/include/storage/page/b_plus_tree_internal_page.h</code></a>）与对应的源文件（<a href="https://github.com/cmu-db/bustub/blob/master/src/storage/page/b_plus_tree_internal_page.cpp"><code>src/storage/page/b_plus_tree_internal_page.cpp</code></a>）来实现它。</p>
 <h4 id="btree-leaf-page">叶子页面（Leaf Page）<a class="headerlink" href="#btree-leaf-page" title="Permanent link">&para;</a></h4>
 <p>叶子页面存储 <code>m</code> 个有序 key 及其 <code>m</code> 个对应的 value。在你的实现中，value 应始终是实际元组所存储位置的 64 位 record id —— 参见 <code>RID</code> 类，位于 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/common/rid.h"><code>src/include/common/rid.h</code></a>。叶子页面对 key/value 对数量的限制与内部页面相同，并且应遵循相同的合并、分裂和 key 重分配操作。</p>
+<div class="admonition note">
+<p class="admonition-title">本学期新增：叶子页墓碑缓冲区</p>
+<p>本学期的叶子页面还需要一个用于最近删除的<strong>墓碑缓冲区（tombstone buffer）</strong>。它保存 key/value 数组中最近被删除的 <code>k</code> 个下标。删除一个 key 时（如果 <code>k &gt; 0</code>），并不真正删除对应条目，而是把它的下标追加到墓碑缓冲区；只有当该叶子页面的缓冲区攒满 <code>k</code> 条时，才把<strong>最旧</strong>的缓冲删除真正应用到 key/value 数组。这是课堂上 Bε-tree 的简化版本。</p>
+<p>你必须实现 <code>GetTombstones()</code>，报告给定页面中墓碑对应的 key。但 <code>KeyAt</code> 必须返回给定下标处的<strong>物理条目</strong>，无论该条目是否存在墓碑。</p>
+</div>
 <p>你必须仅修改叶子页面的头文件（<a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/page/b_plus_tree_leaf_page.h"><code>src/include/storage/page/b_plus_tree_leaf_page.h</code></a>）与对应的源文件（<a href="https://github.com/cmu-db/bustub/blob/master/src/storage/page/b_plus_tree_leaf_page.cpp"><code>src/storage/page/b_plus_tree_leaf_page.cpp</code></a>）来实现它。</p>
 <p><strong>注意：</strong> 尽管叶子页面与内部页面包含相同的 key 类型，它们可能具有不同的 value 类型。因此，<code>max_size</code> 可以不同。</p>
 <p>每个 B+Tree 叶子/内部页面对应于 buffer pool 取出的一个内存页面的内容（即 <code>data_</code> 部分）。每次从叶子页面或内部页面读取或向其写入时，你必须先从 buffer pool 中取出该页面（使用其唯一的 <code>page_id</code>），将其 <a href="http://en.cppreference.com/w/cpp/language/reinterpret_cast">reinterpret cast</a> 为叶子页面或内部页面，并在读写完成后 unpin 该页面。</p>
 <h3 id="btree-operations">Task #2 - B+Tree 操作（插入、删除与点查找）<a class="headerlink" href="#btree-operations" title="Permanent link">&para;</a></h3>
-<p>在本任务中，你的 B+Tree 索引需要支持对单个值的插入（<code>Insert()</code>）、删除（<code>Delete()</code>）和查找（<code>GetValue()</code>）。该索引只应支持唯一 key；如果你尝试将已存在的 key 重新插入索引，则不应执行插入，并会返回 <code>false</code>。</p>
-<p>如果一次插入会违反 B+Tree 的不变量，则应分裂 B+Tree 页面（或重新分配 key）。如果一次插入改变了根的 page ID，你必须更新 B+Tree 索引 header page 中的 <code>root_page_id</code>。你可以通过访问构造函数中提供给你的 <code>header_page_id_</code> 页面来做到这一点。然后，通过使用 <a href="http://en.cppreference.com/w/cpp/language/reinterpret_cast">reinterpret cast</a>，你可以将该页面解释为 <code>BPlusTreeHeaderPage</code>（来自 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/page/b_plus_tree_header_page.h"><code>src/include/storage/page/b_plus_tree_header_page.h</code></a>），并从那里更新根页面 ID。你还必须实现 <code>GetRootPageId</code>。</p>
+<p>在本任务中，你的 B+Tree 索引需要支持对单个值的插入（<code>Insert()</code>）、删除（<code>Remove()</code>）和查找（<code>GetValue()</code>）。该索引只应支持唯一 key；如果你尝试将已存在的 key 重新插入索引，则不应执行插入，并会返回 <code>false</code>。本任务需要修改 <code>src/storage/index/b_plus_tree.cpp</code>，必要时也可以修改对应的头文件 <code>src/include/storage/index/b_plus_tree.h</code>。</p>
+<p>如果一次插入会违反 B+Tree 的不变量，则应分裂 B+Tree 页面（或重新分配 key）。此外，叶子的墓碑（以及它们的顺序）必须在合并、分裂、重分配过程中保持正确：当一个叶子被合并或重分配到另一个叶子时，被并入的叶子中的待删除项视为比接收方叶子中的待删除项<strong>更新</strong>（也就是说，应先处理被并入节点的墓碑）。如果一次插入改变了根的 page ID，你必须更新 B+Tree 索引 header page 中的 <code>root_page_id</code>。你可以通过访问构造函数中提供给你的 <code>header_page_id_</code> 页面来做到这一点。然后，通过使用 <a href="http://en.cppreference.com/w/cpp/language/reinterpret_cast">reinterpret cast</a>，你可以将该页面解释为 <code>BPlusTreeHeaderPage</code>（来自 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/page/b_plus_tree_header_page.h"><code>src/include/storage/page/b_plus_tree_header_page.h</code></a>），并从那里更新根页面 ID。你还必须实现 <code>GetRootPageId</code>。</p>
 <p>同样，删除 key 时，为维护 B+Tree 的不变量，你的 B+Tree 索引也必须支持在必要时于页面之间合并或重新分配 key。与插入一样，如果根发生变化，你必须正确更新 B+Tree 的根 page ID。</p>
 <p>我们建议你使用 Project #1 中的 page guard 类来避免同步问题。你应根据情况使用 <code>ReadPage</code> 或 <code>WritePage</code>。</p>
 <p>你可以选择使用 <code>Context</code> 类（定义于 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/index/b_plus_tree.h"><code>src/include/storage/index/b_plus_tree.h</code></a>）来跟踪你已读过或已写过的页面（通过 <code>read_set_</code> 和 <code>write_set_</code> 字段），或存储你需要递归传入其他函数的其他元数据。</p>
@@ -5344,7 +5326,7 @@
 <li><code>KeyComparator</code>：用于比较两个 <code>KeyType</code> 实例是否小于、大于或等于彼此的类。这些将包含在 <code>KeyType</code> 的实现文件中。</li>
 </ul>
 <h3 id="index-iterator">Task #3 - 索引迭代器<a class="headerlink" href="#index-iterator" title="Permanent link">&para;</a></h3>
-<p>在完成 Task #1 和 Task #2 并对你的 B+Tree 进行充分测试之后，你必须添加一个 C++ 迭代器，以高效支持对叶子页面数据的按序（in-order）扫描。基本思路是存储兄弟指针，以便你能高效地遍历叶子页面，然后实现一个迭代器，按顺序遍历每个叶子页面中的每一个 key-value 对。</p>
+<p>在完成 Task #1 和 Task #2 并对你的 B+Tree 进行充分测试之后，你必须添加一个 C++ 迭代器，以高效支持对索引中条目的按序（in-order）扫描。基本思路是存储兄弟指针，以便你能高效地遍历叶子页面，然后实现一个迭代器，按顺序遍历索引中的每一个 key-value 对。注意迭代器必须尊重墓碑：遇到带墓碑的条目要跳过。</p>
 <p>你的迭代器必须是 <a href="http://www.cplusplus.com/reference/iterator/">C++17 风格的迭代器</a>，至少包含以下方法：</p>
 <ul>
 <li><code>isEnd()</code>：返回该迭代器是否指向最后一个 key/value 对。</li>
@@ -5356,19 +5338,20 @@
 <p>你的 <code>BPlusTree</code> 还必须正确实现 <code>begin()</code> 和 <code>end()</code> 方法，以支持索引上的 C++ for-each 循环功能。</p>
 <p>你必须仅修改索引迭代器的头文件（<a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/index/index_iterator.h"><code>src/include/storage/index/index_iterator.h</code></a>）与对应的源文件（<a href="https://github.com/cmu-db/bustub/blob/master/src/index/storage/index_iterator.cpp"><code>src/index/storage/index_iterator.cpp</code></a>）来实现它。</p>
 <h3 id="concurrency-control">Task #4 - 并发控制<a class="headerlink" href="#concurrency-control" title="Permanent link">&para;</a></h3>
-<p>在最后一个任务中，你将修改你的 B+Tree 实现，使其能安全地支持并发操作。你应使用课堂上和教材中描述的 latch coupling/crabbing（锁耦合/螃蟹步）技术。遍历索引的线程应根据需要获取 B+Tree 页面上的 latch，以确保并发操作安全；并在安全时尽快释放父页面上的 latch。</p>
-<p><strong>注意：</strong> 你绝不应在单个线程中两次获取同一把读锁。这可能导致死锁。</p>
+<p>在最后一个任务中，你将修改你的 B+Tree 实现，使其能安全地支持并发操作。你应使用课堂上和教材中描述的<strong>乐观（optimistic）latch coupling/crabbing</strong>（锁耦合/螃蟹步）技术。遍历索引的线程应根据需要获取 B+Tree 页面上的 latch，以确保并发操作安全；并在安全时尽快释放父页面上的 latch。</p>
+<p><strong>注意：</strong> 你绝不应在单个线程中两次获取同一把读 latch。这可能导致死锁。</p>
 <h3 id="leaderboard">Leaderboard 任务（可选）<a class="headerlink" href="#leaderboard" title="Permanent link">&para;</a></h3>
 <p>Leaderboard 任务衡量的是你的 B+Tree 索引相比其他同学实现的速度。B+Tree 基准测试运行器（<a href="https://github.com/cmu-db/bustub/blob/master/tools/btree_bench/btree_bench.cpp"><code>tools/btree_bench/btree_bench.cpp</code></a>）使用多个线程以不同的访问模式并发读取和更新索引。</p>
 <p>为 leaderboard 优化是可选的（即，完成之前所有任务后你就能在本项目上拿到满分）。但是，你的解法必须在结果正确、且无死锁和无 segfault 的情况下完成 leaderboard 测试。</p>
+<p>leaderboard 会把 <code>NumTombs</code> 设为 <code>-1</code>，也就是不强制任何特定的墓碑行为；这种情况下你可以修改 <code>LEAF_PAGE_DEFAULT_TOMB_CNT</code> 宏，使用自己的默认墓碑数量。</p>
 <p><strong>推荐优化：</strong></p>
 <ul>
-<li>对于删除，在叶子中放置墓碑（tombstone）而不是执行真正的删除。然后在后台或超过某些阈值后清理墓碑。</li>
-<li>对所有修改操作乐观地获取读锁，因为树的分裂与合并发生得较少。</li>
+<li>从更高效的墓碑表示入手（例如位图/紧凑数组），而不是朴素地存一长串下标。</li>
+<li>参考 B+ 树变体与优化的工作（如 Bε-tree 论文、Goetz Graefe 的著作）。</li>
+<li>leaderboard 任务可以假设只使用整数 key。</li>
 </ul>
-<p>类似技术描述在 Bε-tree 论文中。</p>
 <h2 id="_3">说明<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>参见 <a href="https://15445.courses.cs.cmu.edu/fall2024/project0/#instructions">Project #0 的说明</a> 了解如何创建你的私有仓库并设置开发环境。</p>
+<p>参见 <a href="https://15445.courses.cs.cmu.edu/fall2025/project0/#instructions">Project #0 的说明</a> 了解如何创建你的私有仓库并设置开发环境。</p>
 <h3 id="_4">开发路线图<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>构建 B+Tree 索引有几种方式。本路线图只作为一个粗略的概念性指南，它基于教材中概述的算法。即使你并不严格遵循该路线图，最终也可能得到一个语义正确并通过我们所有测试的 B+Tree。选择完全由你决定。</p>
 <ol>
@@ -5398,14 +5381,14 @@
 <li>实现页面类（Task 1）时，确保你只添加平凡构造类型（例如 <code>int</code>）的类字段。不要添加 vector，也不要修改 <code>key_array_</code> 和 <code>value_array_</code>。</li>
 </ul>
 <h3 id="_7">测试<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
-<p>与之前的项目不同，我们将所有评分测试都提供给你在本地运行。你的实现必须通过以下测试：</p>
+<p>你可以在本地用以下测试检查 B+ Tree 实现：</p>
 <ul>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/test/storage/b_plus_tree_insert_test.cpp"><code>test/storage/b_plus_tree_insert_test.cpp</code></a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/test/storage/b_plus_tree_sequential_scale_test.cpp"><code>test/storage/b_plus_tree_sequential_scale_test.cpp</code></a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/test/storage/b_plus_tree_delete_test.cpp"><code>test/storage/b_plus_tree_delete_test.cpp</code></a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/test/storage/b_plus_tree_concurrent_test.cpp"><code>test/storage/b_plus_tree_concurrent_test.cpp</code></a></li>
 </ul>
-<p>我们<strong>强烈</strong>鼓励你为自己编写额外的测试用例，以更好地理解你的实现。</p>
+<p>我们<strong>强烈</strong>鼓励你为自己编写额外的测试用例，以更好地理解你的实现。虽然公开测试覆盖了大多数使用场景，但评分脚本会使用更复杂的访问模式。</p>
 <p>你可以使用我们的测试框架测试本作业的各个组件。我们使用 <a href="https://github.com/google/googletest">GTest</a> 作为单元测试框架。</p>
 <p>你可以从命令行单独编译并运行每个测试：</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -5446,7 +5429,7 @@ $ ./bin/b_plus_tree_printer
 <li>或者为你的平台下载一个<a href="https://graphviz.org/download/">命令行工具</a>。然后使用以下命令为你的树创建 PNG 文件：<code>dot -Tpng -O my-tree.dot</code></li>
 </ol>
 <p>考虑以下由 GraphvizOnline 生成的示例：</p>
-<p><img alt="HLL" src="https://15445.courses.cs.cmu.edu/fall2024/project2/img/project2-tree.png" /></p>
+<p><img alt="B+Tree 可视化" src="https://15445.courses.cs.cmu.edu/fall2025/project2/img/project2-tree.png" /></p>
 <ul>
 <li>粉色的矩形代表内部节点，绿色的矩形代表叶子节点。</li>
 <li>第一行 <code>P=3</code> 告诉你该树页面的 page id。</li>
@@ -5454,12 +5437,8 @@ $ ./bin/b_plus_tree_printer
 <li>第三行打印出 key，从内部节点到叶子节点的指针由内部节点的 value 构造。</li>
 <li>注意内部节点的第一个格子是空的。这不是 bug。</li>
 </ul>
-<p>你也可以与我们的<a href="https://15445.courses.cs.cmu.edu/fall2024/bpt-printer/">在浏览器中运行的参考解答</a>进行比较。</p>
-<h3 id="_9">竞争基准<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
-<p>为确保你正确实现了锁 crabbing，我们将使用一个<a href="https://github.com/cmu-db/bustub/blob/master/test/storage/b_plus_tree_contention_test.cpp">竞争基准</a>从你的实现中收集一些启发式指标，然后基于这些指标人工审查你的代码。<strong>contention ratio</strong> 是在多线程环境中使用 B+ 树时相对于单线程环境的变慢程度。在 Gradescope 上，contention ratio 一般应处于 [2.5, 3.5] 区间内。contention ratio 小于 2.5 可能意味着你的锁 crabbing 不正确（例如，使用了某些全局锁，或持锁时间不必要地过长）。
-contention ratio 大于 3.5 可能意味着你实现中的锁竞争过高，建议你调查发生了什么。</p>
-<p><strong>你的提交必须在无 segfault 和无死锁的情况下通过竞争基准。否则，所有并发测试用例你将得到 0 分（将人工扣分）。</strong></p>
-<h3 id="_10">格式<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>你也可以与我们的<a href="https://15445.courses.cs.cmu.edu/fall2025/bpt-printer/">在浏览器中运行的参考解答</a>进行比较。</p>
+<h3 id="_9">格式<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <p>你的代码必须遵循 <a href="https://google.github.io/styleguide/cppguide.html">Google C++ 风格指南</a>。我们使用 <a href="https://clang.llvm.org/">Clang</a> 自动检查源代码的质量。如果你的提交未通过任何这些检查，你的项目成绩将为<strong>零</strong>分。</p>
 <p>执行以下命令检查你的语法。<code>format</code> 目标会自动修正你的代码。<code>check-lint</code> 和 <code>check-clang-tidy-p2</code> 目标会打印错误，并指导你如何修改以符合我们的风格指南。</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -5468,29 +5447,29 @@ contention ratio 大于 3.5 可能意味着你实现中的锁竞争过高，建�
 $ make check-lint
 $ make check-clang-tidy-p2
 </code></pre></div></td></tr></table></div>
-<h3 id="_11">内存泄漏<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<h3 id="_10">内存泄漏<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <p>本项目使用 <a href="https://clang.llvm.org/docs/AddressSanitizer.html">LLVM Address Sanitizer (ASAN) 和 Leak Sanitizer (LSAN)</a> 检查内存错误。要启用 ASAN 和 LSAN，请以调试模式配置 CMake 并照常运行测试。如果有内存错误，你会看到内存错误报告。注意 MacOS <strong>仅支持 address sanitizer，不支持 leak sanitizer</strong>。</p>
 <p>在某些情况下，address sanitizer 可能影响调试器的可用性。在这种情况下，你可能需要通过以下方式配置 CMake 项目来禁用所有 sanitizer：</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$ cmake -DCMAKE_BUILD_TYPE=Debug -DBUSTUB_SANITIZER= ..
 </code></pre></div></td></tr></table></div>
-<h3 id="_12">开发提示<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<h3 id="_11">开发提示<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>你可以在调试模式下使用 <code>BUSTUB_ASSERT</code> 进行断言。注意 <code>BUSTUB_ASSERT</code> 中的语句在发布模式下<strong>不会</strong>执行。如果你需要在所有情况下进行断言，请改用 <code>BUSTUB_ENSURE</code>。</p>
 <p>如果你遇到问题，我们鼓励你使用图形化调试器来调试你的项目。</p>
 <p>如果你遇到编译问题，运行 <code>make clean</code> 并不会完全重置编译过程。你需要删除你的 build 目录，重新运行 <code>cmake ..</code>，然后再重新运行 <code>make</code>。</p>
 <p>在 Piazza 上发布关于本项目的所有问题。<strong>不要</strong>直接给 TA 发邮件提问。</p>
-<h2 id="_13">评分标准<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<h2 id="_12">评分标准<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p>每个项目提交将基于以下标准评分：</p>
 <ol>
 <li>提交是否成功执行所有测试用例并产生正确答案？</li>
 <li>提交是否在没有任何内存泄漏的情况下执行？</li>
 <li>提交是否遵循代码格式和风格政策？</li>
 </ol>
-<h2 id="_14">迟交政策<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
-<p>参见教学大纲中的<a href="https://15445.courses.cs.cmu.edu/fall2024/syllabus.html#late-policy">迟交政策</a>。</p>
-<h2 id="_15">提交<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h2 id="_13">迟交政策<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<p>参见教学大纲中的<a href="https://15445.courses.cs.cmu.edu/fall2025/syllabus.html#late-policy">迟交政策</a>。</p>
+<h2 id="_14">提交<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
 <p>完成作业后，你可以将你的实现提交到 Gradescope：</p>
 <ul>
-<li><strong><a href="https://www.gradescope.com/courses/817456">https://www.gradescope.com/courses/817456</a></strong></li>
+<li><strong><a href="https://www.gradescope.com/courses/1074751">https://www.gradescope.com/courses/1074751</a></strong></li>
 </ul>
 <p>在你的 <code>build/</code> 目录中运行 <code>make submit-p2</code> 会在你的项目根目录下生成一个名为 <code>project2-submission.zip</code> 的 <code>zip</code> 压缩包，你可以将其提交到 Gradescope。你可以随意多次提交 zip 文件并立即获得反馈。提交后几分钟内，你的分数会通过邮件发送到你的 Andrew 账户。</p>
 <h3 id="gradescope">关于 Gradescope 与自动评分器<a class="headerlink" href="#gradescope" title="Permanent link">&para;</a></h3>
@@ -5501,7 +5480,7 @@ $ make check-clang-tidy-p2
 <li>Leaderboard 基准分数将通过压力测试你的 B+Tree 实现来计算。</li>
 </ol>
 <p>CMU 学生应使用 Piazza 上公布的 Gradescope 课程代码。</p>
-<h2 id="_16">合作政策<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<h2 id="_15">合作政策<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <ul>
 <li>每位学生必须独立完成本作业。</li>
 <li>允许学生与他人讨论项目的高层细节。</li>

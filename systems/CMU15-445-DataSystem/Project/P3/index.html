@@ -2396,7 +2396,7 @@
   <span class="md-ellipsis">
     
   
-    P0 · C++ Primer
+    P0 · C++ Primer（Count-Min Sketch）
   
 
     
@@ -2831,12 +2831,12 @@
   <a href="#task4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Task #4：External Merge Sort + Limit 执行器
+        Task #4：External Merge Sort + Limit 执行器 + Window Functions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Task #4：External Merge Sort + Limit 执行器">
+    <nav class="md-nav" aria-label="Task #4：External Merge Sort + Limit 执行器 + Window Functions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2855,6 +2855,17 @@
     <span class="md-ellipsis">
       
         Limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#window-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window Functions
       
     </span>
   </a>
@@ -2904,7 +2915,7 @@
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        查询 3：做了这么多，却一无所获？
+        查询 3：做了这么多，却只得到一点点？
       
     </span>
   </a>
@@ -3341,14 +3352,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../L0/P0-note-HLL/" class="md-nav__link">
+      <a href="../../L0/P0-note-Count-Min/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    P0 HLL
+    P0 Count-Min Sketch
   
 
     
@@ -5469,12 +5480,12 @@
   <a href="#task4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Task #4：External Merge Sort + Limit 执行器
+        Task #4：External Merge Sort + Limit 执行器 + Window Functions
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Task #4：External Merge Sort + Limit 执行器">
+    <nav class="md-nav" aria-label="Task #4：External Merge Sort + Limit 执行器 + Window Functions">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -5493,6 +5504,17 @@
     <span class="md-ellipsis">
       
         Limit
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#window-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Window Functions
       
     </span>
   </a>
@@ -5542,7 +5564,7 @@
   <a href="#3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        查询 3：做了这么多，却一无所获？
+        查询 3：做了这么多，却只得到一点点？
       
     </span>
   </a>
@@ -5746,31 +5768,31 @@
 
 
 <h1 id="project-3-query-execution">Project #3 - Query Execution<a class="headerlink" href="#project-3-query-execution" title="Permanent link">&para;</a></h1>
-<p>最后更新：2024-11-12</p>
+<p>最后更新：2025-11-06</p>
 <p><strong>记得从 bustub 仓库拉取最新代码。不要将你的代码发布到公开的 GitHub 仓库。</strong></p>
 <div class="admonition info">
 <p class="admonition-title">原文与说明</p>
-<p>本文是 <a href="https://15445.courses.cs.cmu.edu/fall2024/project3/">CMU 15-445/645（Fall 2024）Project #3</a> 的中文翻译，按原文顺序逐节对应。
+<p>本文是 <a href="https://15445.courses.cs.cmu.edu/fall2025/project3/">CMU 15-445/645（Fall 2025）Project #3</a> 的中文翻译，按原文顺序逐节对应。
 代码标识符、函数名、类名、命令、路径与链接保持原样；如与英文原文有出入，以英文原文为准。
-该页面是 Fall 2024 归档版本，后续学期可能调整要求。</p>
+该页面对应 Fall 2025 版本；本学期执行器改为行式向量化（batch）模型，并新增 Window Functions。</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">开始前请记住</p>
 <ul>
-<li>本项目<strong>必须独立完成</strong>（即不组队）；项目建立在 <a href="https://15445.courses.cs.cmu.edu/fall2024/project1">Project #1</a> 的缓冲池管理器与 <a href="https://15445.courses.cs.cmu.edu/fall2024/project2">Project #2</a> 的 B+ 树索引之上，本项目的顺利完成依赖可用的 B+ 树实现。</li>
+<li>本项目<strong>必须独立完成</strong>（即不组队）；项目建立在 <a href="https://15445.courses.cs.cmu.edu/fall2025/project1">Project #1</a> 的缓冲池管理器与 <a href="https://15445.courses.cs.cmu.edu/fall2025/project2">Project #2</a> 的 B+ 树索引之上，本项目的顺利完成依赖可用的 B+ 树实现。</li>
 <li>代码必须符合 <a href="https://google.github.io/styleguide/cppguide.html">Google C++ Style Guide</a>；若提交未通过格式检查（<code>make check-lint</code>、<code>make check-clang-tidy-p3</code> 等），项目成绩将记 <strong>0 分</strong>。</li>
-<li>迟交政策见教学大纲中的<a href="https://15445.courses.cs.cmu.edu/fall2024/syllabus.html#late-policy">迟交政策</a>。</li>
+<li>迟交政策见教学大纲中的<a href="https://15445.courses.cs.cmu.edu/fall2025/syllabus.html#late-policy">迟交政策</a>。</li>
 <li>不要把你的代码发布到公开的 GitHub 仓库；抄袭不会被容忍（见「合作政策」一节）。</li>
 </ul>
 </div>
 <h2 id="_1">概述<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p>到目前为止，你已经在学期中实现了数据库管理系统的许多内部组件。在 <a href="https://15445.courses.cs.cmu.edu/fall2024/project1">Project #1</a> 中，你实现了缓冲池管理器（buffer pool manager）。在 <a href="https://15445.courses.cs.cmu.edu/fall2024/project2">Project #2</a> 中，你实现了 B+ 树索引（b-plus tree index）。在本项目中，你将实现让 BusTub 能够执行查询的组件。你将创建执行 SQL 查询的算子执行器（operator executor），并实现用于变换查询计划的优化器规则。</p>
+<p>到目前为止，你已经在学期中实现了数据库管理系统的许多内部组件。在 <a href="https://15445.courses.cs.cmu.edu/fall2025/project1">Project #1</a> 中，你实现了缓冲池管理器（buffer pool manager）。在 <a href="https://15445.courses.cs.cmu.edu/fall2025/project2">Project #2</a> 中，你实现了 B+ 树索引（b-plus tree index）。在本项目中，你将实现让 BusTub 能够执行查询的组件。你将创建执行 SQL 查询的算子执行器（operator executor），并实现用于变换查询计划的优化器规则。</p>
 <p>本项目由以下若干任务组成：</p>
 <ul>
 <li><a href="#task1"><strong>Task #1: Access Method Executors</strong></a></li>
 <li><a href="#task2"><strong>Task #2: Aggregation and Join Executors</strong></a></li>
 <li><a href="#task3"><strong>Task #3: HashJoin Executor and Optimization</strong></a></li>
-<li><a href="#task4"><strong>Task #4: External Merge Sort + Limit Executors</strong></a></li>
+<li><a href="#task4"><strong>Task #4: External Merge Sort + Limit Executors + Window Functions</strong></a></li>
 <li><a href="#leaderboard"><strong>Optional Leaderboard Task</strong></a></li>
 </ul>
 <p>本项目必须独立完成（即不组队）。开始之前，请运行 <code>git pull public master</code>，从公开的 <a href="https://github.com/cmu-db/bustub">BusTub 仓库</a> 拉取最新代码。</p>
@@ -5784,13 +5806,13 @@
 </ul>
 <h3 id="_3">简介<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>BusTub 的架构如下：</p>
-<p><img alt="BusTub 架构" src="https://15445.courses.cs.cmu.edu/fall2024/project3/img/project-structure.svg" /></p>
+<p><img alt="BusTub 架构" src="https://15445.courses.cs.cmu.edu/fall2025/project3/img/project-structure.svg" /></p>
 <p>在公开的 BusTub 仓库中，我们提供了完整的查询处理层。你可以像在其他数据库系统中那样，用 BusTub shell 执行 SQL 查询。使用以下命令编译并运行 BusTub shell：</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cd build &amp;&amp; make -j$(nproc) shell
 ./bin/bustub-shell
 </code></pre></div></td></tr></table></div>
-<p>你也可以使用 <a href="https://15445.courses.cs.cmu.edu/fall2024/bustub/">BusTub Web Shell</a> 运行下面的示例。它是在你浏览器中运行的系统完整参考实现！</p>
+<p>你也可以使用 <a href="https://15445.courses.cs.cmu.edu/fall2025/bustub/">BusTub Web Shell</a> 运行下面的示例。它是在你浏览器中运行的系统完整参考实现！</p>
 <p>在 shell 中，你可以使用 <code>\dt</code> 查看所有表。默认情况下，BusTub shell 会自动创建三张已预先填充数据的表。这样做的目的是方便你：每次重新构建自己的实现后，不必再重新加载数据。重启 DBMS 后，对这些表的修改不会被持久化。</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
@@ -5882,7 +5904,7 @@ MockScan { table=__mock_table_1 } | (__mock_table_1.colA:INTEGER, __mock_table_1
 </code></pre></div></td></tr></table></div>
 <p><code>EXPLAIN</code> 的结果给出了查询处理层内部变换过程的概览。该语句首先由解析器（parser）和绑定器（binder）处理，生成表示该查询的抽象语法树（AST）。在这个例子中，查询表示为对 <code>__mock_table_1</code> 的 <code>BoundSelect</code>，它会取出两列（<code>colA</code> 和 <code>colB</code>）。注意，绑定器会把原始 SQL 查询中的 <code>*</code> 字符自动展开为表中的实际列。</p>
 <p>接着，绑定器产生的 AST 由规划器（planner）处理，生成合适的查询计划。在这个例子中，查询计划是一棵包含两个节点的树，数据从叶子流向根：</p>
-<p><img alt="MockScan 查询计划" src="https://15445.courses.cs.cmu.edu/fall2024/project3/img/mock_scan.svg" /></p>
+<p><img alt="MockScan 查询计划" src="https://15445.courses.cs.cmu.edu/fall2025/project3/img/mock_scan.svg" /></p>
 <p>之后，优化器（optimizer）会优化查询计划。在这个例子中，由于投影是冗余的，它把投影去掉了。</p>
 <p>让我们看一个更复杂的例子：</p>
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
@@ -5900,7 +5922,7 @@ Agg { types=[max], aggregates=[#0.1], group_by=[#0.0] }
     MockScan { table=__mock_table_3 }
 </code></pre></div></td></tr></table></div>
 <p>对于这个例子，优化后的查询计划是：</p>
-<p><img alt="更复杂的查询计划" src="https://15445.courses.cs.cmu.edu/fall2024/project3/img/more_complex_example.svg" /></p>
+<p><img alt="更复杂的查询计划" src="https://15445.courses.cs.cmu.edu/fall2025/project3/img/more_complex_example.svg" /></p>
 <p>在本项目中，你需要构造 SQL 查询来测试你实现的每一个执行器。<code>EXPLAIN</code> 对于判断某个 SQL 查询是否使用了特定执行器非常有帮助。</p>
 <h3 id="_4">示例执行器<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>在 BusTub 公开仓库中，我们提供了几个示例执行器实现。</p>
@@ -5938,23 +5960,23 @@ EXPLAIN INSERT INTO table1 VALUES (1, 2, 'a'), (3, 4, 'b');
 </code></pre></div></td></tr></table></div>
 <p>这表明，表示该计划节点的执行器将产生两列，且都是整数类型。输出模式是在规划器内部推断出来的。在本项目中，你的执行器实现必须产生模式与计划节点中指定的完全一致的元组，否则它们将无法通过我们的单元测试。</p>
 <h2 id="_6">项目规范<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
-<p>在本项目中，你将为 BusTub 添加新的算子执行器和查询优化。BusTub 使用迭代器（即 Volcano）查询处理模型，其中每个执行器都实现一个 <code>Next</code> 函数来获取下一个元组结果。当 DBMS 调用某个执行器的 <code>Next</code> 函数时，该执行器要么返回（1）一个元组，要么返回（2）一个表示没有更多元组的指示。在这种方式下，每个执行器都实现一个循环，不断对其子节点调用 <code>Next</code> 以获取元组，并逐个处理它们。</p>
-<p>在 BusTub 对迭代器模型的实现中，每个执行器的 <code>Next</code> 函数除了返回元组之外，还会返回一个记录标识符（<code>RID</code>）。记录标识符充当该元组的唯一标识。</p>
+<p>在本项目中，你将为 BusTub 添加新的算子执行器和查询优化。BusTub 使用**行式向量化（row-based vectorization）**查询处理模型，其中每个执行器都实现一个 <code>Next</code> 函数，用来获取下一批最多 <code>BUSTUB_BATCH_SIZE</code> 个元组。当 DBMS 调用某个执行器的 <code>Next</code> 函数时，该执行器要么返回（1）一批元组，要么返回（2）一个表示没有更多元组的指示。每个执行器都实现一个循环，不断对子节点调用 <code>Next</code>，逐批处理元组。</p>
+<p>在 BusTub 的向量化模型实现中，<code>Next</code> 除了返回一批元组，还会返回一批记录标识符（<code>RID</code>）。<code>RID</code> 是元组的唯一标识。</p>
 <p>执行器在 <a href="https://github.com/cmu-db/bustub/blob/master/src/execution/executor_factory.cpp">src/execution/executor_factory.cpp</a> 中根据执行计划创建。</p>
 <p>本项目的所有测试用例都写在一种称为 SQLLogicTest 的特殊文件格式中（源自 SQLite）。你可以在本页末尾找到它的使用方法。</p>
 <h3 id="task1">Task #1 - 访问方法执行器<a class="headerlink" href="#task1" title="Permanent link">&para;</a></h3>
 <p>在上面的背景章节中，我们看到 BusTub 已经可以在 <code>SELECT</code> 查询中从 mock 表取回数据。这是在没有真实表的情况下实现的：它使用 <code>MockScan</code> 执行器，按预定义的算法始终生成相同的元组。这就是你无法更新这些表的原因。</p>
 <p>在本任务中，你将实现从存储系统的表中读取数据、以及向表中写入数据的执行器。你需要在以下文件中完成实现：</p>
 <ul>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/seq_scan_executor.h">src/include/execution/seq_scan_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/seq_scan_executor.h">src/include/execution/executors/seq_scan_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/seq_scan_executor.cpp">src/execution/seq_scan_executor.cpp</a></li>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/insert_executor.h">src/include/execution/insert_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/insert_executor.h">src/include/execution/executors/insert_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/insert_executor.cpp">src/execution/insert_executor.cpp</a></li>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/update_executor.h">src/include/execution/update_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/update_executor.h">src/include/execution/executors/update_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/update_executor.cpp">src/execution/update_executor.cpp</a></li>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/delete_executor.h">src/include/execution/delete_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/delete_executor.h">src/include/execution/executors/delete_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/delete_executor.cpp">src/execution/delete_executor.cpp</a></li>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/index_scan_executor.h">src/include/execution/index_scan_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/index_scan_executor.h">src/include/execution/executors/index_scan_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/index_scan_executor.cpp">src/execution/index_scan_executor.cpp</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/optimizer/seqscan_as_indexscan.cpp">src/optimizer/seqscan_as_indexscan.cpp</a></li>
 </ul>
@@ -5971,7 +5993,7 @@ bustub&gt; EXPLAIN (o,s) SELECT * FROM t1;
 === OPTIMIZER ===
 SeqScan { table=t1 } | (t1.v1:INTEGER, t1.v2:VARCHAR)
 </code></pre></div></td></tr></table></div>
-<p><code>SeqScanExecutor</code> 遍历一张表，并一次返回一个元组。</p>
+<p><code>SeqScanExecutor</code> 遍历一张表，并逐批返回元组。</p>
 <p><strong>提示：</strong> 使用 <code>TableIterator</code> 对象时，务必理解前置自增与后置自增运算符的区别。（快速复习见<a href="https://en.cppreference.com/w/cpp/language/operator_incdec">这里</a>。）</p>
 <p><strong>提示：</strong> 不要输出在 <code>TableHeap</code> 中已被删除的元组。请检查每个元组对应的 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/table/tuple.h"><code>TupleMeta</code></a> 的 <code>is_deleted_</code> 字段。</p>
 <p><strong>提示：</strong> 顺序扫描的输出是每个匹配元组的副本及其原始记录标识符（<code>RID</code>）。</p>
@@ -6100,11 +6122,12 @@ IndexScan { index_oid=0 } | (t1.v1:INTEGER, t1.v2:INTEGER)
 <h3 id="task2">Task #2 - 聚合与连接执行器<a class="headerlink" href="#task2" title="Permanent link">&para;</a></h3>
 <p>你需要在以下文件中完成实现：</p>
 <ul>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/aggregation_executor.h">src/include/execution/aggregation_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/aggregation_plan.h">src/include/execution/plans/aggregation_plan.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/aggregation_executor.h">src/include/execution/executors/aggregation_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/aggregation_executor.cpp">src/execution/aggregation_executor.cpp</a></li>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/nested_loop_join_executor.h">src/include/execution/nested_loop_join_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/nested_loop_join_executor.h">src/include/execution/executors/nested_loop_join_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/nested_loop_join_executor.cpp">src/execution/nested_loop_join_executor.cpp</a></li>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/nested_index_join_executor.h">src/include/execution/nested_index_join_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/nested_index_join_executor.h">src/include/execution/executors/nested_index_join_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/nested_index_join_executor.cpp">src/execution/nested_index_join_executor.cpp</a></li>
 </ul>
 <h4 id="_7">聚合<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
@@ -6122,7 +6145,8 @@ EXPLAIN SELECT DISTINCT colA, colB FROM __mock_table_1;
 <p>我们提供了一个 <code>SimpleAggregationHashTable</code> 数据结构，它对外暴露一个内存哈希表（<code>std::unordered_map</code>），但接口是为计算聚合而设计的。这个类还暴露了 <code>SimpleAggregationHashTable::Iterator</code> 类型，可用于遍历哈希表。你需要为这个类补全 <code>CombineAggregateValues</code> 函数。</p>
 <p>聚合执行器本身不需要处理 <code>HAVING</code> 谓词。对于带 <code>HAVING</code> 子句的聚合，规划器会规划为一个 <code>AggregationPlanNode</code> 后接一个 <code>FilterPlanNode</code>。</p>
 <p><strong>提示：</strong> 在查询计划的语境中，聚合是<em>流水线断点（pipeline breakers）</em>。这可能影响你在实现中使用 <code>AggregationExecutor::Init()</code> 与 <code>AggregationExecutor::Next()</code> 函数的方式。请仔细决定聚合的构建阶段应放在 <code>AggregationExecutor::Init()</code> 还是 <code>AggregationExecutor::Next()</code> 中执行。</p>
-<p><strong>提示：</strong> 你必须处理聚合函数输入中的 NULL 值（即某个元组用于聚合函数的属性可能是 NULL）。预期行为见测试用例。group-by 列永远不会是 NULL。</p>
+<p><strong>提示：</strong> 你必须处理聚合函数输入中的 NULL 值（即某个元组用于聚合函数的属性可能是 NULL）。预期行为见测试用例。</p>
+<p><strong>提示：</strong> group-by 列也可能包含 NULL。你可能需要修改聚合键的比较方式；想一想 SQL 中 NULL 比较通常怎么工作，以及这里应该怎么处理。</p>
 <p><strong>提示：</strong> 对空表做聚合时，<code>CountStarAggregate</code> 应返回零，其他所有聚合类型应返回 <code>integer_null</code>。这就是 <code>GenerateInitialAggregateValue</code> 把大多数聚合值初始化为 NULL 的原因。</p>
 <h4 id="nestedloopjoin">NestedLoopJoin<a class="headerlink" href="#nestedloopjoin" title="Permanent link">&para;</a></h4>
 <p>默认情况下，DBMS 对所有连接操作都使用 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/nested_loop_join_plan.h"><code>NestedLoopJoinPlanNode</code></a>。考虑以下示例查询：</p>
@@ -6162,13 +6186,14 @@ NestedIndexJoin { type=Inner, key_predicate=#0.0, index=t2v3, index_table=t2 } |
   SeqScan { table=t1 } | (t1.v1:INTEGER, t1.v2:INTEGER)
 </code></pre></div></td></tr></table></div>
 <p>在规划阶段，该查询被规划为两张表的 <code>NestedLoopJoin</code>。优化器发现连接的右侧（<code>SeqScan t2</code>）在列 <code>v3</code> 上有索引，且连接条件是等值条件 <code>v1 = v3</code>。这意味着，对于左侧的所有元组，系统都可以用键 <code>v1</code> 查询索引 <code>t2v3</code> 来产生连接结果。</p>
-<p><code>NestedIndexJoin</code> 的模式是左表（子节点，外）的所有列，后接右表（索引，内）的所有列。该执行器只有一个子节点，它传播连接外表中的元组。对于其中每个元组，你需要利用目录中的索引，在内表中找到与给定索引键匹配的对应元组。</p>
+<p><code>NestedIndexJoin</code> 的模式是左表（子节点，外）的所有列，后接右表（索引，内）的所有列。该执行器只有一个子节点，它传播连接外表中的元组。对于每一批中的每个元组，你需要利用目录中的索引，在内表中找到与给定索引键匹配的对应元组。</p>
 <p><strong>提示：</strong> 你会希望从外表中取回元组，用 <code>key_predicate</code> 构造索引探测键，然后在索引中查找 RID，以取回内表对应的元组。</p>
-<p>我们将在 Gradescope 上按原样（AS-IS）提供所有测试用例。我们不会测试涉及 NULL 的奇怪边界情况（例如 group-by 子句或索引中的 NULL）。此时，你应该通过 <a href="#testing">SQLLogicTest - #7 到 #13</a>。</p>
+<p>我们将在 Gradescope 上按原样（AS-IS）提供所有测试用例。我们不会测试索引中包含 NULL 的奇怪边界情况（group-by 中的 NULL 现在需要处理）。此时，你应该通过 <a href="#testing">SQLLogicTest - #7 到 #13</a>。</p>
 <h3 id="task3">Task #3 - HashJoin 执行器与优化<a class="headerlink" href="#task3" title="Permanent link">&para;</a></h3>
 <p>你需要在以下文件中完成实现：</p>
 <ul>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/hash_join_executor.h">src/include/execution/hash_join_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/page/intermediate_result_page.h">src/include/storage/page/intermediate_result_page.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/hash_join_executor.h">src/include/execution/executors/hash_join_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/hash_join_executor.cpp">src/execution/hash_join_executor.cpp</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/optimizer/nlj_as_hash_join.cpp">src/optimizer/nlj_as_hash_join.cpp</a></li>
 </ul>
@@ -6187,7 +6212,8 @@ EXPLAIN SELECT * FROM test_1 t1, test_2 t2 WHERE t1.colA = t2.colA AND t1.colB =
 EXPLAIN SELECT * FROM test_1 t1 INNER JOIN test_2 t2 on t1.colA = t2.colA AND t2.colC = t1.colB;
 EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA AND t2.colC = t1.colB;
 </code></pre></div></td></tr></table></div>
-<p>你需要使用课堂上讲过的哈希连接算法，为 <code>HashJoinExecutor</code> 实现内连接和<a href="https://en.wikipedia.org/wiki/Join_(SQL)#Left_outer_join">左外连接</a>。该算子的输出模式是左表的所有列，后接右表的所有列。与聚合一样，你可以假设连接使用的哈希表能完全放入内存。</p>
+<p>你需要使用课堂上讲过的哈希连接算法，为 <code>HashJoinExecutor</code> 实现内连接和<a href="https://en.wikipedia.org/wiki/Join_(SQL)#Left_outer_join">左外连接</a>。该算子的输出模式是左表的所有列，后接右表的所有列。<strong>探测侧哈希表不一定能完全放入内存</strong>（假设内存最多支持 4KB 元组的哈希表），因此你的实现应遵循课堂上讲的 <strong>Grace Hash</strong> 算法。</p>
+<p>中间分区结果需要特定的页面格式，本项目由你自己设计。查看 <code>src/include/storage/page/intermediate_result_page.h</code>，你会找到 <code>IntermediateResultPage</code>：它专门用于存放中间执行结果，但只包含最少的预定义成员/方法。你应设计页面布局并实现读写方法。设计之前，建议先读 Task #4 的 External Merge Sort，决定是否让两个任务复用同一套页面格式。</p>
 <p>你的实现应正确处理多个元组出现哈希冲突的情况（连接的两侧都可能发生）。你会希望利用 <code>HashJoinPlanNode</code> 中的连接键访问函数 <code>GetLeftJoinKey()</code> 与 <code>GetRightJoinKey()</code>，分别为连接的左侧和右侧构造连接键。</p>
 <p><strong>提示：</strong> 为了构造唯一键，你需要一种对含多个属性的元组做哈希的方法。作为起点，可以看看 <code>AggregationExecutor</code> 中的 <code>SimpleAggregationHashTable</code> 是如何实现这一功能的。</p>
 <p><strong>提示：</strong> 与聚合一样，哈希连接的构建侧（build side）是一个<em>流水线断点（pipeline breaker）</em>。你同样应考虑哈希连接的<em>构建</em>阶段应放在 <code>HashJoinExecutor::Init()</code> 还是 <code>HashJoinExecutor::Next()</code> 中执行。</p>
@@ -6214,29 +6240,34 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 <p><strong>提示：</strong> 务必检查等值条件每一侧的列属于哪张表。外表的列有可能位于等值条件的右侧。你可能会发现 <code>ColumnValueExpression::GetTupleIdx</code> 很有用。</p>
 <p><strong>提示：</strong> 优化器规则的施加顺序很重要。例如，你希望在与过滤器和 NestedLoopJoin 合并之后再优化 NestedLoopJoin 为 HashJoin。</p>
 <p><strong>提示</strong> 处理多个等值条件时，尽量递归地提取键，而不是用多层 if 子句去匹配连接条件。</p>
-<h3 id="task4">Task #4：External Merge Sort + Limit 执行器<a class="headerlink" href="#task4" title="Permanent link">&para;</a></h3>
+<h3 id="task4">Task #4：External Merge Sort + Limit 执行器 + Window Functions<a class="headerlink" href="#task4" title="Permanent link">&para;</a></h3>
 <p>你需要在以下文件中完成实现：</p>
 <ul>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/external_merge_sort_executor.h">src/include/execution/external_merge_sort_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/page/intermediate_result_page.h">src/include/storage/page/intermediate_result_page.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/execution_common.cpp">src/execution/execution_common.cpp</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/external_merge_sort_executor.h">src/include/execution/executors/external_merge_sort_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/external_merge_sort_executor.cpp">src/execution/external_merge_sort_executor.cpp</a></li>
-<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/limit_executor.h">src/include/execution/limit_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/limit_executor.h">src/include/execution/executors/limit_executor.h</a></li>
 <li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/limit_executor.cpp">src/execution/limit_executor.cpp</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/executors/window_function_executor.h">src/include/execution/executors/window_function_executor.h</a></li>
+<li><a href="https://github.com/cmu-db/bustub/blob/master/src/execution/window_function_executor.cpp">src/execution/window_function_executor.cpp</a></li>
 </ul>
 <p>在开始本任务之前，你需要先在 <a href="#task1">Task #1</a> 中实现 <code>IndexScanExecutor</code>。如果表上有索引，查询处理层会自动选择用它来排序。在其他情况下，你需要一个专门的排序执行器，在我们的场景中就是外部归并排序执行器。</p>
 <p>limit 执行器比外部归并排序执行器容易实现得多。因此，如果你卡在外部归并排序执行器上，可以放心先实现 limit 执行器。不过你要知道，我们不会在没有外部归并排序执行器的情况下测试 limit 执行器。</p>
-<p>对于所有 <code>ORDER BY</code> 子句，我们假设每个排序键只出现一次。你不需要担心排序中的相等情况。</p>
+<p>对于所有 <code>ORDER BY</code> 子句，我们假设每个排序键只出现一次。你不需要担心排序中的相等情况。你还需要支持对包含 NULL 的列做外部归并排序。</p>
 <h4 id="external-merge-sort">External Merge Sort<a class="headerlink" href="#external-merge-sort" title="Permanent link">&para;</a></h4>
 <p>除了 <code>ORDER BY</code> 属性与某个索引的键匹配的情况之外，BusTub 对所有 <code>ORDER BY</code> 算子都会使用 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/sort_plan.h"><code>SortPlanNode</code></a>。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 ORDER BY colA ASC, colB DESC;
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 ORDER BY colA ASC, colB DESC NULLS FIRST;
 </code></pre></div></td></tr></table></div>
-<p>该计划节点不改变模式（即输出模式与输入模式相同）。你可以从 <code>order_bys</code> 中提取排序键。如果查询的 <code>ORDER BY</code> 子句中未包含排序方向（即 <code>ASC</code>、<code>DESC</code>），那么排序模式为 <code>default</code>（也就是 <code>ASC</code>）。</p>
+<p>该计划节点不改变模式（即输出模式与输入模式相同）。你可以从 <code>order_bys</code> 中提取排序键。如果查询的 <code>ORDER BY</code> 子句中未包含排序方向（即 <code>ASC</code>、<code>DESC</code>），那么排序模式为 <code>default</code>（也就是 <code>ASC</code>）。如果未指定 <code>NULLS FIRST</code> / <code>NULLS LAST</code>，NULL 的默认位置是：升序时 <code>NULLS FIRST</code>，降序时 <code>NULLS LAST</code>。</p>
 <p>关于外部归并排序的一个重要假设是：表中的条目无法全部放入内存。因此，你需要遵循课堂上所学的内容：把中间排序结果存放在临时页面中，并基于上一轮的排序结果递归地进行归并排序。</p>
-<p>你可能已经意识到，中间排序结果需要一种特定的页面格式。在本项目中，页面格式由你自己设计。看看 <code>external_merge_sort_executor.h</code>，你会找到 <code>SortPage</code>，它专门用于存放中间排序结果，但只包含最少的预定义成员/方法。你应设计页面布局，并为该页面实现读/写方法。</p>
+<p>你可能已经意识到，中间排序结果需要一种特定的页面格式。与 HashJoin 类似，本项目由你自己设计页面格式并实现读写方法；你可以复用 HashJoin 的 <code>IntermediateResultPage</code> 布局，也可以按需定义新的布局。</p>
+<p><strong><code>IntermediateResultPage</code> 必须支持包含 <code>VARCHAR</code> 属性的元组排序。</strong> 为了简化实现，包含 <code>VARCHAR</code> 的元组不会大于一个页面，因此你不需要考虑把单个元组拆到两个页面；当前页面放不下时，直接取一个新页面存放即可。</p>
 <p>然后你将实现归并排序算法。做内存内的归并排序并不难。但当涉及磁盘时，你应仔细思考如何通过页面接口和缓冲池来操作已排序的元组。值得注意的是，不再使用的页面（即上一轮归并排序所用的页面）应被删除，否则你会有一堆 "zombie" 页面：它们永远不会被引用，却仍然存在于缓冲池中。</p>
-<p>为了简化你对 <code>SortPage</code> 的实现，<strong>本学期我们只测试对定长元组的排序。</strong> 也就是说，我们不会对包含 <code>VARCHAR</code> 属性的元组排序。另外，尽管 <code>ExternalMergeSortExecutor</code> 是模板化的，<strong>本学期我们只测试二路外部归并排序</strong>。因此，你可以放心实现二路归并排序算法，而不必实现 k 路。</p>
-<p>不过，重要的是你确实是在<em>外部</em>做归并排序（不是把所有数据纯粹放在内存里）。你可以用 <code>std::sort</code> 对能放进一个排序页的元组排序，但不能对所有元组这样做。另外，你的 <code>SortPage</code> 布局应该紧凑，即碎片尽可能少。你还应确保归并排序完成后页面确实被删除了。</p>
-<p><strong>提示：</strong> 为了基于排序键比较元组，我们在 <code>execution_common.h</code> 中提供了辅助类 <code>TupleComparator</code>。我们还提供了辅助函数 <code>GenerateSortKey</code>，你在排序元组时可能会发现它很有用。</p>
-<p><strong>提示：</strong> 为了更好地理解 <code>SortPage</code> 要做什么、从哪里开始，你可以看看你在 project 2 中处理过的索引页面布局（例如可以用一个 <code>char</code> 数组作为页面数据的起始）。鉴于我们只测试定长数据这一假设，你可能会发现 <code>Schema::GetInlinedStorageSize</code> 很有用。另外，想一想你的执行器将如何调用读/写方法也会有帮助。</p>
+<p>重要的是你确实是在<em>外部</em>做归并排序（不是把所有数据纯粹放在内存里）。你可以用 <code>std::sort</code> 对能放进一个排序页的元组排序，但不能对所有元组这样做。另外，你的 <code>IntermediateResultPage</code> 布局应该紧凑，即碎片尽可能少。你还应确保归并排序完成后页面确实被删除了。</p>
+<p>尽管 <code>ExternalMergeSortExecutor</code> 是模板化的，<strong>本学期我们只测试二路外部归并排序</strong>。因此，你可以放心实现二路归并排序算法，而不必实现 k 路。</p>
+<p><strong>提示：</strong> 为了基于排序键比较元组，我们在 <code>execution_common.h</code> 中提供了辅助类 <code>TupleComparator</code>；你需要在 <code>execution_common.cpp</code> 中补全它的实现。</p>
+<p><strong>提示：</strong> 为了更好地理解 <code>IntermediateResultPage</code> 要做什么、从哪里开始，你可以看看你在 project 2 中处理过的索引页面布局（例如可以用一个 <code>char</code> 数组作为页面数据的起始）。另外，想一想你的执行器将如何调用读/写方法也会有帮助。</p>
 <p><strong>提示：</strong> 做外部归并排序时，你其实不需要手动操作「写盘」的部分。缓冲池管理器会为你处理这些。回想你在 P1 中实现的内容：页面守卫（page guard）会自动对页面加 pin 和解除 pin，并设置可驱逐性。只要正确使用页面守卫，你在本项目中就不用太担心页面操作。</p>
 <h4 id="limit">Limit<a class="headerlink" href="#limit" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/limit_plan.h"><code>LimitPlanNode</code></a> 指定查询将产生的元组数量。考虑下面的例子：</p>
@@ -6244,8 +6275,154 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 </code></pre></div></td></tr></table></div>
 <p><code>LimitExecutor</code> 约束其子执行器的输出元组数量。如果其子执行器产生的元组数量少于计划节点中指定的 limit，那么该执行器不产生任何效果，会输出它收到的所有元组。</p>
 <p>该计划节点不改变模式（即输出模式与输入模式相同）。你不需要支持 offset。</p>
+<h4 id="window-functions">Window Functions<a class="headerlink" href="#window-functions" title="Permanent link">&para;</a></h4>
+<p>窗口函数一般由三部分组成：<code>PARTITION BY</code>、<code>ORDER BY</code> 和窗口帧（window frame）。三者都是可选的，组合很多，初看会觉得很吓人。</p>
+<p>但抓住概念模型就简单了：</p>
+<ol>
+<li>按 <code>PARTITION BY</code> 把数据分成若干分区；</li>
+<li>在每个分区内按 <code>ORDER BY</code> 排序；</li>
+<li>在每个分区（已排序）中逐行遍历，计算当前行对应的帧的边界（帧有起点和终点，由 window frame 子句指定）；窗口函数在这个帧内的元组上计算，并输出结果。</li>
+</ol>
+<p>下面的例子使用同一张表：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">(</span><span class="n">user_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">dept_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="nb">INT</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept1'</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept1'</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'c'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept1'</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'e'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept2'</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'d'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept2'</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'f'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept2'</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>例 1：带窗口帧的移动平均。</strong> 按部门分区、按姓名排序，然后对“前一行、当前行、后一行”求平均：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span>
+<span class="w">       </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">dept_name</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">user_name</span>
+<span class="w">                         </span><span class="k">ROWS</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">PRECEDING</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">FOLLOWING</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+| user_name | dept_name | salary |
++-----------+-----------+--------+
+| a         | dept1     | 150    |
+| b         | dept1     | 200    |
+| c         | dept1     | 250    |
+| d         | dept2     | 75     |
+| e         | dept2     | 70     |
+| f         | dept2     | 80     |
++-----------+-----------+--------+
+</code></pre></div></td></tr></table></div>
+<p><strong>例 2：省略窗口帧，但保留 <code>ORDER BY</code>。</strong> 默认帧是从分区第一行到当前行（累计平均）：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span>
+<span class="w">       </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">dept_name</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">user_name</span><span class="p">)</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+| user_name | dept_name | salary |
++-----------+-----------+--------+
+| a         | dept1     | 100    |
+| b         | dept1     | 150    |
+| c         | dept1     | 200    |
+| d         | dept2     | 50     |
+| e         | dept2     | 75     |
+| f         | dept2     | 70     |
++-----------+-----------+--------+
+</code></pre></div></td></tr></table></div>
+<p><strong>例 3：<code>ORDER BY</code> 和窗口帧都省略。</strong> 默认帧是整个分区，所以分区内每一行的结果相同：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">dept_name</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+| user_name | dept_name | salary |
++-----------+-----------+--------+
+| a         | dept1     | 200    |
+| b         | dept1     | 200    |
+| c         | dept1     | 200    |
+| e         | dept2     | 70     |
+| d         | dept2     | 70     |
+| f         | dept2     | 70     |
++-----------+-----------+--------+
+</code></pre></div></td></tr></table></div>
+<p>如果连 <code>PARTITION BY</code> 也省略，则整个表是一个分区：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+| user_name | dept_name | salary |
++-----------+-----------+--------+
+| a         | dept1     | 135    |
+| b         | dept1     | 135    |
+| c         | dept1     | 135    |
+| e         | dept2     | 135    |
+| d         | dept2     | 135    |
+| f         | dept2     | 135    |
++-----------+-----------+--------+
+</code></pre></div></td></tr></table></div>
+<div class="admonition warning">
+<p class="admonition-title">本任务的范围</p>
+<ul>
+<li><strong>不需要实现窗口帧</strong>；上面的 <code>ROWS BETWEEN ...</code> 只是解释概念。你只需实现 <code>PARTITION BY</code> 与 <code>ORDER BY</code>。</li>
+<li><code>ORDER BY</code> 也会改变非窗口函数列的顺序，但输出顺序本来就不保证，取决于实现。</li>
+<li>为简化，BusTub 保证同一查询里的所有窗口函数使用<strong>相同的 <code>ORDER BY</code> 子句</strong>；因此下面这种查询不支持，你也不需要处理：
+  <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v1</span><span class="p">),</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v2</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v1</span><span class="p">),</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v2</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div></li>
+<li>测试只检查每一行内各列是否匹配，不检查输出行顺序。因此有 <code>ORDER BY</code> 时可以先排序再计算；没有 <code>ORDER BY</code> 时不要改变子执行器输出的元组顺序。</li>
+</ul>
+</div>
+<p>实现步骤：</p>
+<ol>
+<li>按 <code>ORDER BY</code> 对元组排序；</li>
+<li>为每个分区生成初始聚合值；</li>
+<li>在每个分区内合并值，并记录每一行的结果。</li>
+</ol>
+<p>第 1 步可以复用排序执行器的代码，第 2、3 步可以复用聚合执行器的代码。</p>
+<p>除了前面任务中的聚合函数，你还需要实现 <code>RANK</code>。BusTub planner 保证只要出现 <code>RANK</code> 窗口函数，<code>ORDER BY</code> 就不为空。注意可能存在并列（ties），预期行为见测试用例。</p>
 <h3 id="leaderboard">可选的排行榜任务<a class="headerlink" href="#leaderboard" title="Permanent link">&para;</a></h3>
-<p>对于本项目的排行榜挑战，你应实现新的执行器和优化器规则，使系统尽可能快地执行下面的查询。</p>
+<p>对于本项目的排行榜挑战，你应实现新的执行器和优化器规则，使系统尽可能快地执行下面的查询。注意 Gradescope 会随机构造 leaderboard 数据，因此自动评分器的输出可能与本机输出不完全相同。</p>
 <p>这些任务是可选的。你不需要完成它们就能在本项目上拿到满分。与之前的项目不同，project 3 排行榜测试中的段错误（segfault）和超时不会影响你的成绩。</p>
 <p>在实现排行榜优化之后，你的实现可能会对已有查询产生不同的结果。我们要求你在实现新优化规则后通过所有测试。对于某些测试用例，我们还会强制使用初始规则。例如，为了确保你的索引扫描执行器正常工作，我们在该 sqllogictest 文件中用 <code>set force_optimizer_starter_rule=yes</code> 强制使用初始规则。</p>
 <h4 id="1">查询 1：连接太多了！<a class="headerlink" href="#1" title="Permanent link">&para;</a></h4>
@@ -6290,9 +6467,9 @@ CREATE TABLE t6(x int, y int);
 <li>如果你能想到，还可以做一些别的 :)</li>
 </ul>
 <p><strong>提示：</strong> 你不需要为优化这些查询实现完整的规则。(1) 完整的谓词下推需要你处理所有计划节点 —— limit、order by 等。但为了优化 Q2，你只需要实现跨哈希连接 / 嵌套循环连接的谓词下推。(2) 完整的连接重排序需要你正确处理谓词（也许还要把中间的过滤器吸收回连接谓词），而你不需要做这些。只要让你的优化器能处理这些查询就足够了。</p>
-<h4 id="3">查询 3：做了这么多，却一无所获？<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
-<p>在 Q1 和 Q2 上的艰苦工作之后，这里有一个简短甜美的题目。想象你有下面两张表，分别代表 1950 年代在世的每个人，以及 1600 年代出生的每个人。某个对人类寿命毫无概念（或坚信吸血鬼存在）的人试图构造一个查询，输出这两张表的交集。你知道结果会是空的，但你的连接执行器并不知道，你能做些什么来加速这个过程？</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>SELECT * FROM alive_in_1950s a INNER JOIN born_in_1600s b ON a.birthday = b.birthday
+<h4 id="3">查询 3：做了这么多，却只得到一点点？<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<p>在 Q1 和 Q2 上的艰苦工作之后，这里有一个简短甜美的题目。想象你有下面两张表，分别代表 16 岁以下的每个人，以及目前正在读大学的每个人。有人试图构造一个查询，输出这两张表的交集，以发现“神童”。你知道匹配结果会非常少，但你的连接执行器并不知道，你能做些什么来加速这个过程？</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>SELECT * FROM under_16s a INNER JOIN college_students b ON a.id = b.id
 </code></pre></div></td></tr></table></div>
 <p>（这与实际的排行榜查询并不相同；请参考测试文件。）</p>
 <p><strong>推荐的优化：</strong> 在哈希连接构建阶段为哈希表使用布隆过滤器（Bloom filter）。</p>
@@ -6319,13 +6496,13 @@ CREATE TABLE t6(x int, y int);
 <p>目录实现的全部内容在 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/catalog/catalog.h">src/include/catalog/catalog.h</a> 中。你应特别关注成员函数 <code>Catalog::GetTable()</code> 与 <code>Catalog::GetIndex()</code>。你将在执行器的实现中使用这些函数，向目录查询表和索引。</p>
 <h3 id="index-updates">索引更新<a class="headerlink" href="#index-updates" title="Permanent link">&para;</a></h3>
 <p>对于表修改执行器（<code>InsertExecutor</code>、<code>UpdateExecutor</code> 和 <code>DeleteExecutor</code>），你必须修改操作目标表上的所有索引。你可能会发现 <code>Catalog::GetTableIndexes()</code> 函数有用于查询为某张表定义的所有索引。一旦你拿到了该表每个索引的 <code>IndexInfo</code> 实例，就可以对底层索引结构调用索引修改操作。</p>
-<p>在本项目中，我们把你在 <a href="https://15445.courses.cs.cmu.edu/fall2024/project2">Project #2</a> 中实现的 B+ 树索引作为所有索引操作的底层数据结构。因此，本项目的顺利完成依赖于可用的 B+ 树实现。</p>
+<p>在本项目中，我们把你在 <a href="https://15445.courses.cs.cmu.edu/fall2025/project2">Project #2</a> 中实现的 B+ 树索引作为所有索引操作的底层数据结构。因此，本项目的顺利完成依赖于可用的 B+ 树实现。</p>
 <h3 id="optimizer-guide">优化器规则实现指南<a class="headerlink" href="#optimizer-guide" title="Permanent link">&para;</a></h3>
 <p>BusTub 优化器是一个基于规则的优化器。大多数优化器规则以自底向上的方式构造优化后的计划。由于查询计划具有这种树结构，在对当前计划节点应用优化器规则之前，你会希望先递归地对其子节点应用规则。</p>
 <p>在每个计划节点处，你应判断源计划结构是否与你想要优化的结构匹配，然后检查该计划中的属性，判断它能否被优化为目标优化后的计划结构。</p>
 <p>在公开的 BusTub 仓库中，我们已经提供了若干优化器规则的实现。请把它们作为参考来看一看。</p>
 <h2 id="_10">说明<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
-<p>关于如何创建你的私有仓库并配置开发环境，见 <a href="https://15445.courses.cs.cmu.edu/fall2024/project0/#instructions">Project #0 说明</a>。</p>
+<p>关于如何创建你的私有仓库并配置开发环境，见 <a href="https://15445.courses.cs.cmu.edu/fall2025/project0/#instructions">Project #0 说明</a>。</p>
 <p>你必须从上游 BusTub 仓库拉取最新的改动，以获取本项目提供的测试文件和其他补充文件。</p>
 <h3 id="testing">测试<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h3>
 <p>我们将使用 <code>SQLLogicTest</code> 进行测试和基准测试。使用方法：</p>
@@ -6361,11 +6538,11 @@ $ make check-clang-tidy-p3
 <li>提交是否遵循代码格式与风格政策？</li>
 </ol>
 <h2 id="_15">迟交政策<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
-<p>见教学大纲中的<a href="https://15445.courses.cs.cmu.edu/fall2024/syllabus.html#late-policy">迟交政策</a>。</p>
+<p>见教学大纲中的<a href="https://15445.courses.cs.cmu.edu/fall2025/syllabus.html#late-policy">迟交政策</a>。</p>
 <h2 id="_16">提交<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
 <p>完成作业后，你可以把实现提交到 Gradescope：</p>
 <ul>
-<li><strong><a href="https://www.gradescope.com/courses/817456">https://www.gradescope.com/courses/817456</a></strong></li>
+<li><strong><a href="https://www.gradescope.com/courses/1074751">https://www.gradescope.com/courses/1074751</a></strong></li>
 </ul>
 <p>在你的 <code>build/</code> 目录中运行 <code>make submit-p3</code>，会在你的项目根目录下生成一个名为 <code>project3-submission.zip</code> 的 <code>zip</code> 归档文件，你可以把它提交到 Gradescope。</p>
 <p>提交前记得解决所有风格问题：</p>

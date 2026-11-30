@@ -2470,7 +2470,7 @@
   <span class="md-ellipsis">
     
   
-    P0 · C++ Primer
+    P0 · C++ Primer（Count-Min Sketch）
   
 
     
@@ -2813,14 +2813,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../L0/P0-note-HLL/" class="md-nav__link">
+      <a href="../L0/P0-note-Count-Min/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    P0 HLL
+    P0 Count-Min Sketch
   
 
     
@@ -4698,7 +4698,7 @@
 <div class="admonition tip">
 <p class="admonition-title">CMU 15-445/645 · Intro to Database Systems (Fall 2024)</p>
 <p><em>Andy Pavlo · 26 讲（L0–L25）· 5 个 BusTub 项目 · 6 次作业 · 2 场考试</em></p>
-<p>课程主页：<a href="https://15445.courses.cs.cmu.edu/fall2024/schedule.html">Schedule</a> ｜ <a href="https://15445.courses.cs.cmu.edu/fall2024/assignments.html">Assignments</a> ｜ <a href="https://15445.courses.cs.cmu.edu/fall2024/syllabus.html">Syllabus</a> ｜ <a href="https://15445.courses.cs.cmu.edu/fall2024/faq.html">FAQ</a></p>
+<p>课程主页：<a href="https://15445.courses.cs.cmu.edu/fall2025/schedule.html">Schedule</a> ｜ <a href="https://15445.courses.cs.cmu.edu/fall2025/assignments.html">Assignments</a> ｜ <a href="https://15445.courses.cs.cmu.edu/fall2025/syllabus.html">Syllabus</a> ｜ <a href="https://15445.courses.cs.cmu.edu/fall2025/faq.html">FAQ</a></p>
 <p>视频：<a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq">YouTube 播放列表</a></p>
 <p>教材：<a href="https://www.db-book.com/"><em>Database System Concepts</em> (7<sup>th</sup> Ed.)</a> — 下文「阅读」列的章节号都指这本书</p>
 <p>代码：<a href="https://github.com/cmu-db/bustub">BusTub</a>（C++17）｜ 补 C++：<a href="https://github.com/cmu-db/15445-bootcamp">15-445 Bootcamp</a></p>
@@ -4710,7 +4710,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 讲清 DBMS 的分层：SQL → parser / binder → planner / optimizer → executor → storage，并能在 BusTub 里指出每层的入口</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 关系模型与 SQL 互译：bag 语义、外连接、聚合的代数表达，能判断两条 SQL 是否等价</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 设计存储架构：页与元组布局（slotted page、变长字段）、堆文件 vs 日志结构、行存 vs 列存与压缩的取舍</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现缓冲池：pin / unpin、脏页、LRU-K 替换器、磁盘调度与写回（P1），并比较 clock / LRU 等置换策略的代价</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现缓冲池：pin / unpin、脏页、ARC 自适应替换器、磁盘调度与写回（P1），并比较 clock / LRU 等置换策略的代价</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 选择索引与过滤器：extendible hashing、Bloom filter、保序索引的适用场景与并发代价（L7–L10）</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 B+Tree：查找 / 插入 / 删除、分裂与合并、迭代器，以及 latch crabbing 的加锁顺序（P2）</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 写外部归并排序与聚合：fan-in、多趟归并，hash 聚合 vs sort 聚合的取舍（L11）</li>
@@ -4721,7 +4721,7 @@
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现乐观 MVCC：时间戳、版本链、可见性判断，说清它和 2PL 的并发差异（P4 + L19）</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 解释日志与恢复：WAL、checkpoint、ARIES 的三阶段与 undo / redo 边界（L20–L21）</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 理解分布式数据库：分片、复制、2PC、分布式 OLTP 与 OLAP 的架构差异（L22–L24）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 在 C++17 大型代码库里做系统编程：内存安全、并发正确性、<code>make check-*</code> / <code>format</code> / clang-tidy；并用 HyperLogLog 理解概率估计的空间—误差权衡（P0）</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 在 C++17 大型代码库里做系统编程：内存安全、并发正确性、<code>make check-*</code> / <code>format</code> / clang-tidy；并用 Count-Min Sketch 理解概率估计的空间—误差权衡（P0）</li>
 </ul>
 </div>
 <h2 id="schedule">8 周日程<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
@@ -4738,8 +4738,8 @@
     <tr><td>第3天</td><td><span class="schedule-chap">L1 ⭐</span></td><td>关系代数与 SQL 互译 · bag 语义 vs set 语义 · 外连接与聚合的代数表达</td><td>手写 10 条 RA 表达式</td></tr>
     <tr><td>第4天</td><td><span class="schedule-chap">L2</span></td><td>Modern SQL：聚合 · 窗口函数 · CTE · 子查询与 Lateral Join · 存储过程</td><td>读 Ch.3-5 · <span class="schedule-lab">HW1 开</span></td></tr>
     <tr><td>第5天</td><td><span class="schedule-chap">HW1</span></td><td>SQL 作业：IMDb 数据集上的查询改写，重点练窗口函数与 CTE</td><td><span class="schedule-lab">HW1 SQL</span></td></tr>
-    <tr><td>第6天</td><td><span class="schedule-chap">P0</span></td><td>HyperLogLog：寄存器、前导零位置、基数估计公式与误差来源（Task #1）</td><td><span class="schedule-lab">P0 Task#1</span></td></tr>
-    <tr><td>第7天</td><td><span class="schedule-chap">P0</span></td><td>Presto 稠密布局：dense bucket + overflow bucket；回炉 SQL 窗口函数</td><td><span class="schedule-lab">P0 完成 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
+    <tr><td>第6天</td><td><span class="schedule-chap">P0</span></td><td>Count-Min Sketch：哈希矩阵、计数更新、取最小值估计与误差来源（Task #1）</td><td><span class="schedule-lab">P0 Task#1</span></td></tr>
+    <tr><td>第7天</td><td><span class="schedule-chap">P0</span></td><td>Count-Min Sketch：哈希矩阵、merge / TopK、并发 Insert</td><td><span class="schedule-lab">P0 完成 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
 
     <!-- ==================== WEEK 2 ==================== -->
     <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 2</span> 存储引擎：磁盘、页、缓冲池 · Day 8-14 · 验收：说清一次 GetPage 的完整流程</td></tr>
@@ -4748,7 +4748,7 @@
     <tr><td>第10天</td><td><span class="schedule-chap">L5</span></td><td>存储模型与压缩：行存 vs 列存 · 字典 / 游程 / 位图 / delta 压缩 · 延迟物化</td><td>读 Ch.11.2, 13.6 · <span class="schedule-lab">HW2 开</span></td></tr>
     <tr><td>第11天</td><td><span class="schedule-chap">HW2</span></td><td>Storage 作业：页布局与压缩计算题</td><td><span class="schedule-lab">HW2 Storage</span></td></tr>
     <tr><td>第12天</td><td><span class="schedule-chap">L6 ⭐</span></td><td>内存管理：缓冲池 · 页表 · pin count · 淘汰策略 · 预取与扫描共享</td><td>读 Ch.13.2-13.5</td></tr>
-    <tr><td>第13天</td><td><span class="schedule-chap">P1</span></td><td>LRU-K Replacer：backward k-distance、+∞ 的淘汰顺序、evictable 集合</td><td><span class="schedule-lab">P1 Task#1</span></td></tr>
+    <tr><td>第13天</td><td><span class="schedule-chap">P1</span></td><td>ARC Replacer：MRU/MFU + ghost 列表、目标大小自适应、evictable 集合</td><td><span class="schedule-lab">P1 Task#1</span></td></tr>
     <tr><td>第14天</td><td><span class="schedule-chap">P1</span></td><td>Disk Scheduler + Page Guard：后台线程、<code>promise/future</code> 回调、RAII 与移动语义</td><td><span class="schedule-lab">P1 Task#2-3</span></td></tr>
 
     <!-- ==================== WEEK 3 ==================== -->
@@ -4979,7 +4979,7 @@
 <ul>
 <li><strong>教材</strong>：<em>Database System Concepts</em>（7<sup>th</sup> Ed.），<a href="https://www.db-book.com/">db-book.com</a>；章节号与官方阅读一致。</li>
 <li><strong>代码</strong>：<a href="https://github.com/cmu-db/bustub">cmu-db/bustub</a>（务必建<strong>私有</strong>仓库）；<a href="https://github.com/cmu-db/15445-bootcamp">15-445 Bootcamp</a>。</li>
-<li><strong>经典论文</strong>：LRU-K（O'Neil et al., 1993）· Bε-tree（Bender et al.）· ARIES（Mohan et al., 1992）· Paxos / Raft。</li>
+<li><strong>经典论文</strong>：ARC（Megiddo &amp; Modha, 2003）· LRU-K（O'Neil et al., 1993）· Bε-tree（Bender et al.）· ARIES（Mohan et al., 1992）· Paxos / Raft。</li>
 <li><strong>客座 Flash Talk</strong>：每讲末尾 10 分钟的工业界分享（Neon、TiDB、ClickHouse、Confluent、Weaviate …），挑 3 个看，面试聊 trade-off 时很好用。</li>
 <li><strong>课程存档</strong>：<a href="https://15445.courses.cs.cmu.edu/fall2024/">Fall 2024</a> · <a href="https://15445.courses.cs.cmu.edu/spring2024/">Spring 2024</a> · <a href="https://15445.courses.cs.cmu.edu/fall2023/">Fall 2023</a>（往年作业与项目规格可用于加练，但接口逐年变化，以当年为准）。</li>
 </ul>
