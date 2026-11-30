@@ -109,7 +109,7 @@ nav:
           - 第 14 章 索引: systems/CMU15-445-DataSystem/Book_Chinese/c14.md
           - 第 24 章 高级索引技术: systems/CMU15-445-DataSystem/Book_Chinese/c24.md
       - 项目:
-          - P0 · C++ Primer: systems/CMU15-445-DataSystem/Project/P0.md
+          - P0 · C++ Primer（Count-Min Sketch）: systems/CMU15-445-DataSystem/Project/P0.md
           - P1 · Buffer Pool Manager: systems/CMU15-445-DataSystem/Project/P1.md
           - P2 · B+Tree: systems/CMU15-445-DataSystem/Project/P2.md
           - P3 · Query Execution: systems/CMU15-445-DataSystem/Project/P3.md
@@ -119,7 +119,7 @@ nav:
       - L0 · SQL 与 C++ 容器:
           - SQL: systems/CMU15-445-DataSystem/L0/SQL.md
           - P0 C++: systems/CMU15-445-DataSystem/L0/P0-note-C++.md
-          - P0 HLL: systems/CMU15-445-DataSystem/L0/P0-note-HLL.md
+          - P0 Count-Min Sketch: systems/CMU15-445-DataSystem/L0/P0-note-Count-Min.md
           - C++ 容器库: systems/CMU15-445-DataSystem/L0/Containers_Library.md
           - RAII: systems/CMU15-445-DataSystem/L0/RAII.md
       - L1 · 关系模型与代数: systems/CMU15-445-DataSystem/L1/L1.md
