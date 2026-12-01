@@ -63,4 +63,4 @@
 
 === "CountMinSketch(width, depth)"
 [^1]: [在类内部定义的函数，隐式地是内联函数(inline function) --- C++primer 5th 7.1:](../../../languages/cpp/primer/07_Classes.md)
-[^2]: [lambda表达式 --- C++primer 5th 10.3.2](../../../languages/cpp/primer/Book_chinese/c10.md)
+[^2]: lambda 表达式 —— C++ Primer 5th 10.3.2

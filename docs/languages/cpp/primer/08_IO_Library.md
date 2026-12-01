@@ -1,6 +1,3 @@
-!!! tip "IO库"
-    [中文翻译版本(AI)](./Book_chinese/c8.md)
-
 ## 8.1 IO类
 
 === "基本性质"
@@ -37,7 +34,7 @@
         // 流正常才会执行后续代码
     ```
 
-    [关于IO流的具体状态内容见原文](./Book_chinese/c8.md#探查流的状态)
+    关于 IO 流具体状态的内容，见原书 § 8.1.2。
 
 === "管理输出缓冲区"
     每个**输出流**都管理一个缓冲区(buffer), 用来保存程序读写的数据.
@@ -69,7 +66,7 @@
             - `cin`和`cerr`都被绑定在`cout`上
 
 ## 8.2 文件输入输出
-`fstream`头文件定义了三个支持文件 IO 的类型：`ifstream` 从给定文件读取，`ofstream` 向给定文件写入，`fstream` 读写给定文件, 并且由于是从 `iostream` 继承而来, 所以可以使用所有 `iostream` 类的行为, 除此之外还有独属于`fstream`中定义的的操作. 具体操作见 [表8.3 fstream特有的操作](Book_chinese/c8.md#fstream-特有的操作)
+`fstream`头文件定义了三个支持文件 IO 的类型：`ifstream` 从给定文件读取，`ofstream` 向给定文件写入，`fstream` 读写给定文件, 并且由于是从 `iostream` 继承而来, 所以可以使用所有 `iostream` 类的行为, 除此之外还有独属于`fstream`中定义的的操作. 具体操作见表 8.3（`fstream` 特有的操作）
 
 <!--- TODO --->
 === "使用文件流对象"
