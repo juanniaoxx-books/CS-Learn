@@ -98,16 +98,6 @@ nav:
       - 导读与 10 周计划: systems/CSAPP/csapp.md
   - CMU 15-445 数据库系统:
       - 导读与 8 周计划: systems/CMU15-445-DataSystem/CMU15-445.md
-      - 教材中译（第 7 版）:
-          - 第 1 章 引言: systems/CMU15-445-DataSystem/Book_Chinese/c1.md
-          - 第 2 章 关系模型简介: systems/CMU15-445-DataSystem/Book_Chinese/c2.md
-          - 第 3 章 SQL 简介: systems/CMU15-445-DataSystem/Book_Chinese/c3.md
-          - 第 4 章 中级 SQL: systems/CMU15-445-DataSystem/Book_Chinese/c4.md
-          - 第 11 章 数据分析: systems/CMU15-445-DataSystem/Book_Chinese/c11.md
-          - 第 12 章 物理存储系统: systems/CMU15-445-DataSystem/Book_Chinese/c12.md
-          - 第 13 章 数据存储结构: systems/CMU15-445-DataSystem/Book_Chinese/c13.md
-          - 第 14 章 索引: systems/CMU15-445-DataSystem/Book_Chinese/c14.md
-          - 第 24 章 高级索引技术: systems/CMU15-445-DataSystem/Book_Chinese/c24.md
       - 项目:
           - P0 · C++ Primer（Count-Min Sketch）: systems/CMU15-445-DataSystem/Project/P0.md
           - P1 · Buffer Pool Manager: systems/CMU15-445-DataSystem/Project/P1.md
@@ -149,6 +139,15 @@ nav:
       - L1 · 什么是操作系统: systems/CS162-OperatingSystem/L1/L1.md
   - CS144 计算机网络:
       - 导读与 8 周计划: systems/CS144-ComputerNetwork/cs144.md
+      - 教材中译:
+          - 第 1 章 计算机网络与因特网: systems/CS144-ComputerNetwork/Book_Chinese/c1.md
+          - 第 2 章 应用层: systems/CS144-ComputerNetwork/Book_Chinese/c2.md
+          - 第 3 章 运输层: systems/CS144-ComputerNetwork/Book_Chinese/c3.md
+          - 第 4 章 网络层：数据平面: systems/CS144-ComputerNetwork/Book_Chinese/c4.md
+          - 第 5 章 网络层：控制平面: systems/CS144-ComputerNetwork/Book_Chinese/c5.md
+          - 第 6 章 链路层与局域网: systems/CS144-ComputerNetwork/Book_Chinese/c6.md
+          - 第 7 章 无线与移动网络: systems/CS144-ComputerNetwork/Book_Chinese/c7.md
+          - 第 8 章 计算机网络中的安全: systems/CS144-ComputerNetwork/Book_Chinese/c8.md
       - Lab Checkpoints:
           - C0 · networking warmup: systems/CS144-ComputerNetwork/checkpoint/C0.md
           - C1 · stitching substrings: systems/CS144-ComputerNetwork/checkpoint/C1.md
