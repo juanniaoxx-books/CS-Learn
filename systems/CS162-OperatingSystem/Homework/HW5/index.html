@@ -1,0 +1,8166 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="学习笔记 · 算法 · 系统 · C++">
+      
+      
+        <meta name="author" content="Weary Bird">
+      
+      
+        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/systems/CS162-OperatingSystem/Homework/HW5/">
+      
+      
+        <link rel="prev" href="../HW4/">
+      
+      
+        <link rel="next" href="../HW6/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>HW 5 · MapReduce（容错作业调度） - Weary Bird</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../theme/css/main.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var nav = null;
+      var toc = null;
+
+      try {
+        nav = window.localStorage.getItem('wb-sidebar-nav');
+        toc = window.localStorage.getItem('wb-sidebar-toc');
+      } catch (e) {
+        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+      }
+
+      if (nav !== 'open') root.classList.add('nav-collapsed');
+      if (toc !== 'open') root.classList.add('toc-collapsed');
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hw-5-map-reduce" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weary Bird
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              HW 5 · MapReduce（容错作业调度）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+      </button>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Weary Bird" class="md-nav__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Weary Bird
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大厂面试
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    大厂面试
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++后端(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++后端(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 基础与 STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与 Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_1" id="__nav_2_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/DEV_ENV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境（DEV_ENV）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_3" id="__nav_2_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 任务书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0_Learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 复盘
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/WHY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    为什么做（WHY）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构决策（ADR）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路线图（ROADMAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/CODE_STYLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码规范（CODE_STYLE）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试策略（TESTING）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/INTERVIEW_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面试地图（INTERVIEW_MAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/RESUME/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简历话术（RESUME）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与十二周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/01_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/02_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/03_Search_and_Graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 搜索与图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/04_Number_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/05_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/06_Greedy_and_Complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 贪心与时空复杂度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法进阶班(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法进阶班(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与二十一周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/01_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/02_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/03_Graph_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/04_Advanced_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 高级数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/05_Mathematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/06_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSAPP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSAPP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CSAPP/csapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMU 15-445 数据库系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CMU 15-445 数据库系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/CMU15-445/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教材中译（第 7 版）
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    教材中译（第 7 版）
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 引言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 关系模型简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 SQL 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 中级 SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 数据分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 物理存储系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 数据存储结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章 高级索引技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · C++ Primer（Count-Min Sketch）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · Buffer Pool Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Query Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 · Concurrency Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Slotted Pages & Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · Hashing & B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Sorting, Joins & Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · Serializability & OCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · ARIES, 2PC & Distributed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L0 · SQL 与 C++ 容器
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    L0 · SQL 与 C++ 容器
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/P0-note-C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/P0-note-Count-Min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 CMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/Containers_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 容器库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/RAII/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAII
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 关系模型与代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L2/L2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2 · Modern SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L3/L3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3 · Files & Pages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS162 操作系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS162 操作系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CS162/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · Pregame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · User Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Threads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · File Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW0 · Introduction（环境与工具）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · List（链表与多线程词频）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Shell（进程控制与管道）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · HTTP（服务器与代理）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Memory（sbrk 与 malloc）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · MapReduce（容错调度）
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · MapReduce（容错调度）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概述（Introduction）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="概述（Introduction）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        组成部分（Components）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="组成部分（Components）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rpc-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC lab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开始（Getting started）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        背景（Background）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapreduce-mapreduce-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MapReduce 集群（MapReduce cluster）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MapReduce 集群（MapReduce cluster）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作流程（Workflow）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fault-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        容错（Fault tolerance）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码（Code）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开发（Development）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="开发（Development）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用法（Usage）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testing-and-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        测试与调试（Testing and debugging）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="测试与调试（Testing and debugging）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detailed-testing-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        详细测试拆解（Detailed testing breakdown）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="详细测试拆解（Detailed testing breakdown）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#poll-bad-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        poll-bad-id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        grep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertex-degree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex-degree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-parallel-add-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-parallel-add-worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-parallel-add-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-parallel-add-worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mr-concurrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mr-concurrent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coordinator-no-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coordinator-no-work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mr-queue-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mr-queue-order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-map-multiple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        queue-map-multiple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mr-no-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mr-no-duplicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rand-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rand-crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-multi-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        crash-multi-job
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-no-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        crash-no-duplicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit-bad-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        submit-bad-app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-error
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-tips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通用建议（General tips）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="通用建议（General tips）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        规划（Planning）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        实现（Implementation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getting-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        寻求帮助（Getting help）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapreduce-example-mapreduce-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例 MapReduce 作业（Example MapReduce job）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="示例 MapReduce 作业（Example MapReduce job）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        搭建（Setup）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业提交（Job submission）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-map-task-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map 任务执行（Map task execution）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-reduce-task-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce 任务执行（Reduce task execution）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业完成（Job completion）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#job-submission_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业提交（Job submission）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="作业提交（Job submission）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-structures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据结构（Data structures）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据结构（Data structures）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码片段（Code snippets）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="代码片段（Code snippets）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manipulating-a-list-of-integers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        操作整数列表（Manipulating a list of integers）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hash-table-initialization-insertion-and-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哈希表的初始化、插入与查询（Hash table initialization, insertion, and lookup）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-queueing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业排队（Job queueing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit_job-rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SUBMIT_JOB RPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#poll_job-rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLL_JOB RPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        任务（Tasks）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="任务（Tasks）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#receiving-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        接收任务（Receiving tasks）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finishing-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完成任务（Finishing tasks）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fault-tolerance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        容错（Fault tolerance）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="容错（Fault tolerance）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worker-crashes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作者崩溃（Worker crashes）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业失败（Job failures）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        调试（Debugging）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograder_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结语（Conclusion）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="结语（Conclusion）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rust-adding-features-from-the-rust-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加入 Rust 版本中的特性（Adding features from the Rust version）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapreduce-mapreduce-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MapReduce 应用（MapReduce applications）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原文页面索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · KV Service + Raft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RPCLab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPC Lab（RPC 与 KV Store）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 什么是操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS144 计算机网络
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS144 计算机网络
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/cs144/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Checkpoints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C0 · networking warmup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C1 · stitching substrings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C2 · the TCP receiver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C3 · the TCP sender
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C4 · measuring the real world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C5 · the network interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C6 · building an IP router
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C7 · making an Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ Primer 5th
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1_2" id="__nav_8_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文翻译
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    中文翻译
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第七章 类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第八章 IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第九章 顺序容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十章 泛型算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十一章 关联容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十二章 动态内存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十三章 拷贝控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十四章 重载运算与类型转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十五章 面向对象程序设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十六章 模板与泛型编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十七章 标准库特殊设施
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十八章 用于大型程序的工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十九章 特殊工具与技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/07_Classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/08_IO_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%BB%98%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绘画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/CG%E9%80%A0%E5%9E%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80/5-%E5%85%89%E5%BD%B1%E6%8E%A8%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 光影推理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E4%BA%BA%E4%BD%93%E7%BB%93%E6%9E%84%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%98%E7%94%BB%E6%95%99%E5%AD%A6/%E4%BA%BA%E4%BD%93%E6%94%AF%E6%9E%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 人体支架
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/HSYFPC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何上好第一门编程课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode 配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/two-sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%87%E6%B3%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    站点说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概述（Introduction）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="概述（Introduction）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        组成部分（Components）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="组成部分（Components）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rpc-lab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC lab
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#checkpoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checkpoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开始（Getting started）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        背景（Background）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapreduce-mapreduce-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MapReduce 集群（MapReduce cluster）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MapReduce 集群（MapReduce cluster）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作流程（Workflow）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fault-tolerance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        容错（Fault tolerance）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码（Code）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#development" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开发（Development）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="开发（Development）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用法（Usage）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#testing-and-debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        测试与调试（Testing and debugging）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="测试与调试（Testing and debugging）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#detailed-testing-breakdown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        详细测试拆解（Detailed testing breakdown）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="详细测试拆解（Detailed testing breakdown）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#poll-bad-id" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        poll-bad-id
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#wc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        wc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#grep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        grep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertex-degree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vertex-degree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-parallel-add-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-parallel-add-worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-parallel-add-worker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-parallel-add-worker
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mr-concurrent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mr-concurrent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#coordinator-no-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        coordinator-no-work
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mr-queue-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mr-queue-order
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#queue-map-multiple" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        queue-map-multiple
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mr-no-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mr-no-duplicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rand-crash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        rand-crash
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-multi-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        crash-multi-job
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crash-no-duplicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        crash-no-duplicates
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit-bad-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        submit-bad-app
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map-error
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce-error
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#general-tips" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        通用建议（General tips）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="通用建议（General tips）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        规划（Planning）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        实现（Implementation）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getting-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        寻求帮助（Getting help）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mapreduce-example-mapreduce-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例 MapReduce 作业（Example MapReduce job）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="示例 MapReduce 作业（Example MapReduce job）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        搭建（Setup）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业提交（Job submission）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#map-map-task-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        map 任务执行（Map task execution）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reduce-reduce-task-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        reduce 任务执行（Reduce task execution）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-completion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业完成（Job completion）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#job-submission_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业提交（Job submission）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="作业提交（Job submission）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#data-structures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数据结构（Data structures）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数据结构（Data structures）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#code-snippets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        代码片段（Code snippets）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="代码片段（Code snippets）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#manipulating-a-list-of-integers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        操作整数列表（Manipulating a list of integers）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hash-table-initialization-insertion-and-lookup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哈希表的初始化、插入与查询（Hash table initialization, insertion, and lookup）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-queueing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业排队（Job queueing）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#submit_job-rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SUBMIT_JOB RPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#poll_job-rpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        POLL_JOB RPC
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        任务（Tasks）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="任务（Tasks）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#receiving-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        接收任务（Receiving tasks）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#finishing-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完成任务（Finishing tasks）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fault-tolerance_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        容错（Fault tolerance）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="容错（Fault tolerance）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#worker-crashes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作者崩溃（Worker crashes）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#job-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作业失败（Job failures）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#debugging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        调试（Debugging）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograder_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        结语（Conclusion）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="结语（Conclusion）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#rust-adding-features-from-the-rust-version" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        加入 Rust 版本中的特性（Adding features from the Rust version）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mapreduce-mapreduce-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MapReduce 应用（MapReduce applications）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原文页面索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="hw-5-map-reduce">HW 5: Map Reduce<a class="headerlink" href="#hw-5-map-reduce" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">原文与说明</p>
+<p>本文是 <a href="https://cs162.org/static/hw/hw-map-reduce/">CS 162 HW 5: Map Reduce</a> 的中文翻译。
+原文由作业主页与 Background（RPC / MapReduce cluster / Code / Development / General tips）、
+Example MapReduce job、Job submission、Tasks、Fault tolerance、Conclusion 等页面组成，此处按官方侧边栏顺序合并为一篇，逐页对应，
+未增删技术内容。
+代码、命令、RPC 定义、<code>mr-client</code> 选项、测试名与文件名保持原样；站内相对链接已补全为 cs162.org 绝对地址。
+每个源页面的原始地址见文末「原文页面索引」。原文版权归 CS 162 staff 所有。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">译者注：关于链接与页面标记</p>
+<p>原文中的站内链接写作 <code>/static/hw/...</code>（站点绝对路径）或 <code>../lab-rpc</code> 这类相对路径，照抄到本仓库都会失效。
+译文统一改写为以 <code>https://cs162.org</code> 为前缀的绝对地址，路径部分与原文逐字对应，未新增任何原文没有的链接。
+同页内的交叉引用（例如「见 <code>wc</code>」「见 <code>map-parallel</code>」）保留为本文档内的锚点链接。</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">这个作业要做什么</p>
+<ul>
+<li>用 C 实现一个<strong>容错的 MapReduce 系统</strong>：一个<strong>协调者（coordinator）</strong> 进程把任务分发给若干<strong>工作者（worker）</strong> 进程，由工作者执行真正的计算。</li>
+<li>实现四个 RPC：<code>SUBMIT_JOB</code>（提交作业）、<code>POLL_JOB</code>（轮询作业状态）、<code>GET_TASK</code>（工作者领取任务）、<code>FINISH_TASK</code>（工作者汇报任务完成/失败）。</li>
+<li>实现<strong>先来先服务（first-come-first-served）</strong> 的作业队列，并保证有可用任务时工作者不闲着（map 任务全部完成后才分配 reduce 任务）。</li>
+<li>实现<strong>容错</strong>：若某个未完成的任务自被分配起超过 <code>TASK_TIMEOUT_SECS</code> 秒仍未完成，就认为执行它的工作者已死，把该任务重新分配给其他工作者；map / reduce 函数报错等不可修复的错误则让整个作业失败。</li>
+<li>作业分三段计分：RPC Lab（占 5%）、Checkpoint（占 5%）、Final（其余全部任务）。</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">开始前请记住</p>
+<ul>
+<li>动手前必须先完成 <a href="https://cs162.org/static/hw/lab-rpc/">RPC Lab</a>（<code>rpcgen</code> 的引导式入门）。Lab 占本作业总分的 5%，代码放在<strong>单独的</strong> <code>lab-rpc</code> 目录里；只有 push <code>lab-rpc</code> 目录下的代码才会触发 Lab 部分的自动评分器。</li>
+<li><strong>Lab 部分与 Checkpoint 部分都没有延期（no extensions）</strong>，但你可以随意使用 slip days。</li>
+<li>Checkpoint 覆盖到 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">Tasks</a> 一节（含该节）为止，占 5%；<strong>Checkpoint 的自动评分器构建需要你手动触发</strong>。</li>
+<li>若错过 Checkpoint，只要在最终截止时间前通过全部测试（且假定 Lab 按时完成），本作业最高可得 95%；若 Lab 也没按时交，最高 90%。</li>
+<li>本作业不严格要求内存管理：<strong>不会</strong>检查你是否 <code>free</code> 了所有分配的数据；但导致段错误等严重问题的糟糕内存管理仍会让你挂测试，不必为不影响功能的内存泄漏耗费大量时间。</li>
+<li>题面统一用「协调者（coordinator）」而不是「master」这一术语。</li>
+</ul>
+</div>
+<h2 id="introduction">概述（Introduction）<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：./ -->
+
+<p><a href="https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf">MapReduce</a> 是一种用于可扩展（scalable）、高度并行（highly parallelized）数据处理的编程模型。它把开发容错分布式系统的复杂性抽象掉，只暴露一个简单的 API，由用户指定两个函数：</p>
+<ul>
+<li>
+<p><em>map</em>：从输入数据中产生一组键值对（key/value pair）</p>
+</li>
+<li>
+<p><em>reduce</em>：把同一个键对应的各个值合并起来</p>
+</li>
+</ul>
+<p>借助这两个函数，任务可以被自动并行化，并在一个集群（cluster）上执行。这一范式尤其强大，因为它让几乎没有分布式系统背景的程序员，也能为各种各样的现实任务写出可并行的代码。</p>
+<p>本作业大致基于 <a href="https://pdos.csail.mit.edu/6.824/labs/lab-mr.html">MIT 的一个 lab</a>，你将用 C 实现自己的容错 MapReduce 系统。具体来说，你要实现一个<strong>协调者（coordinator）</strong> 进程，它把任务分发给执行实际计算的<strong>工作者（worker）</strong> 进程。你还要通过实现任务重分配来处理工作者失败。你要构建的系统设计，与 <a href="https://static.googleusercontent.com/media/research.google.com/en//archive/mapreduce-osdi04.pdf">MapReduce 论文</a> 中描述的相似。</p>
+<p>本作业中我们使用「协调者（coordinator）」这一术语，而不是「master」。</p>
+<div class="admonition note">
+<p class="admonition-title">关于内存管理</p>
+<p>本作业的目的是教你分布式算法，因此我们不会对内存管理过于严格（即不会测试你是否 <code>free</code> 了所有分配的数据）。
+当然，导致段错误（segmentation fault）或其他严重问题的糟糕内存管理会让你通不过测试，但不必花大量时间去担心那些不影响代码功能的内存泄漏。</p>
+</div>
+<hr />
+<h3 id="components">组成部分（Components）<a class="headerlink" href="#components" title="Permanent link">&para;</a></h3>
+<p>本作业被拆成三个部分，各有不同的截止时间，以帮助你分散工作量。截止时间可在 Ed 上查到。</p>
+<h4 id="rpc-lab">RPC lab<a class="headerlink" href="#rpc-lab" title="Permanent link">&para;</a></h4>
+<p>为了帮你建立「协调者如何与工作者通信」的基本概念，我们准备了一个 <a href="https://cs162.org/static/hw/lab-rpc/">lab</a>，带你走一遍 <code>rpcgen</code> 的工作方式。<code>rpcgen</code> 是一个协议编译器，能帮助你用 C 编写远程过程调用（Remote Procedure Call, RPC）应用。这个 Lab 占本作业总分的 5%。Lab 的代码放在一个与 HW Map Reduce 其余代码（<code>hw-map-reduce</code>）分开的独立目录（<code>lab-rpc</code>）里。要触发 Lab 部分的自动评分器，你必须 push <code>lab-rpc</code> 目录下的代码。<strong>本作业的 Lab 部分没有延期。不过，你可以随意使用任意多的 slip days。</strong></p>
+<h4 id="checkpoint">Checkpoint<a class="headerlink" href="#checkpoint" title="Permanent link">&para;</a></h4>
+<p>你需要在更早的截止时间之前完成本作业的第一部分（到 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">Tasks</a> 一节，含该节）。这个检查点占本作业总分的 5%。<strong>注意：Checkpoint 的自动评分器构建需要你手动触发。</strong> 如果你错过了检查点，只要在最终截止时间前通过全部测试（并假定你按时完成了 Lab），本作业最高可得 95%；如果你连 Lab 也没按时交，最高可得 90%。<strong>本作业的 Checkpoint 部分没有延期。不过，你可以随意使用任意多的 slip days。</strong></p>
+<h4 id="final">Final<a class="headerlink" href="#final" title="Permanent link">&para;</a></h4>
+<p>最后一部分由其余任务组成（一直到 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/fault-tolerance/">Fault tolerance</a>）。</p>
+<hr />
+<h3 id="getting-started">开始（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
+<p>要开始，请登录你的开发环境并获取起始代码（starter code）。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal
+git pull staff main
+cd hw-map-reduce
+</code></pre></div></td></tr></table></div>
+<p>如果你在其他（虚拟）机器上改过自己的仓库，请确保也运行 <code>git pull personal main</code>。</p>
+<hr />
+<h2 id="background">背景（Background）<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/background/ -->
+
+<div class="admonition note">
+<p class="admonition-title">译者注</p>
+<p>该页在官网上只是一份目录（Table of contents）。按翻译规范，目录通常可以删去，但这一页的全部内容就是目录，因此下面保留其条目（链接已补成绝对地址）；
+这 5 节在本文中接着依次展开。</p>
+</div>
+<ul>
+<li>
+<p><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/rpc/">RPC</a></p>
+</li>
+<li>
+<p><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/map-reduce/">MapReduce cluster</a></p>
+</li>
+<li>
+<p><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/code/">Code</a></p>
+</li>
+<li>
+<p><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/development/">Development</a></p>
+</li>
+<li>
+<p><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/general_tips/">General tips</a></p>
+</li>
+</ul>
+<h2 id="rpc">RPC<a class="headerlink" href="#rpc" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/background/rpc/ -->
+
+<p>在开始本作业之前，请确保你已完成 <a href="https://cs162.org/static/hw/lab-rpc/">RPC Lab</a>，它提供了在 C 中实现 RPC 应用的引导式入门。</p>
+<hr />
+<h2 id="mapreduce-mapreduce-cluster">MapReduce 集群（MapReduce cluster）<a class="headerlink" href="#mapreduce-mapreduce-cluster" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/background/map-reduce/ -->
+
+<p>本节将介绍该系统预期如何工作的一些重要高层概念。在深入规格说明的其余部分之前，先熟悉下面的术语会很有用。</p>
+<h3 id="workflow">工作流程（Workflow）<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h3>
+<p>我们的 MapReduce 集群由一个<strong>协调者（coordinator）</strong> 和若干<strong>工作者（worker）</strong> 组成。集群可以运行多个不同的<strong>应用（application）</strong>，每个应用由一个 <code>map</code> 函数和一个 <code>reduce</code> 函数定义。</p>
+<p>在 MapReduce 集群上运行一个作业（job）的一般流程如下：</p>
+<ol>
+<li>
+<p>客户端（client）发起 <code>SUBMIT_JOB</code> 提交作业，其中包含：</p>
+</li>
+<li>
+<p><strong>输入文件（Input files）</strong>：包含待处理数据的文件</p>
+</li>
+<li>
+<p><strong>输出目录（Output directory）</strong>：写入最终输出的目录</p>
+</li>
+<li>
+<p><strong>期望运行的应用（Desired application）</strong>：在给定输入文件上运行的应用（例如词频统计）</p>
+</li>
+<li>
+<p><strong>reduce 任务的数量（Number of reduce tasks）</strong>：把 map 出来的键划分成多少个集合</p>
+</li>
+<li>
+<p>随后协调者会把 <strong>map 任务</strong>分配给各个工作者。一个 map 任务就是在单个输入文件所含的数据上运行应用的 <code>map</code> 函数。这些 map 任务的结果<strong>存储在磁盘上的临时文件</strong>中，可以被其他工作者读取；不过在实践中工作者各自有独立的磁盘，因此需要时会通过网络向其他工作者请求数据。每个输入文件应当对应一个 map 任务，因此 map 任务的数量等于输入文件的数量。每个 map 任务由一个唯一的 <strong>map 任务编号（map task number）</strong> 标识。</p>
+</li>
+<li>
+<p>当所有 map 任务完成后，协调者会给每个工作者分配一个 <strong>reduce 任务</strong>（即一组需要调用应用 <code>reduce</code> 函数的键）。为了取回其他工作者上 map 任务的结果，执行 reduce 任务的工作者必须发送 RPC 请求所需的数据。每个 reduce 任务由一个唯一的 <strong>reduce 任务编号（reduce task number）</strong> 标识。</p>
+</li>
+<li>
+<p>最后，执行 reduce 的工作者把结果写入磁盘；之后客户端就可以对输出目录中的 MapReduce 输出文件做它所需的任何后续处理（postprocessing）。</p>
+</li>
+</ol>
+<h3 id="fault-tolerance">容错（Fault tolerance）<a class="headerlink" href="#fault-tolerance" title="Permanent link">&para;</a></h3>
+<p>MapReduce 集群还应当<strong>容错（fault tolerant）</strong>。这意味着它能容忍工作者崩溃与失败，并按需把任务重新分配给仍然存活的工作者。</p>
+<hr />
+<h2 id="code">代码（Code）<a class="headerlink" href="#code" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/background/code/ -->
+
+<div class="admonition tip">
+<p class="admonition-title">代码看起来很多，但大半已经写好了</p>
+<p>这段代码看起来可能很多，但其中大部分已经为你写好。完成本作业你只需要理解并修改大约 3 个文件。</p>
+</div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span>
+<span class="normal">23</span>
+<span class="normal">24</span>
+<span class="normal">25</span>
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span>
+<span class="normal">44</span>
+<span class="normal">45</span>
+<span class="normal">46</span>
+<span class="normal">47</span>
+<span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><code>.
+├── Makefile
+├── app
+│   ├── app.c
+│   ├── app.h
+│   ├── grep
+│   │   ├── grep.c
+│   │   └── grep.h
+│   ├── vertex_degree
+│   │   ├── vertex_degree.c
+│   │   └── vertex_degree.h
+│   └── wc
+│       ├── wc.c
+│       └── wc.h
+├── bin
+├── client
+│   ├── client.c
+│   └── client.h
+├── codec
+│   ├── codec.c
+│   └── codec.h
+├── coordinator
+│   ├── coordinator.c
+│   ├── coordinator.h
+│   ├── job.c
+│   └── job.h
+├── data
+│   ├── alphabet2
+│   │   ├── letters1.txt
+│   │   └── letters2.txt
+│   ├── graph-edges-medium
+│   │   ├── 00.txt
+│   │   ├── 01.txt
+│   │   ├── 02.txt
+│   │   ├── 03.txt
+│   │   └── 04.txt
+│   └── gutenberg
+│       ├── p.txt
+│       ├── q.txt
+│       ├── r.txt
+│       ├── s.txt
+│       ├── t.txt
+│       └── u.txt
+├── lib
+│   ├── lib.c
+│   └── lib.h
+├── rpc
+│   └── rpc.x
+└── worker
+    ├── worker.c
+    └── worker.h
+</code></pre></div></td></tr></table></div>
+<p><strong><code>app/</code></strong></p>
+<p>MapReduce 应用，例如词频统计（word count）与分布式 grep。你不能修改该文件夹中任何已有文件，不过如果你愿意，可以自由测试自己写的 MapReduce 应用。</p>
+<p><strong><code>bin/</code></strong></p>
+<p>由 <code>make</code> 生成的可执行文件。</p>
+<p><strong><code>client/</code></strong></p>
+<p>MapReduce 客户端的代码。你不能修改这些文件。</p>
+<p><strong><code>codec/</code></strong></p>
+<p>序列化（serialization）的辅助函数，工作者实现用它们在读写数据。你不能修改该文件夹中的代码，因为我们的测试依赖它。</p>
+<p><strong><code>coordinator/</code></strong></p>
+<p>MapReduce 协调者的代码。你的所有改动都应当在这个文件夹里完成。你的大部分改动很可能落在 <code>coordinator.c</code> 文件中，不过你也可以把一些与具体作业相关的逻辑封装在 <code>job.c</code> 与 <code>job.h</code> 里。用于保存协调者状态的结构体定义可以在 <code>coordinator.h</code> 中找到。</p>
+<p><strong><code>data/</code></strong></p>
+<p>用于测试你的 MapReduce 实现的数据文件。<code>alphabet2</code> 与 <code>gutenberg</code> 文件夹中的数据可用于 <code>wc</code>（词频统计）和 <code>grep</code> 应用，而 <code>graph-edges-medium</code> 文件夹中的数据用于 <code>vertex-degree</code> 应用。</p>
+<p><strong><code>lib/</code></strong></p>
+<p>可能对你的实现有用的辅助函数、类型与常量。你不能修改这个文件，但鼓励你翻一翻它的内容。</p>
+<p><strong><code>rpc/</code></strong></p>
+<p>协调者服务端的协议定义与自动生成的代码。定义文件 <code>rpc.x</code> 包含你需要实现的 RPC，以及它们的参数与返回类型。你可以查看自动生成的 <code>rpc.h</code>，了解 XDR 定义语言是如何被翻译成 C 的。</p>
+<p><strong><code>worker/</code></strong></p>
+<p>MapReduce 工作者的代码。你不能修改这些文件，不过在高层次上通读一遍工作者的行为可能会有帮助。</p>
+<hr />
+<h2 id="development">开发（Development）<a class="headerlink" href="#development" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/background/development/ -->
+
+<p>骨架代码（skeleton code）实现了一个基础客户端，可以把作业提交给协调者；它还包含协调者与工作者互相通信所需的完整 RPC 应用定义。工作者进程的完整实现也已一并提供。你要实现的是协调者：把任务分配给工作者，并以容错的方式完成已提交的作业。</p>
+<div class="admonition note">
+<p class="admonition-title">不需要同步</p>
+<p>请记住，本作业使用的 RPC 服务器不是多线程的，因此你不需要考虑同步。</p>
+</div>
+<h3 id="usage">用法（Usage）<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
+<p>运行 <code>make</code> 会在 <code>bin/</code> 文件夹里生成 3 个可执行文件：<code>mr-coordinator</code>、<code>mr-worker</code> 和 <code>mr-client</code>。启动你自己的 MapReduce 集群并向其提交作业的预期流程如下（命令在作业的根目录下运行）：</p>
+<div class="admonition warning">
+<p class="admonition-title">现在还不会有任何输出</p>
+<p>在你开始实现自己的 MapReduce 系统之前，这个过程不会产生任何输出。</p>
+</div>
+<ol>
+<li>
+<p>通过执行 <code>sudo service rpcbind start</code>，让 Docker 容器能够运行 <code>rpcbind</code> 调用。你不需要运行这条命令多次；不过，每次重启你的 Docker 工作区之后都必须重新执行一次。</p>
+</li>
+<li>
+<p>不带参数运行 <code>mr-coordinator</code> 可执行文件来启动协调者。具体来说，可以运行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-coordinator
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>在多个终端窗口中（或在同一终端的后台多次）不带参数运行 <code>mr-worker</code> 可执行文件，启动一个或多个工作者。它们随后会连接到协调者的 RPC 服务器请求任务，并且一旦协调者被杀掉，它们也会随之退出。</p>
+<p>我们强烈建议使用 <a href="https://github.com/tmux/tmux/wiki"><code>tmux</code></a>。下面给出了运行单个工作者（应在多个终端中运行）和多个工作者（在一个终端的后台运行）的命令：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-worker                                 # 多个终端
+for i in {1..5}; do (./bin/mr-worker &amp;); done   # 单个终端（5 个工作者）
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>运行 <code>mr-client submit</code> 提交一个或多个作业。参数解析这一步已经为你实现好了。用法细节如下。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>Usage: mr-client submit [OPTION...] [FILES]...
+Submit a job to a MapReduce cluster
+
+  -a, --app=APP                     The name of the MapReduce application
+  -n, --num-reduce=NUM_REDUCE       The number of reduce tasks [default: 5]
+  -o, --output-dir=OUTPUT_DIR       The directory in which output files should be stored
+  -w, --wait                        Whether or not to wait until the job is finished
+  -x, --args=ARGS                   Arguments to the supplied MapReduce application
+  -?, --help                        Give this help list
+      --usage                       Give a short usage message
+</code></pre></div></td></tr></table></div>
+<p>可用的选项有：</p>
+<p><strong><code>--app</code></strong></p>
+<blockquote>
+<p>选择在给定的输入文件上运行哪个应用。例如 <code>--app wc</code> 会运行词频统计应用。</p>
+</blockquote>
+<p><strong><code>--num-reduce</code></strong></p>
+<blockquote>
+<p>要把键值对划分进多少个 reduce 任务。</p>
+</blockquote>
+<p><strong><code>--output-dir</code></strong></p>
+<blockquote>
+<p>写入 MapReduce 输出文件的目录。<strong>注意不要用同一个输出目录提交多个作业，因为读取中间文件时会导致竞态条件（race condition）。</strong></p>
+</blockquote>
+<p><strong><code>--args</code></strong></p>
+<blockquote>
+<p>提供给所指定 MapReduce 应用的辅助参数（对 grep 应用来说就是被搜索的那个词）。</p>
+</blockquote>
+<p>例如，要在整个 <code>gutenberg</code> 数据集上提交一个词频统计作业并等它完成，你可以在作业的根目录下运行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-client submit -a wc -o out -w -n 10 data/gutenberg/*
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>作业完成后，通过调用 <code>mr-client process</code> 对最终输出做后续处理。用法细节如下。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>Usage: mr-client process [OPTION...]
+Post-process the output of a completed MapReduce job.
+
+  -a, --app=APP                     The name of the MapReduce application
+  -n, --num-reduce=NUM_REDUCE       The number of reduce tasks [default: 5]
+  -o, --output-dir=OUTPUT_DIR       The directory in which output files should be stored
+  -?, --help                        Give this help list
+      --usage                       Give a short usage message
+</code></pre></div></td></tr></table></div>
+<p>这些选项与上面相同。不过请注意，这里不需要指定输入文件。</p>
+<p>要处理上一步提交的那个示例作业，你可以在作业的根目录下运行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-client process -a wc -o out -n 10
+</code></pre></div></td></tr></table></div>
+</li>
+</ol>
+<p>要检查你的词频统计输出是否正确，你可以把 <code>mr-client process</code> 的输出与提供的 <code>words</code> 可执行文件的输出作比较，后者可以用 <code>./words [FILES]...</code> 运行。类似地，你可以用 <code>grep</code> 命令验证你的 grep 输出（例如 <code>grep test data/gutenberg/*</code> 会在 <code>gutenberg</code> 数据集中搜索包含 <code>test</code> 的行）。</p>
+<h3 id="testing-and-debugging">测试与调试（Testing and debugging）<a class="headerlink" href="#testing-and-debugging" title="Permanent link">&para;</a></h3>
+<p>我们一般建议插入 <code>printf</code> 语句，用来对自己的代码做基本正确性检查（sanity check）。<strong>务必让你的 <code>printf</code> 语句以换行符结尾，这样它们才会立即刷新到控制台。</strong> 如果你把代码写得模块化，还可以自己写单元测试，验证你实现的数据结构行为是否正确。</p>
+<p>关于 MIT <a href="https://pdos.csail.mit.edu/6.824/">6.824</a> 的 TA 给出的更通用的调试技巧，见 <a href="https://pdos.csail.mit.edu/6.824/notes/debugging.pdf">这里</a> 与 <a href="https://blog.josejg.com/debugging-pretty/">这里</a>。</p>
+<div class="admonition tip">
+<p class="admonition-title">如何调试容错部分</p>
+<p>调试本作业的容错部分时，我们建议在工作开始执行 map 任务之前插入 <code>printf</code> 与 <code>sleep</code> 语句。这样你就可以在某个工作者完成任务之前按 <code>Ctrl-C</code> 手动让它崩溃，并验证协调者是否把相应的任务重新分配给了其他工作者。具体来说，你要在起始代码 <code>worker/worker.c</code> 第 23 行 <code>worker</code> 调用 <code>get_task_1</code> 之后紧接着加一条 <code>sleep</code> 语句，这样工作者就会在收到任务之后、执行该任务之前崩溃。</p>
+</div>
+<p>另外，在本地复现失败的测试时，也请务必尝试不同的集群规模（即不同数量的工作者）和不同的参数（例如 <code>n_map</code> 与 <code>n_reduce</code>）。许多测试会在改变所有这些参数的情况下测试你的代码，而某些错误在默认设置下可能根本不会出现。</p>
+<h4 id="detailed-testing-breakdown">详细测试拆解（Detailed testing breakdown）<a class="headerlink" href="#detailed-testing-breakdown" title="Permanent link">&para;</a></h4>
+<p>尽管自动评分器会提供关于每个测试检查了什么的基本信息，但有时很难判断该从哪里开始调试。下面给出每个测试的一些额外细节，以及可能导致它们失败的常见问题提示。</p>
+<div class="admonition tip">
+<p class="admonition-title">尽量晚一点再翻这一节</p>
+<p>我们建议你尽量少参考本节，因为自己思考实现中可能存在的问题会让你学到更多。不过我们也理解，调试那些难以在本地复现、又看不出所以然的测试有时确实令人沮丧。在 Ed 或 OH（答疑时间）上就自动评分器测试提问之前，请先看下面的提示。</p>
+</div>
+<p>各测试（按测试套件中的顺序）：</p>
+<ul>
+<li>
+<p><a href="#poll-bad-id"><code>poll-bad-id</code></a></p>
+</li>
+<li>
+<p><a href="#wc"><code>wc</code></a></p>
+</li>
+<li>
+<p><a href="#grep"><code>grep</code></a></p>
+</li>
+<li>
+<p><a href="#vertex-degree"><code>vertex-degree</code></a></p>
+</li>
+<li>
+<p><a href="#map-parallel"><code>map-parallel</code></a></p>
+</li>
+<li>
+<p><a href="#map-parallel-add-worker"><code>map-parallel-add-worker</code></a></p>
+</li>
+<li>
+<p><a href="#reduce-parallel"><code>reduce-parallel</code></a></p>
+</li>
+<li>
+<p><a href="#reduce-parallel-add-worker"><code>reduce-parallel-add-worker</code></a></p>
+</li>
+<li>
+<p><a href="#mr-concurrent"><code>mr-concurrent</code></a></p>
+</li>
+<li>
+<p><a href="#coordinator-no-work"><code>coordinator-no-work</code></a></p>
+</li>
+<li>
+<p><a href="#mr-queue-order"><code>mr-queue-order</code></a></p>
+</li>
+<li>
+<p><a href="#queue-map-multiple"><code>queue-map-multiple</code></a></p>
+</li>
+<li>
+<p><a href="#mr-no-duplicates"><code>mr-no-duplicates</code></a></p>
+</li>
+<li>
+<p><a href="#map-crash"><code>map-crash</code></a></p>
+</li>
+<li>
+<p><a href="#reduce-crash"><code>reduce-crash</code></a></p>
+</li>
+<li>
+<p><a href="#rand-crash"><code>rand-crash</code></a></p>
+</li>
+<li>
+<p><a href="#crash-multi-job"><code>crash-multi-job</code></a></p>
+</li>
+<li>
+<p><a href="#crash-no-duplicates"><code>crash-no-duplicates</code></a></p>
+</li>
+<li>
+<p><a href="#submit-bad-app"><code>submit-bad-app</code></a></p>
+</li>
+<li>
+<p><a href="#map-error"><code>map-error</code></a></p>
+</li>
+<li>
+<p><a href="#reduce-error"><code>reduce-error</code></a></p>
+</li>
+</ul>
+<h5 id="poll-bad-id"><code>poll-bad-id</code><a class="headerlink" href="#poll-bad-id" title="Permanent link">&para;</a></h5>
+<p>检查对非法作业 ID 的轮询（poll）会返回错误，且不会让协调者崩溃。该测试还会提交合法作业，并确保即使与非法 <code>POLL_JOB</code> 请求交错，这些合法作业的输出仍然正确。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>在访问作业的字段之前没有检查该作业是否存在（错误表现：段错误，以及尝试联系已崩溃的协调者时出现 RPC 问题）。</li>
+<li>作业 ID 分配错误（错误表现：本应非法的 ID 变成了合法 ID）。</li>
+<li>当提供的 ID 非法时，<code>POLL_JOB</code> RPC 没有返回 <code>invalid_job_id = true</code>（错误表现：非法 ID 没有导致错误；若把 <code>done</code> 置为 <code>false</code>，则表现为超时）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="wc"><code>wc</code><a class="headerlink" href="#wc" title="Permanent link">&para;</a></h5>
+<p>运行词频统计应用。该测试会用不同类型的输入提交作业（文件大小偏小或偏大、输入文件数量少或多、<code>n_reduce</code> 偏低或偏高等），因此如果你用默认参数无法复现失败，可能需要修改这些参数。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>内存访问／内存管理不当（错误表现：段错误，以及尝试联系已崩溃的协调者时出现 RPC 问题）。</li>
+<li>作业提交相关的实现错误：<ul>
+<li>作业完成时 <code>POLL_JOB</code> RPC 没有返回 <code>done = true</code>（错误表现：超时）。</li>
+<li>作业尚未完成时 <code>POLL_JOB</code> RPC 就返回 <code>done = true</code>（错误表现：输出不正确）。</li>
+</ul>
+</li>
+<li>任务相关的实现错误：<ul>
+<li>任务分配错误：<ul>
+<li>把同一个任务分配多次（错误表现：输出不正确）。</li>
+<li>忘记分配某个任务（错误表现：超时或输出不正确）。</li>
+<li>在所有 map 任务完成之前就分配 reduce 任务（错误表现：打开中间文件出错；工作者在读取文件的同时文件被写入，导致工作者段错误）。</li>
+</ul>
+</li>
+<li>已完成任务的处理错误：<ul>
+<li>所有任务都完成时没有把作业标记为完成（错误表现：超时）。</li>
+<li>在所有任务完成之前就把作业标记为完成（错误表现：超时）。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<h5 id="grep"><code>grep</code><a class="headerlink" href="#grep" title="Permanent link">&para;</a></h5>
+<p>运行 grep 应用。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>没有把 <code>args</code> 正确传到工作者（错误表现：输出不正确）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="vertex-degree"><code>vertex-degree</code><a class="headerlink" href="#vertex-degree" title="Permanent link">&para;</a></h5>
+<p>运行 vertex degree 应用。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="map-parallel"><code>map-parallel</code><a class="headerlink" href="#map-parallel" title="Permanent link">&para;</a></h5>
+<p>检查 map 任务能否被并行执行。具体来说，该测试不允许任何 map 任务完成，直到所有 map 任务都被分配给一个工作者池，而这个池的大小等于可用 map 任务的数量。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>在分配新任务之前，等待已分配任务的 <code>FINISH_TASK</code> RPC（错误表现：超时）。</li>
+<li>把 map 任务分配多次（错误表现：超时）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="map-parallel-add-worker"><code>map-parallel-add-worker</code><a class="headerlink" href="#map-parallel-add-worker" title="Permanent link">&para;</a></h5>
+<p>检查即使工作者在作业启动之后才加入集群，map 任务也能并行执行。由于这些 RPC 的性质，该测试实际上与 <a href="#map-parallel"><code>map-parallel</code></a> 相同。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>允许 reduce 任务在 map 任务完成之前运行（错误表现：在工作者数量不足以接收 map 任务的情况下作业就完成了）。</li>
+<li>见 <a href="#map-parallel"><code>map-parallel</code></a>。</li>
+</ul>
+</div>
+<h5 id="reduce-parallel"><code>reduce-parallel</code><a class="headerlink" href="#reduce-parallel" title="Permanent link">&para;</a></h5>
+<p>检查 reduce 任务能否被并行执行。具体来说，该测试不允许任何 reduce 任务完成，直到所有 reduce 任务都被分配给一个工作者池，而这个池的大小等于可用 reduce 任务的数量。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>在分配新任务之前，等待已分配任务的 <code>FINISH_TASK</code> RPC（错误表现：超时）。</li>
+<li>把 reduce 任务分配多次（错误表现：超时）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="reduce-parallel-add-worker"><code>reduce-parallel-add-worker</code><a class="headerlink" href="#reduce-parallel-add-worker" title="Permanent link">&para;</a></h5>
+<p>检查即使工作者在作业启动之后才加入集群，reduce 任务也能并行执行。由于这些 RPC 的性质，该测试实际上与 <a href="#reduce-parallel"><code>reduce-parallel</code></a> 相同。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>在所有 reduce 任务完成之前就把作业标记为完成（错误表现：在工作者数量不足以接收 reduce 任务的情况下作业就完成了）。</li>
+<li>见 <a href="#reduce-parallel"><code>reduce-parallel</code></a>。</li>
+</ul>
+</div>
+<h5 id="mr-concurrent"><code>mr-concurrent</code><a class="headerlink" href="#mr-concurrent" title="Permanent link">&para;</a></h5>
+<p>并发运行多个 MapReduce 作业。该测试会提交若干作业，并确保它们全部完成、产生正确的输出。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>排队逻辑错误：在另一个作业正在运行期间提交的作业没有被登记（错误表现：超时，或非法作业 ID 错误）。</li>
+<li>多作业下的任务分配逻辑错误：<ul>
+<li>作业 2 中某个任务完成时，把作业 1 中的某个任务标记为已完成（错误表现：超时或输出不正确）。</li>
+<li>作业在完成之前就被从队列中移除（错误表现：超时）。</li>
+<li>作业完成后没有从队列中移除，导致后面作业的任务得不到分配（错误表现：超时）。</li>
+</ul>
+</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="coordinator-no-work"><code>coordinator-no-work</code><a class="headerlink" href="#coordinator-no-work" title="Permanent link">&para;</a></h5>
+<p>检查协调者本身不执行 MapReduce 任务。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>直接从协调者调用工作者的函数，而不是通过 RPC 分配任务。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="mr-queue-order"><code>mr-queue-order</code><a class="headerlink" href="#mr-queue-order" title="Permanent link">&para;</a></h5>
+<p>检查任务是否按正确的顺序分配给工作者。作业应当按提交顺序运行（即作业 1 的任务应当先于作业 2 的任务运行）。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>以随机顺序分配任务，或没有记录作业提交的顺序（错误表现：任务分配顺序不正确）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="queue-map-multiple"><code>queue-map-multiple</code><a class="headerlink" href="#queue-map-multiple" title="Permanent link">&para;</a></h5>
+<p>检查多个作业的 map 任务能否并行运行。具体来说，这测试即使作业 1 的 map 任务仍在进行中，作业 2 的 map 任务也能被分配给空闲的工作者。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>等一个作业完成之后才运行后面作业的任务（错误表现：超时）。</li>
+<li>等前一个作业的 map 阶段完成之后才运行下一个作业的 map 阶段（错误表现：超时）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="mr-no-duplicates"><code>mr-no-duplicates</code><a class="headerlink" href="#mr-no-duplicates" title="Permanent link">&para;</a></h5>
+<p>检查没有任务被分配超过一次。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>容错逻辑错误，在必要的超时到期之前就重新分配任务（错误表现：任务被分配多次）。</li>
+<li>只根据任务是否已完成来分配任务，而没有记录哪些任务已经被分配过（错误表现：任务被分配多次）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="map-crash"><code>map-crash</code><a class="headerlink" href="#map-crash" title="Permanent link">&para;</a></h5>
+<p>检查即使某个工作者在 map 任务期间崩溃，MapReduce 作业也能完成。该测试会在若干不同的工作者池大小和不同的崩溃次数下运行。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>容错逻辑错误：<ul>
+<li>在必要的超时到期之前就重新分配任务（错误表现：输出不正确）。</li>
+<li>在必要的超时到期之后仍没有重新分配失败的任务（错误表现：超时）。</li>
+<li>收不到 <code>FINISH_TASK</code> RPC 时就把作业标记为失败，而不是重新分配该任务（错误表现：作业失败）。</li>
+</ul>
+</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="reduce-crash"><code>reduce-crash</code><a class="headerlink" href="#reduce-crash" title="Permanent link">&para;</a></h5>
+<p>检查即使某个工作者在 reduce 任务期间崩溃，MapReduce 作业也能完成。该测试会在若干不同的工作者池大小和不同的崩溃次数下运行。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>容错逻辑错误（见 <a href="#map-crash"><code>map-crash</code></a>）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="rand-crash"><code>rand-crash</code><a class="headerlink" href="#rand-crash" title="Permanent link">&para;</a></h5>
+<p>检查即使工作者随机崩溃，MapReduce 作业也能完成。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>容错逻辑错误（见 <a href="#map-crash"><code>map-crash</code></a>）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="crash-multi-job"><code>crash-multi-job</code><a class="headerlink" href="#crash-multi-job" title="Permanent link">&para;</a></h5>
+<p>检查即使多个作业的任务都未能完成，MapReduce 作业也能完成。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>容错逻辑只对单个作业有效，因为只按任务 ID（而不是同时按任务 ID 与作业 ID）记录已分配的任务（错误表现：超时）。</li>
+<li>容错逻辑错误（见 <a href="#map-crash"><code>map-crash</code></a>）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="crash-no-duplicates"><code>crash-no-duplicates</code><a class="headerlink" href="#crash-no-duplicates" title="Permanent link">&para;</a></h5>
+<p>检查一个或多个工作者崩溃时不会调度出多余的任务。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>容错逻辑没有记录失败的任务是否已被重新分配（错误表现：任务被分配多次）。</li>
+<li>容错逻辑错误（见 <a href="#map-crash"><code>map-crash</code></a>）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="submit-bad-app"><code>submit-bad-app</code><a class="headerlink" href="#submit-bad-app" title="Permanent link">&para;</a></h5>
+<p>检查提交带有非法 app 的作业会导致错误。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>即使提交的作业 app 非法，<code>SUBMIT_JOB</code> RPC 仍返回一个合法的作业 ID（即 <code>job_id &gt;= 0</code>）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="map-error"><code>map-error</code><a class="headerlink" href="#map-error" title="Permanent link">&para;</a></h5>
+<p>检查 MapReduce 集群能容忍 map 函数出错。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>忽略 <code>FINISH_TASK</code> RPC 中的 <code>success</code> 标志（错误表现：读取临时文件出错）。</li>
+<li>对 <code>success = false</code> 的任务仍尝试重新分配，尽管这些是永久性错误（错误表现：超时）。</li>
+<li>对已失败的作业调用 <code>POLL_JOB</code> 时没有返回 <code>done = true</code> 与 <code>failed = true</code>（错误表现：若 <code>done = false</code> 则超时；若 <code>failed = false</code> 则缺失错误）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<h5 id="reduce-error"><code>reduce-error</code><a class="headerlink" href="#reduce-error" title="Permanent link">&para;</a></h5>
+<p>检查 MapReduce 集群能容忍 reduce 函数出错。</p>
+<div class="admonition tip">
+<p class="admonition-title">潜在 bug</p>
+<ul>
+<li>忽略 <code>FINISH_TASK</code> RPC 中的 <code>success</code> 标志（错误表现：读取输出文件出错）。</li>
+<li><code>success</code> 标志处理错误（见 <a href="#map-error"><code>map_error</code></a>）。</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">作业提交（Job submission）</a> 或 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">任务（Tasks）</a> 实现错误（见 <a href="#wc"><code>wc</code></a>）。</li>
+</ul>
+</div>
+<hr />
+<h2 id="general-tips">通用建议（General tips）<a class="headerlink" href="#general-tips" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/background/general_tips/ -->
+
+<h3 id="planning">规划（Planning）<a class="headerlink" href="#planning" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>尽早开始。</strong> 本作业需要的设计工作比之前的作业多得多；只要你留出一些时间仔细思考打算如何实现，它就会容易得多。</p>
+</li>
+<li>
+<p><strong>先把整篇规格说明读完。</strong> 与之前的作业不同，本作业的各个子部分彼此紧密依赖。如果实现时没有把系统的整体行为考虑进去，之后再想把新功能「焊」上去会非常困难。</p>
+</li>
+<li>
+<p><strong>不要一上来就写代码。</strong> 直接跳进代码很容易丢掉全局。哪怕只写一份极短的设计文档，也能在之后避免许多难以定位的 bug 上帮上大忙。</p>
+</li>
+<li>
+<p><strong>以简单为设计目标。</strong> 我们不考查你能否做出最高效或最优雅的方案。在决定实现哪个设计时，选那个你确信能正确实现、并且确定满足必要约束的方案，哪怕它看起来并非最优。一个你能看懂的设计，比一个更优雅但你并未完全理解的设计更容易调试。</p>
+</li>
+</ul>
+<h3 id="implementation">实现（Implementation）<a class="headerlink" href="#implementation" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>把每个部分都充分测试。</strong> 在进入下一部分之前，用日志语句检查所有相关状态，确认你实现的每一节都完全按你的意图工作。这会大大降低之后定位 bug 的难度：因为你可以在一定程度上确信，bug 不在那些你已经单独测过的部分里。</p>
+</li>
+<li>
+<p><strong>先用 print 语句，再调试你的逻辑。</strong> 本作业中你要写的代码相对短，而且分散在几个可以单独检查的 RPC 中。我们建议先用 print 语句判断是哪个 RPC 的行为看起来不对，然后逐行检查该 RPC 的实现，确认代码行为与你的意图一致。仔细通读规格说明并与代码的预期行为作对比，也能帮你找出不少 bug。</p>
+</li>
+</ul>
+<h3 id="getting-help">寻求帮助（Getting help）<a class="headerlink" href="#getting-help" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>把你的想法讲给 TA 和其他同学听。</strong> 虽然你不能与其他同学共享代码或实现层面的细节，但分享「如何实现期望行为」的高层想法是完全可以的。这能帮你确认自己对作业的理解没有偏差，也能看看有没有更好的解决思路。</p>
+</li>
+<li>
+<p><strong>问问别人什么做法有效、什么无效。</strong> 如果你卡在一个难以发现的 bug 上，而重读 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/development/">详细测试拆解（Detailed testing breakdown）</a> 一节也没能解决问题，你可以在 Ed 或 OH 上问其他同学或 TA，他们遇到过的哪些错误会导致类似的 bug。请记住，你不能让其他同学为了调试而查看你的代码；但有些常见的逻辑错误别人很可能也踩过。</p>
+</li>
+</ul>
+<hr />
+<h2 id="mapreduce-example-mapreduce-job">示例 MapReduce 作业（Example MapReduce job）<a class="headerlink" href="#mapreduce-example-mapreduce-job" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/example/ -->
+
+<p>本节描述一个示例，展示在本作业中你要实现的 MapReduce 集群上运行词频统计所涉及的各个步骤。这只是一个示例；不要把你在这里看到的任何数字硬编码（hardcode）。MapReduce 的实际运行方式可能因是否发生、以及何时发生故障而不同。</p>
+<p>工作者轮询任务的顺序，以及它们完成任务所需的时间都是不确定的（non-deterministic）。具体哪个工作者拿到了哪个任务，对你的实现来说并不重要。</p>
+<h3 id="setup">搭建（Setup）<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">启动集群</p>
+<ol>
+<li>
+<p>启动协调者（<code>mr-coordinator</code>）。</p>
+</li>
+<li>
+<p>几秒钟后，启动 3 个工作者（<code>mr-worker</code>）。我们把这几个工作者称为 worker 1、worker 2 和 worker 3。</p>
+</li>
+</ol>
+</div>
+<h3 id="job-submission">作业提交（Job submission）<a class="headerlink" href="#job-submission" title="Permanent link">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">提交与轮询</p>
+<ol>
+<li>
+<p>一个客户端（<code>mr-client</code>）通过 <code>SUBMIT_JOB</code> RPC 提交这个作业：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>files = [
+  "data/gutenberg/p.txt",
+  "data/gutenberg/q.txt",
+  "data/gutenberg/r.txt",
+  "data/gutenberg/s.txt"
+]
+output_dir = "/tmp/hw-map-reduce/gutenberg"
+app = "wc"
+n_reduce = 2
+args = [1, 2, 3]
+</code></pre></div></td></tr></table></div>
+<p><em>注意：词频统计的 map 与 reduce 函数并不使用 <code>args</code>，这里列出它们只是为了演示在可能依赖 <code>args</code> 的其他应用中该如何使用。</em></p>
+<p>由于有 4 个输入文件，因此有 4 个 map 任务（每个输入文件一个）。由于 <code>n_reduce</code> 是 2，因此有两个 reduce 任务。</p>
+</li>
+<li>
+<p>协调者接受该作业，给它分配 ID 0，并把该 ID 返回给客户端。作业被加入协调者的队列。</p>
+</li>
+<li>
+<p>客户端用 <code>job_id = 0</code> 周期性地通过 <code>POLL_JOB</code> RPC 轮询作业状态，以了解它何时完成或失败。</p>
+</li>
+</ol>
+</div>
+<h3 id="map-map-task-execution">map 任务执行（Map task execution）<a class="headerlink" href="#map-map-task-execution" title="Permanent link">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">三个工作者并行执行 map 任务</p>
+<ol>
+<li>
+<p>Worker 1 向协调者轮询任务，被分配到作业 0 的 map 任务 0。</p>
+</li>
+<li>
+<p>Worker 2 向协调者轮询任务，被分配到作业 0 的 map 任务 1。类似地，worker 3 被分配到作业 0 的 map 任务 2。</p>
+</li>
+<li>
+<p>每个工作者执行分配给它的 map 任务。这部分已经为你实现好了，因此你不必完全理解它。如果你感兴趣，可以看看：</p>
+<ul>
+<li>
+<p>它们会在磁盘上创建 <code>n_reduce</code> 个（这里是 2 个）名为 <code>mr-i-j</code> 的临时文件，其中 <code>i</code> 是 map 任务编号，<code>j</code> 是 reduce 任务编号。我们把这些中间输出文件称为<strong>桶（bucket）</strong>。</p>
+</li>
+<li>
+<p>它们把输入文件读入内存（例如 map 任务 0 会读取 <code>data/gutenberg/p.txt</code>）。</p>
+</li>
+<li>
+<p>它们调用 <code>wc</code> 应用对应的 map 函数。键是输入文件名，值是文件内容。辅助参数 <code>[1, 2, 3]</code> 也会传给 map 函数。</p>
+</li>
+<li>
+<p>它们遍历得到的键值对。对每个 KV 对：</p>
+<ul>
+<li>
+<p>用 <code>lib/lib.h</code> 中的 <code>ihash</code> 函数对键做哈希。</p>
+</li>
+<li>
+<p>通过计算 <code>ihash(key) % n_reduce</code> 选定一个 reduce 桶。</p>
+</li>
+<li>
+<p>用 <code>codec/codec.c</code> 中实现的长度分隔写入器（length-delimited writer）把该 KV 对写入对应的桶。先写键，再写值。</p>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>Worker 1、2、3 完成各自的 map 任务，并通知协调者。</p>
+</li>
+<li>
+<p>协调者把最后一个 map 任务（任务 3）分配给 worker 1。由于没有可用的任务，worker 2 与 worker 3 只能空闲（map 任务必须先全部完成，reduce 任务才能被分配）。它们周期性地轮询协调者，看是否有新任务可用。</p>
+</li>
+<li>
+<p>Worker 1 完成它的 map 任务并通知协调者。此时所有 map 任务都已完成。</p>
+</li>
+</ol>
+</div>
+<h3 id="reduce-reduce-task-execution">reduce 任务执行（Reduce task execution）<a class="headerlink" href="#reduce-reduce-task-execution" title="Permanent link">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">reduce 任务开始执行</p>
+<ol>
+<li>
+<p>Worker 1 与 worker 2 向协调者轮询，分别被分配到 reduce 任务 0 与 1。紧接着，worker 2 崩溃了。</p>
+</li>
+<li>
+<p>Worker 1 开始执行 reduce 任务 0。它从映射阶段产生的、属于 reduce 任务 0 的中间文件中读入相关的键值对。</p>
+</li>
+<li>
+<p>Worker 1 把自己拿到的所有键值对拼接起来，然后按键排序。同样，这段逻辑已经为你实现好了；不过为了更好理解它的工作方式，你可以看看 <a href="https://cs162.org/static/readings/map_reduce_example.pdf">Daniel 的笔记</a> 或起始代码。</p>
+</li>
+<li>
+<p>对每一组键相同的键值对：</p>
+<ul>
+<li>
+<p>以键 <code>K</code>、<code>K</code> 对应的那些值组成的列表、以及辅助参数 <code>[1, 2, 3]</code> 调用词频统计的 reduce 函数。reduce 函数返回单个值 <code>V</code>。</p>
+</li>
+<li>
+<p>把 <code>(K, V)</code> 写入输出文件 <code>/tmp/hw-map-reduce/gutenberg/mr-out-0</code>。</p>
+</li>
+</ul>
+</li>
+<li>
+<p>Worker 1 完成 reduce 任务 0 并通知协调者。</p>
+</li>
+</ol>
+</div>
+<div class="admonition example">
+<p class="admonition-title">worker 2 崩溃后的故障恢复</p>
+<ol>
+<li>
+<p>Worker 1 与 worker 3 持续向协调者轮询任务。过了一段时间仍没有收到 worker 2 完成任务的通知，协调者就会意识到 worker 2 已经崩溃。由于 worker 2 当时正在执行 reduce 任务 1，协调者会把 reduce 任务 1 排入重新执行。</p>
+</li>
+<li>
+<p>下一次 worker 3 向协调者轮询时，它被告知去执行 reduce 任务 1。Worker 1 则继续等待。</p>
+</li>
+<li>
+<p>reduce 任务成功完成，协调者收到通知。协调者记下作业 0 的所有任务都已完成。</p>
+</li>
+</ol>
+</div>
+<h3 id="job-completion">作业完成（Job completion）<a class="headerlink" href="#job-completion" title="Permanent link">&para;</a></h3>
+<div class="admonition example">
+<p class="admonition-title">客户端取得最终结果</p>
+<ol>
+<li>
+<p>在 MapReduce 客户端发起的下一次 <code>PollJob</code> RPC 中，协调者通知客户端该作业已完成。</p>
+</li>
+<li>
+<p>客户端对 MapReduce 的输出文件做一些后续处理，把它们转换成人类可读的格式。我们的自动评分器会检查这份最终输出。</p>
+</li>
+</ol>
+</div>
+<hr />
+<h2 id="job-submission_1">作业提交（Job submission）<a class="headerlink" href="#job-submission_1" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/job-submission/ -->
+
+<p>在这一部分，你要实现让协调者处理来自客户端的 <code>SubmitJob</code> 与 <code>PollJob</code> RPC 的逻辑。</p>
+<h3 id="data-structures">数据结构（Data structures）<a class="headerlink" href="#data-structures" title="Permanent link">&para;</a></h3>
+<p>先想想：为了跟踪每个 MapReduce 作业的状态，你需要哪些信息。</p>
+<div class="admonition question">
+<p class="admonition-title">先想清楚这几件事</p>
+<ol>
+<li>
+<p>作业提交给协调者时，应当获得一个<strong>唯一的</strong>作业 ID，从 0 开始递增。一个作业 ID 一旦被使用过，就绝不能再被使用。</p>
+</li>
+<li>
+<p>你需要实现下面描述的排队行为。</p>
+</li>
+<li>
+<p>给定作业 ID 查找作业信息应当高效。</p>
+</li>
+<li>
+<p>看看 <code>rpc/rpc.x</code> 中的 RPC 定义，了解提交作业时你会得到哪些信息。请记住，字符串这类分配出来的缓冲区在 RPC 返回后就会被释放；所以如果你想让它们在单次 RPC 调用之后仍留在你的数据结构里，就需要用 <code>strdup</code>、<code>memcpy</code> 之类的函数复制一份。</p>
+</li>
+</ol>
+</div>
+<p>仔细想想你会用什么样的数据结构来管理每个作业的状态，以及它在作业队列中的位置。想清楚数据结构之后，把它们写成 C 代码。</p>
+<p>设计良好的数据结构会让其余代码的实现与调试容易得多，因此我们建议你在这一部分花些时间。随着作业推进，随时可以迭代改进你的数据结构。</p>
+<div class="admonition tip">
+<p class="admonition-title">推荐使用 GLib 并优先考虑简单</p>
+<p>我们推荐使用 <a href="https://docs.gtk.org/glib/index.html">GLib</a>，这是一个通用工具库，已经为你实现了若干有用的数据结构。具体来说，你可能会觉得 <a href="https://docs.gtk.org/glib/struct.List.html"><code>GList</code></a>、<a href="https://docs.gtk.org/glib/struct.HashTable.html"><code>GHashTable</code></a> 和 <a href="https://docs.gtk.org/glib/struct.Queue.html"><code>GQueue</code></a> 在这里很有用。</p>
+<p>尽可能以简单为设计目标。我们不考查你的效率，所以请找一个既不太难实现、又能满足给定约束的方案。如果你不确定该怎么做，欢迎来 OH —— 我们很乐意回答任何设计问题。</p>
+</div>
+<h4 id="code-snippets">代码片段（Code snippets）<a class="headerlink" href="#code-snippets" title="Permanent link">&para;</a></h4>
+<p>下面是一些在实现排队逻辑时可能用得上的代码片段。</p>
+<h5 id="manipulating-a-list-of-integers">操作整数列表（Manipulating a list of integers）<a class="headerlink" href="#manipulating-a-list-of-integers" title="Permanent link">&para;</a></h5>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">GList</span><span class="o">*</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+
+<span class="cm">/* `GList` 通常存放指针，所以插入时要把整数转换成指针。 */</span>
+<span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_list_append</span><span class="p">(</span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">GINT_TO_POINTER</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+<span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_list_append</span><span class="p">(</span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">GINT_TO_POINTER</span><span class="p">(</span><span class="mi">7</span><span class="p">));</span>
+<span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_list_append</span><span class="p">(</span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">GINT_TO_POINTER</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
+
+<span class="cm">/* 输出 "5 7 1 " */</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">GList</span><span class="o">*</span><span class="w"> </span><span class="n">elem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">list</span><span class="p">;</span><span class="w"> </span><span class="n">elem</span><span class="p">;</span><span class="w"> </span><span class="n">elem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">elem</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPOINTER_TO_INT</span><span class="p">(</span><span class="n">elem</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">);</span><span class="w"> </span><span class="cm">/* 把 data 转换回整数。 */</span>
+<span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<h5 id="hash-table-initialization-insertion-and-lookup">哈希表的初始化、插入与查询（Hash table initialization, insertion, and lookup）<a class="headerlink" href="#hash-table-initialization-insertion-and-lookup" title="Permanent link">&para;</a></h5>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="w">  </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+
+<span class="n">GHashTable</span><span class="o">*</span><span class="w"> </span><span class="n">ht</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_hash_table_new_full</span><span class="p">(</span><span class="n">g_direct_hash</span><span class="p">,</span><span class="w"> </span><span class="n">g_direct_equal</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="n">value</span><span class="o">*</span><span class="w"> </span><span class="n">val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">value</span><span class="p">));</span><span class="w"> </span><span class="cm">/* 存到堆上，因为哈希表只保存指针。 */</span>
+<span class="n">val</span><span class="o">-&gt;</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="n">val</span><span class="o">-&gt;</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hi"</span><span class="p">;</span>
+
+<span class="n">g_hash_table_insert</span><span class="p">(</span><span class="n">ht</span><span class="p">,</span><span class="w"> </span><span class="n">GINT_TO_POINTER</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="n">val</span><span class="p">);</span>
+
+<span class="n">value</span><span class="o">*</span><span class="w"> </span><span class="n">lookup_val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_hash_table_lookup</span><span class="p">(</span><span class="n">ht</span><span class="p">,</span><span class="w"> </span><span class="n">GINT_TO_POINTER</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+
+<span class="n">assert</span><span class="p">(</span><span class="n">val</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">lookup_val</span><span class="p">);</span><span class="w"> </span><span class="cm">/* 查询返回的就是插入时那个指针。 */</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="job-queueing">作业排队（Job queueing）<a class="headerlink" href="#job-queueing" title="Permanent link">&para;</a></h3>
+<p>客户端可能向协调者提交多个作业。协调者应当按<strong>先来先服务（first-come-first-served）</strong> 的方式、即按收到作业的顺序来排定优先级。也就是说，如果作业 1 先于作业 2 提交，那么作业 1 的任务就应当优先于作业 2 的任务。</p>
+<p>然而，协调者<strong>绝不应该浪费时间</strong>：只要有可用的任务，工作者就不该闲着。</p>
+<p>下面是一些例子。假定作业 1 先于作业 2 提交，作业 2 又先于作业 3 提交。假定每个作业都有 10 个 map 任务和 5 个 reduce 任务，且所有工作者初始都空闲。</p>
+<ul>
+<li>
+<p>如果集群里只有一个工作者，它应当依次完成作业 1 的 map 任务、作业 1 的 reduce 任务、作业 2 的 map 任务、作业 2 的 reduce 任务，依此类推。</p>
+</li>
+<li>
+<p>如果集群里有 20 个工作者，其中 10 个应被分配作业 1 的 map 任务，接下来 10 个应被分配作业 2 的 map 任务。即使作业 1 还没完成，我们也不希望工作者在等待其他任务完成时空闲。</p>
+</li>
+<li>
+<p>假设有 20 个工作者，作业 1 的 10 个 map 任务都已完成。5 个工作者在做作业 1 最后 5 个 reduce 任务，其余的在做作业 2 与作业 3 的 map 任务。现在假设某个正在执行 reduce 任务的工作者死掉了。一旦协调者判定该工作者已死，重新执行该工作者的任务就应当优先于作业 2 与作业 3 的任务。</p>
+<p>这里不要实现「抢占（pre-emption）」；只需把作业 1 的任务分配给下一个空闲的工作者。也就是说，不要为了让它去跑优先级更高的作业 1 任务而打断正在做其他任务的工作者。</p>
+</li>
+</ul>
+<p>不要过度思考排队；这些例子听起来可能很复杂，但期望的行为其实很简单：<strong>每个工作者都应当被分配到第一个可用的任务</strong>。只有当一个作业的所有 map 任务都完成后，它的 reduce 任务才变得「可用」。</p>
+<p>想一想如何用你早先设计的数据结构来实现这种排队行为。如有必要，修改你的数据结构。</p>
+<h3 id="submit_job-rpc">SUBMIT_JOB RPC<a class="headerlink" href="#submit_job-rpc" title="Permanent link">&para;</a></h3>
+<p>现在你要实现 <code>SUBMIT_JOB</code> RPC，让客户端可以把作业排入 MapReduce 集群。</p>
+<p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef string path&lt;&gt;;
+
+struct submit_job_request {
+  path files&lt;&gt;; 
+  path output_dir;
+  string app&lt;&gt;;
+  int n_reduce;
+  char args&lt;&gt;;
+};
+typedef struct submit_job_request submit_job_request;
+
+program COORDINATOR {
+  version COORDINATOR_V1 {
+    ...
+    int SUBMIT_JOB(submit_job_request) = 2;
+    ...
+  } = 1;
+} = 0x20000001;
+</code></pre></div></td></tr></table></div>
+<div class="admonition tip">
+<p class="admonition-title">先跑一遍 make，看看自动生成的 rpc.h</p>
+<p>先运行 <code>make</code>、再看一眼自动生成的 <code>rpc.h</code> 文件，会有助于理解这些定义如何被翻译成 C。注意 <code>&lt;&gt;</code> 表示变长数组：例如 <code>char args&lt;&gt;</code> 表示变长字符数组，而 <code>path files&lt;&gt;</code> 是变长字符串数组（<code>path</code> 类型本身就是变长字符串）。</p>
+</div>
+<p>在协调者上实现 <code>submit_job_1_svc</code> 存根（stub），为新作业建立相关的数据结构。</p>
+<p>这一部分你应当只需要修改 <code>coordinator/</code> 文件夹下的文件。你的 RPC 实现需要做到：</p>
+<ul>
+<li>
+<p>分配并返回唯一的作业 ID（从 0 开始递增）</p>
+</li>
+<li>
+<p>记录作业当前在队列中的顺序</p>
+</li>
+<li>
+<p>以能按作业 ID 快速查找的方式存储作业信息</p>
+</li>
+<li>
+<p>校验提供的应用名</p>
+</li>
+</ul>
+<p>合法的作业 ID 应当是非负整数。如果作业非法（具体地说，如果提供的 <code>app</code> 不存在），就返回一个负的作业 ID。你可以用 <code>app/app.h</code> 中的 <code>get_app</code> 函数检查应用是否存在。</p>
+<p><code>submit_job_request</code> 的 <code>args</code> 字段是一串字节。它应当作为 <code>aux</code> 参数传给应用的 <code>map</code> 与 <code>reduce</code> 函数。不同应用可能对 <code>args</code> 有不同的解释；你不应以任何方式修改 <code>args</code>。</p>
+<p>回想一下 <code>map</code> 与 <code>reduce</code> 函数的签名，它们定义在 <code>lib/lib.h</code> 与 <code>app/app.h</code> 中：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef struct {
+  ssize_t length;
+  char* buffer;
+} sized_buffer;
+
+typedef key_value_array (*map_fn)(key_value, sized_buffer);
+typedef key_value (*reduce_fn)(sized_buffer, key_value_array, sized_buffer);
+</code></pre></div></td></tr></table></div>
+<h3 id="poll_job-rpc">POLL_JOB RPC<a class="headerlink" href="#poll_job-rpc" title="Permanent link">&para;</a></h3>
+<p>现在你要实现 <code>POLL_JOB</code> RPC，让客户端可以检查作业的状态。</p>
+<p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>struct poll_job_reply {
+  bool done;
+  bool failed;
+  bool invalid_job_id;
+};
+typedef struct poll_job_reply poll_job_reply;
+
+program COORDINATOR {
+  version COORDINATOR_V1 {
+    ...
+    poll_job_reply POLL_JOB(int) = 3;
+    ...
+  } = 1;
+} = 0x20000001;
+</code></pre></div></td></tr></table></div>
+<p>在协调者上实现 <code>poll_job_1_svc</code> 存根，返回相关作业的当前状态。目前，你的响应里 <code>done</code> 总是 <code>false</code>、<code>failed</code> 也是 <code>false</code>，除非收到的 <code>job_id</code> 非法 —— 那种情况下你应当返回 <code>invalid_job_id = true</code>。不过我们建议你现在就把数据结构改好，使得在做作业其他部分时，只需对 <code>poll_job_1_svc</code> 做最少的直接改动。</p>
+<div class="admonition warning">
+<p class="admonition-title">POLL_JOB 实现错了，后面全挂</p>
+<p>如果 <code>POLL_JOB</code> 实现错误，即使你完成了后面的部分，也很可能通不过任何自动评分器测试，因为测试正是用这个 RPC 来判断已提交的作业是否成功完成。</p>
+<p>另外请记住，此时你通不过任何测试，因为所有测试都依赖你将在 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">Tasks</a> 一节中实现的功能。</p>
+</div>
+<hr />
+<h2 id="tasks">任务（Tasks）<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/tasks/ -->
+
+<p>在这一部分，你要实现基本 MapReduce 系统的其余部分。具体来说，你要实现把 map 任务与 reduce 任务分发给工作者。</p>
+<div class="admonition warning">
+<p class="admonition-title">检查点 1 截止时间</p>
+<p>本任务必须在检查点 1 的截止时间之前完成，才能拿到这一部分的满分（更多信息见 Ed）。</p>
+</div>
+<h3 id="receiving-tasks">接收任务（Receiving tasks）<a class="headerlink" href="#receiving-tasks" title="Permanent link">&para;</a></h3>
+<p>现在你要实现 <code>GET_TASK</code> RPC，使工作者能够完成已提交作业对应的任务。</p>
+<p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code>struct get_task_reply {
+  int job_id;
+  int task;
+  path file;
+  path output_dir;
+  string app&lt;&gt;;
+  int n_reduce;
+  int n_map;
+  bool reduce;
+  bool wait;
+  char args&lt;&gt;;
+};
+typedef struct get_task_reply get_task_reply;
+
+program COORDINATOR {
+  version COORDINATOR_V1 {
+    ...
+    get_task_reply GET_TASK(void) = 4;
+    ...
+  } = 1;
+} = 0x20000001;
+</code></pre></div></td></tr></table></div>
+<p>没有在执行任务的工作者每 <code>WAIT_TIME_MS</code> 毫秒向协调者轮询一次任务。当某个工作者发来请求时，协调者应当按正确的队列顺序分配下一个任务。在所有 map 任务完成之前，它不应分配任何 reduce 任务；也不应把任何任务同时分配给多个工作者。</p>
+<p>对任意给定作业，你总共需要分配 <code>n_map + n_reduce</code> 个任务。具体来说，你要分配 map 任务 <code>0 &lt;= map_task_id &lt; n_map</code> 和 reduce 任务 <code>0 &lt;= reduce_task_id &lt; n_reduce</code>。</p>
+<p>你还需要用相关作业的相应信息填充 <code>struct get_task_reply</code> 的各个字段。<strong>请记住，不能让任何字符串保持为 <code>NULL</code> 指针，否则 RPC 存根在序列化响应时会段错误。</strong> 具体来说，你的 RPC 实现必须做到：</p>
+<ul>
+<li>
+<p>把 <code>task</code> 设为 <code>0</code> 到 <code>n_map-1</code>（含两端）之间的 map 任务编号，或 <code>0</code> 到 <code>n_reduce-1</code>（含两端）之间的 reduce 任务编号。</p>
+</li>
+<li>
+<p>对 map 任务，把 <code>file</code> 设为要处理的文件。</p>
+</li>
+<li>
+<p>如果某个任务应当被执行，把 <code>wait</code> 设为 <code>false</code>。</p>
+</li>
+<li>
+<p>如果分配到的任务是 map 任务，把 <code>reduce</code> 设为 <code>false</code>。</p>
+</li>
+<li>
+<p>把 <code>job_id</code>、<code>output_dir</code>、<code>app</code>、<code>n_reduce</code>、<code>n_map</code> 和 <code>args</code> 设为当前作业对应的参数。</p>
+</li>
+</ul>
+<p>做完之后，插入日志语句，对任务是否被正确分配做基本检查（sanity check）。</p>
+<h3 id="finishing-tasks">完成任务（Finishing tasks）<a class="headerlink" href="#finishing-tasks" title="Permanent link">&para;</a></h3>
+<p>如果一个任务完成（无论成功与否），工作者会向协调者发送 <code>FINISH_TASK</code> RPC。</p>
+<p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code>struct finish_task_request {
+  int job_id;
+  int task;
+  bool reduce;
+  bool success;
+};
+typedef struct finish_task_request finish_task_request;
+
+program COORDINATOR {
+  version COORDINATOR_V1 {
+    ...
+    void FINISH_TASK(finish_task_request) = 5;
+    ...
+  } = 1;
+} = 0x20000001;
+</code></pre></div></td></tr></table></div>
+<p>一旦协调者得知某个任务完成，就应更新自己的数据结构。当一个作业的所有 map 任务都完成后，协调者应开始分配 reduce 任务。当一个作业的所有 map 与 reduce 任务都完成后，协调者应把该作业标记为完成。之后对 <code>POLL_JOB</code> RPC 的调用应当返回 <code>done = true</code> 与 <code>failed = false</code>。</p>
+<p>如果协调者收到一个失败的任务（即 <code>success = false</code>），它应当把相应作业标记为失败，并停止为该作业分配任务。之后对 <code>POLL_JOB</code> 的调用应当返回 <code>done = true</code> 与 <code>failed = true</code>。</p>
+<h3 id="autograder">自动评分器（Autograder）<a class="headerlink" href="#autograder" title="Permanent link">&para;</a></h3>
+<p>此时你应当能通过检查点中的所有测试（可能还包括 <code>map-error</code> 与 <code>reduce-error</code> 测试）。如果你能通过 <code>map-*</code> 与 <code>reduce-*</code> 系列测试，却通不过基本的 <code>wc</code>、<code>grep</code> 和 <code>vertex-degree</code> 测试，那很可能是存在只在有多个并行工作者时才会暴露的问题。</p>
+<hr />
+<h2 id="fault-tolerance_1">容错（Fault tolerance）<a class="headerlink" href="#fault-tolerance_1" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/fault-tolerance/ -->
+
+<p>在这一部分，你通过实现容错来完成你的 MapReduce 系统。具体来说，你要更新协调者，使其能处理工作者崩溃与失败。</p>
+<p>你应当这样处理工作者崩溃：检测某个工作者已经失败，并把相关任务重新分配给其他工作者。在本系统中，如果某个工作者未能在 <code>TASK_TIMEOUT_SECS</code> 秒内完成分配给它的任务，我们就认为它失败了。</p>
+<h3 id="worker-crashes">工作者崩溃（Worker crashes）<a class="headerlink" href="#worker-crashes" title="Permanent link">&para;</a></h3>
+<p>你的协调者应当能判断某个工作者是否已经死亡。这应当通过检查「某个未完成的任务是否是在超过 <code>TASK_TIMEOUT_SECS</code> 秒之前被分配出去的」来实现。</p>
+<p>已完成的任务不应被重新分配，因为它们的输出已经存在磁盘上。</p>
+<p>由于我们定义的等待时间恰好都是整秒的倍数，你可以使用 <code>time.h</code>。下面给出一个例子：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">   </span><span class="kt">time_t</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">time</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">   </span><span class="n">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+<span class="w">   </span><span class="n">printf</span><span class="p">(</span><span class="s">"Seconds since start of program = %ld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">(</span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">);</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<div class="admonition tip">
+<p class="admonition-title">更精确的等待（可选）</p>
+<p>虽然我们不会测试你等待时间的精确度，但如果你想支持毫秒级的等待时间，下面的代码片段可能对你有用。<strong>请记住，提高等待时间的精度完全是可选的。</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/time.h&gt;</span>
+
+<span class="n">suseconds_t</span><span class="w"> </span><span class="nf">micros_elapsed</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">timeval</span><span class="w"> </span><span class="n">time</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">timeval</span><span class="w"> </span><span class="n">current_time</span><span class="p">;</span>
+<span class="w">  </span><span class="n">gettimeofday</span><span class="p">(</span><span class="o">&amp;</span><span class="n">current_time</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">current_time</span><span class="p">.</span><span class="n">tv_sec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time</span><span class="p">.</span><span class="n">tv_sec</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">current_time</span><span class="p">.</span><span class="n">tv_usec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time</span><span class="p">.</span><span class="n">tv_usec</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+</div>
+<p>为了有效使用它，你的协调者还需要记录每个 map 或 reduce 任务是在何时被分配的。修改你的数据结构，用 <code>time_t</code> 或 <code>struct time_val</code> 记录每个任务的分配时间，并用 <code>time</code> 或 <code>get_time_of_day</code> 函数适时更新该字段。</p>
+<p>做完这些之后，实现「把在 <code>TASK_TIMEOUT_SECS</code> 秒内未完成的任务重新分配出去」的逻辑。</p>
+<div class="admonition example">
+<p class="admonition-title">协调者如何判定工作者已死（把上面的规则展开成时间线）</p>
+<ol>
+<li>
+<p>在时刻 <code>T</code>，协调者把某个任务分配给工作者 A，并记下分配时间为 <code>T</code>。</p>
+</li>
+<li>
+<p>工作者 A 崩溃，从此不再发送 <code>FINISH_TASK</code>。</p>
+</li>
+<li>
+<p>到了时刻 <code>T + TASK_TIMEOUT_SECS</code>，该任务仍未完成，且它的分配时间距今已超过 <code>TASK_TIMEOUT_SECS</code> 秒 —— 协调者据此认定工作者 A 已死。</p>
+</li>
+<li>
+<p>协调者把这个任务重新放回「可分配」状态，交给下一个来 <code>GET_TASK</code> 的存活工作者。</p>
+</li>
+<li>
+<p>已完成的任务不参与上述判定：它们的输出已经在磁盘上，不需要重算。</p>
+</li>
+</ol>
+</div>
+<h3 id="job-failures">作业失败（Job failures）<a class="headerlink" href="#job-failures" title="Permanent link">&para;</a></h3>
+<p>如果发生了无法修复的错误，作业就应当失败。也就是说，不再为该作业分配任何任务，并且用 <code>POLL_JOB</code> RPC 轮询该作业状态时应返回 <code>done = true</code> 与 <code>failed = true</code>。</p>
+<p>应当让作业立即失败的典型错误包括：</p>
+<ul>
+<li>
+<p>找不到或打不开某个输入文件</p>
+</li>
+<li>
+<p>无法写入某个输出文件</p>
+</li>
+<li>
+<p>从应用的 <code>map</code> 或 <code>reduce</code> 函数收到错误</p>
+</li>
+</ul>
+<p>这部分的工作者侧已经实现好了：它会在 <code>FINISH_TASK</code> RPC 中把 <code>success</code> 设为 <code>false</code>，以此通知协调者发生了无法修复的错误。</p>
+<p>你可能在上一部分已经实现了这一点；如果没有，请修改你的 <code>FINISH_TASK</code> RPC，补上协调者侧的这一功能。</p>
+<h3 id="debugging">调试（Debugging）<a class="headerlink" href="#debugging" title="Permanent link">&para;</a></h3>
+<p>容错很难调试，因为它依赖时序。一些技巧见 <a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/development/#testing-and-debugging">测试与调试（Testing and debugging）</a> 一节。</p>
+<h3 id="autograder_1">自动评分器（Autograder）<a class="headerlink" href="#autograder_1" title="Permanent link">&para;</a></h3>
+<p>完成这一部分后，你应当能通过所有自动评分器测试。</p>
+<hr />
+<h2 id="conclusion">结语（Conclusion）<a class="headerlink" href="#conclusion" title="Permanent link">&para;</a></h2>
+<!-- 原文页面：docs/conclusion/ -->
+
+<p>恭喜你完成本作业！下面是一些可选的、不计分的改进，你可以用它来完善你的 MapReduce 系统。</p>
+<p>这些只是好玩，不提供任何额外加分。</p>
+<h3 id="rust-adding-features-from-the-rust-version">加入 Rust 版本中的特性（Adding features from the Rust version）<a class="headerlink" href="#rust-adding-features-from-the-rust-version" title="Permanent link">&para;</a></h3>
+<p>本作业的 <a href="https://cs162.org/static/hw/hw-map-reduce-rs/">Rust 版本</a> 带有心跳（heartbeat），用来避免重新分配那些耗时很长的任务；它还使用内存缓冲区存放中间结果，使集群更接近真实情况（中间结果通常并不写入全局文件系统）。看看 Rust 版的题面，看能否把这些想法融进你的实现。</p>
+<p>你可以新增额外的 RPC 来处理这些需求，也可以修改已有的 RPC。你可能会想把 Rust 版的 RPC 作为起点看一看。</p>
+<h3 id="mapreduce-mapreduce-applications">MapReduce 应用（MapReduce applications）<a class="headerlink" href="#mapreduce-mapreduce-applications" title="Permanent link">&para;</a></h3>
+<p>试试实现你自己的 MapReduce 应用！你可以从 MapReduce 论文里获得灵感。</p>
+<p>看看 <code>src/app/grep.rs</code> 与 <code>src/app/wc.rs</code>，了解如何把一个 MapReduce 应用接入我们提供的框架。你还需要修改 <code>src/app/mod.rs</code>，让工作者能找到你的新应用。</p>
+<hr />
+<h2 id="_1">原文页面索引<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/">HW 5: Map Reduce</a> — 主页（概述、组成部分、开始）</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/">Background</a> — 背景总览页（仅含目录）</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/rpc/">RPC</a></li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/map-reduce/">MapReduce cluster</a> — 工作流程与容错</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/code/">Code</a> — 代码目录结构与各目录说明</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/development/">Development</a> — 用法、测试与调试、详细测试拆解</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/background/general_tips/">General tips</a></li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/example/">Example MapReduce job</a></li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/job-submission/">Job submission</a> — 数据结构、作业排队、<code>SUBMIT_JOB</code>、<code>POLL_JOB</code></li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/tasks/">Tasks</a> — <code>GET_TASK</code>、<code>FINISH_TASK</code></li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/fault-tolerance/">Fault tolerance</a> — 工作者崩溃、作业失败、调试</li>
+<li><a href="https://cs162.org/static/hw/hw-map-reduce/docs/conclusion/">Conclusion</a></li>
+</ol>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025~2026 Weary Bird
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/juanniaoxx" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
+      
+        <script src="../../../../theme/js/main.js"></script>
+      
+        <script src="../../../../theme/js/video-player.js"></script>
+      
+        <script src="../../../../theme/js/pdf-viewer.js"></script>
+      
+    
+  </body>
+</html>

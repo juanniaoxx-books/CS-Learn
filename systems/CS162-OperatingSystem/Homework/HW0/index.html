@@ -1,0 +1,6820 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="学习笔记 · 算法 · 系统 · C++">
+      
+      
+        <meta name="author" content="Weary Bird">
+      
+      
+        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/systems/CS162-OperatingSystem/Homework/HW0/">
+      
+      
+        <link rel="prev" href="../../Project/P3/">
+      
+      
+        <link rel="next" href="../HW1/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>HW 0 · Introduction（环境、工具与 GDB） - Weary Bird</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../theme/css/main.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var nav = null;
+      var toc = null;
+
+      try {
+        nav = window.localStorage.getItem('wb-sidebar-nav');
+        toc = window.localStorage.getItem('wb-sidebar-toc');
+      } catch (e) {
+        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+      }
+
+      if (nav !== 'open') root.classList.add('nav-collapsed');
+      if (toc !== 'open') root.classList.add('toc-collapsed');
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#hw-0-introduction-to-cs-162" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weary Bird
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              HW 0 · Introduction（环境、工具与 GDB）
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+      </button>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Weary Bird" class="md-nav__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Weary Bird
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大厂面试
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    大厂面试
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++后端(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++后端(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 基础与 STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与 Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_1" id="__nav_2_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/DEV_ENV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境（DEV_ENV）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_3" id="__nav_2_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 任务书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0_Learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 复盘
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/WHY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    为什么做（WHY）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构决策（ADR）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路线图（ROADMAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/CODE_STYLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码规范（CODE_STYLE）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试策略（TESTING）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/INTERVIEW_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面试地图（INTERVIEW_MAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/RESUME/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简历话术（RESUME）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与十二周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/01_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/02_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/03_Search_and_Graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 搜索与图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/04_Number_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/05_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/06_Greedy_and_Complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 贪心与时空复杂度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法进阶班(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法进阶班(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与二十一周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/01_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/02_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/03_Graph_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/04_Advanced_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 高级数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/05_Mathematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/06_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSAPP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSAPP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CSAPP/csapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMU 15-445 数据库系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CMU 15-445 数据库系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/CMU15-445/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教材中译（第 7 版）
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    教材中译（第 7 版）
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 引言
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 关系模型简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 SQL 简介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 中级 SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 11 章 数据分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 12 章 物理存储系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 13 章 数据存储结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 14 章 索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Book_Chinese/c24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 24 章 高级索引技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · C++ Primer（Count-Min Sketch）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · Buffer Pool Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Query Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 · Concurrency Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Slotted Pages & Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · Hashing & B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Sorting, Joins & Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · Serializability & OCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · ARIES, 2PC & Distributed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_5" id="__nav_5_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L0 · SQL 与 C++ 容器
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    L0 · SQL 与 C++ 容器
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/P0-note-C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/P0-note-Count-Min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 CMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/Containers_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 容器库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/RAII/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAII
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 关系模型与代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L2/L2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2 · Modern SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L3/L3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3 · Files & Pages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS162 操作系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS162 操作系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../CS162/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · Pregame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · User Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Threads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · File Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW0 · Introduction（环境与工具）
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW0 · Introduction（环境与工具）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概述（Introduction）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        环境配置（Setup）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="环境配置（Setup）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-docker-workspace-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker 工作区设置（Docker Workspace setup）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Docker 工作区设置（Docker Workspace setup）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置条件（Prerequisites）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开始（Getting Started）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoiding-password-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        免密码登录（Avoiding Password Entry）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instructional-machine-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （可选）教学机器设置（Instructional machine setup）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-github-and-the-autograder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub 与自动评分器（GitHub and the autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workspace-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作区配置（Workspace Configuration）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="工作区配置（Workspace Configuration）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-git-name-and-email" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git 姓名与邮箱（Git name and email）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-ssh-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH 密钥（SSH keys）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仓库（Repositories）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-code-in-your-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在工作区中编辑代码（Editing code in your Workspace）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在工作区中编辑代码（Editing code in your Workspace）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （不推荐）直接使用工作区的本地文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-debugging-git-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        排查 git 问题（Debugging git issues）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工具（Tools）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="工具（Tools）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        git
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        make
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#man" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        man
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdb
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tmux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tmux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ctags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ctags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#counting-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        统计词频（Counting words）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="统计词频（Counting words）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#total-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        总计数（Total count）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frequency-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        词频统计（Frequency count）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        错误处理（Error handling）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="错误处理（Error handling）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1example-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例 1（Example 1）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2example-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例 2（Example 2）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用户资源上限（User limits）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdb-gdb-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GDB 基础（GDB basics）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-source-code-to-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从源代码到可执行文件（From source code to executable）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提交（Submission）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="提交（Submission）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autograder_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradescope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gradescope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原文页面索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · List（链表与多线程词频）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Shell（进程控制与管道）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · HTTP（服务器与代理）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Memory（sbrk 与 malloc）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · MapReduce（容错调度）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · KV Service + Raft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RPCLab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPC Lab（RPC 与 KV Store）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 什么是操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS144 计算机网络
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS144 计算机网络
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/cs144/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Checkpoints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C0 · networking warmup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C1 · stitching substrings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C2 · the TCP receiver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C3 · the TCP sender
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C4 · measuring the real world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C5 · the network interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C6 · building an IP router
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS144-ComputerNetwork/checkpoint/C7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C7 · making an Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ Primer 5th
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1_2" id="__nav_8_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文翻译
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    中文翻译
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第七章 类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第八章 IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第九章 顺序容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十章 泛型算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十一章 关联容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十二章 动态内存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十三章 拷贝控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十四章 重载运算与类型转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十五章 面向对象程序设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十六章 模板与泛型编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十七章 标准库特殊设施
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十八章 用于大型程序的工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十九章 特殊工具与技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/07_Classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/08_IO_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%BB%98%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绘画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/CG%E9%80%A0%E5%9E%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80/5-%E5%85%89%E5%BD%B1%E6%8E%A8%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 光影推理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E4%BA%BA%E4%BD%93%E7%BB%93%E6%9E%84%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%98%E7%94%BB%E6%95%99%E5%AD%A6/%E4%BA%BA%E4%BD%93%E6%94%AF%E6%9E%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 人体支架
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/HSYFPC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何上好第一门编程课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode 配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/two-sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%87%E6%B3%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    站点说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#introduction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概述（Introduction）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        环境配置（Setup）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="环境配置（Setup）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#docker-docker-workspace-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker 工作区设置（Docker Workspace setup）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Docker 工作区设置（Docker Workspace setup）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置条件（Prerequisites）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#getting-started" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开始（Getting Started）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#avoiding-password-entry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        免密码登录（Avoiding Password Entry）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#instructional-machine-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （可选）教学机器设置（Instructional machine setup）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#github-github-and-the-autograder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GitHub 与自动评分器（GitHub and the autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#workspace-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工作区配置（Workspace Configuration）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="工作区配置（Workspace Configuration）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git-git-name-and-email" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Git 姓名与邮箱（Git name and email）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ssh-ssh-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SSH 密钥（SSH keys）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repositories" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        仓库（Repositories）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editing-code-in-your-workspace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在工作区中编辑代码（Editing code in your Workspace）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="在工作区中编辑代码（Editing code in your Workspace）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        （不推荐）直接使用工作区的本地文件
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#autograder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#git-debugging-git-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        排查 git 问题（Debugging git issues）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工具（Tools）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="工具（Tools）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#git" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        git
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        make
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#man" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        man
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gdb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        gdb
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tmux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        tmux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        vim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ctags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ctags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#counting-words" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        统计词频（Counting words）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="统计词频（Counting words）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#total-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        总计数（Total count）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#frequency-count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        词频统计（Frequency count）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#error-handling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        错误处理（Error handling）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="错误处理（Error handling）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1example-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例 1（Example 1）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2example-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        示例 2（Example 2）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用户资源上限（User limits）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gdb-gdb-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GDB 基础（GDB basics）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-source-code-to-executable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        从源代码到可执行文件（From source code to executable）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#submission" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        提交（Submission）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="提交（Submission）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autograder_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自动评分器（Autograder）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#gradescope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Gradescope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        原文页面索引
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="hw-0-introduction-to-cs-162">HW 0: Introduction to CS 162<a class="headerlink" href="#hw-0-introduction-to-cs-162" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">原文与说明</p>
+<p>本文是 <a href="https://cs162.org/static/hw/hw-intro/">CS 162 HW 0: Introduction to CS 162</a> 的中文翻译。
+原文由 Introduction / Setup（含 Docker Workspace setup、GitHub and the autograder、Workspace Configuration、Editing code、Autograder、Debugging git issues）/ Tools / Counting words / User limits / GDB basics / From source code to executable / Submission 共 14 个页面组成，此处按官方侧边栏顺序合并为一篇，逐页对应。
+代码、命令、路径、环境变量与 URL 保持原样；原文中的站内相对链接已补全为 <code>https://cs162.org/...</code> 下的绝对地址。如与英文原文有出入，以英文原文为准。
+原文版权归 CS 162 staff 所有。</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">这个作业要做什么</p>
+<ul>
+<li>装好并进入 <strong>Docker 工作区</strong>（Docker Workspace），配好 Git 与 SSH，把代码推到自己的私有仓库。</li>
+<li>在自动评分器（autograder）上注册 GitHub 账号，并理解「它只用来评分，不用来测试」。</li>
+<li>用 C 写一个词频统计程序 <code>words</code>：总词数 + 词频，支持多文件与 <code>stdin</code>，并做好错误处理。</li>
+<li>用 <code>getrlimit</code> 改写 <code>limits.c</code>，让它打印真实的栈大小、进程数上限与文件描述符上限。</li>
+<li>在 GDB 里走完 <code>map</code> 程序的 25 步 walkthrough（含 <code>recur</code> 递归调用与栈帧追踪）。</li>
+<li>读懂「从源码到可执行文件」的预处理、编译、汇编、链接四个阶段，并回答该节书面题。</li>
+<li>把代码 push 到 <code>personal main</code>，书面答案交到 Gradescope。</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">开始前请记住</p>
+<ul>
+<li><strong>必须</strong>先按 <a href="https://cs162.org/static/hw/hw-intro/docs/setup/docker-workspace/">Docker 工作区设置</a> 的说明操作，才能进入 <a href="https://cs162.org/static/hw/hw-intro/docs/setup/workspace-config/">工作区配置</a>。</li>
+<li>课程作业一律用 staff 提供的<strong>私有</strong>仓库；<strong>不得</strong>用你自己的公开仓库存代码，也不得使用网上找到的解答。</li>
+<li>每学期的 Workspace 可能有较大变化，<strong>不要</strong>沿用上学期的镜像。</li>
+<li>只有 <code>main</code> 分支上的代码会被评分；其他分支可以随便建、随便用。</li>
+<li>自动评分器<strong>只用于评分</strong>，不是你的测试环境；测试请在本地做。</li>
+<li>提交到 Gradescope 的书面答案既不会显示在 autograder 里，也不由它批改。</li>
+</ul>
+</div>
+<!-- 原文页面：./ -->
+<h2 id="introduction">概述（Introduction）<a class="headerlink" href="#introduction" title="Permanent link">&para;</a></h2>
+<p>本学期你将使用各种工具来提交、构建与调试代码。本作业的目的，就是帮你尽快上手其中一部分工具。</p>
+<!-- 原文页面：docs/setup/ -->
+<h2 id="setup">环境配置（Setup）<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
+<p>原文此页本身只有一个目录，列出下面 6 个子页面（顺序与官方侧边栏一致）：</p>
+<ul>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/docker-workspace/">Docker 工作区设置（Docker Workspace setup）</a></li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/github/">GitHub 与自动评分器（GitHub and the autograder）</a></li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/workspace-config/">工作区配置（Workspace Configuration）</a></li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/code/">编辑代码（Editing code）</a></li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/autograder/">自动评分器（Autograder）</a></li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/git-debug/">排查 git 问题（Debugging git issues）</a></li>
+</ul>
+<!-- 原文页面：docs/setup/docker-workspace/ -->
+<h3 id="docker-docker-workspace-setup">Docker 工作区设置（Docker Workspace setup）<a class="headerlink" href="#docker-docker-workspace-setup" title="Permanent link">&para;</a></h3>
+<p>我们准备了一个 Docker 工作区（Docker Workspace），其中预装并配置好了运行与测试本课程代码所需的全部开发工具。课程后面会讲到虚拟机（virtual machine）；现在你可以把它理解成「用软件模拟出来的真实硬件」。</p>
+<p>在进入 <a href="https://cs162.org/static/hw/hw-intro/docs/setup/workspace-config/">工作区配置（Workspace Configuration）</a> 之前，你<strong>必须</strong>先按本页的说明操作。</p>
+<p>如果你需要一台可用的电脑，请联系 <a href="https://studenttech.berkeley.edu/step">STEP</a>。</p>
+<h4 id="prerequisites">前置条件（Prerequisites）<a class="headerlink" href="#prerequisites" title="Permanent link">&para;</a></h4>
+<p>Docker 是一个跨平台的容器（container）管理工具。你可以用 Docker 下载并运行我们为本课程准备的工作区。课程的工作区每个学期都可能有显著变化；<strong>不要</strong>使用上学期的版本。</p>
+<p>首先，你需要在你的机器上下载并安装 Docker，才能访问该工作区。可以通过下面两种方式之一完成。</p>
+<p>（推荐）从 <a href="https://docs.docker.com/desktop/">Docker 官网</a> 下载 Docker Desktop 应用；（或者）同时下载 <a href="https://docs.docker.com/engine/">Docker Engine</a> 与 <a href="https://docs.docker.com/compose/">Docker Compose</a>。</p>
+<h4 id="getting-started">开始（Getting Started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h4>
+<p>好消息是，我们已经为 ARM 与 x86 两种机器都构建好了镜像（托管在 <a href="https://hub.docker.com/r/cs162/pintospace">Docker Hub</a> 上）！</p>
+<p>安装好 Docker 之后，在你的终端里输入下面的操作，以初始化 Docker 工作区并开启一个 SSH 会话。这些命令会从我们的服务器下载 Docker 工作区并启动它。工作区的下载需要一些时间，并且需要联网。</p>
+<div class="admonition note">
+<p class="admonition-title">注意 1</p>
+<p>Docker 命令通常需要 sudo 权限，所以下面的命令你可能需要用 <code>sudo docker-compose up -d</code>。另外，视你的 Docker 版本而定，你可能需要用 <code>docker compose</code> 而不是 <code>docker-compose</code>。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注意 2</p>
+<p>运行 <code>docker-compose up -d</code> 之后，你可能会遇到报错 <code>kex_exchange_identification: Connection closed by remote host</code>。在终端里运行 <code>docker-compose down</code>，然后重新按步骤启动工作区，即可修复。</p>
+</div>
+<ol>
+<li>克隆 <a href="https://github.com/Berkeley-CS162/cs162-workspace">这个 GitHub 仓库</a>。</li>
+<li>进入该仓库：<code>cd cs162-workspace</code></li>
+<li>第一次用 <code>docker-compose up</code> 运行 Docker Compose。该命令会构建并启动 <code>docker-compose.yml</code> 文件中定义的 Docker 容器。如果需要，你可以在这个文件里修改 SSH 使用的端口。</li>
+</ol>
+<p>等到终端里出现 “Docker workspace is ready!” 为止。</p>
+<p>用 <code>Ctrl + C</code> 停止该命令。</p>
+<ol>
+<li>用 <code>docker-compose up -d</code> 在后台启动容器。这只是在后台启动容器并让它保持运行。如果你用 Docker Desktop，也可以通过它的图形界面来管理。</li>
+<li>用 <code>ssh workspace@127.0.0.1 -p 16222</code> SSH 进入容器。第一次 SSH 进入时使用密码 <code>workspace</code>。</li>
+<li>要停止容器，在你<strong>宿主机</strong>的 shell（不是你 ssh 进去的那个 Workspace shell）里运行 <code>docker-compose down</code>。你的数据应当仍然保存在隐藏的 <code>.workspace</code> 文件夹里，所以你可以随时重启容器，从上次停下的地方继续。</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">随时把要保留的工作推到 GitHub</p>
+<p>为安全起见，请始终把你想保留的工作推送到 GitHub！这样一旦出问题，你也可以转到教学服务器上继续工作。</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">谨慎使用</p>
+<p>如果确实需要，你可以用 <code>sudo rm -rf .workspace</code> 重置工作区。</p>
+</div>
+<h4 id="avoiding-password-entry">免密码登录（Avoiding Password Entry）<a class="headerlink" href="#avoiding-password-entry" title="Permanent link">&para;</a></h4>
+<p>为了避免每次 SSH 进入容器都要输入密码，请在你的宿主机上执行下面这些额外步骤：</p>
+<ol>
+<li>
+<p>用下面的命令复制你的 SSH 公钥：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ssh-copy-id -p 16222 -i ~/.ssh/id_ed25519.pub workspace@127.0.0.1
+</code></pre></div></td></tr></table></div>
+<p>把 <code>~/.ssh/id_ed25519.pub</code> 换成你自己的 SSH 公钥路径。</p>
+</li>
+<li>
+<p>更新 SSH 配置：为了给完整的 SSH 命令起个别名，把下面几行加进你的 <code>~/.ssh/config</code> 文件：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>Host docker162
+  HostName 127.0.0.1
+  Port 16222
+  User workspace
+  IdentityFile ~/.ssh/id_ed25519
+</code></pre></div></td></tr></table></div>
+</li>
+</ol>
+<p>现在你就可以享受免密码 SSH 进入 CS162 工作区了：<code>ssh docker162</code></p>
+<p>祝编码愉快！</p>
+<h4 id="instructional-machine-setup">（可选）教学机器设置（Instructional machine setup）<a class="headerlink" href="#instructional-machine-setup" title="Permanent link">&para;</a></h4>
+<p><strong>这仅供紧急情况使用，即 Docker 无法工作、或你的机器出了问题。</strong></p>
+<p>要使用 EECS 教学计算机，你首先需要从 <a href="http://inst.eecs.berkeley.edu/webacct">EECS Instructional WebAcct</a> 申请一个 UNIX 账号，然后用该账号登录一台合适的 EECS 教学计算机（ashby、derby、cedar）。第一次登录时，你应当运行 CS 162 的 setup 脚本，它会加载开发仓库与相关工具。之后你就可以把教学机器当作开发环境使用，用法与虚拟机类似，不过有些功能可能仍然不可用。</p>
+<p>在尝试 SSH 之前，务必先连上 <a href="https://security.berkeley.edu/services/bsecure/bsecure-remote-access-vpn">Berkeley VPN</a>，并选择 “split tunnel” 网关选项。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>ssh cs162-xxx@ashby.cs.berkeley.edu
+. /home/ff/cs162/public/setup
+</code></pre></div></td></tr></table></div>
+<p>你仍然需要按 <a href="https://cs162.org/static/hw/hw-intro/docs/setup/workspace-config/">工作区配置（Workspace Configuration）</a> 里的步骤来设置 Git、SSH 和你的仓库。</p>
+<!-- 原文页面：docs/setup/github/ -->
+<h3 id="github-github-and-the-autograder">GitHub 与自动评分器（GitHub and the autograder）<a class="headerlink" href="#github-github-and-the-autograder" title="Permanent link">&para;</a></h3>
+<p>本课程所有项目和作业的代码提交都通过 GitHub 处理，所以你需要一个 GitHub 账号。我们会为你所有的项目提供私有仓库。<strong>你不得使用自己的公开仓库来存放代码。整个学期中，如果你发现包含 CS 162 解答的仓库，请通知课程 staff。使用你可能在网上找到的解答是不被允许的。请向课程 staff 寻求帮助。你提交的内容应当反映你自己的劳动。</strong></p>
+<p>访问 <a href="https://cs162.org/autograder">cs162.org/autograder</a> 把你的 GitHub 账号注册到自动评分器上。</p>
+<!-- 原文页面：docs/setup/workspace-config/ -->
+<h3 id="workspace-configuration">工作区配置（Workspace Configuration）<a class="headerlink" href="#workspace-configuration" title="Permanent link">&para;</a></h3>
+<p>用 SSH 连接到工作区之后，你应当为你的仓库设置好 Git。</p>
+<h4 id="git-git-name-and-email">Git 姓名与邮箱（Git name and email）<a class="headerlink" href="#git-git-name-and-email" title="Permanent link">&para;</a></h4>
+<p>在工作区的根目录下运行下面这些命令，设置用于你所有 Git 提交的姓名与邮箱。务必把 “Your Name” 和 “your email@berkeley.edu” 换成你在自动评分器上使用的姓名与邮箱。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>git config --global user.name "Your Name"
+git config --global user.email "your_email@berkeley.edu"
+</code></pre></div></td></tr></table></div>
+<p>另外，把 Git 配置成从 <code>staff</code> 拉取时使用 merge：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git config pull.rebase false
+</code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">注意</p>
+<p>请确保你是在克隆下来的仓库里（在我们这里是 <code>~/code/personal</code>）运行上面这条命令。如果你想在根目录下运行上面这条命令、并让它对机器上所有仓库生效，请使用 <code>git config --global pull.rebase false</code>。</p>
+</div>
+<h4 id="ssh-ssh-keys">SSH 密钥（SSH keys）<a class="headerlink" href="#ssh-ssh-keys" title="Permanent link">&para;</a></h4>
+<p>为了能从工作区向 GitHub 认证，你需要配置好 SSH 密钥。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code> ssh-keygen -t ed25519 -C "your_email@example.com"
+</code></pre></div></td></tr></table></div>
+<p>这条命令会生成一个 SSH 密钥。务必把 <code>your_email@example.com</code> 换成你自己的邮箱。</p>
+<p>把</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code> cat ~/.ssh/id_ed25519.pub
+</code></pre></div></td></tr></table></div>
+<p>的输出，按 <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account#adding-a-new-ssh-key-to-your-account">这个页面</a> 上的说明添加到你的 GitHub 账号。</p>
+<h4 id="repositories">仓库（Repositories）<a class="headerlink" href="#repositories" title="Permanent link">&para;</a></h4>
+<p>本课程中你可以访问两个私有仓库：一个用于作业的个人仓库，和一个用于项目的组仓库。我们会在 <a href="https://github.com/Berkeley-CS162/student0/">Berkeley-CS162/student0</a> 发布作业的骨架代码（skeleton code），在 <a href="https://github.com/Berkeley-CS162/group0/">Berkeley-CS162/group0</a> 发布小组项目的骨架代码。这两个骨架代码仓库已经检出（check out）在你工作区的主目录下，分别位于 <code>~/code/personal</code> 和 <code>~/code/group</code>。</p>
+<p>你会用到 Git 的“远程仓库”（Remotes）功能：从我们的骨架仓库拉取代码（当我们发布新的骨架代码时），以及把代码推送到你的个人仓库和组仓库（当你提交代码时）。你的工作文件存放在工作区内。请通过推送到你的 GitHub 仓库来备份它们。尽早、频繁地保存工作。把一个大功能的实现拆成若干个小的、清晰的提交是好习惯，这也能让你更容易定位 bug 是在代码库历史的哪一个环节引入的。与课程 staff 沟通时，往往需要一起看你仓库里的代码和提交记录。</p>
+<p>Git 的 Remotes 功能让你可以把 GitHub 仓库链接到本地 Git 仓库。我们已经为你的个人仓库和组仓库都配置好了一个名为 “staff” 的远程，指向我们在 GitHub 上的骨架代码仓库。现在你要添加自己的远程，指向你的私有仓库，这样才能提交代码。</p>
+<p>你在前面注册自动评分器时，应该已经收到了自己私有 GitHub 仓库的链接。在工作区里按下面步骤添加新的远程：</p>
+<ol>
+<li>
+<p>首先，切换到你的个人仓库。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>然后到 GitHub 上访问你的个人仓库，找到 SSH clone URL。它的形式应当是 “git@github.com:Berkeley-CS162/studentX”。</p>
+</li>
+<li>
+<p>现在添加这个远程：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git remote add personal YOUR_GITHUB_CLONE_URL
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>你可以查看刚添加的远程的信息：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>git remote -v
+git remote show personal
+</code></pre></div></td></tr></table></div>
+</li>
+<li>
+<p>拉取骨架代码、做一次测试提交，然后推送到 <code>personal main</code>：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>git pull staff main
+touch test_file
+git add test_file
+git commit -m "Added a test file."
+git branch -M main
+git push -u personal main
+</code></pre></div></td></tr></table></div>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">注意</p>
+<p>运行 <code>git push</code> 时你可能会遇到报错 <code>Unprotected Private Key File</code>。如果是这样，你需要更新工作区上的文件权限，运行下面这些命令即可。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>chmod 0700 ~
+chmod 0700 ~/.ssh
+chmod 0600 ~/.ssh/authorized_keys
+</code></pre></div></td></tr></table></div>
+</div>
+<p>本课程中，“main” 是你用来向自动评分器推送代码的默认 Git 分支。你可以创建并使用其他分支，但只有 “main” 分支上的代码会被评分。你应当尽快完成这次测试提交——我们想确认每个人都把这个基础环境搭好了。</p>
+<ul>
+<li>30 分钟内，你应当会收到自动评分器发来的一封邮件。（如果没有收到，请通过 Ed 通知授课教师。）更多信息见 <a href="https://cs162.org/autograder">cs162.org/autograder</a>。</li>
+</ul>
+<!-- 原文页面：docs/setup/code/ -->
+<h3 id="editing-code-in-your-workspace">在工作区中编辑代码（Editing code in your Workspace）<a class="headerlink" href="#editing-code-in-your-workspace" title="Permanent link">&para;</a></h3>
+<p>工作区让你能访问所有需要的本地文件。这样你就可以用宿主机上的文本编辑器编辑代码，同时在工作区内运行 git 命令。这些文件存放在工作区仓库的 <code>.workspace</code> 目录下。我们不推荐你直接在宿主机上编辑这些文件，因为可能会遇到不一致的问题。</p>
+<p>如果你用 VSCode，可以很方便地用它的 remote ssh 功能连接到工作区。这一过程详见下文。<strong>这是本课程推荐的写代码方式。</strong> 如果你是 vim/emacs 高手，另一种选择就是在 SSH 会话里直接用非图形界面的文本编辑器。你可以自由选择最适合自己的方式。</p>
+<p>要远程修改代码，你需要 <code>ssh</code> 到那台机器上。Visual Studio Code 有一个很好用的 <a href="https://code.visualstudio.com/docs/remote/ssh">远程开发功能</a>，能简化通过 <code>ssh</code> 开发的过程。要配置它，请按下面步骤操作：</p>
+<ol>
+<li>
+<p>下载并打开 <a href="https://code.visualstudio.com/download">Visual Studio Code</a>。</p>
+</li>
+<li>
+<p>打开左侧的 Extensions 标签页，搜索 “Remote - SSH”。下载第一个结果，它应当有几百万次下载。<img alt="remote_ssh_extension" src="https://cs162.org/static/hw/hw-intro/assets/images/remote_ssh_extension.png" /></p>
+</li>
+<li>
+<p>按 <code>Cmd + Shift + P</code>，输入 “Remote-SSH: Connect to Host”，选择对应的命令。<img alt="remote_ssh_command" src="https://cs162.org/static/hw/hw-intro/assets/images/remote_ssh_command.png" />。然后选择应当出现的 docker 工作区主机。</p>
+</li>
+<li>
+<p>会打开一个新窗口，左下角有一个醒目的 “Opening Remote” 提示。如果你之前没有把 ssh 公钥复制到工作区，可能需要在文本框里输入工作区密码（“workspace”）。</p>
+</li>
+<li>
+<p>现在你应该可以编辑任何文件，并与工作区同步了！（可选：在你的 Remote SSH VSCode 实例里安装 C/C++ Extension Pack，以启用代码跳转、警告/错误高亮等有用的 IDE 功能。）</p>
+</li>
+<li>
+<p>要断开连接，点击窗口左下角的 ssh 标签，会弹出一个选项面板，其中有 “Close Remote Connection”。</p>
+</li>
+</ol>
+<h4 id="_1">（不推荐）直接使用工作区的本地文件<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<ol>
+<li>
+<p>切换到工作区所在的目录。（例如 <code>cd docker</code>）</p>
+</li>
+<li>
+<p>进入 <code>.workspace</code> 目录</p>
+</li>
+<li>
+<p>进入 <code>.workspace</code> 内的 <code>code</code> 目录</p>
+</li>
+</ol>
+<p>现在你应该能看到工作区根目录的内容了。你可以随意用自己最顺手的文本编辑器编辑对应的作业文件。</p>
+<ul>
+<li>保存文件，大功告成！</li>
+</ul>
+<!-- 原文页面：docs/setup/autograder/ -->
+<h3 id="autograder">自动评分器（Autograder）<a class="headerlink" href="#autograder" title="Permanent link">&para;</a></h3>
+<p>关于自动评分器的工作方式，有几个重要细节：</p>
+<ul>
+<li>
+<p>自动评分器会自动评分你推送到 main 分支的代码，<strong>除非</strong>你正在做的作业是迟交（LATE）状态。</p>
+</li>
+<li>
+<p>迟交的作业只按课程政策页面的规定接受。</p>
+</li>
+<li>
+<p>自动评分器面板上的作业分数就是各作业编码部分的最终成绩，除非因迟交或学术诚信（academic honesty）违规而被扣分。分数按每次作业在自动评分器各次评分构建中取得的<strong>最高分</strong>计算。</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">自动评分器是用来评分的，不是用来测试的</p>
+<p>“<strong>The autograder is for grading, not for testing.</strong>” 你应当在本地环境里开发和运行你的测试。大量无谓的自动评分器提交会干扰别人完成工作，而且它的周转时间太慢，不适合用来测试。它提供的是最终确认：你的测试与我们的测试是一致的。</p>
+</div>
+<!-- 原文页面：docs/setup/git-debug/ -->
+<h3 id="git-debugging-git-issues">排查 git 问题（Debugging git issues）<a class="headerlink" href="#git-debugging-git-issues" title="Permanent link">&para;</a></h3>
+<ul>
+<li>
+<p><strong>fatal: not a git repository</strong></p>
+<p>这说明你在一个不是 git 仓库的目录里使用了 git 命令。请再确认一下你在文档指定的正确目录里。</p>
+</li>
+<li>
+<p><strong>Error: Permission denied (publickey)</strong></p>
+<p>你大概没有配置正确的密钥。请确认在你运行 git 命令的<strong>同一台</strong>机器上，<code>~/.ssh/&lt;key_name&gt;.pub</code> 已被添加到你的 GitHub 账号。如果没有这个文件，请看 <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent">这个页面</a> 生成一组新的密钥。</p>
+<p>如果你非常确定这些都做过了，试试 <code>eval "$(ssh-agent -s)"</code> 和 <code>ssh-add ~/.ssh/&lt;key_name&gt;</code>。</p>
+</li>
+<li>
+<p><strong>fatal: Authentication failed for 'https://github.com/...</strong></p>
+<p>请改用 SSH clone url，而不是 HTTP 的。它应当以 <code>git@github.com:...</code> 开头。</p>
+</li>
+</ul>
+<!-- 原文页面：docs/tools/ -->
+<h2 id="tools">工具（Tools）<a class="headerlink" href="#tools" title="Permanent link">&para;</a></h2>
+<p>在继续之前，我们先短暂休息一下，介绍一些有用的工具，它们很适合放进任何一个系统黑客的工具箱。其中一些（git、make）是<strong>必须</strong>掌握的，因为不懂怎么用它们，你就无法编译/提交代码。另一些如 gdb 或 tmux 则是生产力助推器：一个帮你找 bug，另一个帮你更高效地多任务处理。这些工具在提供的虚拟机上全部预装好了。它们是<strong>必备的</strong>。</p>
+<div class="admonition tip">
+<p class="admonition-title">关于这一页</p>
+<p>本文档不会深入讲这些工具怎么用，而是给你一些可以阅读的链接。我们强烈鼓励你去读，尽管对本作业来说并非全部必需。我们保证它们在整个学期都会派上用场。如果你需要额外帮助，随时在 office hours 找任何一位 TA！</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">译者注</p>
+<p>原文说这些工具「在提供的虚拟机上全部预装好了」。本学期官方环境是 Docker 工作区，工具已预装在 Docker 镜像里；下文出现的「虚拟机（VM）」也按工作区理解即可。</p>
+</div>
+<h3 id="git">git<a class="headerlink" href="#git" title="Permanent link">&para;</a></h3>
+<p>Git 是一个版本控制（version control）程序，帮你跟踪代码。GitHub 只是众多托管代码的服务之一。你可以在自己的电脑上使用 git 而不用 GitHub，但把代码推送到 GitHub 能让你方便地分享代码、与他人协作。</p>
+<p>到这里，你在配置仓库时已经用过 git 的基本功能了。但理解 git 的内部工作机制会对你本课程有帮助，尤其是在小组项目里与队友协作时。</p>
+<p>如果你从没用过 git，或者想重新学一遍，我们建议你从 <a href="http://git-scm.com/book/en/Getting-Started">这里</a> 开始。如果你对 git 大致有点概念，我们做的 <a href="http://goo.gl/cLBs3D">这个演示</a> 和这个 <a href="http://think-like-a-git.net/">网站</a> 会有助于你更进一步理解它的内部机制。</p>
+<h3 id="make">make<a class="headerlink" href="#make" title="Permanent link">&para;</a></h3>
+<p>make 是一个工具，它通过读取名为 Makefile 的文件，从源代码自动构建可执行程序与库；Makefile 指定了如何生成目标程序。它的做法很酷：你在 Makefile 里列出依赖关系，make 只负责遍历依赖图（dependency graph）来构建所有东西。不幸的是，make 的语法相当别扭，如果你没有正确装备自己去理解实际发生了什么，有时会非常让人困惑。</p>
+<p>几个不错的教程在 <a href="http://wiki.wlug.org.nz/MakefileHowto">这里</a> 和 <a href="https://makefiletutorial.com/">这里</a>。当然还有 GNU 官方文档（虽然可能有点密）在 <a href="http://www.gnu.org/software/make/manual/make.html">这里</a>。</p>
+<h3 id="man">man<a class="headerlink" href="#man" title="Permanent link">&para;</a></h3>
+<p>man —— 用户手册页（user manual pages）—— 真的非常重要。网上有很多资料，但 man 里的文档才是权威的。man 手册页可以在终端里访问。比如，如果你想了解更多关于 <code>ls</code> 命令的信息，只需在终端里输入 <code>man ls</code>。如果你对某个叫 <code>fork</code> 的函数好奇，可以在终端里输入 <code>man fork</code> 来了解它。</p>
+<h3 id="gdb">gdb<a class="headerlink" href="#gdb" title="Permanent link">&para;</a></h3>
+<p>调试 C 程序很难。默认情况下，程序崩溃不会给你漂亮的异常消息或栈回溯（stack trace）。幸运的是，有 GNU Debugger，简称 gdb。如果你用特殊编译选项 <code>-g</code> 编译程序，输出的可执行文件就会带有调试符号（debug symbol），从而让 gdb 施展魔法。如果你在 gdb 里运行 C 程序，你不仅能查看栈回溯，还能检查变量、修改变量、暂停代码执行，等等等等！此外，gdb 甚至可以启动新进程、附加（attach）到已有进程上（这在调试 PintOS 时会很有用）。</p>
+<p>普通 gdb 的界面非常朴素。所以我们在虚拟机上为你安装了 cgdb，它有语法高亮和另外一些好用的功能。在 cgdb 里，你可以用 <code>i</code> 和 <code>ESC</code> 在上下两个窗格之间切换。</p>
+<p><a href="http://www.unknownroad.com/rtfm/gdbtut/gdbtoc.html">这篇</a> 是理解如何使用 gdb 的极佳读物。<a href="https://sourceware.org/gdb/current/onlinedocs/gdb/">官方文档</a> 也不错，但有点啰嗦。</p>
+<h3 id="tmux">tmux<a class="headerlink" href="#tmux" title="Permanent link">&para;</a></h3>
+<p>tmux 是一个终端复用器（terminal multiplexer）。它基本上模拟了拥有多个终端标签页的效果，但把它们显示在一个终端会话里。这样就不必开多个标签页分别 ssh 进你的虚拟机了。</p>
+<p>你可以用 <code>tmux new -s &lt;session_name&gt;</code> 启动一个新会话。</p>
+<p>创建新会话后，你看到的只是一个普通的终端。按 <code>ctrl-b + c</code> 会新建一个窗口。<code>ctrl-b + n</code> 会跳到第 n 个窗口。</p>
+<p><code>ctrl-b + d</code> 会让你从 tmux 会话中“分离”（detach）。你的会话仍在运行，你在里面运行的程序也仍在运行。你可以用 <code>tmux attach -t &lt;session_name&gt;</code> 恢复会话。最棒的是，即使你退出了原来的 ssh 会话、再用一个新的 ssh 连接进来，这一招依然有效。</p>
+<p><a href="http://danielmiessler.com/study/tmux/">这里</a> 有一个不错的 tmux 教程，可以帮你上手。</p>
+<p>如果你用 macOS 和 iTerm2，可以利用 iTerm2 内置的 tmux 集成：当你 SSH 进入虚拟机后，只要你用 iTerm2 常规的标签/分屏命令（<code>Cmd+t</code> 和 <code>Cmd+d</code>）新建标签或分屏，它就会自动为你执行相应的 tmux 命令。要使用它，先按 <a href="https://iterm2.com/documentation-tmux-integration.html">这些说明</a> 启用 iTerm2 的 tmux 集成，然后在 SSH 进入虚拟机后，把下面几行加到 <code>~/.bashrc</code> 的末尾。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>if [ -n "$SSH_TTY" ] &amp;&amp; [ -z "$TMUX" ] &amp;&amp; shopt -q login_shell
+then
+tmux -CC new -A -s main
+fi
+</code></pre></div></td></tr></table></div>
+<p>下次你 SSH 进入虚拟机时，tmux 集成应当就能生效了。</p>
+<h3 id="vim">vim<a class="headerlink" href="#vim" title="Permanent link">&para;</a></h3>
+<p>vim 是一个很好用的终端文本编辑器，非常值得学习。vimtutor 程序提供了一份出色的、对新手友好的 vim 使用教程。你只需在虚拟机里运行 <code>vimtutor</code> 就能打开它（注意：第一次运行时它可能会显示类似 “The file /usr/share/vim/vim80/tutor/tutor.C… does not exist, creating english version…” 的消息——这没关系，耐心等几秒钟教程就会打开）。也有人更喜欢 emacs。无论你选哪个编辑器，你都需要熟练使用一个适合写代码的编辑器。</p>
+<p>如果你想用 Sublime Text、Atom、CLion 或其他图形界面文本编辑器，请看 <a href="https://cs162.org/static/hw/hw-intro/docs/setup/code/">在你的虚拟机中编辑代码</a>，那里说明了如何从宿主机访问虚拟机的文件系统。</p>
+<h3 id="ctags">ctags<a class="headerlink" href="#ctags" title="Permanent link">&para;</a></h3>
+<p>ctags 是一个让你能轻松浏览大型代码库的工具。由于你会读大量代码，用这个工具能帮你省下很多时间。它的一大功能是让你能跳转到任何符号声明（symbol declaration）处。这个功能加上文本编辑器的「跳回上一个位置」功能，非常强大。</p>
+<p>ctags 的安装说明：vim 见 <a href="http://ricostacruz.com/til/navigate-code-with-ctags.html">这里</a>，Sublime 见 <a href="https://github.com/SublimeText/CTags">这里</a>。如果你不用 vim 或 Sublime，你的编辑器很可能仍然支持 ctags，只是你可能需要自己搜索安装说明。</p>
+<!-- 原文页面：docs/counting-words/ -->
+<h2 id="counting-words">统计词频（Counting words）<a class="headerlink" href="#counting-words" title="Permanent link">&para;</a></h2>
+<p>用 C 编程是 CS 162 的一项非常重要的基础技能。本练习应当确保你对这门语言的基础得心应手。具体来说，你需要熟练使用结构体（struct）、链式数据结构（例如链表）、指针、数组、<code>typedef</code> 之类的概念，而 CS 61C 可能只是浅尝辄止地讲过它们。</p>
+<p>你要写一个叫 <code>words</code> 的程序。<code>words</code> 统计（1）单词总数，以及（2）每个单词在一个或多个文件中的出现频率，然后把结果打印到 <code>stdout</code>。与现实中大多数 UNIX 工具一样，你的程序应当从命令行参数指定的每个文件中读取输入，并打印累计的词数统计。如果没有提供文件，你的程序应当从 <code>stdin</code> 读取。</p>
+<p>在 C 里，头文件（后缀为 <code>.h</code>）是我们构建抽象（abstraction）的方式。它们定义对象、类型、方法，以及——最重要的——文档。对应的 <code>.c</code> 文件提供该抽象的实现。你应当能够只凭头文件写代码，而不去翻看它的实现。</p>
+<p>在本作业中，<code>words/word_count.h</code> 给出了 <code>word_count</code> 结构体的定义，我们会用它作为一个链表来记录一个单词及其出现频率。它已被 <code>typedef</code> 成 <code>WordCount</code>。这意味着我们不用写出 <code>struct word_count</code>，而可以用 <code>WordCount</code> 作为简写。头文件还给出了定义在 <code>words/word_count.c</code> 中的一组函数。本作业的一部分工作，就是在 <code>words/word_count.c</code> 中为这些函数写代码。</p>
+<p>我们已经提供了编译好的 <code>sort_words</code>，所以你不必写 <code>wordcount_sort</code> 函数。不过你可能仍然需要自己写比较函数（即 <code>wordcount_less</code>）。<code>Makefile</code> 会把它与你的两个目标文件 <code>words.o</code> 和 <code>word_count.o</code> 链接在一起。</p>
+<p>注意 <code>words.o</code> 是 ELF 格式的二进制文件。因此你需要在一个能运行 ELF 可执行文件的环境里测试你的程序（例如 CS 162 虚拟机）。Windows 和 OS X <strong>不</strong>使用 ELF，因此不应用来测试。</p>
+<p>本节你要修改 <code>words/main.c</code> 与 <code>words/word_count.c</code>。编辑完这些文件后，<code>cd</code> 进入 <code>words</code> 目录，在终端里运行 <code>make</code>。这会生成 <code>words</code> 可执行文件。（记得每次改完代码都要重新运行 <code>make</code> 以生成最新的可执行文件。）用这个可执行文件（以及你自己的测试用例）来测试程序的正确性。自动评分器会用一系列测试用例来决定你本节的最终成绩。</p>
+<p>下面的示例假设我们有一个名为 <code>words.txt</code> 的文件，内容如下：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>abc def AaA
+bbb zzz aaa
+a
+</code></pre></div></td></tr></table></div>
+<div class="admonition note">
+<p class="admonition-title">注意 1</p>
+<p>使用 <code>rewind</code> 和 <code>fseek</code> 这类函数会与 <code>stdin</code> 产生一些在本地测试时可能看不出来的问题，所以你的实现中应当避免使用它们。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注意 2</p>
+<p>尽可能使用 <code>stdio.h</code> 中合适的宏。这包括 <code>stdin</code>/<code>stdout</code> 和 <code>EOF</code>。</p>
+</div>
+<h3 id="total-count">总计数（Total count）<a class="headerlink" href="#total-count" title="Permanent link">&para;</a></h3>
+<p>你的第一个任务是实现单词总数统计。运行时，<code>words</code> 会把统计到的单词总数打印到 stdout。此时你还不需要修改 <code>word_count.c</code>。完整实现 <code>num_words()</code> 函数，配合对 <code>main.c</code> 的适当修改，就够了。</p>
+<p><strong>一个单词被定义为一段连续、长度大于 1 的字母字符。</strong> 所有单词都应转换成小写形式，并按不区分大小写处理。单词的最大长度已经在 <code>main.c</code> 开头定义好了。</p>
+<p>完成这部分后，运行 <code>./words words.txt</code> 应当打印：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 6
+</code></pre></div></td></tr></table></div>
+<p>记得要支持多文件输入和标准输入！运行 <code>./words words.txt words.txt</code> 应当打印：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 12
+</code></pre></div></td></tr></table></div>
+<p>要测试从标准输入读取，确认 <code>./words &lt; words.txt</code> 打印：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 6
+</code></pre></div></td></tr></table></div>
+<p>最后做一次健全性检查，<code>printf hi | ./words</code> 应当打印：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 1
+</code></pre></div></td></tr></table></div>
+<h3 id="frequency-count">词频统计（Frequency count）<a class="headerlink" href="#frequency-count" title="Permanent link">&para;</a></h3>
+<p>你的第二个任务是实现词频统计。你的程序应当打印每个不重复的单词以及它出现的次数。输出应按出现频率排序（频率低的在前）。频率相同时用单词的字母序作为并列时的排序依据。<code>wordcount_sort</code> 函数已经在 <code>wc_sort.o</code> 中为你定义好了。不过你需要在 <code>main.c</code> 中实现 <code>wordcount_less</code> 函数。</p>
+<p>为应对往届学期观察到的一个常见问题，请注意 <code>wordcount_sort</code> 可能会使用 <code>init_words</code> 来初始化一个空单词链表。请确保你的 <code>init_words</code> 有足够的抽象程度，能提供预期的功能。</p>
+<p>你需要实现 <code>word_count.c</code> 中的函数，以支持这个链表数据结构（即 <code>WordCount</code>，也就是 <code>struct word_count</code>）。完整实现 <code>word_count.c</code> 会有助于你在 <code>main.c</code> 中实现 <code>count_words()</code>。完成这部分后，运行 <code>./words -f words.txt</code> 应当打印：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>1 abc
+1 bbb
+1 def
+1 zzz
+2 aaa
+</code></pre></div></td></tr></table></div>
+<div class="admonition tip">
+<p class="admonition-title">提示</p>
+<p>你可以运行下面这段代码来验证程序的基本功能（但不要把它当作测试规范）：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span>
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>cat &lt;filename&gt; \
+| tr " " "\n" \
+| tr -s "\n" \
+| tr "[:upper:]" "[:lower:]" \
+| tr -d -C "[:lower:]\n" \
+| grep -E ".{2,}" \
+| sort \
+| uniq -c \
+| sort -n
+</code></pre></div></td></tr></table></div>
+</div>
+<h3 id="error-handling">错误处理（Error handling）<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h3>
+<p>在本课程中，你应当养成防御性编程（defensive programming）的习惯。更具体地说，你应当总是加入错误处理代码，使得你的代码在出错时不会 panic 或段错误。</p>
+<p>本作业中你要实现若干函数，它们都有文档注释（docstring），说明函数执行过程中出错时你应当返回什么。请确保你在其余代码中调用这些函数时，都检查返回值并妥善处理错误情况。</p>
+<p>除了处理错误，在函数开头做参数校验（argument validation）也是很好的习惯。参数校验的一个简单例子是确保指针不是 <code>NULL</code>。</p>
+<p>下面是几个朴素代码的例子，以及它们妥善处理错误的对应版本。</p>
+<h4 id="1example-1">示例 1（Example 1）<a class="headerlink" href="#1example-1" title="Permanent link">&para;</a></h4>
+<p><em>不带错误处理：</em></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>char *new_string(char *str) {
+  return strcpy((char *) malloc(strlen(str) + 1), str);
+}
+</code></pre></div></td></tr></table></div>
+<p><code>malloc</code> 有可能返回空指针。如果发生了这种情况，我们就会把一个空指针作为目标参数传给 <code>strcpy</code>，而 <code>strcpy</code> 期望的是一个非空缓冲区。</p>
+<p><em>带错误处理：</em></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>char *new_string(char *str) {
+  char *new_str = (char *) malloc(strlen(str) + 1);
+  if (new_str == NULL) {
+    return NULL;
+  }
+  return strcpy(new_str, str);
+}
+</code></pre></div></td></tr></table></div>
+<p>这里我们明确决定了在 <code>malloc</code> 返回空指针时如何处理。由于该函数返回 <code>char *</code>，返回 <code>NULL</code> 是合理的（注意：在本作业中，我们会明确说明出错时你应当返回什么）。还要注意，这个函数的调用方也应当自己做错误处理，即检查 <code>new_string</code> 的返回值是否为 <code>NULL</code>。</p>
+<h4 id="2example-2">示例 2（Example 2）<a class="headerlink" href="#2example-2" title="Permanent link">&para;</a></h4>
+<p><em>不带错误处理：</em></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>int main(int argc, char *argv[]) {
+    FILE *input_file;
+
+    ...
+
+    char *file_name = ...
+    input_file = fopen(file_name, "r");
+
+    // Perform some logic using input_file.
+}
+</code></pre></div></td></tr></table></div>
+<p>这里我们执行了一些后续任务，隐含地假设 <code>fopen</code> 调用成功了、<code>input_file</code> 是一个有效的 <code>FILE *</code>。但万一 <code>fopen</code> 失败了呢？例如，名为 <code>file_name</code> 的文件可能不存在。这种情况下 <code>input_file</code> 会是 <code>NULL</code>。如果我们之后试图解引用 <code>input_file</code>，就可能段错误，甚至遇到其他未定义行为（undefined behavior），导致程序不受控制地崩溃。</p>
+<p><em>带错误处理：</em></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>int main(int argc, char *argv[]) {
+    FILE *input_file;
+
+    ...
+
+    char *file_name = ...
+    input_file = fopen(file_name, "r");
+    if (input_file == NULL) {
+        fprintf(stderr, "File does not exist.\n");
+        return 1;
+    }
+
+    // Perform some logic using input_file.
+}
+</code></pre></div></td></tr></table></div>
+<p>这里我们处理了 <code>fopen</code> 失败的情况，打印一条有用的错误消息，然后返回错误码 <code>1</code>，该错误码会传播给 <code>main</code> 的调用方，从而让程序可控地退出。</p>
+<!-- 原文页面：docs/user-limits/ -->
+<h2 id="user-limits">用户资源上限（User limits）<a class="headerlink" href="#user-limits" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">声明</p>
+<p>使用 Docker 工作区可能导致进程数上限（process limit）统计不正确，例如该字段得到负值。这是正常的。</p>
+</div>
+<p>既然你已经把 C 技能重新擦亮、也对 CS 162 的工具熟悉了一些，我们希望你能理解一个运行中的程序内部究竟有什么，以及操作系统需要处理什么。操作系统需要处理动态分配的段的大小：栈（stack）与堆（heap）。它们应当多大？动手翻一翻，弄清在 Linux 上如何获取和设置这些上限。修改 <code>limits.c</code>，让它打印最大栈大小（maximum stack size）、最大进程数（maximum number of processes）与最大文件描述符数（maximum number of file descriptors）。目前，当你编译并运行 <code>limits.c</code> 时，会看到它打印出一堆系统资源上限（栈大小、堆大小等）。不幸的是所有值都是 0。你的任务是让它打印出<strong>真实的</strong>上限（用软上限（soft limit），不要用硬上限（hard limit））。<em>提示：运行 <code>man getrlimit</code></em></p>
+<p>你的输出应当类似这样：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>stack size: 8000000
+process limit: 10000
+max file descriptors: 1000
+</code></pre></div></td></tr></table></div>
+<p>上面的数值是用已废弃的 VirtualBox 虚拟机环境得到的。如果你的数值不同，不用担心，尤其是在使用其他环境时。使用虚拟机的人可能会得到 “max file descriptors” 约为 100 万的数值；这没关系。</p>
+<p>你可以运行 <code>make limits</code> 来编译代码。运行程序请使用 <code>i386-exec ./limits</code>。</p>
+<!-- 原文页面：docs/gdb/ -->
+<h2 id="gdb-gdb-basics">GDB 基础（GDB basics）<a class="headerlink" href="#gdb-gdb-basics" title="Permanent link">&para;</a></h2>
+<p>现在我们要用一个示例程序 <code>map</code> 来做一些 GDB 练习。<code>map</code> 程序的设计目的是打印出它自己的执行结构。开始之前，务必先看看构成该程序的 <code>map.c</code> 和 <code>recurse.c</code>。等你对这个程序觉得熟悉了，就可以运行 <code>make map</code> 来编译它。</p>
+<div class="admonition warning">
+<p class="admonition-title">重要</p>
+<p>运行程序请使用 <code>i386-exec ./map</code>。</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">如果你好奇</p>
+<p>「i386-」系列工具在本作业中是必需的，目的是确保在不同架构上得到一致的结果。「i386」是第一款 32 位 x86 CPU，也是我们将在 Pintos 项目中使用的架构。我们围绕 <code>qemu-i386</code> 安装了一些包装脚本（wrapper script），以便在你的机器上启用 x86 用户态模拟——即使你的机器是 ARM 架构的。这让你可以通过「模拟」一块虚拟 CPU，在任何架构上运行 x86 可执行文件。如果你（更）好奇这套魔法是怎么实现的，看看 <a href="https://www.qemu.org/docs/master/about/index.html">QEMU</a>！</p>
+</div>
+<p>请记下你完成下面 walkthrough 每一步所用的命令。同时务必<strong>把你在所有加粗问题上的答案记录下来并提交到 Gradescope</strong>。我们强烈推荐用 <a href="http://www.unknownroad.com/rtfm/gdbtut/gdbtoc.html">这个网站</a> 做一份易读的 GDB 复习。</p>
+<div class="admonition example">
+<p class="admonition-title">GDB walkthrough（25 步）</p>
+<ol>
+<li>
+<p>用 <code>bash i386-gdb-map.sh</code> 在 <code>map</code> 可执行文件上运行 GDB。这样能确保一致的环境。<strong>不要</strong>直接用 <code>gdb map</code> 或 <code>i386-gdb map</code>；那会得到不同的结果。</p>
+</li>
+<li>
+<p>在程序开始执行处设置断点。</p>
+</li>
+<li>
+<p>让程序继续运行到该断点。</p>
+</li>
+<li>
+<p><strong><code>argv</code> 的内存地址（十六进制）是多少？它存了什么？</strong></p>
+</li>
+<li>
+<p>单步执行，直到第一次调用 <code>recur</code>。</p>
+</li>
+<li>
+<p><strong><code>recur</code> 函数的内存地址是多少？</strong></p>
+</li>
+<li>
+<p>单步跳入（step into）第一次对 <code>recur</code> 的调用。</p>
+</li>
+<li>
+<p>单步执行，直到 <code>if</code> 语句。</p>
+</li>
+<li>
+<p>切换到汇编视图。</p>
+</li>
+<li>
+<p>逐条单步越过（step over）指令，直到 <code>call</code> 指令。</p>
+</li>
+<li>
+<p><strong>你可以用什么命令打印寄存器的值？</strong></p>
+</li>
+<li>
+<p>单步跳入 <code>call</code> 指令。</p>
+</li>
+<li>
+<p>切换回 C 代码模式。</p>
+</li>
+<li>
+<p>现在打印当前的调用栈（call stack）。<em>提示：<code>backtrace</code> 命令是做什么的？</em></p>
+</li>
+<li>
+<p>现在在 <code>recur</code> 函数上设置一个只在参数为 0 时才触发的断点。</p>
+</li>
+<li>
+<p>继续运行，直到命中该断点。</p>
+</li>
+<li>
+<p>现在打印调用栈。</p>
+</li>
+<li>
+<p><strong>现在沿调用栈往上走，直到 <code>main</code>。<code>main</code> 函数的返回地址是多少？</strong>（展开说，就是指向 <code>main</code> 中即将执行的下一条指令的指针。）</p>
+</li>
+<li>
+<p>现在单步执行，直到 <code>recur</code> 里的 return 语句。</p>
+</li>
+<li>
+<p>切换回汇编视图。</p>
+</li>
+<li>
+<p><strong>哪些指令对应 C 里的 <code>return 0</code>？</strong></p>
+</li>
+<li>
+<p>现在切换回源码布局（source layout）。</p>
+</li>
+<li>
+<p>把剩下的 3 次函数调用执行完。</p>
+</li>
+<li>
+<p>让程序运行到结束。</p>
+</li>
+<li>
+<p>退出 GDB。</p>
+</li>
+</ol>
+</div>
+<!-- 原文页面：docs/executable/ -->
+<h2 id="from-source-code-to-executable">从源代码到可执行文件（From source code to executable）<a class="headerlink" href="#from-source-code-to-executable" title="Permanent link">&para;</a></h2>
+<p>既然你已经看到 <code>map</code> 是如何工作的，现在我们来深入看看，我们是如何从高层的 C 代码走到可执行文件的。</p>
+<p>本节有 10 道书面题，你必须在 Gradescope 上提交这些问题的答案。</p>
+<p>开始之前，我们会用到几个对你来说很可能陌生的编译选项。下面是我们要用到的选项汇总。</p>
+<ul>
+<li>
+<p><code>-Wall</code> —— 打开所有编译器警告。</p>
+</li>
+<li>
+<p><code>-m32</code> —— 按 i386 架构编译代码。</p>
+</li>
+<li>
+<p><code>-E</code> —— 只调用预处理器（PREPROCESSOR）。</p>
+</li>
+<li>
+<p><code>-S</code> —— 只调用编译器（COMPILER）。</p>
+</li>
+<li>
+<p><code>-c</code> —— 只调用编译器与汇编器（ASSEMBLER）。</p>
+</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">重要</p>
+<p>本作业中请使用 <code>i386-gcc</code>，而不是 <code>gcc</code>。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">译者注：四个阶段的对应关系</p>
+<p>原文按「预处理 → 编译 → 汇编 → 链接」四个阶段展开：<code>-E</code> 只做预处理、<code>-S</code> 只做编译（产出汇编）、<code>-c</code> 做编译加汇编（产出目标文件）、不带这些选项时还会做链接。对应关系如下（<code>→</code> 表示生成）：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>map.c      ──(-E 预处理)──→ map.i ──(-S 编译)──→ map.S ──(-c 汇编)──→ map.o ─┐
+                                                                              ├─(链接)─→ map
+recurse.c  ────────────────(-c 汇编，一步到位)──────────────→ recurse.o ─────┘
+</code></pre></div></td></tr></table></div>
+</div>
+<p>现在我们来调用编译器。编译器读取高层 C 代码，产出一类 x86 变体，即 8086 或 i386 汇编。</p>
+<p>编译 <code>map.c</code>，运行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -S -o map.S map.c
+</code></pre></div></td></tr></table></div>
+<p>这只会对 <code>map.c</code> 调用编译器，并把汇编代码输出到 <code>map.S</code>。</p>
+<p><strong>Q1.</strong> 生成 <code>recurse.S</code>，并找出哪些指令对应 <code>recur(i - 1)</code> 的递归调用。</p>
+<p>现在我们把编译出的代码汇编成可执行文件。要汇编代码，可以运行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -c map.S -o map.o
+</code></pre></div></td></tr></table></div>
+<p>这把我们的原始 x86 代码（<code>map.S</code>）变成机器码，即目标文件（object file，<code>map.o</code>）。</p>
+<p>我们也可以把这两步合并，直接对 C 文件运行 <code>i386-gcc -m32 -c</code>。可以运行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -c recurse.c -o recurse.o
+</code></pre></div></td></tr></table></div>
+<p>汇编器把原始汇编代码转换成目标文件，其中包含代码以及执行所需的其他数据与元数据（metadata）。不同操作系统使用不同类型的目标文件。本课程中我们使用 ELF（Executable and Linkable Format），即 Linux 使用的目标文件格式。我们先来看看 <code>map.o</code> 和 <code>recurse.o</code>。它们是目标文件，所以我们用 <code>objdump</code> 程序来读取它们。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-objdump -D map.o
+i386-objdump -D recurse.o
+</code></pre></div></td></tr></table></div>
+<p><strong>Q2.</strong> <code>.text</code> 与 <code>.data</code> 节（section）里分别放什么？请给出定性描述。</p>
+<p>汇编器会生成符号表（symbol table），它是目标文件的一部分。符号表包含所有可以被另一个目标文件全局引用（即在目标文件外部引用）的符号（即全局/静态变量与函数）。</p>
+<p><strong>Q3.</strong> 我们用什么命令查看 ELF 文件里的符号？（提示：还是用 <code>objdump</code>，看 <code>man objdump</code> 找到正确的选项。）</p>
+<p>下面是 <code>map.o</code> 符号表的一个片段：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>00000000 g O .data 00000004 stuff
+00000000 g F .text 00000060 main
+...
+00000000 *UND* 00000000 malloc
+00000000 *UND* 00000000 recur
+</code></pre></div></td></tr></table></div>
+<p><strong>Q4.</strong> <code>g</code>、<code>O</code>、<code>F</code> 与 <code>*UND*</code> 这几个标记分别是什么意思？</p>
+<p>最后，我们把两个目标文件链接起来，生成可执行文件。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 map.o recurse.o -o map
+</code></pre></div></td></tr></table></div>
+<p>注意我们本来也可以直接对 C 文件调用 <code>i386-gcc -m32 map.c recurse.c -o map</code>，用一条命令完成整个过程。构建系统（build system）常常把这些命令拆开，以加快编译速度（因为只有被改动的文件需要重新编译）。</p>
+<p><strong>Q5.</strong> 现在查看整个 <code>map</code> 程序的符号表。发生了什么变化？请给出总体描述，包括 <code>recur</code> 变成了什么样。</p>
+<p><code>objdump</code> 不只可以查看符号表——它还能向我们展示可执行文件的结构。运行 <code>i386-objdump -x -d map</code>。你会看到你的程序有几个段（segment），程序中函数与变量的名字对应着带地址或值的标签（label）。所有内容的核心就是段里的一块块数据。</p>
+<p>在 <code>objdump</code> 的输出里，这些段位于 section 标题之下。这两个术语之间其实有细微差别，你可以在网上进一步了解。</p>
+<p>用 <code>objdump</code> 的输出回答下面的问题：</p>
+<p><strong>Q6.</strong> <code>recur</code>（这个函数）位于哪个/哪些段或节？（<code>objdump</code> 中 <code>recur</code> 的地址不会和你在 gdb 里看到的完全一样。一个可选的进阶练习是想想为什么。<em>提示：见 <a href="https://en.wikipedia.org/wiki/Relocation_(computing)">维基百科上关于重定位（relocation）的条目</a>。</em>）</p>
+<p><strong>Q7.</strong> 全局变量位于哪个/哪些段或节？<em>提示：找找 <code>foo</code> 和 <code>stuff</code> 这两个变量。</em></p>
+<p><strong>Q8.</strong> 你在任何地方看到栈（stack）段或堆（heap）段了吗？请解释。</p>
+<p><strong>Q9.</strong> 根据 <code>map</code> 的输出，栈向哪个方向增长？（<em><strong>提醒：请用 <code>i386-exec ./map</code> 运行 <code>map</code>。</strong></em>）</p>
+<p>你运行 <code>map</code> 时，可能注意到它打印的是 <code>"CS362 is the best!"</code>。但我们想打印的是 <code>"CS162 is the best!"</code>。</p>
+<p>我们来看看发生了什么，办法是调用预处理阶段。编译器读取你的 C 代码，输出新的 C 代码。这到底做了什么？是时候弄清楚了！</p>
+<p>要预处理 <code>map.c</code>，运行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -E -o map.i map.c
+</code></pre></div></td></tr></table></div>
+<p><strong>Q10.</strong> 你可以看到 gcc 生成的 <code>map.i</code> 比原始 <code>map.c</code> 文件大得多。注意 define 指令执行的是字符串替换。</p>
+<p><strong>Q11.</strong> 修改 <code>Makefile</code>，确保打印的是 <code>"CS162 is the best!"</code>。你不得修改或新增任何其他文件。提示：参考 <a href="https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html">GCC 文档</a> 中的这一页。</p>
+<div class="admonition note">
+<p class="admonition-title">译者注</p>
+<p>原文此页的条目在渲染时多次从 1 重新开始（每段正文之后的条目都重新编号为 1），容易看乱。译文改用 Q1–Q11 连续标号：Q1–Q9 是需要提交的书面题，Q10 是一条观察，Q11 是修改 <code>Makefile</code> 的实操任务。原文开头写的是「本节有 10 道书面题」，与实际条目数略有出入；此处保留原文说法，并给出实际条目以便对照。</p>
+</div>
+<!-- 原文页面：docs/submission/ -->
+<h2 id="submission">提交（Submission）<a class="headerlink" href="#submission" title="Permanent link">&para;</a></h2>
+<h3 id="autograder_1">自动评分器（Autograder）<a class="headerlink" href="#autograder_1" title="Permanent link">&para;</a></h3>
+<p>要把代码推送到自动评分器，执行：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal/hw-intro
+git status
+git add words/main.c words/word_count.c limits.c Makefile
+git commit -m "Finished my first CS 162 assignment"
+git push personal main
+</code></pre></div></td></tr></table></div>
+<p>这会保存你的工作，也让授课教师有机会看到你的进展。恭喜你没有拖到最后一分钟！</p>
+<p>到 <a href="https://cs162.org/autograder">cs162.org/autograder</a> 查看关于你提交的更多细节。由于 GitHub pushhook 的一些问题，你可能需要在这个网站上手动触发一次构建。</p>
+<p>注意，提交到 Gradescope 的书面回答不会显示在自动评分器里，也不由它批改。</p>
+<p>希望读到这里，你对手头的工具已经稍微熟练一些了。前面的长路还需要它们！</p>
+<h3 id="gradescope">Gradescope<a class="headerlink" href="#gradescope" title="Permanent link">&para;</a></h3>
+<p>作业的书面部分要提交到 Gradescope。如果你已经选了这门课，你应该已经被加入 Gradescope 了。</p>
+<p>如果你不在 Gradescope 或自动评分器里，请在 Ed 上发一个私密帖，并<strong>附上你的姓名、邮箱和学号（Student ID）。</strong></p>
+<div class="admonition abstract">
+<p class="admonition-title">提交前检查清单</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>words/main.c</code> 与 <code>words/word_count.c</code> 已实现总词数与词频统计，<code>./words words.txt</code>、<code>./words words.txt words.txt</code>、<code>./words &lt; words.txt</code>、<code>printf hi | ./words</code> 输出正确。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>limits.c</code> 能打印真实的栈大小、进程数上限与文件描述符数上限（用软上限）。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>Makefile</code> 已修改，使 <code>map</code> 打印 <code>"CS162 is the best!"</code>，且未改动或新增其他文件。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> GDB 一节 25 步 walkthrough 的命令与加粗问题答案已记录。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 「从源代码到可执行文件」一节的书面题答案已准备提交。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 代码已 <code>git push personal main</code>，并在 autograder 上确认构建结果。</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 书面答案已提交到 Gradescope。</li>
+</ul>
+</div>
+<h2 id="_2">原文页面索引<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ol>
+<li><a href="https://cs162.org/static/hw/hw-intro/">HW 0: Introduction to CS 162</a> — 主页（Introduction）</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/">Setup</a> — 环境配置（Setup）</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/docker-workspace/">Docker Workspace setup</a> — Docker 工作区设置</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/github/">GitHub and the autograder</a> — GitHub 与自动评分器</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/workspace-config/">Workspace Configuration</a> — 工作区配置</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/code/">Editing code in your Workspace</a> — 在工作区中编辑代码</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/autograder/">Autograder</a> — 自动评分器</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/setup/git-debug/">Debugging git issues</a> — 排查 git 问题</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/tools/">Tools</a> — 工具</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/counting-words/">Counting words</a> — 统计词频</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/user-limits/">User limits</a> — 用户资源上限</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/gdb/">GDB basics</a> — GDB 基础</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/executable/">From source code to executable</a> — 从源代码到可执行文件</li>
+<li><a href="https://cs162.org/static/hw/hw-intro/docs/submission/">Submission</a> — 提交</li>
+</ol>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025~2026 Weary Bird
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/juanniaoxx" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
+      
+        <script src="../../../../theme/js/main.js"></script>
+      
+        <script src="../../../../theme/js/video-player.js"></script>
+      
+        <script src="../../../../theme/js/pdf-viewer.js"></script>
+      
+    
+  </body>
+</html>
