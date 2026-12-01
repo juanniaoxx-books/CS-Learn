@@ -2927,6 +2927,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2982,6 +2992,146 @@
     
   
     HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Slotted Pages & Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · Hashing & B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Sorting, Joins & Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · Serializability & OCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · ARIES, 2PC & Distributed
   
 
     
@@ -3132,7 +3282,7 @@
   <span class="md-ellipsis">
     
   
-    P0 Count-Min Sketch
+    P0 CMS
   
 
     
@@ -5539,7 +5689,7 @@
 </ul>
 <p>为说明这些原则，我们为 instructor 文件选一个以 dept_name 为搜索键的散列函数。所选的散列函数不仅要在我们一直使用的 instructor 示例文件上具备所需性质，而且要在一个大型大学（下辖许多系）的、规模真实的 instructor 文件上具备这些性质。</p>
 <p>假设我们决定用 26 个桶，并定义一个散列函数，把以字母表中第 i 个字母开头的名字映射到第 i 个桶。这种散列函数简单，但无法提供均匀分布，因为我们预期以 B、R 等字母开头的名字比以 Q、X 开头的多。</p>
-<p>现在假设要为搜索键 salary 设计散列函数。假设最低工资为 $30,000、最高为 $130,000，我们使用一个把值划分为 10 个区间的散列函数：$30,000–$40,000、$40,001–$50,000，依此类推。搜索键值的分布是均匀的（因为每个桶有相同数目的不同工资值），但不是随机的。工资在 $60,001 到 $70,000 之间的记录比工资在 $30,001 到 $40,000 之间的记录常见得多。结果记录的分布并不均匀——有些桶收到的记录比其他桶多。若函数具有随机分布，那么即使搜索键中存在这种相关性，分布的随机性也会使所有桶很可能大致拥有相同数目的记录，只要每个搜索键只出现在一小部分记录中即可。（若单个搜索键出现在很大一部分记录中，则无论用什么散列函数，包含它的桶都可能比其他桶记录多。）</p>
+<p>现在假设要为搜索键 salary 设计散列函数。假设最低工资为 $30,000、最高为 <span class="arithmatex">\(130,000，我们使用一个把值划分为 10 个区间的散列函数：\)</span>30,000–<span class="arithmatex">\(40,000、\)</span>40,001–$50,000，依此类推。搜索键值的分布是均匀的（因为每个桶有相同数目的不同工资值），但不是随机的。工资在 $60,001 到 $70,000 之间的记录比工资在 $30,001 到 $40,000 之间的记录常见得多。结果记录的分布并不均匀——有些桶收到的记录比其他桶多。若函数具有随机分布，那么即使搜索键中存在这种相关性，分布的随机性也会使所有桶很可能大致拥有相同数目的记录，只要每个搜索键只出现在一小部分记录中即可。（若单个搜索键出现在很大一部分记录中，则无论用什么散列函数，包含它的桶都可能比其他桶记录多。）</p>
 <p>典型的散列函数对搜索键中字符的内部二进制机器表示进行计算。这类简单散列函数先计算键中字符二进制表示之和，再对桶数取模返回。</p>
 <p>图 24.7 给出了把这种方案（8 个桶）应用于 instructor 文件的结果，假设字母表中第 i 个字母用整数 i 表示。</p>
 <p><img alt="图 24.7 图 24.7　instructor 文件以 dept_name 为键的散列组织" src="../images/ch24/fig-24-7.png" /></p>
@@ -5987,6 +6137,10 @@
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

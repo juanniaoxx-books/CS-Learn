@@ -2524,6 +2524,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2579,6 +2589,146 @@
     
   
     HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Slotted Pages & Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · Hashing & B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Sorting, Joins & Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · Serializability & OCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · ARIES, 2PC & Distributed
   
 
     
@@ -2729,7 +2879,7 @@
   <span class="md-ellipsis">
     
   
-    P0 Count-Min Sketch
+    P0 CMS
   
 
     
@@ -4564,6 +4714,43 @@
   <h1>从作业1中学习到内容</h1>
 
 <p><a href="../../Homework/HW1/">🔗Homework1-SQL</a></p>
+<p>可以使用 <code>.schema</code> 展示表具有哪些属性,对于内容比较多的表可以使用 <code>--indent</code> 来格式化输出结果</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">.</span><span class="k">schema</span><span class="w"> </span><span class="n">athletes</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>CREATE<span class="w"> </span>TABLE<span class="w"> </span>athletes<span class="o">(</span>code<span class="w"> </span>VARCHAR,<span class="w"> </span><span class="s2">"name"</span><span class="w"> </span>VARCHAR,<span class="w"> </span>gender<span class="w"> </span>BIGINT,<span class="w"> </span><span class="s2">"function"</span><span class="w"> </span>VARCHAR,<span class="w"> </span>country_code<span class="w"> </span>VARCHAR,<span class="w"> </span>nationality_code<span class="w"> </span>VARCHAR,<span class="w"> </span>height<span class="w"> </span>BIGINT,<span class="w"> </span>weight<span class="w"> </span>DOUBLE,<span class="w"> </span>disciplines<span class="w"> </span>VARCHAR,<span class="w"> </span>events<span class="w"> </span>VARCHAR,<span class="w"> </span>birth_date<span class="w"> </span>VARCHAR,<span class="w"> </span>occupation<span class="w"> </span>VARCHAR,<span class="w"> </span>lang<span class="w"> </span>VARCHAR<span class="o">)</span><span class="p">;</span><span class="w"> </span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="p">.</span><span class="k">schema</span><span class="w"> </span><span class="c1">--indent athletes;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">athletes</span><span class="p">(</span>
+<span class="w">  </span><span class="n">code</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="ss">"name"</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">gender</span><span class="w"> </span><span class="nb">BIGINT</span><span class="p">,</span>
+<span class="w">  </span><span class="ss">"function"</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">country_code</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">nationality_code</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">height</span><span class="w"> </span><span class="nb">BIGINT</span><span class="p">,</span>
+<span class="w">  </span><span class="n">weight</span><span class="w"> </span><span class="n">DOUBLE</span><span class="p">,</span>
+<span class="w">  </span><span class="n">disciplines</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">events</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">birth_date</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">occupation</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">,</span>
+<span class="w">  </span><span class="n">lang</span><span class="w"> </span><span class="nb">VARCHAR</span>
+<span class="p">);;</span>
+</code></pre></div></td></tr></table></div>
 
 
 
@@ -4640,6 +4827,10 @@
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

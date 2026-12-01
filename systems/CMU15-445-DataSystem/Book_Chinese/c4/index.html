@@ -2452,7 +2452,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#45-sql" class="md-nav__link">
+  <a href="#SQL数据类型与模式" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.5 SQL 数据类型与模式
@@ -3058,6 +3058,16 @@
       
         
       
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -3113,6 +3123,146 @@
     
   
     HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Slotted Pages & Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · Hashing & B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Sorting, Joins & Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · Serializability & OCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Homework/HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · ARIES, 2PC & Distributed
   
 
     
@@ -3263,7 +3413,7 @@
   <span class="md-ellipsis">
     
   
-    P0 Count-Min Sketch
+    P0 CMS
   
 
     
@@ -5324,7 +5474,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#45-sql" class="md-nav__link">
+  <a href="#SQL数据类型与模式" class="md-nav__link">
     <span class="md-ellipsis">
       
         4.5 SQL 数据类型与模式
@@ -6191,7 +6341,7 @@
 <p>第二个约束的写法留作练习。尽管这两个约束都可以用 <code>check</code> 谓词表达，但使用断言可能更自然，尤其是对第二个约束而言。</p>
 <p>创建断言时，系统会检验其有效性。如果断言有效，那么以后对数据库的任何修改，只有不导致该断言被违反时才被允许。如果创建了复杂的断言，这种检验可能带来相当大的开销。因此，使用断言应当非常谨慎。由于检验和维护断言的开销很高，一些系统开发者干脆不支持一般断言，或者只提供更易于检验的专用断言形式。</p>
 <p>目前，广泛使用的数据库系统都不支持 <code>check</code> 子句谓词中的子查询，也不支持 <code>create assertion</code> 构造。不过，如果数据库系统支持触发器（5.3 节介绍），则可以用触发器实现等价的功能。5.3 节还描述了如何用触发器实现针对 time_slot_id 的参照完整性约束。</p>
-<h2 id="45-sql">4.5 SQL 数据类型与模式<a class="headerlink" href="#45-sql" title="Permanent link">&para;</a></h2>
+<h2 id="SQL数据类型与模式">4.5 SQL 数据类型与模式<a class="headerlink" href="#SQL数据类型与模式" title="Permanent link">&para;</a></h2>
 <p>在第 3 章中，我们介绍了 SQL 支持的许多内置数据类型，例如整数类型、实数类型和字符类型。SQL 还支持另外一些内置数据类型，下面予以介绍。我们还将介绍如何在 SQL 中创建基本的用户定义类型。</p>
 <h3 id="451-sql">4.5.1 SQL 中的日期和时间类型<a class="headerlink" href="#451-sql" title="Permanent link">&para;</a></h3>
 <p>除 3.2 节介绍的基本数据类型之外，SQL 标准还支持若干与日期和时间有关的数据类型：</p>
@@ -7013,6 +7163,10 @@
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       
