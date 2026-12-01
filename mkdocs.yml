@@ -116,10 +116,15 @@ nav:
           - P4 · Concurrency Control: systems/CMU15-445-DataSystem/Project/P4.md
       - 作业:
           - HW1 · SQL: systems/CMU15-445-DataSystem/Homework/HW1.md
+          - HW2 · Slotted Pages & Compression: systems/CMU15-445-DataSystem/Homework/HW2.md
+          - HW3 · Hashing & B+Tree: systems/CMU15-445-DataSystem/Homework/HW3.md
+          - HW4 · Sorting, Joins & Optimization: systems/CMU15-445-DataSystem/Homework/HW4.md
+          - HW5 · Serializability & OCC: systems/CMU15-445-DataSystem/Homework/HW5.md
+          - HW6 · ARIES, 2PC & Distributed: systems/CMU15-445-DataSystem/Homework/HW6.md
       - L0 · SQL 与 C++ 容器:
           - SQL: systems/CMU15-445-DataSystem/L0/SQL.md
           - P0 C++: systems/CMU15-445-DataSystem/L0/P0-note-C++.md
-          - P0 Count-Min Sketch: systems/CMU15-445-DataSystem/L0/P0-note-Count-Min.md
+          - P0 CMS: systems/CMU15-445-DataSystem/L0/P0-note-Count-Min.md
           - C++ 容器库: systems/CMU15-445-DataSystem/L0/Containers_Library.md
           - RAII: systems/CMU15-445-DataSystem/L0/RAII.md
       - L1 · 关系模型与代数: systems/CMU15-445-DataSystem/L1/L1.md
@@ -204,6 +209,8 @@ markdown_extensions:
   - pymdownx.mark
   - pymdownx.snippets
   - pymdownx.smartsymbols
+  - pymdownx.arithmatex:
+      generic: true
   - pymdownx.tilde
   - pymdownx.superfences:
       custom_fences:
@@ -230,6 +237,8 @@ extra_css:
   - theme/css/main.css
 
 extra_javascript:
+  - javascripts/mathjax.js
+  - javascripts/mathjax/tex-mml-svg.js
   - theme/js/main.js
   - theme/js/video-player.js
   - theme/js/pdf-viewer.js
