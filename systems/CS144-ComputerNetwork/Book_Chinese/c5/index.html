@@ -1,0 +1,7197 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="学习笔记 · 算法 · 系统 · C++">
+      
+      
+        <meta name="author" content="Weary Bird">
+      
+      
+        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/systems/CS144-ComputerNetwork/Book_Chinese/c5/">
+      
+      
+        <link rel="prev" href="../c4/">
+      
+      
+        <link rel="next" href="../c6/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>第 5 章 网络层：控制平面 - Weary Bird</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../../theme/css/main.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var nav = null;
+      var toc = null;
+
+      try {
+        nav = window.localStorage.getItem('wb-sidebar-nav');
+        toc = window.localStorage.getItem('wb-sidebar-toc');
+      } catch (e) {
+        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+      }
+
+      if (nav !== 'open') root.classList.add('nav-collapsed');
+      if (toc !== 'open') root.classList.add('toc-collapsed');
+    })();
+  </script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="white" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+
+
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      </button>
+    
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Weary Bird
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第 5 章 网络层：控制平面
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+      </button>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Weary Bird" class="md-nav__button md-logo" aria-label="Weary Bird" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Weary Bird
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    juanniaoxx/Algorithm-notes
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    大厂面试
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    大厂面试
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++后端(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++后端(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 基础与 STL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据库与 Redis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    并发编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    系统设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E7%AE%97%E6%B3%95%E6%89%8B%E6%92%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法手撕
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/C%2B%2B%E5%90%8E%E7%AB%AF/%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目深挖
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_3_1" id="__nav_2_3_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_2_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    kvcore 内存 KV 内核(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/DEV_ENV/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    开发环境（DEV_ENV）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3_1_3" id="__nav_2_3_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    笔记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_2_3_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    笔记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 任务书
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/Note/P0_Learn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    阶段0 · P0 复盘
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/WHY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    为什么做（WHY）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ARCHITECTURE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    架构决策（ADR）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/ROADMAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    路线图（ROADMAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/CODE_STYLE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    代码规范（CODE_STYLE）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/TESTING/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    测试策略（TESTING）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/INTERVIEW_MAP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    面试地图（INTERVIEW_MAP）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%A7%E5%8E%82%E9%9D%A2%E8%AF%95/%E9%A1%B9%E7%9B%AE/kvcore/RESUME/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简历话术（RESUME）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    算法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    算法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法基础班(基础算法ing)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Basic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与十二周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/01_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/02_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/03_Search_and_Graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 搜索与图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/04_Number_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/05_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-basic/06_Greedy_and_Complexity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 贪心与时空复杂度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AcWing 算法进阶班(未开始)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AcWing 算法进阶班(未开始)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/Acwing-Advanced/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与二十一周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习法与验收
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/01_Dynamic_Programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/02_Search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 搜索
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/03_Graph_Theory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 · 图论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/04_Advanced_Data_Structures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 · 高级数据结构
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/05_Mathematics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 数学知识
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/acwing-advanced/06_Basic_Algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 · 基础算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSAPP
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CSAPP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CSAPP/csapp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CMU 15-445 数据库系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CMU 15-445 数据库系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/CMU15-445/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · C++ Primer（Count-Min Sketch）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · Buffer Pool Manager
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · Query Execution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Project/P4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P4 · Concurrency Control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Slotted Pages & Compression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · Hashing & B+Tree
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Sorting, Joins & Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · Serializability & OCC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/Homework/HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · ARIES, 2PC & Distributed
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_4" id="__nav_5_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L0 · SQL 与 C++ 容器
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    L0 · SQL 与 C++ 容器
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/SQL/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/P0-note-C%2B%2B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/P0-note-Count-Min/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 CMS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/Containers_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ 容器库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L0/RAII/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAII
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 关系模型与代数
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L2/L2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L2 · Modern SQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CMU15-445-DataSystem/L3/L3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L3 · Files & Pages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS162 操作系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS162 操作系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/CS162/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 10 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    项目
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    项目
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P0 · Pregame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P1 · User Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P2 · Threads
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Project/P3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    P3 · File Systems
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    作业
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    作业
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/HW0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW0 · Introduction（环境与工具）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/HW1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW1 · List（链表与多线程词频）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/HW2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW2 · Shell（进程控制与管道）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/HW3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW3 · HTTP（服务器与代理）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/HW4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW4 · Memory（sbrk 与 malloc）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/HW5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW5 · MapReduce（容错调度）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/HW6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HW6 · KV Service + Raft
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/Homework/RPCLab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPC Lab（RPC 与 KV Store）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../CS162-OperatingSystem/L1/L1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L1 · 什么是操作系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CS144 计算机网络
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    CS144 计算机网络
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cs144/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    教材中译
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    教材中译
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 1 章 计算机网络与因特网
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 应用层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 3 章 运输层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 4 章 网络层：数据平面
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 网络层：控制平面
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 网络层：控制平面
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 引言
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 路由选择算法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 路由选择算法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#521-ls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.1 链路状态（LS）路由选择算法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#522-dv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.2 距离向量（DV）路由选择算法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2.2 距离向量（DV）路由选择算法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        距离向量算法：链路代价变化与链路故障
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        距离向量算法：加入毒性逆转
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ls-dv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LS 与 DV 路由算法的比较
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-ospf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 因特网中的域内路由：OSPF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 因特网中的域内路由：OSPF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ospf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开放最短路径优先（OSPF）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-isp-bgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 ISP 之间的路由：BGP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 ISP 之间的路由：BGP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-bgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.1 BGP 的作用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-bgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.2 通告 BGP 路由信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.3 确定最佳路由
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4.3 确定最佳路由">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        热土豆路由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选路算法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#544-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.4 IP 任播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#545" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.5 路由策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#546" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.6 把一切拼起来：获得因特网存在性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-sdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 SDN 控制平面
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 SDN 控制平面">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-sdn-sdn-sdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 SDN 控制平面：SDN 控制器与 SDN 网络控制应用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-openflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 OpenFlow 协议
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#553" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.3 数据平面与控制平面的交互：一个例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#554-sdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.4 SDN：过去与未来
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-icmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 ICMP：因特网控制报文协议
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-snmpnetconfyang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 网络管理与 SNMP、NETCONF/YANG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 网络管理与 SNMP、NETCONF/YANG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#571" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.1 网络管理框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#572-snmpmib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.2 简单网络管理协议（SNMP）与管理信息库（MIB）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7.2 简单网络管理协议（SNMP）与管理信息库（MIB）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        管理信息库（MIB）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#573-netconf-yang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.3 网络配置协议（NETCONF）与 YANG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7.3 网络配置协议（NETCONF）与 YANG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YANG
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录：章末实验与作业
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#term-glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        术语速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 6 章 链路层与局域网
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 无线与移动网络
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../c8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 8 章 计算机网络中的安全
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_7_3" id="__nav_7_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Checkpoints
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Lab Checkpoints
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C0 · networking warmup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C1 · stitching substrings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C2 · the TCP receiver
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C3 · the TCP sender
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C4 · measuring the real world
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C5 · the network interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C6 · building an IP router
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../checkpoint/C7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C7 · making an Internet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++ Primer 5th
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    导读与 8 周计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1_2" id="__nav_8_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文翻译
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    中文翻译
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第七章 类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第八章 IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第九章 顺序容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十章 泛型算法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十一章 关联容器
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十二章 动态内存
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十三章 拷贝控制
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十四章 重载运算与类型转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十五章 面向对象程序设计
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十六章 模板与泛型编程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十七章 标准库特殊设施
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十八章 用于大型程序的工具
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/Book_chinese/c19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第十九章 特殊工具与技术
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/07_Classes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    类
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../languages/cpp/primer/08_IO_Library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IO库
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    杂记
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    杂记
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E5%AD%A6%E4%B9%A0%E8%AE%A1%E5%88%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习计划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%BB%98%E7%94%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    绘画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/CG%E9%80%A0%E5%9E%8B%E4%B8%8E%E8%AE%BE%E8%AE%A1%E5%9F%BA%E7%A1%80/5-%E5%85%89%E5%BD%B1%E6%8E%A8%E7%90%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 光影推理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/%E7%94%BB/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/%E4%BA%BA%E4%BD%93%E7%BB%93%E6%9E%84%E5%8E%9F%E7%90%86%E4%B8%8E%E7%BB%98%E7%94%BB%E6%95%99%E5%AD%A6/%E4%BA%BA%E4%BD%93%E6%94%AF%E6%9E%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    读书笔记 · 人体支架
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/HSYFPC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    如何上好第一门编程课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../blog/vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VSCode 配置
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/two-sum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../%E5%A4%87%E6%B3%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    站点说明
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 引言
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 路由选择算法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2 路由选择算法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#521-ls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.1 链路状态（LS）路由选择算法
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#522-dv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.2 距离向量（DV）路由选择算法
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2.2 距离向量（DV）路由选择算法">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        距离向量算法：链路代价变化与链路故障
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        距离向量算法：加入毒性逆转
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ls-dv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LS 与 DV 路由算法的比较
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#53-ospf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 因特网中的域内路由：OSPF
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.3 因特网中的域内路由：OSPF">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ospf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        开放最短路径优先（OSPF）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#54-isp-bgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4 ISP 之间的路由：BGP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4 ISP 之间的路由：BGP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#541-bgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.1 BGP 的作用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#542-bgp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.2 通告 BGP 路由信息
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#543" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.3 确定最佳路由
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.4.3 确定最佳路由">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        热土豆路由
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        选路算法
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#544-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.4 IP 任播
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#545" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.5 路由策略
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#546" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.4.6 把一切拼起来：获得因特网存在性
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#55-sdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5 SDN 控制平面
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.5 SDN 控制平面">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#551-sdn-sdn-sdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.1 SDN 控制平面：SDN 控制器与 SDN 网络控制应用
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#552-openflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.2 OpenFlow 协议
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#553" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.3 数据平面与控制平面的交互：一个例子
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#554-sdn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.5.4 SDN：过去与未来
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#56-icmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.6 ICMP：因特网控制报文协议
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#57-snmpnetconfyang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7 网络管理与 SNMP、NETCONF/YANG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7 网络管理与 SNMP、NETCONF/YANG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#571" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.1 网络管理框架
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#572-snmpmib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.2 简单网络管理协议（SNMP）与管理信息库（MIB）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7.2 简单网络管理协议（SNMP）与管理信息库（MIB）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mib" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        管理信息库（MIB）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#573-netconf-yang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.7.3 网络配置协议（NETCONF）与 YANG
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.7.3 网络配置协议（NETCONF）与 YANG">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#yang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        YANG
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#58" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.8 小结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        附录：章末实验与作业
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#term-glossary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        术语速查
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="5">第 5 章 网络层：控制平面<a class="headerlink" href="#5" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">原文与说明</p>
+<p>本文译自 James F. Kurose、Keith W. Ross 合著的 <em>Computer Networking: A Top-Down Approach</em>（第 8 版）第 5 章 <strong>The Network Layer: Control Plane</strong>。译文按原文节次逐段对应，图号沿用原书；章末的 “Homework Problems and Questions” 按约定略去，三个章末实验/作业（Socket Programming Assignment 5: ICMP Ping、Programming Assignment: Routing、Wireshark Lab: ICMP）保留说明文字并合并为附录。本章共 22 幅编号插图（图 5.1 至图 5.22），全部重绘为 SVG。</p>
+<p>专业术语首次出现时写作 <code>&#123;++中文（English）++&#125;</code>，缩写以加粗形式给出；此后统一使用中文或通行缩写，完整对照见文末<a href="#term-glossary">术语速查</a>。</p>
+<p><strong>关于插图</strong>：本章插图均为概念图、协议交互、拓扑与报文格式图，已按原图重绘为 SVG，图内标签保留英文，图题用中文并附英文原题；链路状态表（表 5.1）、SNMPv3 <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 类型（表 5.2）、NETCONF 操作（表 5.3）等数据均与原文一致。</p>
+</div>
+<div class="admonition abstract">
+<p class="admonition-title">本章导读</p>
+<p>第 4 章讲了网络层的“数据平面”——路由器如何转发数据报；本章补上另一半“控制平面”——那些<strong>决定路由如何被计算、维护与下发</strong>的网络级逻辑。它既决定数据报沿着怎样的端到端路径从源主机走到目的主机，也决定网络层各部件与服务如何被配置和管理。</p>
+<table>
+<thead>
+<tr>
+<th>节</th>
+<th>主题</th>
+<th>核心问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1</td>
+<td>引言</td>
+<td>控制平面的两种实现方式：逐路由器控制 vs 逻辑集中式控制</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td>路由选择算法</td>
+<td>链路状态（Dijkstra）与距离向量（Bellman-Ford）如何计算最小代价路径</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td>域内路由：OSPF</td>
+<td>单个自治系统（AS）内部如何路由，为什么要分层</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td>ISP 之间路由：BGP</td>
+<td>各 AS 如何“粘合”成因特网；路径属性、策略与选路</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td>SDN 控制平面</td>
+<td>控制器、OpenFlow 与网络控制应用如何协同工作</td>
+</tr>
+<tr>
+<td>5.6</td>
+<td>ICMP</td>
+<td>差错报告与 ping、Traceroute 背后的机制</td>
+</tr>
+<tr>
+<td>5.7</td>
+<td>网络管理与 SNMP/NETCONF</td>
+<td>管理框架、SNMP/<abbr title="Management Information Base，管理信息库">MIB</abbr> 与 NETCONF/YANG</td>
+</tr>
+<tr>
+<td>5.8</td>
+<td>小结</td>
+<td>全章回顾与通往链路层的路标</td>
+</tr>
+</tbody>
+</table>
+<p>读完之后，你应当能够：</p>
+<ul>
+<li>区分<strong>逐路由器控制</strong>与<strong>逻辑集中式控制</strong>，并说清各自的数据平面与控制平面如何划分；</li>
+<li>手算并描述 Dijkstra 链路状态算法与 Bellman-Ford 距离向量算法，解释“无穷计数”与“毒性逆转”；</li>
+<li>说清为什么因特网要把路由分成<strong>域内</strong>（OSPF）与<strong>域间</strong>（BGP）两级，以及 BGP 的 AS-PATH、NEXT-HOP、本地偏好与热土豆选路；</li>
+<li>描述 SDN 控制器、OpenFlow 协议与网络控制应用的分工，以及 SDN 与 <abbr title="Network Functions Virtualization，网络功能虚拟化">NFV</abbr> 的关系；</li>
+<li>列举 ICMP 的常见报文类型，并解释 ping 与 Traceroute 的工作原理；</li>
+<li>区分网络管理中的 SNMP/<abbr title="Management Information Base，管理信息库">MIB</abbr> 与 NETCONF/YANG 两种方法及其适用场景。</li>
+</ul>
+</div>
+<h2 id="51">5.1 引言<a class="headerlink" href="#51" title="Permanent link">&para;</a></h2>
+<p>让我们先通过回顾图 4.2 与图 4.3，快速为网络<ins class="critic">控制平面（control plane）</ins>的学习设定背景。在那两幅图中我们看到，<ins class="critic">转发表（forwarding table）</ins>（在基于目的地的转发中）与<ins class="critic">流表（flow table）</ins>（在通用转发中）是连接网络层数据平面与控制平面的主要元素。我们了解到，这些表规定了路由器局部的数据平面转发行为；并且在通用转发中，所采取的动作不仅包括把分组转发到路由器的某个输出端口，还可能包括丢弃分组、复制分组，以及/或改写第 2、3、4 层分组首部的字段。</p>
+<p>在本章中，我们将研究这些转发表与流表是如何被计算、维护和安装的。在第 4.1 节对网络层的引言中，我们已经了解到有两种可能的做法。</p>
+<ul>
+<li><strong>逐路由器控制</strong>。图 5.1 展示的是路由选择算法运行在每一台路由器中的情形：每台路由器内部同时包含转发功能与路由选择功能。每台路由器都有一个路由选择组件，它与其他路由器中的路由选择组件通信，以计算其转发表中的表项。这种逐路由器控制的方法在因特网中已经使用了几十年。我们将在 5.3 节与 5.4 节学习的 OSPF 与 BGP 协议，正是基于这种逐路由器控制的方法。</li>
+</ul>
+<figure>
+  <img src="../images/ch05/fig-5-1.svg" alt="图 5.1 逐路由器控制">
+  <figcaption>图 5.1 · 逐路由器控制：各路由选择算法组件在控制平面中交互（Per-router control: Individual routing algorithm components interact in the control plane）</figcaption>
+</figure>
+
+<ul>
+<li><strong>逻辑集中式控制</strong>。图 5.2 展示的是这样一个情形：一个逻辑集中式的控制器计算并分发供每一台路由器使用的转发表。正如我们在 4.4 节与 4.5 节所见，通用的“匹配加动作”抽象允许路由器执行传统的 IP 转发，以及一组丰富的其他功能（负载分担、防火墙与 NAT），这些功能此前是在独立的中件盒（middlebox）中实现的。</li>
+</ul>
+<figure>
+  <img src="../images/ch05/fig-5-2.svg" alt="图 5.2 逻辑集中式控制">
+  <figcaption>图 5.2 · 逻辑集中式控制：一个独立的、通常远程的控制器与本地控制代理（CA）交互（Logically centralized control: A distinct, typically remote, controller interacts with local control agents (CAs)）</figcaption>
+</figure>
+
+<p>控制器通过一个定义良好的协议，与每台路由器中的<ins class="critic">控制代理（control agent）</ins>（<strong>CA</strong>）交互，以配置和管理该路由器的流表。通常，CA 的功能十分有限；它的任务就是与控制器通信，并执行控制器的命令。与图 5.1 中的路由选择算法不同，各 CA 既不会彼此直接交互，也不会主动参与转发表的计算。这是逐路由器控制与逻辑集中式控制之间的一个关键区别。</p>
+<p>所谓“逻辑集中式”控制 [Levin 2012]，我们指的是：路由控制服务被访问时，<strong>就好像</strong>它是一个单一的中心服务点，尽管该服务实际上很可能由多台服务器实现，以提供容错能力与性能可扩展性。正如我们将在 5.5 节看到的，SDN 采用了这种逻辑集中式控制器的概念——这种方法在生产部署中得到越来越多的采用。Google 使用 SDN 来控制其内部 B4 全球广域网中的路由器，该网络把它的各数据中心互连起来 [Jain 2013]。微软研究院的 SWAN [Hong 2013] 使用逻辑集中式控制器来管理广域网与数据中心网络之间的路由与转发。主要的 ISP 部署——包括 COMCAST 的 ActiveCore 与 Deutsche Telekom 的 Access 4.0——正在把 SDN 积极融入其网络。而且，正如我们将在第 8 章看到的，SDN 控制同样是 4G/5G 蜂窝网络的核心。[AT&amp;T 2019] 写道：“……SDN 不是愿景、目标或承诺，它已经是现实。到明年年底，我们 75% 的网络功能将完全虚拟化并由软件控制。”中国电信与中国联通正在数据中心内部以及数据中心之间使用 SDN [Li 2015]。</p>
+<p><ins class="critic">软件定义网络（Software-Defined Networking）</ins>（<strong>SDN</strong>）由此构成网络层控制平面的一种全新实现方式，我们将在 5.5 节深入讨论。在此之前，先学习两种传统而基础的路由选择算法——它们同样是 SDN 控制器的“计算内核”。</p>
+<h2 id="52">5.2 路由选择算法<a class="headerlink" href="#52" title="Permanent link">&para;</a></h2>
+<p>在本节中，我们将研究<ins class="critic">路由选择算法（routing algorithm）</ins>，其目标是通过路由器网络，确定从发送方到接收方的“好”路径（等价地，好路由）。通常，“好”路径是指代价最小的路径。然而我们也会看到，在实践中，诸如策略问题（例如“属于组织 Y 的路由器 x 不应转发任何源自组织 Z 所属网络的分组”这样的规则）等现实考量也会发挥作用。我们要指出：无论网络控制平面采用逐路由器控制还是逻辑集中式控制的方法，分组在从发送主机前往接收主机的途中，都必须经过一个定义良好的路由器序列。因此，计算这些路径的路由选择算法具有根本的重要性，是“网络学最重要的基本概念”榜单的有力候选。</p>
+<p>我们用**图（graph）**来形式化路由问题。回想一下，图 <span class="arithmatex">\(G=(N,E)\)</span> 是由节点集合 <span class="arithmatex">\(N\)</span> 与边的集合 <span class="arithmatex">\(E\)</span> 组成的，其中每条边是 <span class="arithmatex">\(N\)</span> 中一对节点。在网络层路由的语境下，图中的节点代表路由器——即做出分组转发决策的位置——而连接这些节点的边代表这些路由器之间的物理链路。图 5.3 展示了计算机网络的这种图抽象。当我们研究 BGP 域间路由协议时会看到，节点代表网络，而连接两个节点的边代表这两个网络之间的直接连通性（称为对等，peering）。想查看一些表示真实网络地图的图，见 [CAIDA 2020]；关于不同的基于图的模型在多大程度上能模拟因特网的讨论，见 [Zegura 1997, Faloutsos 1999, Li 2004]。</p>
+<figure>
+  <img src="../images/ch05/fig-5-3.svg" alt="图 5.3 计算机网络的抽象图模型">
+  <figcaption>图 5.3 · 计算机网络的抽象图模型（Abstract graph model of a computer network）</figcaption>
+</figure>
+
+<p>如图 5.3 所示，每条边还有一个表示其<strong>代价</strong>的值。通常，一条边的代价可以反映对应链路的物理长度（例如，跨洋链路的代价可能高于短途陆地链路）、链路速率，或与链路相关的金钱成本。就我们的目的而言，我们直接把边的代价视为给定值，而不关心它们是如何确定的。对于 <span class="arithmatex">\(E\)</span> 中的任意边 <span class="arithmatex">\((x,y)\)</span>，我们用 <span class="arithmatex">\(c(x,y)\)</span> 表示节点 <span class="arithmatex">\(x\)</span> 与 <span class="arithmatex">\(y\)</span> 之间那条边的代价。如果 <span class="arithmatex">\((x,y)\)</span> 不属于 <span class="arithmatex">\(E\)</span>，我们令 <span class="arithmatex">\(c(x,y)=\infty\)</span>。此外，我们这里只考虑<strong>无向图</strong>（即边没有方向的图），因此边 <span class="arithmatex">\((x,y)\)</span> 与边 <span class="arithmatex">\((y,x)\)</span> 相同，且 <span class="arithmatex">\(c(x,y)=c(y,x)\)</span>；不过我们研究的算法可以很容易地扩展到每条方向代价不同的有向链路情形。另外，如果 <span class="arithmatex">\((x,y)\)</span> 属于 <span class="arithmatex">\(E\)</span>，就称节点 <span class="arithmatex">\(y\)</span> 是节点 <span class="arithmatex">\(x\)</span> 的一个<strong>邻居</strong>。</p>
+<p>在给图抽象中的各条边分配了代价之后，路由选择算法的一个自然目标就是找出源与目的地之间的最小代价路径。为了使这个问题更精确，回想图 <span class="arithmatex">\(G=(N,E)\)</span> 中的一条<strong>路径</strong>是一个节点序列 <span class="arithmatex">\((x_1, x_2, \dots, x_p)\)</span>，使得每一对 <span class="arithmatex">\((x_1,x_2)\)</span>、<span class="arithmatex">\((x_2,x_3)\)</span>、…、<span class="arithmatex">\((x_{p-1},x_p)\)</span> 都是 <span class="arithmatex">\(E\)</span> 中的边。路径 <span class="arithmatex">\((x_1,x_2,\dots,x_p)\)</span> 的代价就是该路径上所有边代价之和，即 <span class="arithmatex">\(c(x_1,x_2)+c(x_2,x_3)+\dots+c(x_{p-1},x_p)\)</span>。给定任意两个节点 <span class="arithmatex">\(x\)</span> 与 <span class="arithmatex">\(y\)</span>，两者之间通常存在许多条路径，每条路径都有一个代价，其中一条或多条是最小代价路径。因此最小代价问题十分清晰：<strong>找出一条源与目的地之间代价最小的路径</strong>。例如在图 5.3 中，源节点 <span class="arithmatex">\(u\)</span> 与目的节点 <span class="arithmatex">\(w\)</span> 之间的最小代价路径是 <span class="arithmatex">\((u,x,y,w)\)</span>，其路径代价为 3。注意，如果图中所有边的代价相同，那么最小代价路径也就是最短路径（即源与目的地之间链路数最少的路径）。</p>
+<p>作为一个小练习，试求图 5.3 中从节点 <span class="arithmatex">\(u\)</span> 到 <span class="arithmatex">\(z\)</span> 的最小代价路径，并想一想你是如何算出这条路径的。如果你和大多数人一样，你会先端详图 5.3，追踪几条从 <span class="arithmatex">\(u\)</span> 到 <span class="arithmatex">\(z\)</span> 的路线，然后以某种方式说服自己：所选路径在所有可能路径中代价最小。（你是否检查了 <span class="arithmatex">\(u\)</span> 与 <span class="arithmatex">\(z\)</span> 之间全部 17 条可能路径？大概没有！）这样的计算是<strong>集中式路由选择算法</strong>的一个例子——算法在一个位置运行，即你的大脑，并拥有关于网络的完整信息。从更宽的角度看，我们可以根据算法是集中式还是分散式来对路由选择算法进行分类。</p>
+<ul>
+<li>
+<p><strong>集中式路由选择算法</strong>使用关于网络的完整、全局知识，计算源与目的地之间的最小代价路径。也就是说，算法把<strong>所有</strong>节点之间的连通性以及<strong>所有</strong>链路代价作为输入。这就要求算法在实际执行计算之前，设法获得这些信息。计算本身可以在一个站点运行（例如图 5.2 中那样的逻辑集中式控制器），也可以在每一台路由器的路由选择组件中复制运行（例如图 5.1 中那样）。不过，这里关键的区分特征是：算法拥有关于连通性与链路代价的完整信息。拥有全局状态信息的算法通常被称为<ins class="critic">链路状态（link-state）</ins>（<strong>LS</strong>）算法，因为算法必须知道网络中每条链路的代价。我们将在 5.2.1 节研究 LS 算法。</p>
+</li>
+<li>
+<p>在<strong>分散式路由选择算法</strong>中，最小代价路径的计算由各路由器以迭代、分布的方式执行。没有一个节点拥有关于所有网络链路代价的完整信息。相反，每个节点开始时只知道它自己直接相连链路的代价。随后，通过与相邻节点的迭代计算和信息交换，一个节点逐渐计算出到某个目的地或一组目的地的最小代价路径。我们将在 5.2.2 节研究的分散式路由选择算法称为<ins class="critic">距离向量（distance-vector）</ins>（<strong>DV</strong>）算法，因为每个节点维护着一个向量，其中是对网络中所有其他节点的代价（距离）的估计。这种在相邻路由器之间进行交互报文交换的分散式算法，也许更自然地适用于路由器彼此直接交互的控制平面，如图 5.1 那样。</p>
+</li>
+</ul>
+<p>对路由选择算法分类的第二种宽泛方式，是看它们是<strong>静态</strong>的还是<strong>动态</strong>的。在静态路由选择算法中，路由随时间变化得非常缓慢，而且往往是人为干预的结果（例如，有人手工编辑链路代价）。动态路由选择算法会随着网络流量负载或拓扑的变化而改变路由路径。动态算法可以周期性地运行，也可以直接响应拓扑或链路代价的变化。虽然动态算法对网络变化的响应更灵敏，但它们也更容易出现路由环路与路由振荡等问题。</p>
+<p>对路由选择算法分类的第三种方式，是看它们是<strong>负载敏感</strong>的还是<strong>负载不敏感</strong>的。在负载敏感的算法中，链路代价动态变化以反映底层链路的当前拥塞程度。如果一条当前拥塞的链路被赋予较高的代价，路由选择算法就倾向于绕开这条拥塞链路选择路由。虽然早期的 ARPAnet 路由选择算法是负载敏感的 [McQuillan 1980]，但人们遇到了许多困难 [Huitema 1998]。今天的因特网路由选择算法（如 RIP、OSPF 和 BGP）都是负载不敏感的，因为一条链路的代价并不显式反映它当前（或最近）的拥塞程度。</p>
+<h3 id="521-ls">5.2.1 链路状态（LS）路由选择算法<a class="headerlink" href="#521-ls" title="Permanent link">&para;</a></h3>
+<p>回想一下，在链路状态算法中，网络拓扑与所有链路代价都是已知的，即它们都作为 LS 算法的输入。在实践中，这是通过让每个节点向网络中的所有其他节点广播链路状态分组来实现的，每个链路状态分组包含其相连链路的标识与代价。在实践中（例如对于 5.3 节讨论的因特网 OSPF 路由协议），这通常通过链路状态广播算法来实现 [Perlman 1999]。节点广播的结果是：所有节点都拥有一份相同且完整的网络视图。然后每个节点都可以运行 LS 算法，并计算出与其他每个节点相同的、同一组最小代价路径。</p>
+<p>我们下面介绍的链路状态路由算法称为<strong>Dijkstra 算法</strong>，以其发明者命名。一个与之密切相关的算法是 Prim 算法；关于图算法的一般讨论见 [Cormen 2001]。Dijkstra 算法计算从一个节点（源，记作 <span class="arithmatex">\(u\)</span>）到网络中所有其他节点的最小代价路径。Dijkstra 算法是迭代的，并且具有如下性质：经过算法的第 <span class="arithmatex">\(k\)</span> 次迭代后，到 <span class="arithmatex">\(k\)</span> 个目的节点的最小代价路径已确定，而且在到所有目的节点的最小代价路径中，这 <span class="arithmatex">\(k\)</span> 条路径的代价是最小的 <span class="arithmatex">\(k\)</span> 个。让我们定义以下记号：</p>
+<ul>
+<li><strong>D(v)</strong>：到本次迭代为止，从源节点到目的节点 <span class="arithmatex">\(v\)</span> 的最小代价路径的代价。</li>
+<li><strong>p(v)</strong>：从源到 <span class="arithmatex">\(v\)</span> 的当前最小代价路径上，<span class="arithmatex">\(v\)</span> 的前一个节点（<span class="arithmatex">\(v\)</span> 的邻居）。</li>
+<li><strong>N′</strong>：节点的一个子集；如果从源到 <span class="arithmatex">\(v\)</span> 的最小代价路径已经<strong>确定无疑</strong>地求出，则 <span class="arithmatex">\(v\)</span> 在 N′ 中。</li>
+</ul>
+<p>集中式路由算法由一个初始化步骤后跟一个循环组成。循环执行的次数等于网络中节点的数目。终止时，算法就计算出了从源节点 <span class="arithmatex">\(u\)</span> 到网络中每个其他节点的最短路径。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code>Link-State (LS) Algorithm for Source Node u
+ 1  Initialization:
+ 2    N' = {u}
+ 3    for all nodes v
+ 4      if v is a neighbor of u
+ 5        then D(v) = c(u,v)
+ 6      else D(v) = ∞
+ 7
+ 8  Loop
+ 9    find w not in N' such that D(w) is a minimum
+10    add w to N'
+11    update D(v) for each neighbor v of w and not in N':
+12         D(v) = min(D(v), D(w) + c(w,v))
+13    /* new cost to v is either old cost to v or known
+14       least path cost to w plus cost from w to v */
+15  until N' = N
+</code></pre></div></td></tr></table></div>
+<p>作为例子，考虑图 5.3 中的网络，计算从 <span class="arithmatex">\(u\)</span> 到所有可能目的地的最小代价路径。算法的计算过程汇总在表 5.1 中，表中每一行给出一次迭代结束时算法各变量的值。让我们详细考察前几步。</p>
+<ul>
+<li>在<strong>初始化步骤</strong>中，从 <span class="arithmatex">\(u\)</span> 到其直接相连邻居 <span class="arithmatex">\(v\)</span>、<span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(w\)</span> 的当前已知最小代价路径，分别初始化为 2、1、5。特别要注意：到 <span class="arithmatex">\(w\)</span> 的代价被设为 5（尽管我们很快会看到确实存在一条代价更小的路径），因为这是从 <span class="arithmatex">\(u\)</span> 到 <span class="arithmatex">\(w\)</span> 的直接（一跳）链路的代价。到 <span class="arithmatex">\(y\)</span> 与 <span class="arithmatex">\(z\)</span> 的代价被设为无穷大，因为它们不与 <span class="arithmatex">\(u\)</span> 直接相连。</li>
+<li>在<strong>第一次迭代</strong>中，我们在尚未加入集合 N′ 的节点里，找出上一轮迭代结束时代价最小的那个节点。该节点是 <span class="arithmatex">\(x\)</span>，代价为 1，于是 <span class="arithmatex">\(x\)</span> 被加入集合 N′。随后执行 LS 算法的第 12 行，对所有节点 <span class="arithmatex">\(v\)</span> 更新 <span class="arithmatex">\(D(v)\)</span>，得到表 5.1 第二行（Step 1）所示的结果。到 <span class="arithmatex">\(v\)</span> 的路径代价不变。到 <span class="arithmatex">\(w\)</span> 的路径（初始化结束时为 5）经节点 <span class="arithmatex">\(x\)</span> 的代价被发现为 4。因此选择这条代价更低的路径，并把 <span class="arithmatex">\(w\)</span> 在从 <span class="arithmatex">\(u\)</span> 出发的最短路径上的前驱设为 <span class="arithmatex">\(x\)</span>。类似地，到 <span class="arithmatex">\(y\)</span>（经 <span class="arithmatex">\(x\)</span>）的代价被计算为 2，表也相应更新。</li>
+<li>在<strong>第二次迭代</strong>中，发现节点 <span class="arithmatex">\(v\)</span> 与 <span class="arithmatex">\(y\)</span> 具有最小代价路径（2），我们任意打破平局，把 <span class="arithmatex">\(y\)</span> 加入集合 N′，于是 N′ 现在包含 <span class="arithmatex">\(u\)</span>、<span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span>。对尚未在 N′ 中的其余节点——即 <span class="arithmatex">\(v\)</span>、<span class="arithmatex">\(w\)</span>、<span class="arithmatex">\(z\)</span>——经由 LS 算法第 12 行更新代价，得到表 5.1 第三行所示的结果。</li>
+<li>如此继续……</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>N′</th>
+<th>D(v),p(v)</th>
+<th>D(w),p(w)</th>
+<th>D(x),p(x)</th>
+<th>D(y),p(y)</th>
+<th>D(z),p(z)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>u</td>
+<td>2,u</td>
+<td>5,u</td>
+<td>1,u</td>
+<td>∞</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>1</td>
+<td>ux</td>
+<td>2,u</td>
+<td>4,x</td>
+<td>—</td>
+<td>2,x</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>2</td>
+<td>uxy</td>
+<td>2,u</td>
+<td>3,y</td>
+<td>—</td>
+<td>—</td>
+<td>4,y</td>
+</tr>
+<tr>
+<td>3</td>
+<td>uxyv</td>
+<td>—</td>
+<td>3,y</td>
+<td>—</td>
+<td>—</td>
+<td>4,y</td>
+</tr>
+<tr>
+<td>4</td>
+<td>uxyvw</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>4,y</td>
+</tr>
+<tr>
+<td>5</td>
+<td>uxyvwz</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>表 5.1 · 在图 5.3 的网络上运行链路状态算法（Running the link-state algorithm on the network in Figure 5.3）</p>
+<p>当 LS 算法终止时，对于每个节点，我们都得到了它在从源出发的最小代价路径上的前驱。对于每个前驱，我们又可以得到它的前驱，如此继续，就可以构造出从源到所有目的地的完整路径。节点（比如节点 <span class="arithmatex">\(u\)</span>）中的转发表，随后可以通过存储“对每个目的地，从 <span class="arithmatex">\(u\)</span> 到该目的地的最小代价路径上的下一跳节点”来构造。图 5.4 展示了对于图 5.3 的网络，最终得到的最小代价路径与 <span class="arithmatex">\(u\)</span> 中的转发表。</p>
+<figure>
+  <img src="../images/ch05/fig-5-4.svg" alt="图 5.4 节点 u 的最小代价路径与转发表">
+  <figcaption>图 5.4 · 节点 u 的最小代价路径与转发表（Least cost path and forwarding table for node u）</figcaption>
+</figure>
+
+<p>这个算法的计算复杂度是多少？也就是说，给定 <span class="arithmatex">\(n\)</span> 个节点（不计源节点），在最坏情况下需要做多少计算才能求出从源到所有目的地的最小代价路径？在第一次迭代中，我们需要遍历所有 <span class="arithmatex">\(n\)</span> 个节点，以确定不在 N′ 中且代价最小的那个节点 <span class="arithmatex">\(w\)</span>。在第二次迭代中，需要检查 <span class="arithmatex">\(n-1\)</span> 个节点来确定最小代价；第三次迭代 <span class="arithmatex">\(n-2\)</span> 个，如此继续。总体而言，所有迭代中需要遍历的节点总数是 <span class="arithmatex">\(n(n+1)/2\)</span>，因此我们说上述 LS 算法的实现具有最坏情况复杂度 <span class="arithmatex">\(O(n^2)\)</span>。（使用一种称为堆的数据结构，可以更精巧地实现该算法，从而在对数时间而非线性时间内求出第 9 行的最小值，进而降低复杂度。）</p>
+<p>在结束 LS 算法的讨论之前，让我们考虑一种可能出现的“病态”情形。图 5.5 展示了一个简单的网络拓扑，其中链路代价等于链路上承载的负载（例如，反映所经历的时延）。在这个例子中，链路代价不对称；也就是说，只有当链路 <span class="arithmatex">\((u,v)\)</span> 两个方向承载的负载相同时，<span class="arithmatex">\(c(u,v)\)</span> 才等于 <span class="arithmatex">\(c(v,u)\)</span>。在这个例子中，节点 <span class="arithmatex">\(z\)</span> 产生一个单位发往 <span class="arithmatex">\(w\)</span> 的流量，节点 <span class="arithmatex">\(x\)</span> 也产生一个单位发往 <span class="arithmatex">\(w\)</span> 的流量，节点 <span class="arithmatex">\(y\)</span> 注入数量为 <span class="arithmatex">\(e\)</span> 的流量，同样发往 <span class="arithmatex">\(w\)</span>。初始路由如图 5.5(a) 所示，链路代价对应于所承载的流量。</p>
+<p>当 LS 算法下一次运行时，节点 <span class="arithmatex">\(y\)</span> 基于图 5.5(a) 所示链路代价判定：到 <span class="arithmatex">\(w\)</span> 的顺时针路径代价为 1，而逆时针路径（它此前一直在使用）代价为 <span class="arithmatex">\(1+e\)</span>。因此 <span class="arithmatex">\(y\)</span> 到 <span class="arithmatex">\(w\)</span> 的最小代价路径现在变为顺时针。类似地，<span class="arithmatex">\(x\)</span> 判定其到 <span class="arithmatex">\(w\)</span> 的新最小代价路径也是顺时针，得到图 5.5(b) 所示的代价。当 LS 算法再下一次运行时，节点 <span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span>、<span class="arithmatex">\(z\)</span> 都检测到一条逆时针方向上到 <span class="arithmatex">\(w\)</span> 的零代价路径，于是都把流量路由到逆时针路径。再下一次 LS 算法运行时，<span class="arithmatex">\(x\)</span>、<span class="arithmatex">\(y\)</span>、<span class="arithmatex">\(z\)</span> 又都把流量路由到顺时针路径。</p>
+<figure>
+  <img src="../images/ch05/fig-5-5.svg" alt="图 5.5 拥塞敏感路由的振荡">
+  <figcaption>图 5.5 · 拥塞敏感路由下的振荡（Oscillations with congestion-sensitive routing）</figcaption>
+</figure>
+
+<div class="admonition note">
+<p class="admonition-title">读图：为什么“最优”会来回横跳</p>
+<p>图 5.5 的四幅子图描述同一拓扑上链路代价随流量分配的变化。关键在于“代价 = 负载”的反馈：一旦所有流量都涌向低代价链路，那条链路的负载立刻增大、代价上升，于是下一轮计算又把流量推向另一侧。结果就是路由在顺时针与逆时针之间来回振荡，永远无法稳定。这也解释了为什么今天的因特网路由（RIP、OSPF、BGP）都是负载不敏感的。</p>
+</div>
+<p>如何防止这种振荡（在任何使用基于拥塞或时延的链路度量的算法中都会出现，而不只是 LS 算法）？一种解决方案是强制规定链路代价不依赖于所承载的流量——这是不可接受的方案，因为路由的目标之一恰恰是避开高度拥塞（例如高时延）的链路。另一种解决方案是确保并非所有路由器都在<strong>同一时刻</strong>运行 LS 算法。这似乎更合理，因为我们希望：即使路由器以相同的周期运行 LS 算法，各节点执行算法的时刻也不会相同。有趣的是，研究者发现因特网中的路由器会在彼此之间自我同步 [Floyd Synchronization 1994]。也就是说，即使它们最初以相同的周期、但在不同时刻执行算法，算法执行的时刻最终也会变得、并且保持同步。避免这种自我同步的一种方法，是让每台路由器随机化它发送链路通告的时刻。</p>
+<p>研究完 LS 算法之后，让我们考虑当今实践中使用的另一种主要路由算法——距离向量路由算法。</p>
+<h3 id="522-dv">5.2.2 距离向量（DV）路由选择算法<a class="headerlink" href="#522-dv" title="Permanent link">&para;</a></h3>
+<p>LS 算法使用的是全局信息，而距离向量（DV）算法是<strong>迭代</strong>的、<strong>异步</strong>的、<strong>分布</strong>的。说它分布，是因为每个节点从它的一个或多个直接相连邻居接收一些信息，执行一次计算，然后把计算结果分发回它的邻居。说它迭代，是因为这个过程一直持续，直到邻居之间不再交换信息为止。（有趣的是，该算法还是<strong>自终止</strong>的——没有任何“计算应当停止”的信号，它就自己停了。）说它异步，是因为它不要求所有节点彼此步调一致地运转。我们会看到，一个异步、迭代、自终止、分布的算法，比集中式算法要有趣得多、也好玩得多！</p>
+<p>在介绍 DV 算法之前，先讨论一个存在于最小代价路径代价之间的重要关系。设 <span class="arithmatex">\(d_x(y)\)</span> 是从节点 <span class="arithmatex">\(x\)</span> 到节点 <span class="arithmatex">\(y\)</span> 的最小代价路径的代价。那么这些最小代价之间满足著名的 <strong>Bellman-Ford 方程</strong>，即</p>
+<div class="arithmatex">\[d_x(y) = \min_{v} \left\{ c(x,v) + d_v(y) \right\} \tag{5.1}\]</div>
+<p>其中方程中的 <span class="arithmatex">\(\min_v\)</span> 取遍 <span class="arithmatex">\(x\)</span> 的所有邻居。Bellman-Ford 方程相当直观。事实上，从 <span class="arithmatex">\(x\)</span> 走到 <span class="arithmatex">\(v\)</span> 之后，如果我们再走从 <span class="arithmatex">\(v\)</span> 到 <span class="arithmatex">\(y\)</span> 的最小代价路径，那么路径代价就是 <span class="arithmatex">\(c(x,v)+d_v(y)\)</span>。由于我们必须先走到某个邻居 <span class="arithmatex">\(v\)</span>，因此从 <span class="arithmatex">\(x\)</span> 到 <span class="arithmatex">\(y\)</span> 的最小代价，就是 <span class="arithmatex">\(c(x,v)+d_v(y)\)</span> 在所有邻居 <span class="arithmatex">\(v\)</span> 上取的最小值。</p>
+<p>但对于那些可能对等式有效性持怀疑态度的人，让我们对图 5.3 中的源节点 <span class="arithmatex">\(u\)</span> 与目的节点 <span class="arithmatex">\(z\)</span> 验证一下。源节点 <span class="arithmatex">\(u\)</span> 有三个邻居：节点 <span class="arithmatex">\(v\)</span>、<span class="arithmatex">\(x\)</span> 和 <span class="arithmatex">\(w\)</span>。沿着图中各条路径走一走，很容易看出 <span class="arithmatex">\(d_v(z)=5\)</span>、<span class="arithmatex">\(d_x(z)=3\)</span>、<span class="arithmatex">\(d_w(z)=3\)</span>。把这些值连同代价 <span class="arithmatex">\(c(u,v)=2\)</span>、<span class="arithmatex">\(c(u,x)=1\)</span>、<span class="arithmatex">\(c(u,w)=5\)</span> 代入方程 5.1，得到 <span class="arithmatex">\(d_u(z)=\min\{2+5, 5+3, 1+3\}=4\)</span>，这显然正确，且与 Dijkstra 算法对同一网络给出的结果完全一致。这个快速验证应当足以打消你可能抱有的怀疑。</p>
+<p>Bellman-Ford 方程不只是智力上的好奇。它实际上具有重要的实践意义：Bellman-Ford 方程的解提供了节点 <span class="arithmatex">\(x\)</span> 转发表中的表项。为看清这一点，设 <span class="arithmatex">\(v^*\)</span> 是方程 5.1 中取得最小值的任一邻居。那么，如果节点 <span class="arithmatex">\(x\)</span> 想沿最小代价路径向节点 <span class="arithmatex">\(y\)</span> 发送分组，它应先把分组转发给节点 <span class="arithmatex">\(v^*\)</span>。因此，节点 <span class="arithmatex">\(x\)</span> 的转发表会把节点 <span class="arithmatex">\(v^*\)</span> 指定为最终目的地 <span class="arithmatex">\(y\)</span> 的下一跳路由器。Bellman-Ford 方程的另一个重要实践贡献是，它暗示了 DV 算法中邻居到邻居通信的形式。</p>
+<p>基本思想如下。每个节点 <span class="arithmatex">\(x\)</span> 以 <span class="arithmatex">\(D_x(y)\)</span> 开始，这是它对自身到每个节点 <span class="arithmatex">\(y\)</span>（<span class="arithmatex">\(y \in N\)</span>）的最小代价路径代价的估计。设 <span class="arithmatex">\(D_x = [D_x(y): y \in N]\)</span> 为节点 <span class="arithmatex">\(x\)</span> 的距离向量，即从 <span class="arithmatex">\(x\)</span> 到 <span class="arithmatex">\(N\)</span> 中所有其他节点 <span class="arithmatex">\(y\)</span> 的代价估计所组成的向量。使用 DV 算法时，每个节点 <span class="arithmatex">\(x\)</span> 维护如下路由信息：</p>
+<ul>
+<li>对每个邻居 <span class="arithmatex">\(v\)</span>，从 <span class="arithmatex">\(x\)</span> 到直接相连邻居 <span class="arithmatex">\(v\)</span> 的代价 <span class="arithmatex">\(c(x,v)\)</span>；</li>
+<li>节点 <span class="arithmatex">\(x\)</span> 的距离向量，即 <span class="arithmatex">\(D_x = [D_x(y): y \in N]\)</span>，包含 <span class="arithmatex">\(x\)</span> 对到 <span class="arithmatex">\(N\)</span> 中所有目的地 <span class="arithmatex">\(y\)</span> 的代价估计；</li>
+<li>它的每个邻居的距离向量，即对 <span class="arithmatex">\(x\)</span> 的每个邻居 <span class="arithmatex">\(v\)</span>，都有 <span class="arithmatex">\(D_v = [D_v(y): y \in N]\)</span>。</li>
+</ul>
+<p>在这个分布、异步的算法中，时不时地，每个节点都会把它距离向量的一个副本发给它的每个邻居。当节点 <span class="arithmatex">\(x\)</span> 从它的任一邻居 <span class="arithmatex">\(w\)</span> 收到一个新的距离向量时，它保存 <span class="arithmatex">\(w\)</span> 的距离向量，然后用 Bellman-Ford 方程按如下方式更新自己的距离向量：</p>
+<div class="arithmatex">\[D_x(y) = \min_{v} \left\{ c(x,v) + D_v(y) \right\}\]</div>
+<p>其中 <span class="arithmatex">\(y\)</span> 取遍 <span class="arithmatex">\(N\)</span> 中的每个节点。</p>
+<p>如果节点 <span class="arithmatex">\(x\)</span> 的距离向量因这次更新而改变，那么节点 <span class="arithmatex">\(x\)</span> 会把更新后的距离向量发给它的每个邻居，这些邻居又可以更新自己的距离向量。奇妙的是，只要所有节点继续以异步方式交换它们的距离向量，每个代价估计 <span class="arithmatex">\(D_x(y)\)</span> 就会收敛到 <span class="arithmatex">\(d_x(y)\)</span>，即从节点 <span class="arithmatex">\(x\)</span> 到节点 <span class="arithmatex">\(y\)</span> 的最小代价路径的真实代价 [Bertsekas 1991]！</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span>
+<span class="normal">19</span>
+<span class="normal">20</span>
+<span class="normal">21</span>
+<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code>Distance-Vector (DV) Algorithm
+At each node, x:
+
+ 1  Initialization:
+ 2    for all destinations y in N:
+ 3       D_x(y) = c(x,y)  /* if y is not a neighbor then c(x,y) = ∞ */
+ 4    for each neighbor w
+ 5       D_w(y) = ? for all destinations y in N
+ 6    for each neighbor w
+ 7       send distance vector D_x = [D_x(y): y in N] to w
+ 8
+ 9  loop
+10    wait (until I see a link cost change to some neighbor w or
+11          until I receive a distance vector from some neighbor w)
+12
+13    for each y in N:
+14        D_x(y) = min_v { c(x,v) + D_v(y) }
+15
+16    if D_x(y) changed for any destination y
+17       send distance vector D_x = [D_x(y): y in N] to all neighbors
+18
+19  forever
+</code></pre></div></td></tr></table></div>
+<p>在 DV 算法中，节点 <span class="arithmatex">\(x\)</span> 在两种情况下更新它的距离向量估计：要么看到它某条直接相连链路的代价变化，要么收到某个邻居发来的距离向量更新。但为了更新某个目的地 <span class="arithmatex">\(y\)</span> 的转发表，节点 <span class="arithmatex">\(x\)</span> 真正需要知道的并不是到 <span class="arithmatex">\(y\)</span> 的最短路径距离，而是作为到 <span class="arithmatex">\(y\)</span> 最短路径上下一跳路由器的邻居节点 <span class="arithmatex">\(v^*(y)\)</span>。正如你所预料的，下一跳路由器 <span class="arithmatex">\(v^*(y)\)</span> 就是在 DV 算法第 14 行取得最小值的那个邻居 <span class="arithmatex">\(v\)</span>。（如果有多个邻居 <span class="arithmatex">\(v\)</span> 都取得最小值，则 <span class="arithmatex">\(v^*(y)\)</span> 可以是其中任意一个。）因此，在第 13–14 行中，对每个目的地 <span class="arithmatex">\(y\)</span>，节点 <span class="arithmatex">\(x\)</span> 还确定了 <span class="arithmatex">\(v^*(y)\)</span> 并更新它对目的地 <span class="arithmatex">\(y\)</span> 的转发表。</p>
+<p>回想 LS 算法是集中式算法，因为它要求每个节点在运行 Dijkstra 算法之前先获得完整的网络地图。DV 算法是分散式的，不使用这样的全局信息。实际上，节点拥有的唯一信息就是到它直接相连邻居的链路代价，以及从这些邻居收到的信息。每个节点等待来自任一邻居的更新（第 10–11 行），收到更新时计算新的距离向量（第 14 行），并把新距离向量分发给它邻居（第 16–17 行）。DV 类算法在实践中被用于许多路由协议，包括因特网的 RIP 与 BGP、ISO 的 IDRP、Novell IPX，以及最初的 ARPAnet。</p>
+<p>图 5.6 展示了 DV 算法对图中顶部所示简单三节点网络的运行情况。该算法的运行是以同步方式展示的：所有节点同时收到来自邻居的距离向量，计算它们的新距离向量，并在距离向量发生变化时通知邻居。研究完这个例子后，你应当说服自己：该算法在异步方式下同样能正确运行——节点的计算与更新的产生/接收可以发生在任意时刻。</p>
+<p>图中最左列显示三个节点各自的三个初始路由表。例如，左上角的表是节点 <span class="arithmatex">\(x\)</span> 的初始路由表。在一个具体的路由表中，每一行都是一个距离向量——具体地说，每个节点的路由表包含它自己的距离向量以及它每个邻居的距离向量。因此，节点 <span class="arithmatex">\(x\)</span> 初始路由表的第一行是 <span class="arithmatex">\(D_x = [D_x(x), D_x(y), D_x(z)] = [0, 2, 7]\)</span>。该表中的第二、第三行分别是最近从节点 <span class="arithmatex">\(y\)</span> 与 <span class="arithmatex">\(z\)</span> 收到的距离向量。因为在初始化时节点 <span class="arithmatex">\(x\)</span> 还没有从节点 <span class="arithmatex">\(y\)</span> 或 <span class="arithmatex">\(z\)</span> 收到任何东西，所以第二、第三行中的表项都被初始化为无穷大。</p>
+<p>初始化之后，每个节点把它的距离向量发给它的两个邻居。这在图 5.6 中由从第一列表到第二列表的箭头表示。例如，节点 <span class="arithmatex">\(x\)</span> 把它的距离向量 <span class="arithmatex">\(D_x = [0, 2, 7]\)</span> 发给节点 <span class="arithmatex">\(y\)</span> 与 <span class="arithmatex">\(z\)</span>。收到更新之后，每个节点重新计算自己的距离向量。例如，节点 <span class="arithmatex">\(x\)</span> 计算</p>
+<div class="arithmatex">\[D_x(x) = 0\]</div>
+<div class="arithmatex">\[D_x(y) = \min\{c(x,y)+D_y(y),\ c(x,z)+D_z(y)\} = \min\{2+0,\ 7+1\} = 2\]</div>
+<div class="arithmatex">\[D_x(z) = \min\{c(x,y)+D_y(z),\ c(x,z)+D_z(z)\} = \min\{2+1,\ 7+0\} = 3\]</div>
+<p>因此第二列显示的是每个节点的新距离向量，以及刚从邻居收到的距离向量。注意，例如，节点 <span class="arithmatex">\(x\)</span> 对到节点 <span class="arithmatex">\(z\)</span> 的最小代价的估计 <span class="arithmatex">\(D_x(z)\)</span> 已经从 7 变为 3。还要注意，对节点 <span class="arithmatex">\(x\)</span> 而言，邻居节点 <span class="arithmatex">\(y\)</span> 在 DV 算法第 14 行取得了最小值；因此，在算法的这个阶段，节点 <span class="arithmatex">\(x\)</span> 处有 <span class="arithmatex">\(v^*(y)=y\)</span> 与 <span class="arithmatex">\(v^*(z)=y\)</span>。</p>
+<p>节点重新计算完它们的距离向量之后，又把更新后的距离向量发给邻居（如果发生了变化的话）。这在图 5.6 中由从第二列表到第三列表的箭头表示。注意，只有节点 <span class="arithmatex">\(x\)</span> 与 <span class="arithmatex">\(z\)</span> 发送更新：节点 <span class="arithmatex">\(y\)</span> 的距离向量没有变化，所以节点 <span class="arithmatex">\(y\)</span> 不发送更新。收到更新之后，节点们又重新计算它们的距离向量并更新路由表，如第三列所示。</p>
+<p>“从邻居接收更新后的距离向量 → 重新计算路由表表项 → 把到某目的地最小代价路径的变化通知邻居”这个过程一直持续，直到不再有更新报文发出为止。此时，由于没有更新报文发出，就不会再有进一步的路由表计算，算法进入<strong>静止状态</strong>；也就是说，所有节点都在执行 DV 算法第 10–11 行的等待。算法保持静止状态，直到某条链路代价发生变化，这正是下面要讨论的。</p>
+<figure>
+  <img src="../images/ch05/fig-5-6.svg" alt="图 5.6 距离向量（DV）算法的运行">
+  <figcaption>图 5.6 · 距离向量（DV）算法的运行（Distance-vector (DV) algorithm in operation）</figcaption>
+</figure>
+
+<h4 id="_1">距离向量算法：链路代价变化与链路故障<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<p>当运行 DV 算法的节点检测到它到某个邻居的链路代价发生变化时（第 10–11 行），它就更新自己的距离向量（第 13–14 行），并且如果最小代价路径的代价发生了变化，就把新距离向量通知邻居（第 16–17 行）。图 5.7(a) 展示了一个场景：从 <span class="arithmatex">\(y\)</span> 到 <span class="arithmatex">\(x\)</span> 的链路代价从 4 变为 1。这里我们只关注 <span class="arithmatex">\(y\)</span> 与 <span class="arithmatex">\(z\)</span> 到目的地 <span class="arithmatex">\(x\)</span> 的距离表表项。DV 算法导致如下事件序列发生：</p>
+<ul>
+<li>在时刻 <span class="arithmatex">\(t_0\)</span>，<span class="arithmatex">\(y\)</span> 检测到链路代价变化（代价从 4 变为 1），更新它的距离向量，并且因为距离向量已经变化，就把这一变化通知邻居。</li>
+<li>在时刻 <span class="arithmatex">\(t_1\)</span>，<span class="arithmatex">\(z\)</span> 收到来自 <span class="arithmatex">\(y\)</span> 的更新并更新它的表。它计算出到 <span class="arithmatex">\(x\)</span> 的新最小代价（从代价 5 减小为代价 2），并把新距离向量发给邻居。</li>
+<li>在时刻 <span class="arithmatex">\(t_2\)</span>，<span class="arithmatex">\(y\)</span> 收到 <span class="arithmatex">\(z\)</span> 的更新并更新它的距离表。<span class="arithmatex">\(y\)</span> 的最小代价没有变化，因此 <span class="arithmatex">\(y\)</span> 不向 <span class="arithmatex">\(z\)</span> 发送任何报文。算法进入静止状态。</li>
+</ul>
+<p>因此，DV 算法只需两次迭代就达到静止状态。关于 <span class="arithmatex">\(x\)</span> 与 <span class="arithmatex">\(y\)</span> 之间代价减小的<strong>好消息</strong>在网络上迅速传播开来。</p>
+<figure>
+  <img src="../images/ch05/fig-5-7.svg" alt="图 5.7 链路代价的变化">
+  <figcaption>图 5.7 · 链路代价的变化（Changes in link cost）</figcaption>
+</figure>
+
+<p>现在考虑当链路代价<strong>增大</strong>时会发生什么。假设 <span class="arithmatex">\(x\)</span> 与 <span class="arithmatex">\(y\)</span> 之间的链路代价从 4 增大到 60，如图 5.7(b) 所示。</p>
+<ol>
+<li>在链路代价变化之前，<span class="arithmatex">\(D_y(x)=4\)</span>、<span class="arithmatex">\(D_y(z)=1\)</span>、<span class="arithmatex">\(D_z(y)=1\)</span>、<span class="arithmatex">\(D_z(x)=5\)</span>。在时刻 <span class="arithmatex">\(t_0\)</span>，<span class="arithmatex">\(y\)</span> 检测到链路代价变化（代价从 4 变为 60）。<span class="arithmatex">\(y\)</span> 计算出它到 <span class="arithmatex">\(x\)</span> 的新最小代价路径的代价为</li>
+</ol>
+<div class="arithmatex">\[D_y(x) = \min\{c(y,x)+D_x(x),\ c(y,z)+D_z(x)\} = \min\{60+0,\ 1+5\} = 6\]</div>
+<p>当然，凭借我们对网络的全局视图，可以看出这个经由 <span class="arithmatex">\(z\)</span> 的新代价是<strong>错的</strong>。但节点 <span class="arithmatex">\(y\)</span> 拥有的唯一信息是：它到 <span class="arithmatex">\(x\)</span> 的直接代价是 60，以及 <span class="arithmatex">\(z\)</span> 上次告诉 <span class="arithmatex">\(y\)</span> 它到 <span class="arithmatex">\(x\)</span> 的代价是 5。因此，为了到达 <span class="arithmatex">\(x\)</span>，<span class="arithmatex">\(y\)</span> 现在会经由 <span class="arithmatex">\(z\)</span> 路由，满心指望 <span class="arithmatex">\(z\)</span> 能以代价 5 到达 <span class="arithmatex">\(x\)</span>。到了 <span class="arithmatex">\(t_1\)</span>，我们出现了一个<strong>路由环路</strong>——为了到达 <span class="arithmatex">\(x\)</span>，<span class="arithmatex">\(y\)</span> 经由 <span class="arithmatex">\(z\)</span> 路由，而 <span class="arithmatex">\(z\)</span> 又经由 <span class="arithmatex">\(y\)</span> 路由。路由环路就像一个黑洞：到 <span class="arithmatex">\(t_1\)</span> 时，一个发往 <span class="arithmatex">\(x\)</span> 的分组到达 <span class="arithmatex">\(y\)</span> 或 <span class="arithmatex">\(z\)</span> 后，将在这两个节点之间永远来回弹跳（或者直到转发表被改变为止）。</p>
+<ol>
+<li>由于节点 <span class="arithmatex">\(y\)</span> 计算出了到 <span class="arithmatex">\(x\)</span> 的新最小代价，它在时刻 <span class="arithmatex">\(t_1\)</span> 把新距离向量通知 <span class="arithmatex">\(z\)</span>。</li>
+<li><span class="arithmatex">\(t_1\)</span> 之后的某个时刻，<span class="arithmatex">\(z\)</span> 收到 <span class="arithmatex">\(y\)</span> 的新距离向量，该向量表明 <span class="arithmatex">\(y\)</span> 到 <span class="arithmatex">\(x\)</span> 的最小代价是 6。<span class="arithmatex">\(z\)</span> 知道它到 <span class="arithmatex">\(y\)</span> 的代价是 1，于是计算出到 <span class="arithmatex">\(x\)</span> 的新最小代价 <span class="arithmatex">\(D_z(x)=\min\{50+0,\ 1+6\}=7\)</span>。由于 <span class="arithmatex">\(z\)</span> 到 <span class="arithmatex">\(x\)</span> 的最小代价增大了，它在时刻 <span class="arithmatex">\(t_2\)</span> 把新距离向量通知 <span class="arithmatex">\(y\)</span>。</li>
+<li>类似地，收到 <span class="arithmatex">\(z\)</span> 的新距离向量之后，<span class="arithmatex">\(y\)</span> 确定 <span class="arithmatex">\(D_y(x)=8\)</span> 并把它发给 <span class="arithmatex">\(z\)</span>。<span class="arithmatex">\(z\)</span> 随后确定 <span class="arithmatex">\(D_z(x)=9\)</span> 并把它发给 <span class="arithmatex">\(y\)</span>，如此继续。</li>
+</ol>
+<p>这个过程会持续多久？你应当说服自己：这个环路会持续 44 次迭代（<span class="arithmatex">\(y\)</span> 与 <span class="arithmatex">\(z\)</span> 之间的报文交换）——直到 <span class="arithmatex">\(z\)</span> 最终算出它经由 <span class="arithmatex">\(y\)</span> 的路径代价大于 50。此时，<span class="arithmatex">\(z\)</span>（终于！）确定它到 <span class="arithmatex">\(x\)</span> 的最小代价路径是经由它到 <span class="arithmatex">\(x\)</span> 的直接连接。<span class="arithmatex">\(y\)</span> 随后经 <span class="arithmatex">\(z\)</span> 路由到 <span class="arithmatex">\(x\)</span>。关于链路代价增大的<strong>坏消息</strong>确实传播得很慢！如果链路代价 <span class="arithmatex">\(c(y,x)\)</span> 从 4 变为 10 000，而 <span class="arithmatex">\(c(z,x)\)</span> 是 9 999，那又会发生什么？正因为这类场景，我们所看到的这个问题有时被称为<ins class="critic">无穷计数（count-to-infinity）</ins>问题。</p>
+<h4 id="_2">距离向量算法：加入毒性逆转<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<p>上面描述的特定环路场景，可以通过一种称为<ins class="critic">毒性逆转（poisoned reverse）</ins>的技术来避免。思想很简单——如果 <span class="arithmatex">\(z\)</span> 经 <span class="arithmatex">\(y\)</span> 路由到目的地 <span class="arithmatex">\(x\)</span>，那么 <span class="arithmatex">\(z\)</span> 就向 <span class="arithmatex">\(y\)</span> 通告它到 <span class="arithmatex">\(x\)</span> 的距离是无穷大，也就是说，<span class="arithmatex">\(z\)</span> 向 <span class="arithmatex">\(y\)</span> 通告 <span class="arithmatex">\(D_z(x)=\infty\)</span>（尽管 <span class="arithmatex">\(z\)</span> 实际上知道 <span class="arithmatex">\(D_z(x)=5\)</span>）。只要 <span class="arithmatex">\(z\)</span> 继续经 <span class="arithmatex">\(y\)</span> 路由到 <span class="arithmatex">\(x\)</span>，它就会一直对 <span class="arithmatex">\(y\)</span> 撒这个“善意的谎言”。由于 <span class="arithmatex">\(y\)</span> 相信 <span class="arithmatex">\(z\)</span> 没有到 <span class="arithmatex">\(x\)</span> 的路径，只要 <span class="arithmatex">\(z\)</span> 继续经 <span class="arithmatex">\(y\)</span> 路由到 <span class="arithmatex">\(x\)</span>（并对这么做撒谎），<span class="arithmatex">\(y\)</span> 就永远不会试图经 <span class="arithmatex">\(z\)</span> 路由到 <span class="arithmatex">\(x\)</span>。</p>
+<p>现在看看毒性逆转如何解决我们此前在图 5.5(b) 中遇到的特定环路问题。<sup id="fnref:fig57"><a class="footnote-ref" href="#fn:fig57">1</a></sup>作为毒性逆转的结果，<span class="arithmatex">\(y\)</span> 的距离表指示 <span class="arithmatex">\(D_z(x)=\infty\)</span>。当 <span class="arithmatex">\((x,y)\)</span> 链路的代价在时刻 <span class="arithmatex">\(t_0\)</span> 从 4 变为 60 时，<span class="arithmatex">\(y\)</span> 更新它的表并继续直接路由到 <span class="arithmatex">\(x\)</span>，尽管代价是更高的 60，并把它的新代价 <span class="arithmatex">\(D_y(x)=60\)</span> 通知 <span class="arithmatex">\(z\)</span>。在 <span class="arithmatex">\(t_1\)</span> 收到更新之后，<span class="arithmatex">\(z\)</span> 立即把到 <span class="arithmatex">\(x\)</span> 的路由切换到经由直接的 <span class="arithmatex">\((z,x)\)</span> 链路、代价为 50。由于这是到 <span class="arithmatex">\(x\)</span> 的一条新最小代价路径，而且该路径不再经过 <span class="arithmatex">\(y\)</span>，<span class="arithmatex">\(z\)</span> 现在在 <span class="arithmatex">\(t_2\)</span> 通知 <span class="arithmatex">\(y\)</span> 说 <span class="arithmatex">\(D_z(x)=50\)</span>。收到 <span class="arithmatex">\(z\)</span> 的更新之后，<span class="arithmatex">\(y\)</span> 用 <span class="arithmatex">\(D_y(x)=51\)</span> 更新它的距离表。同时，由于 <span class="arithmatex">\(z\)</span> 现在位于 <span class="arithmatex">\(y\)</span> 到 <span class="arithmatex">\(x\)</span> 的最小代价路径上，<span class="arithmatex">\(y\)</span> 在时刻 <span class="arithmatex">\(t_3\)</span> 通知 <span class="arithmatex">\(z\)</span> 说 <span class="arithmatex">\(D_y(x)=\infty\)</span>（尽管 <span class="arithmatex">\(y\)</span> 实际上知道 <span class="arithmatex">\(D_y(x)=51\)</span>），从而毒化从 <span class="arithmatex">\(z\)</span> 到 <span class="arithmatex">\(x\)</span> 的反向路径。</p>
+<p>毒性逆转能解决一般的无穷计数问题吗？不能。你应当说服自己：涉及三个或更多节点（而不是仅仅两个直接相邻节点）的环路，是毒性逆转技术检测不到的。</p>
+<h4 id="ls-dv">LS 与 DV 路由算法的比较<a class="headerlink" href="#ls-dv" title="Permanent link">&para;</a></h4>
+<p>DV 算法与 LS 算法在计算路由时采取了互补的方法。在 DV 算法中，每个节点只与它直接相连的邻居交谈，但它把从自己到网络中（它所知道的）所有节点的最小代价估计提供给邻居。LS 算法则需要全局信息。因此，当 LS 在每一台路由器中实现时（例如图 4.2 与图 5.1 那样），每个节点都需要（通过广播）与所有其他节点通信，但它只告诉它们自己直接相连链路的代价。让我们快速比较一下 LS 与 DV 算法的一些属性，以此结束对它们的研究。回想 <span class="arithmatex">\(N\)</span> 是节点（路由器）集合，<span class="arithmatex">\(E\)</span> 是边（链路）集合。</p>
+<ul>
+<li><strong>报文复杂度</strong>。我们看到 LS 要求每个节点知道网络中每条链路的代价。这需要发送 <span class="arithmatex">\(O(|N|\,|E|)\)</span> 条报文。而且每当一条链路代价变化时，新链路代价都必须发送给所有节点。DV 算法则在每次迭代时要求直接相连的邻居之间交换报文。我们看到算法收敛所需的时间可能取决于许多因素。当链路代价变化时，只有当新链路代价导致该链路所连的某个节点的最小代价路径发生变化时，DV 算法才会传播变化的结果。</li>
+<li><strong>收敛速度</strong>。我们看到 LS 的实现是一个 <span class="arithmatex">\(O(|N|^2)\)</span> 的算法，需要 <span class="arithmatex">\(O(|N|\,|E|)\)</span> 条报文。DV 算法可能收敛得很慢，而且在收敛过程中可能出现路由环路。DV 还受无穷计数问题困扰。</li>
+<li><strong>健壮性</strong>。如果一台路由器故障、行为异常或被破坏，会发生什么？在 LS 下，路由器可能为它某条（但不会为其他）相连链路广播一个错误的代价。一个节点也可能损坏或丢弃它在 LS 广播中收到的任何分组。但 LS 节点只计算它自己的转发表；其他节点在为自己做类似的计算。这意味着在 LS 下，路由计算在某种程度上是分离的，提供了一定程度的健壮性。在 DV 下，一个节点可以向任何或所有目的地通告错误的路径。（事实上，1997 年，一家小型 ISP 中一台故障的路由器向全国骨干路由器提供了错误的路由信息，导致其他路由器向这台故障路由器灌入流量，并使因特网的大部分区域断连达数小时之久 [Neumann 1997]。）更一般地，我们注意到：在每次迭代中，DV 中一个节点的计算会传给它的邻居，然后在下一轮迭代中又间接传给邻居的邻居。从这个意义上说，DV 下一个错误的节点计算会扩散到整个网络。</li>
+</ul>
+<p>最终，这两种算法没有哪一个是明显的赢家；事实上，两者都在因特网中使用。</p>
+<h2 id="53-ospf">5.3 因特网中的域内路由：OSPF<a class="headerlink" href="#53-ospf" title="Permanent link">&para;</a></h2>
+<p>到目前为止，在我们对路由选择算法的研究中，我们一直把网络简单地视为一组互连的路由器。在这个意义上，一台路由器与另一台没有区别，因为所有路由器都执行同一个路由算法，以计算穿过整个网络的路由路径。在实践中，这种“一组同质路由器都执行同一个路由算法”的模型与视图，由于两个重要原因而过于简化：</p>
+<ul>
+<li><strong>规模</strong>。当路由器数量变得很大时，通信、计算和存储路由信息所带来的开销会变得无法承受。今天的因特网由数亿台路由器组成。在每台路由器中存储可能目的地的路由信息，显然需要海量内存。在所有路由器之间广播连通性与链路代价更新所需的开销将是巨大的！在如此庞大数量的路由器之间迭代的距离向量算法，肯定永远不会收敛。显然，必须采取措施来降低像因特网这样庞大网络中的路由计算复杂度。</li>
+<li><strong>管理自治</strong>。正如 1.3 节所述，因特网是 ISP 的网络，每个 ISP 由它自己的路由器网络组成。一个 ISP 通常希望按自己的意愿运营它的网络（例如，在其网络内运行它所选择的任何路由算法），或向外界隐藏其网络内部组织的某些方面。理想情况下，一个组织应当能够按自己的意愿运营和管理其网络，同时仍能把它的网络连到其他外部网络。</li>
+</ul>
+<p>这两个问题都可以通过把路由器组织成<ins class="critic">自治系统（autonomous system）</ins>（<strong>AS</strong>）来解决，每个 AS 由处于同一管理控制之下的一组路由器组成。通常，一个 ISP 中的路由器以及互连它们的链路构成一个 AS。不过，一些 ISP 把它们的网络划分成多个 AS。特别是，一些一级 ISP 为它们的整个网络使用一个巨大的 AS，而另一些则把它们的 ISP 拆分成数十个互连的 AS。一个自治系统由它全球唯一的<ins class="critic">自治系统号（autonomous system number）</ins>（<strong><abbr title="Autonomous System Number，自治系统号">ASN</abbr></strong>）来标识 [RFC 1930]。AS 号与 IP 地址一样，由 ICANN 地区注册机构分配 [ICANN 2020]。</p>
+<p>同一 AS 内的路由器都运行同一个路由算法，并拥有彼此的信息。在一个自治系统内运行的路由算法称为<strong>域内自治系统路由协议（intra-autonomous system routing protocol）</strong>。</p>
+<h3 id="ospf">开放最短路径优先（OSPF）<a class="headerlink" href="#ospf" title="Permanent link">&para;</a></h3>
+<p>OSPF 路由及其关系密切的近亲 IS-IS，被广泛用于因特网的域内（intra-AS）路由。OSPF 中的 “Open”（开放）表示该路由协议规范是公开可用的（与之相对的是思科的 EIGRP 协议，它作为思科专有协议约 20 年之后，最近才开放 [Savage 2015]）。OSPF 的最新版本，第 2 版，定义在公开文档 [RFC 2328] 中。</p>
+<p>OSPF 是一种链路状态协议，它使用链路状态信息的<ins class="critic">洪泛（flooding）</ins>以及 Dijkstra 最小代价路径算法。使用 OSPF 时，每台路由器都构造整个自治系统的完整拓扑地图（即图）。随后，每台路由器在本地运行 Dijkstra 最短路径算法，以自身为根节点，确定到所有子网的最短路径树。各条链路的代价由网络管理员配置（见边栏“原理与实践：设置 OSPF 链路权重”）。管理员可以选择把所有链路代价都设为 1，从而实现最少跳路由；也可以选择把链路权重设为与链路容量成反比，以阻止流量使用低带宽链路。OSPF 并不强制规定如何设置链路权重的策略（那是网络管理员的工作），而是为给定的链路权重集合提供确定最小代价路径路由的机制（协议）。</p>
+<div class="admonition quote">
+<p class="admonition-title">原理与实践：设置 OSPF 链路权重</p>
+<p>我们对链路状态路由的讨论默认假设：链路权重已经设定，然后运行 OSPF 之类的路由算法，流量按照 LS 算法计算出的路由表流动。从因果关系看，链路权重是给定的（即先有权重），并通过 Dijkstra 算法得到使总代价最小的路由路径。在这种观点下，链路权重反映使用一条链路的代价（例如，若权重与容量成反比，则使用高容量链路的权重更小，因而从路由角度看更具吸引力），Dijkstra 算法则用于最小化总代价。</p>
+<p>在实践中，链路权重与路由路径之间的因果关系可能是<strong>颠倒的</strong>：网络运营商为了得到能够实现某些流量工程目标的路由路径，而去配置链路权重 [Fortz 2000, Fortz 2002]。例如，假设运营商对在每个入口点进入网络、发往每个出口点的流量有估计。那么运营商可能希望设置一种特定的入口到出口流量路由，使网络所有链路的最大利用率最小化。但在 OSPF 这样的路由算法下，运营商用来调节流量经过网络路由的主要“旋钮”就是链路权重。因此，为实现最小化最大链路利用率的目标，运营商必须找到能实现该目标的链路权重集合。这就是因果关系的颠倒——期望的流量路由是已知的，而必须找到使得 OSPF 路由算法产生这种期望流量路由的 OSPF 链路权重。</p>
+</div>
+<p>使用 OSPF 时，路由器向自治系统中的<strong>所有其他路由器</strong>广播路由信息，而不只是向它相邻的路由器。每当一条链路的状态发生变化（例如代价变化，或 up/down 状态变化），路由器就广播链路状态信息。即使链路状态没有变化，它也会周期性广播（至少每 30 分钟一次）。RFC 2328 指出，“这种对链路状态通告的周期性更新增强了链路状态算法的健壮性。”OSPF 通告包含在 OSPF 报文中，这些报文<strong>直接由 IP 承载</strong>，OSPF 的上层协议号为 89。因此，OSPF 协议本身必须实现可靠报文传输与链路状态广播等功能。OSPF 协议还（通过发送给相连邻居的 HELLO 报文）检查链路是否可运行，并允许一台 OSPF 路由器获取邻居路由器关于全网链路状态的数据库。</p>
+<p>OSPF 所体现的一些进步包括：</p>
+<ul>
+<li><strong>安全性</strong>。OSPF 路由器之间的交换（例如链路状态更新）可以被鉴别。有了鉴别，只有受信任的路由器才能在 AS 内参与 OSPF 协议，从而防止恶意入侵者（或拿新学到的知识出去撒欢的网络学生）向路由器表中注入错误信息。默认情况下，路由器之间的 OSPF 分组<strong>不</strong>被鉴别，可能被伪造。可以配置两种类型的鉴别——简单鉴别与 MD5 鉴别（关于 MD5 与一般鉴别的讨论见第 8 章）。使用简单鉴别时，每台路由器上配置同一个口令。路由器发送 OSPF 分组时，以明文形式包含该口令。显然，简单鉴别不太安全。MD5 鉴别基于在所有路由器中配置的共享密钥。对于它发送的每个 OSPF 分组，路由器计算 OSPF 分组内容加上密钥之后的 MD5 散列。（参见第 8 章关于报文鉴别码的讨论。）随后路由器把得到的散列值包含在 OSPF 分组中。接收路由器使用预先配置的密钥计算该分组的 MD5 散列，并与分组所携带的散列值比较，从而验证分组的真实性。MD5 鉴别还使用序号来防范重放攻击。</li>
+<li><strong>多条同代价路径</strong>。当到某个目的地存在多条代价相同的路径时，OSPF 允许使用多条路径（也就是说，当存在多条等代价路径时，不必只选一条路径来承载所有流量）。</li>
+<li><strong>对单播与多播路由的集成支持</strong>。多播 OSPF（<strong><abbr title="Multicast OSPF，多播 OSPF">MOSPF</abbr></strong>）[RFC 1584] 为 OSPF 提供了支持多播路由的简单扩展。<abbr title="Multicast OSPF，多播 OSPF">MOSPF</abbr> 使用现有的 OSPF 链路数据库，并向现有的 OSPF 链路状态广播机制中增加了一种新型链路状态通告。</li>
+<li><strong>在单个 AS 内支持层次结构</strong>。一个 OSPF 自治系统可以被层次化地配置成多个<ins class="critic">区域（area）</ins>。每个区域运行它自己的 OSPF 链路状态路由算法，区域中的每台路由器都把它自己的链路状态广播给该区域中的所有其他路由器。在每个区域内，一台或多台<ins class="critic">区域边界路由器（area border router）</ins>负责把分组路由到区域之外。最后，AS 中有且仅有一个 OSPF 区域被配置为<ins class="critic">主干区域（backbone area）</ins>。主干区域的主要作用是在 AS 的其他区域之间路由流量。主干始终包含 AS 中所有的区域边界路由器，也可能包含非边界路由器。AS 内的区域间路由要求分组先被路由到一个区域边界路由器（区域内路由），然后经过主干路由到位于目的区域的区域边界路由器，最后再被路由到最终目的地。</li>
+</ul>
+<p>OSPF 是一个相对复杂的协议，我们这里的覆盖必然是简略的；[Huitema 1998; Moy 1998; RFC 2328] 提供了更多细节。</p>
+<h2 id="54-isp-bgp">5.4 ISP 之间的路由：BGP<a class="headerlink" href="#54-isp-bgp" title="Permanent link">&para;</a></h2>
+<p>我们刚刚了解到，OSPF 是域内路由协议的一个例子。当在同一个 AS 内、源与目的地之间路由一个分组时，分组所走的路径完全由域内路由协议决定。然而，要跨多个 AS 路由一个分组——比如从廷巴克图的一台智能手机到硅谷一个数据中心里的一台服务器——我们就需要一个<strong>域间自治系统路由协议</strong>。由于域间路由协议涉及多个 AS 之间的协调，相互通信的 AS 必须运行同一个域间路由协议。事实上，在因特网中，所有 AS 都运行同一个域间路由协议，称为<ins class="critic">边界网关协议（Border Gateway Protocol）</ins>，更常称为 <strong>BGP</strong> [RFC 4271; Stewart 1999]。</p>
+<p>BGP 可以说是所有因特网协议中最重要的一个（唯一的另一个竞争者是我们在 4.3 节研究的 IP 协议），因为正是这个协议把因特网中成千上万的 ISP“粘合”在一起。我们很快会看到，BGP 是一种分散式、异步的协议，沿袭了 5.2.2 节所述距离向量路由的风格。虽然 BGP 是一个复杂而富有挑战性的协议，但要深入理解因特网，我们就需要熟悉它的基础与运作。我们花在学习 BGP 上的时间将是值得的。</p>
+<h3 id="541-bgp">5.4.1 BGP 的作用<a class="headerlink" href="#541-bgp" title="Permanent link">&para;</a></h3>
+<p>要理解 BGP 的职责，考虑一个 AS 以及该 AS 中任意一台路由器。回想每台路由器都有一张转发表，它在把到达的分组转发到外出路由器链路的过程中扮演核心角色。正如我们所学，对于同一 AS 内的目的地，路由器转发表中的表项由该 AS 的域内路由协议决定。但对于 AS 之外的目的地又该怎么办？这正是 BGP 大显身手的地方。</p>
+<p>在 BGP 中，分组不是被路由到一个具体的目的地地址，而是被路由到 <strong>CIDR 化的前缀</strong>，每个前缀代表一个子网或一组子网。在 BGP 的世界里，一个目的地可能取形如 <code>138.16.68/22</code> 的形式，在这个例子中包含 1 024 个 IP 地址。因此，路由器的转发表将具有形如 <span class="arithmatex">\((x, I)\)</span> 的表项，其中 <span class="arithmatex">\(x\)</span> 是一个前缀（如 <code>138.16.68/22</code>），<span class="arithmatex">\(I\)</span> 是路由器某个接口的接口号。</p>
+<p>作为一种域间路由协议，BGP 为每台路由器提供了如下两种手段：</p>
+<ol>
+<li><strong>从相邻 AS 获得前缀可达性信息</strong>。具体而言，BGP 允许每个子网向因特网的其余部分通告它的存在。一个子网“大喊”：“我存在，我在这里！”而 BGP 确保因特网中所有路由器都知道这个子网。如果没有 BGP，每个子网都会是一座孤岛——独自存在，不被因特网其余部分所知，也无法到达。</li>
+<li><strong>确定到各前缀的“最佳”路由</strong>。一台路由器可能了解到到达某个特定前缀的两条或更多不同路由。为确定最佳路由，路由器会在本地运行 BGP 选路过程（使用它经相邻路由器获得的前缀可达性信息）。最佳路由将基于策略以及可达性信息来确定。</li>
+</ol>
+<p>现在让我们深入探讨 BGP 如何完成这两项任务。</p>
+<h3 id="542-bgp">5.4.2 通告 BGP 路由信息<a class="headerlink" href="#542-bgp" title="Permanent link">&para;</a></h3>
+<p>考虑图 5.8 所示的网络。如我们所见，这个简单网络有三个自治系统：AS1、AS2 与 AS3。如图所示，AS3 包含一个带前缀 <span class="arithmatex">\(x\)</span> 的子网。对每个 AS，每台路由器要么是网关路由器，要么是内部路由器。<ins class="critic">网关路由器（gateway router）</ins>是位于 AS 边缘、直接连到其他 AS 中一台或多台路由器的路由器。<ins class="critic">内部路由器（internal router）</ins>只连接到它自己 AS 内的主机与路由器。例如在 AS1 中，路由器 1c 是一台网关路由器；路由器 1a、1b 和 1d 是内部路由器。</p>
+<p>让我们考虑把前缀 <span class="arithmatex">\(x\)</span> 的可达性信息通告给图 5.8 中所有路由器的任务。在高层上，这很直接。首先，AS3 向 AS2 发送一条 BGP 报文，说 <span class="arithmatex">\(x\)</span> 存在且在 AS3 中；我们把这条报文记作 “AS3 x”。然后 AS2 向 AS1 发送一条 BGP 报文，说 <span class="arithmatex">\(x\)</span> 存在，而且你可以先经过 AS2、再进入 AS3 到达 <span class="arithmatex">\(x\)</span>；我们把这条报文记作 “AS2 AS3 x”。这样，每个自治系统不仅会了解到 <span class="arithmatex">\(x\)</span> 的存在，还会了解到一条通向 <span class="arithmatex">\(x\)</span> 的自治系统路径。</p>
+<figure>
+  <img src="../images/ch05/fig-5-8.svg" alt="图 5.8 具有三个自治系统的网络">
+  <figcaption>图 5.8 · 具有三个自治系统的网络，AS3 包含一个带前缀 x 的子网（Network with three autonomous systems. AS3 includes a subnet with prefix x）</figcaption>
+</figure>
+
+<p>虽然上一段关于通告 BGP 可达性信息的讨论应当传达了大致思想，但它并不精确——因为实际上不是自治系统彼此发送报文，而是<strong>路由器</strong>发送报文。为理解这一点，让我们重新审视图 5.8 的例子。在 BGP 中，路由器对通过<strong>半永久性的 TCP 连接</strong>（使用端口 179）交换路由信息。每条这样的 TCP 连接，连同在该连接上发送的所有 BGP 报文，称为一条 <strong>BGP 连接</strong>。此外，跨越两个 AS 的 BGP 连接称为<ins class="critic">外部 BGP（external BGP）</ins>（<strong>eBGP</strong>）连接，同一 AS 内路由器之间的 BGP 会话称为<ins class="critic">内部 BGP（internal BGP）</ins>（<strong>iBGP</strong>）连接。图 5.8 网络的 BGP 连接示例见图 5.9。对于直接连接不同 AS 网关路由器的每条链路，通常各有一条 eBGP 连接；因此，在图 5.9 中，网关路由器 1c 与 2a 之间有一条 eBGP 连接，网关路由器 2c 与 3a 之间也有一条 eBGP 连接。</p>
+<p>在每个 AS 内的路由器之间也有 iBGP 连接。特别地，图 5.9 展示了一种常见的配置：AS 内每对路由器之间各有一条 BGP 连接，从而在每个 AS 内形成一张 TCP 连接的网状结构。在图 5.9 中，eBGP 连接用长虚线表示，iBGP 连接用短虚线表示。注意，iBGP 连接并不总是对应于物理链路。</p>
+<figure>
+  <img src="../images/ch05/fig-5-9.svg" alt="图 5.9 eBGP 与 iBGP 连接">
+  <figcaption>图 5.9 · eBGP 与 iBGP 连接（eBGP and iBGP connections）</figcaption>
+</figure>
+
+<p>为了传播可达性信息，iBGP 会话与 eBGP 会话都要使用。再次考虑把前缀 <span class="arithmatex">\(x\)</span> 的可达性信息通告给 AS1 与 AS2 中所有路由器。在这个过程中，网关路由器 3a 先向网关路由器 2c 发送一条 eBGP 报文 “AS3 x”。网关路由器 2c 随后向 AS2 中所有其他路由器（包括网关路由器 2a）发送 iBGP 报文 “AS3 x”。网关路由器 2a 随后向网关路由器 1c 发送 eBGP 报文 “AS2 AS3 x”。最后，网关路由器 1c 用 iBGP 把报文 “AS2 AS3 x” 发给 AS1 中所有路由器。这个过程完成之后，AS1 与 AS2 中的每台路由器都知道了 <span class="arithmatex">\(x\)</span> 的存在，也知道了一条通向 <span class="arithmatex">\(x\)</span> 的 AS 路径。</p>
+<p>当然，在真实网络中，从一台给定路由器到一个给定目的地，可能有许多条不同的路径，每条经过不同的 AS 序列。例如考虑图 5.10 中的网络，它是图 5.8 的原始网络再加一条从路由器 1d 到路由器 3d 的物理链路。在这种情况下，从 AS1 到 <span class="arithmatex">\(x\)</span> 有两条路径：经由路由器 1c 的路径 “AS2 AS3 x”；以及经由路由器 1d 的新路径 “AS3 x”。</p>
+<h3 id="543">5.4.3 确定最佳路由<a class="headerlink" href="#543" title="Permanent link">&para;</a></h3>
+<p>正如我们刚刚学到的，从一台给定路由器到一个目的子网，可能有许多条路径。事实上，在因特网中，路由器经常收到关于几十条不同可能路径的可达性信息。路由器如何在这些路径中做出选择（并相应地配置它的转发表）？</p>
+<p>在回答这个关键问题之前，我们需要再引入一点 BGP 术语。当一台路由器跨一条 BGP 连接通告一个前缀时，它会随该前缀一起包含若干 <strong>BGP 属性</strong>。用 BGP 的行话来说，一个前缀连同它的属性称为一条<ins class="critic">路由（route）</ins>。其中两个较重要的属性是 <strong>AS-PATH</strong> 与 <strong>NEXT-HOP</strong>。AS-PATH 属性包含通告所经过的 AS 的列表，正如我们在上面的例子中所见。为生成 AS-PATH 值，当前缀被传给一个 AS 时，该 AS 就把它的 <abbr title="Autonomous System Number，自治系统号">ASN</abbr> 加到 AS-PATH 中现有的列表上。例如在图 5.10 中，从 AS1 到子网 <span class="arithmatex">\(x\)</span> 有两条路由：一条使用 AS-PATH “AS2 AS3”，另一条使用 AS-PATH “AS3”。BGP 路由器还使用 AS-PATH 属性来检测并防止环路通告；具体地说，如果一台路由器看到它自己的 AS 包含在路径列表中，它就会拒绝该通告。</p>
+<p>NEXT-HOP 属性在域间与域内路由协议之间提供了关键的连接，其用途微妙而重要。NEXT-HOP 是 <strong>AS-PATH 起始处的路由器接口的 IP 地址</strong>。为深入了解这个属性，再次参考图 5.10。如图 5.10 所标示，从 AS1 到 <span class="arithmatex">\(x\)</span>、经过 AS2 的路由 “AS2 AS3 x” 的 NEXT-HOP 属性，是路由器 2a 左侧接口的 IP 地址；从 AS1 到 <span class="arithmatex">\(x\)</span>、绕开 AS2 的路由 “AS3 x” 的 NEXT-HOP 属性，是路由器 3d 最左侧接口的 IP 地址。总之，在这个玩具例子中，AS1 中的每台路由器都了解到到前缀 <span class="arithmatex">\(x\)</span> 的两条 BGP 路由：</p>
+<ul>
+<li>路由器 2a 最左侧接口的 IP 地址；AS2 AS3；x</li>
+<li>路由器 3d 最左侧接口的 IP 地址；AS3；x</li>
+</ul>
+<p>这里，每条 BGP 路由都写成包含三个分量的列表：NEXT-HOP；AS-PATH；目的地前缀。在实践中，一条 BGP 路由还包含其他属性，我们暂且忽略。注意，NEXT-HOP 属性是一个<strong>不属于</strong> AS1 的路由器的 IP 地址；然而，包含这个 IP 地址的子网直接连接到 AS1。</p>
+<figure>
+  <img src="../images/ch05/fig-5-10.svg" alt="图 5.10 增加了 AS1 与 AS3 之间对等链路的网络">
+  <figcaption>图 5.10 · 增加了 AS1 与 AS3 之间对等链路的网络（Network augmented with peering link between AS1 and AS3）</figcaption>
+</figure>
+
+<h4 id="_3">热土豆路由<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p>现在我们终于可以精确地讨论 BGP 路由算法了。我们将从最简单的路由算法之一——热土豆路由开始。</p>
+<p>考虑图 5.10 网络中的路由器 1b。如上所述，这台路由器将了解到到前缀 <span class="arithmatex">\(x\)</span> 的两条可能 BGP 路由。在<ins class="critic">热土豆路由（hot potato routing）</ins>中，所选择的路由（从所有可能路由中）是到“起始该路由的 NEXT-HOP 路由器”代价最小的那条路由。在这个例子中，路由器 1b 会查阅它的域内路由信息，求出到 NEXT-HOP 路由器 2a 的最小代价域内路径，以及到 NEXT-HOP 路由器 3d 的最小代价域内路径，然后选择这些最小代价路径中较小的那一条所对应的路由。例如，假设代价定义为所经过的链路数。那么从路由器 1b 到路由器 2a 的最小代价是 2，从路由器 1b 到路由器 3d 的最小代价是 3，因此将选择路由器 2a。<sup id="fnref:3d"><a class="footnote-ref" href="#fn:3d">2</a></sup>路由器 1b 随后查阅它的转发表（由它的域内算法配置），找到位于到路由器 2a 最小代价路径上的接口 <span class="arithmatex">\(I\)</span>，然后把 <span class="arithmatex">\((x, I)\)</span> 加进它的转发表。</p>
+<p>把一个 AS 外的前缀加入路由器转发表的步骤，汇总在图 5.11 中。重要的是注意：把一个 AS 外前缀加入转发表时，<strong>域间路由协议（BGP）与域内路由协议（如 OSPF）都要使用</strong>。</p>
+<figure>
+  <img src="../images/ch05/fig-5-11.svg" alt="图 5.11 在路由器转发表中增加 AS 外目的地的步骤">
+  <figcaption>图 5.11 · 在路由器转发表中增加 AS 外目的地的步骤（Steps in adding outside-AS destination in a router's forwarding table）</figcaption>
+</figure>
+
+<p>热土豆路由背后的思想，是让路由器 1b 尽可能快地把分组送出它所在的 AS（更确切地说，以尽可能小的代价送出），而不用担心它所在 AS 之外、到目的地的路径其余部分的代价。在“热土豆路由”这个名称中，分组就好比一块烫手的土豆，正在你手里燃烧。因为它烫得厉害，你想尽快把它传给另一个人（另一个 AS）。热土豆路由因此是一种<strong>自私</strong>的算法——它试图降低自己 AS 内的代价，而忽略自己 AS 之外的端到端代价的其他分量。注意，使用热土豆路由时，同一 AS 中的两台路由器可能为同一个前缀选择两条不同的 AS 路径。例如，我们刚刚看到路由器 1b 会经 AS2 发送分组到达 <span class="arithmatex">\(x\)</span>；然而路由器 1d 会绕开 AS2，直接把分组发给 AS3 到达 <span class="arithmatex">\(x\)</span>。</p>
+<h4 id="_4">选路算法<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h4>
+<p>在实践中，BGP 使用的算法比热土豆路由更复杂，但它仍然<strong>包含了</strong>热土豆路由。对任何给定的目的地前缀，BGP 选路算法的输入是路由器已经学到并接受的所有到该前缀的路由集合。如果只有一条这样的路由，那么 BGP 显然就选择该路由。如果到同一前缀有两条或更多路由，那么 BGP 就依次调用下列淘汰规则，直到只剩一条路由为止：</p>
+<ol>
+<li>一条路由被赋予一个<strong>本地偏好（local preference）<strong>值，作为它的属性之一（在 AS-PATH 与 NEXT-HOP 属性之外）。一条路由的本地偏好可以由路由器设置，也可以从同一 AS 中另一台路由器学到。本地偏好属性的值是一个策略决策，完全由该 AS 的网络管理员决定。（我们很快会较详细地讨论 BGP 策略问题。）选择本地偏好值</strong>最高</strong>的路由。</li>
+<li>在剩下的路由（都具有相同的最高本地偏好值）中，选择 <strong>AS-PATH 最短</strong>的路由。如果这条规则是选路的唯一规则，那么 BGP 就是在用 DV 算法做路径确定，其中距离度量使用的是 AS 跳数而不是路由器跳数。</li>
+<li>在剩下的路由（都具有相同的最高本地偏好值与相同的 AS-PATH 长度）中，使用热土豆路由，即选择 <strong>NEXT-HOP 路由器最近</strong>的路由。</li>
+<li>如果仍剩有多条路由，路由器就使用 BGP 标识符来选择路由；见 [Stewart 1999]。</li>
+</ol>
+<p>作为例子，再次考虑图 5.10 中的路由器 1b。回想有恰好两条到前缀 <span class="arithmatex">\(x\)</span> 的 BGP 路由：一条经过 AS2，一条绕开 AS2。还要回想，如果单独使用热土豆路由，那么 BGP 会经 AS2 把分组路由到前缀 <span class="arithmatex">\(x\)</span>。但在上述选路算法中，规则 2 在规则 3 之前应用，导致 BGP 选择绕开 AS2 的路由，因为那条路由的 AS-PATH 更短。于是我们看到，使用上述选路算法后，BGP 不再是一种自私算法——它首先寻找 AS 路径短的路由（从而可能降低端到端时延）。</p>
+<p>如上所述，BGP 是因特网域间路由的事实标准。要查看从一级 ISP 路由器中提取的各种 BGP 路由表（非常庞大！），见 http://www.routeviews.org 。BGP 路由表常常包含超过 50 万条路由（即前缀与相应属性）。关于 BGP 路由表规模与特征的统计见 [Huston 2019b]。</p>
+<h3 id="544-ip">5.4.4 IP 任播<a class="headerlink" href="#544-ip" title="Permanent link">&para;</a></h3>
+<p>除了作为因特网的域间路由协议之外，BGP 还常被用来实现<ins class="critic">IP 任播（IP-anycast）</ins>服务 [RFC 1546, RFC 7094]，这种服务常用于 DNS。为引出 IP 任播，考虑在许多应用中，我们希望：（1）在散布于许多不同地理位置的不同服务器上复制相同的内容，以及（2）让每个用户从<strong>最近</strong>的服务器访问该内容。例如，一个 CDN 可能把视频和其他对象复制在不同国家的服务器上。类似地，DNS 系统可以在世界各地的 DNS 服务器上复制 DNS 记录。当用户想访问这些复制的内容时，希望把用户指向拥有复制内容的“最近”服务器。BGP 的选路算法为此提供了一种简单而自然的机制。</p>
+<p>为使讨论具体化，让我们描述一个 CDN 如何使用 IP 任播。如图 5.12 所示，在 IP 任播配置阶段，CDN 公司为它的每台服务器分配<strong>同一个 IP 地址</strong>，并使用标准 BGP 从每台服务器通告这个 IP 地址。当一台 BGP 路由器收到这个 IP 地址的多条路由通告时，它把这些通告视为提供了到<strong>同一个物理位置</strong>的不同路径（而事实上，这些通告是到<strong>不同物理位置</strong>的不同路径）。在配置路由表时，每台路由器都会在本地使用 BGP 选路算法，挑选到该 IP 地址的“最佳”（例如由 AS 跳数决定的最近）路由。例如，如果一条 BGP 路由（对应一个位置）距离路由器只有一跳 AS，而所有其他 BGP 路由（对应其他位置）都在两跳或更多 AS 之外，那么 BGP 路由器就会选择把分组路由到那个只有一跳的位置。在这个初始的 BGP 地址通告阶段之后，CDN 就可以做它分发内容的主要工作了。当客户端请求视频时，CDN 向客户端返回地理上分散的服务器所共同使用的那个 IP 地址，无论客户端位于何处。当客户端向该 IP 地址发送请求时，因特网路由器随后就把请求分组转发到由 BGP 选路算法定义的“最近”服务器。</p>
+<figure>
+  <img src="../images/ch05/fig-5-12.svg" alt="图 5.12 使用 IP 任播把用户带到最近的 CDN 服务器">
+  <figcaption>图 5.12 · 使用 IP 任播把用户带到最近的 CDN 服务器（Using IP-anycast to bring users to the closest CDN server）</figcaption>
+</figure>
+
+<p>虽然上面的 CDN 例子很好地说明了 IP 任播如何使用，但在实践中，CDN 通常<strong>选择不使用</strong> IP 任播，因为 BGP 路由变化可能导致同一 TCP 连接的不同分组到达 Web 服务器的不同实例。不过，DNS 系统广泛使用 IP 任播，把 DNS 查询导向最近的根 DNS 服务器。回想 2.4 节，目前根 DNS 服务器有 13 个 IP 地址。但对应这每个地址，都有多台 DNS 根服务器，其中一些地址拥有 100 多台散布在世界各个角落的 DNS 根服务器。当一条 DNS 查询被发到这 13 个 IP 地址之一时，就使用 IP 任播把查询路由到负责该地址的、最近的 DNS 根服务器。[Li 2018] 给出了说明因特网任播的使用、性能与挑战的最新测量结果。</p>
+<h3 id="545">5.4.5 路由策略<a class="headerlink" href="#545" title="Permanent link">&para;</a></h3>
+<p>当路由器为目的地选择一条路由时，AS 的<strong>路由策略</strong>可以压倒所有其他考量，例如最短 AS 路径或热土豆路由。事实上，在选路算法中，路由首先是根据本地偏好属性来选择的，而该属性的值由本地 AS 的策略确定。</p>
+<p>让我们用一个简单的例子说明 BGP 路由策略的一些基本概念。图 5.13 展示了六个互连的自治系统：A、B、C、W、X 和 Y。重要的是注意，A、B、C、W、X、Y 是 AS，不是路由器。我们假设自治系统 W、X、Y 是接入 ISP，而 A、B、C 是骨干提供商网络。我们还假设 A、B、C 彼此直接发送流量，并向它们的客户网络提供完整的 BGP 信息。进入一个 ISP 接入网络的所有流量都必须发往该网络，离开一个 ISP 接入网络的所有流量都必须源于该网络。W 和 Y 显然是接入 ISP。X 是一个多宿的接入 ISP，因为它通过两个不同的提供商连接到网络的其余部分（这种场景在实践中越来越常见）。然而，与 W、Y 一样，X 本身必须是离开/进入 X 的所有流量的源/目的地。但如何实现并强制这种存根网络行为？如何防止 X 在 B 与 C 之间转发流量？这可以通过控制 BGP 路由通告的方式来轻松实现。具体地说，如果 X（向它的邻居 B 和 C）通告它除自己之外没有任何到其他目的地的路径，那么 X 就会起到接入 ISP 网络的作用。也就是说，即使 X 可能知道一条路径（比如 XCY）能到达网络 Y，它也不会把这条路径通告给 B。由于 B 不知道 X 有到 Y 的路径，B 就永远不会经 X 转发发往 Y（或 C）的流量。这个简单的例子说明了选择性路由通告策略如何被用来实现客户/提供商路由关系。</p>
+<figure>
+  <img src="../images/ch05/fig-5-13.svg" alt="图 5.13 一个简单的 BGP 策略场景">
+  <figcaption>图 5.13 · 一个简单的 BGP 策略场景（A simple BGP policy scenario）</figcaption>
+</figure>
+
+<p>接下来聚焦一个提供商网络，比如 AS B。假设 B（从 A）学到了 A 有到 W 的路径 AW。于是 B 可以把路由 AW 安装进它的路由信息库。显然，B 也想把路径 BAW 通告给它的客户 X，好让 X 知道它可以经 B 路由到 W。但 B 应当把路径 BAW 通告给 C 吗？如果它这么做，C 就能经 BAW 把流量路由到 W。如果 A、B、C 都是骨干提供商，那么 B 也许有理由认为：它不应该承担在 A 与 C 之间承载中转流量的负担（和成本！）。B 也许有理由认为：确保 C 能通过 A 与 C 之间的直接连接路由到/来自 A 的客户，是 A 与 C 的工作（和成本！）。目前没有官方标准规定骨干 ISP 彼此之间如何路由。然而，商业 ISP 遵循的一条经验法则是：任何流过某 ISP 骨干网络的流量，其源或目的地（或两者）必须位于该 ISP 的一个客户网络中；否则，该流量就是在该 ISP 的网络上搭便车。个别的对等协议（它们规定诸如上面提出的那些问题）通常在 ISP 对之间协商，且往往是保密的；[Huston 1999a; Huston 2012] 对对等协议做了有趣的讨论。关于路由策略如何反映 ISP 之间商业关系的详细描述，见 [Gao 2001; Dmitiropoulos 2007]。关于从 ISP 角度出发的 BGP 路由策略讨论，见 [Caesar 2005b]。</p>
+<div class="admonition quote">
+<p class="admonition-title">原理与实践：为什么域间与域内要使用不同的路由协议？</p>
+<p>在研究了今天因特网中部署的具体域间与域内路由协议的细节之后，让我们以一个或许是关于这些协议最基本的问题作结（希望你们一直想问这个问题，而没有见树不见林！）：<strong>为什么域间与域内要使用不同的路由协议？</strong></p>
+<p>这个问题的答案触及 AS 内路由与 AS 间路由目标差异的核心：</p>
+<ul>
+<li><strong>策略</strong>。在 AS 之间，策略问题占主导地位。源于某个 AS 的流量不能经过另一个特定 AS，这一点可能很重要。类似地，一个给定 AS 也许很想控制它在其他 AS 之间承载哪些中转流量。我们看到 BGP 携带路径属性，并提供对路由信息的有控制分发，从而可以做出这种基于策略的路由决策。在一个 AS 内部，一切名义上都处于同一管理控制之下，因此策略问题在选择 AS 内路由时所起的作用要小得多。</li>
+<li><strong>规模</strong>。路由算法及其数据结构能否扩展到处理到/在大量网络之间的路由，是域间路由中的一个关键问题。在 AS 内部，可扩展性的顾虑较小。一方面，如果一个 ISP 变得太大，总可以把它分成两个 AS，并在两个新 AS 之间做域间路由。（回想 OSPF 允许通过把 AS 拆成区域来构建这种层次结构。）</li>
+<li><strong>性能</strong>。由于域间路由如此以策略为导向，所用路由的质量（例如性能）往往是次要考量（也就是说，一条满足某些策略标准但更长或代价更高的路由，很可能会被选来取代一条更短但不满足该标准的路由）。事实上我们看到，在 AS 之间，甚至不存在与路由相关的代价概念（AS 跳数除外）。而在单个 AS 内部，这类策略顾虑较不重要，因而路由可以更聚焦于在某条路由上实现的性能水平。</li>
+</ul>
+</div>
+<p>至此，我们对 BGP 的简要介绍就结束了。理解 BGP 很重要，因为它在因特网中扮演核心角色。我们鼓励你阅读 [Stewart 1999; Huston 2019a; Labovitz 1997; Halabi 2000; Huitema 1998; Gao 2001; Feamster 2004; Caesar 2005b; Li 2007] 以进一步了解 BGP。</p>
+<h3 id="546">5.4.6 把一切拼起来：获得因特网存在性<a class="headerlink" href="#546" title="Permanent link">&para;</a></h3>
+<p>虽然本小节本身不是关于 BGP 的，但它把我们迄今所见的许多协议与概念——包括 IP 寻址、DNS 与 BGP——汇聚到一起。</p>
+<p>假设你刚刚创办了一家小公司，拥有若干台服务器，包括一台介绍你公司产品与服务的公开 Web 服务器、一台员工用来获取电子邮件的邮件服务器，以及一台 DNS 服务器。自然地，你希望全世界都能访问你的网站，以了解你激动人心的产品与服务。此外，你希望员工能够向世界各地的潜在客户收发电子邮件。</p>
+<p>为达到这些目标，你首先需要获得因特网连通性，这通过与你当地的 ISP 签约并连接来实现。你的公司将有一台网关路由器，它连接到你当地 ISP 的一台路由器。这种连接可能是通过现有电话基础设施的 DSL 连接、到 ISP 路由器的租用线路，或第 1 章所述许多其他接入方案之一。你当地的 ISP 还会提供给你一个 IP 地址范围，例如一个由 256 个地址组成的 /24 地址范围。一旦有了物理连通性和 IP 地址范围，你就从地址范围中给 Web 服务器分配一个 IP 地址，给邮件服务器一个，给 DNS 服务器一个，给网关路由器一个，并把其他 IP 地址分给你公司网络中的其他服务器和联网设备。</p>
+<p>除了与 ISP 签约，你还需要与一个因特网注册机构签约，为公司获得一个域名，如第 2 章所述。例如，如果你的公司叫 Xanadu 公司，你自然想获得域名 xanadu.com。你的公司还必须获得在 DNS 系统中的存在性。具体地说，因为外界人士要联系你的 DNS 服务器以获得你各服务器的 IP 地址，你还需要向注册机构提供你 DNS 服务器的 IP 地址。随后，注册机构会在 .com 顶级域服务器中为你的 DNS 服务器放置一个表项（域名与相应 IP 地址），如第 2 章所述。这一步完成之后，任何知道你的域名（例如 xanadu.com）的用户都能通过 DNS 系统获得你 DNS 服务器的 IP 地址。</p>
+<p>为了让人们能够发现你 Web 服务器的 IP 地址，你需要在你的 DNS 服务器中包含把 Web 服务器主机名（例如 www.xanadu.com）映射到其 IP 地址的表项。你还想为公司的其他公开可用服务器（包括邮件服务器）设置类似的表项。这样，如果 Alice 想浏览你的 Web 服务器，DNS 系统就会联系你的 DNS 服务器，找到你 Web 服务器的 IP 地址，并把它交给 Alice。Alice 随后就能直接与你的 Web 服务器建立 TCP 连接。</p>
+<p>然而，要让世界各地的外人访问你的 Web 服务器，还剩下另一个必要且关键的步骤。考虑当知道 Web 服务器 IP 地址的 Alice 向该 IP 地址发送一个 IP 数据报（例如一个 TCP SYN 报文段）时会发生什么。这个数据报将在因特网中路由，经过许多不同 AS 中的一系列路由器，最终到达你的 Web 服务器。当任何一台路由器收到该数据报时，它都会在转发表中查找表项，以确定从哪个输出端口转发该数据报。因此，每台路由器都需要知道你公司的 /24 前缀（或某个聚合表项）的存在。一台路由器如何知道你的公司前缀？正如我们刚刚看到的，它从 BGP 了解到！具体地说，当你的公司与当地 ISP 签约并获得一个前缀（即地址范围）时，你当地的 ISP 会用 BGP 把你的前缀通告给它所连接的 ISP。那些 ISP 随后又用 BGP 传播这条通告。最终，所有因特网路由器都会知道你的前缀（或某个包含你前缀的聚合），从而能够适当地转发发往你的 Web 服务器与邮件服务器的数据报。</p>
+<h2 id="55-sdn">5.5 SDN 控制平面<a class="headerlink" href="#55-sdn" title="Permanent link">&para;</a></h2>
+<p>在本节中，我们将深入 SDN 控制平面——控制网络中各 SDN 使能设备之间分组转发的网络级逻辑，以及这些设备及其服务的配置与管理。我们这里的研究建立在 4.4 节对通用 SDN 转发的早期讨论之上，因此在继续之前，你也许想先复习那一节以及本章的 5.1 节。与 4.4 节一样，我们将再次采用 SDN 文献中的术语，把网络的转发设备称为“<ins class="critic">分组交换机（packet switch）</ins>”（或就简称交换机，其中“分组”二字不言而喻），因为转发决策可以基于网络层源/目的地址、链路层源/目的地址，以及运输层、网络层、链路层分组首部字段中的许多其他值来做出。</p>
+<p>SDN 架构可以识别出四个关键特征 [Kreutz 2015]：</p>
+<ul>
+<li><strong>基于流的转发</strong>。SDN 控制的交换机的分组转发，可以基于运输层、网络层或链路层首部中任意数量的首部字段值。我们在 4.4 节看到，OpenFlow 1.0 抽象允许基于 11 个不同的首部字段值进行转发。这与我们在 5.2–5.4 节研究的、传统的基于路由器的转发方法形成鲜明对比——在那里，IP 数据报的转发仅仅基于数据报的目的 IP 地址。回想图 5.2，分组转发规则规定在交换机的流表中；计算、管理并在网络所有交换机中安装流表表项，正是 SDN 控制平面的工作。</li>
+<li><strong>数据平面与控制平面分离</strong>。这种分离清晰地显示在图 5.2 与图 5.14 中。数据平面由网络的交换机组成——它们是相对简单（但快速）的设备，执行其流表中的“匹配加动作”规则。控制平面由确定并管理交换机流表的服务器与软件组成。</li>
+<li><strong>网络控制功能：位于数据平面交换机之外</strong>。鉴于 SDN 中的 “S” 代表“软件（software）”，SDN 控制平面用软件实现也许并不令人意外。不过与传统路由器不同的是，这种软件运行在与网络交换机<strong>既分离又远程</strong>的服务器上。如图 5.14 所示，控制平面本身由两个组件组成——一个 <strong>SDN 控制器</strong>（或<ins class="critic">网络操作系统（network operating system）</ins> [Gude 2008]）与一组<ins class="critic">网络控制应用（network-control application）</ins>。控制器维护准确的网络状态信息（例如远端链路、交换机与主机的状态）；把这些信息提供给运行在控制平面中的网络控制应用；并提供手段，让这些应用能够监控、编程和控制底层网络设备。虽然图 5.14 中的控制器被画成一台中心服务器，但在实践中控制器只是<strong>逻辑上集中</strong>的；它通常实现于多台服务器上，以提供协调的、可扩展的性能与高可用性。</li>
+<li><strong>可编程网络</strong>。网络通过运行在控制平面中的网络控制应用而变得可编程。这些应用代表 SDN 控制平面的“大脑”，使用 SDN 控制器提供的 API 来规定并控制网络设备中的数据平面。例如，一个路由网络控制应用可以确定源与目的地之间的端到端路径（例如，使用 SDN 控制器维护的节点状态与链路状态信息执行 Dijkstra 算法）。另一个网络应用可以执行访问控制，即确定哪些分组要在交换机处被阻塞，如 4.4.3 节的第三个例子那样。还有一个应用可以让交换机以执行服务器负载均衡的方式转发分组（4.4.3 节考虑的第二个例子）。</li>
+</ul>
+<figure>
+  <img src="../images/ch05/fig-5-14.svg" alt="图 5.14 SDN 架构的组成">
+  <figcaption>图 5.14 · SDN 架构的组成：SDN 控制的交换机、SDN 控制器、网络控制应用（Components of the SDN architecture: SDN-controlled switches, the SDN controller, network-control applications）</figcaption>
+</figure>
+
+<p>从这一讨论中，我们看到 SDN 代表了网络功能的一次重大“解绑（unbundling）”——数据平面交换机、SDN 控制器与网络控制应用是分离的实体，可能分别由不同的厂商与组织提供。这与 SDN 之前的模型形成对比：在那种模型下，交换机/路由器（连同其内嵌的控制平面软件与协议实现）是单块式的、垂直集成的，由单一厂商销售。SDN 中对网络功能的这种解绑，被比作从大型机（其中硬件、系统软件与应用由单一厂商提供）到个人计算机（其硬件、操作系统与应用相互分离）的早期演进。计算硬件、系统软件与应用的解绑，催生了一个由这三个领域创新驱动的、丰富而开放的生态系统；人们对 SDN 的一个期望是，它将继续驱动并促成这种丰富的创新。</p>
+<p>在理解了图 5.14 的 SDN 架构之后，自然会引出许多问题。流表实际上是如何、在哪里计算的？这些表如何响应 SDN 控制设备处的事件（例如相连链路 up/down）而更新？多个交换机处的流表表项又如何协调，以产生编排良好、一致的全网功能（例如用于把分组从源转发到目的地的端到端路径，或协调一致的分布式防火墙）？提供这些以及许多其他能力，正是 SDN 控制平面的职责。</p>
+<h3 id="551-sdn-sdn-sdn">5.5.1 SDN 控制平面：SDN 控制器与 SDN 网络控制应用<a class="headerlink" href="#551-sdn-sdn-sdn" title="Permanent link">&para;</a></h3>
+<p>让我们从抽象层面开始讨论 SDN 控制平面，考虑控制平面必须提供的通用能力。我们将会看到，这种抽象的“第一性原理”方法会引导我们得出一个整体架构，它反映的是 SDN 控制平面在实践中实现的方式。</p>
+<p>如上所述，SDN 控制平面大体分为两个组件——SDN 控制器与 SDN 网络控制应用。让我们先探索控制器。自最早的 SDN 控制器 [Gude 2008] 以来，已经开发出许多 SDN 控制器；极详尽的综述见 [Kreutz 2015]。图 5.15 给出了一个通用 SDN 控制器的更详细视图。控制器的功能可以大体组织为三个层次。让我们一反常态地<strong>自底向上</strong>考虑这些层次：</p>
+<ul>
+<li><strong>通信层</strong>：在 SDN 控制器与被控制的网络设备之间通信。显然，如果 SDN 控制器要控制一台远程的 SDN 使能交换机、主机或其他设备的运行，就需要一个协议在控制器与该设备之间传递信息。此外，设备还必须能把本地观察到的事件通知控制器（例如，表示相连链路 up 或 down 的报文、表示某设备刚刚加入网络的报文，或表示设备 up 且可运行的心跳）。这些事件为 SDN 控制器提供最新的网络状态视图。这个协议构成控制器架构的最底层，如图 5.15 所示。控制器与被控制设备之间的通信跨越了所谓的控制器“<ins class="critic">南向接口（southbound interface）</ins>”。在 5.5.2 节，我们将研究 OpenFlow——一个提供这种通信功能的具体协议。OpenFlow 在大多数（如果不是全部）SDN 控制器中都已实现。</li>
+<li><strong>全网状态管理层</strong>。SDN 控制平面所做的最终控制决策——例如配置所有交换机中的流表以实现期望的端到端转发、实现负载均衡或实现特定的防火墙能力——都要求控制器拥有关于网络主机、链路、交换机及其他 SDN 控制设备状态的最新信息。交换机的流表包含计数器，其值也可能被网络控制应用有效地利用；因此这些值应当可供应用使用。由于控制平面的最终目标是确定各被控制设备的流表，控制器可能还维护这些表的副本。这些信息都是 SDN 控制器所维护的全网“状态”的例子。</li>
+<li><strong>到网络控制应用层的接口</strong>。控制器通过它的“<ins class="critic">北向接口（northbound interface）</ins>”与网络控制应用交互。这个 API 允许网络控制应用在状态管理层内读/写网络状态与流表。应用可以注册为在状态变化事件发生时收到通知，从而能够响应从 SDN 控制设备发来的网络事件通知采取动作。可以提供不同类型的 API；我们会看到，两个流行的 SDN 控制器使用 REST [Fielding 2000] 请求-响应接口与其应用通信。</li>
+</ul>
+<figure>
+  <img src="../images/ch05/fig-5-15.svg" alt="图 5.15 SDN 控制器的组成">
+  <figcaption>图 5.15 · SDN 控制器的组成（Components of an SDN controller）</figcaption>
+</figure>
+
+<p>我们已经数次指出，SDN 控制器可以被视为“逻辑上集中的”，也就是说，控制器从外部看（例如从 SDN 控制设备与外部网络控制应用的角度看）可以被当作一个单一的单块式服务。然而，这些服务以及用于保存状态信息的数据库，在实践中是由一组分布式的服务器实现的，以提供容错、高可用性或性能。当控制器功能由一组服务器实现时，控制器内部操作的语义（例如维护事件的逻辑时间顺序、一致性、共识等）就必须被考虑 [Panda 2013]。这类关注点在许多不同的分布式系统中都很常见；关于这些挑战的优雅解决方案见 [Lamport 1989, Lampson 1996]。OpenDaylight [OpenDaylight 2020] 与 ONOS [ONOS 2020]（见边栏）等现代控制器，都把相当大的重点放在构建一个逻辑上集中、但物理上分布式的控制器平台上，该平台向被控制设备与网络控制应用提供可扩展的服务与高可用性。</p>
+<p>图 5.15 所示的架构，与 2008 年最初提出的 NOX 控制器 [Gude 2008] 的架构，以及今天的 OpenDaylight [OpenDaylight 2020] 与 ONOS [ONOS 2020] SDN 控制器（见边栏）的架构都非常相似。我们将在 5.5.3 节覆盖一个控制器运行的例子。不过，先让我们考察 OpenFlow 协议——它是最早的、现在也是可用于 SDN 控制器与被控制设备之间通信的几种协议之一，位于控制器的通信层。</p>
+<h3 id="552-openflow">5.5.2 OpenFlow 协议<a class="headerlink" href="#552-openflow" title="Permanent link">&para;</a></h3>
+<p><ins class="critic">OpenFlow 协议（OpenFlow protocol）</ins> [OpenFlow 2009, ONF 2020] 运行在 SDN 控制器与实现 OpenFlow API 的 SDN 控制交换机或其他设备之间（该 API 我们此前在 4.4 节研究过）。OpenFlow 协议运行在 TCP 之上，默认端口号为 6653。</p>
+<p>从控制器流向被控制交换机的重要报文包括：</p>
+<ul>
+<li><strong>Configuration（配置）</strong>：该报文允许控制器查询并设置交换机的配置参数。</li>
+<li><strong>Modify-State（修改状态）</strong>：控制器使用该报文在交换机流表中增加/删除或修改表项，并设置交换机端口属性。</li>
+<li><strong>Read-State（读取状态）</strong>：控制器使用该报文从交换机流表与端口收集统计值与计数器值。</li>
+<li><strong>Send-Packet（发送分组）</strong>：控制器使用该报文从被控制交换机的指定端口发出一个特定分组。报文本身在其载荷中包含要发送的分组。</li>
+</ul>
+<p>从 SDN 控制交换机流向控制器的报文包括：</p>
+<ul>
+<li><strong>Flow-Removed（流已删除）</strong>：该报文通知控制器，某条流表表项已被删除，例如因超时或收到 modify-state 报文所致。</li>
+<li><strong>Port-status（端口状态）</strong>：交换机使用该报文把端口状态的变化通知控制器。</li>
+<li><strong>Packet-in（分组入）</strong>：回想 4.4 节，一个到达交换机端口却不匹配任何流表表项的分组会被送往控制器做进一步处理。匹配的分组也可以作为匹配动作的一部分被送往控制器。packet-in 报文就是用来把这些分组发送给控制器的。</li>
+</ul>
+<p>其他 OpenFlow 报文定义在 [OpenFlow 2009, ONF 2020] 中。</p>
+<div class="admonition quote">
+<p class="admonition-title">原理与实践：Google 的软件定义全球网络</p>
+<p>回想 2.6 节的案例研究：Google 部署了一个专用的广域网（WAN），把它的数据中心以及（IXP 与 ISP 中的）服务器集群互连起来。这个称为 <strong>B4</strong> 的网络拥有一个 Google 设计的、建立在 OpenFlow 之上的 SDN 控制平面。Google 的网络能够在长期运行中把 WAN 链路驱动到接近 70% 的利用率（比典型链路利用率高出两到三倍），并根据应用优先级与现有流量需求，把应用流分担到多条路径上 [Jain 2013]。</p>
+<p>Google 的 B4 网络特别适合 SDN：（i）Google 控制从 IXP/ISP 中的边缘服务器到其网络核心路由器的所有设备；（ii）带宽最密集的应用是站点之间的大规模数据拷贝，它们可以在资源拥塞时让位于更高优先级的交互式应用；（iii）由于只连接几十个数据中心，集中式控制是可行的。</p>
+<p>Google 的 B4 网络使用定制交换机，每台实现一个略微扩展的 OpenFlow 版本，带有一个本地 OpenFlow Agent（<strong><abbr title="OpenFlow Agent，OpenFlow 代理">OFA</abbr></strong>），它在精神上类似于我们在图 5.2 中遇到的控制代理。每个 <abbr title="OpenFlow Agent，OpenFlow 代理">OFA</abbr> 又通过一个单独的“带外（out of band）”网络——与承载数据中心之间流量的网络相分离——连接到网络控制服务器（NCS）中的 OpenFlow Controller（<strong><abbr title="OpenFlow Controller，OpenFlow 控制器">OFC</abbr></strong>）。因此 <abbr title="OpenFlow Controller，OpenFlow 控制器">OFC</abbr> 提供了 NCS 用来与其被控制交换机通信的服务，在精神上类似于图 5.15 所示 SDN 架构的最底层。在 B4 中，<abbr title="OpenFlow Controller，OpenFlow 控制器">OFC</abbr> 还执行状态管理功能，在网络信息库（<strong><abbr title="Network Information Base，网络信息库">NIB</abbr></strong>）中保存节点与链路状态。Google 对 <abbr title="OpenFlow Controller，OpenFlow 控制器">OFC</abbr> 的实现基于 ONIX SDN 控制器 [Koponen 2010]。实现了两个路由协议：BGP（用于数据中心之间路由）与 IS-IS（OSPF 的近亲，用于数据中心内部路由）。Paxos [Chandra 2007] 用于运行 NCS 组件的热副本，以防范故障。</p>
+<p>一个流量工程网络控制应用在逻辑上位于这组网络控制服务器之上，与这些服务器交互，为成组的应用流提供全局的、网络级的带宽供给。有了 B4，SDN 向全球网络提供商的运营网络迈出了重要的一步。关于 B4 的详细描述见 [Jain 2013; Hong 2018]。</p>
+</div>
+<h3 id="553">5.5.3 数据平面与控制平面的交互：一个例子<a class="headerlink" href="#553" title="Permanent link">&para;</a></h3>
+<p>为了巩固我们对 SDN 控制交换机与 SDN 控制器之间交互的理解，让我们考虑图 5.16 所示的例子，其中使用 Dijkstra 算法（我们在 5.2 节研究过）来确定最短路径路由。图 5.16 的 SDN 场景与 5.2.1 节和 5.3 节的逐路由器控制场景相比，有两个重要区别——在那些场景中，Dijkstra 算法在每一台路由器中实现，链路状态更新在所有网络路由器之间洪泛：</p>
+<ul>
+<li>Dijkstra 算法作为<strong>独立的</strong>应用、在分组交换机<strong>之外</strong>执行。</li>
+<li>分组交换机把链路更新发送给 SDN 控制器，而<strong>不是</strong>彼此发送。</li>
+</ul>
+<p>在这个例子中，我们假设交换机 s1 与 s2 之间的链路发生故障；假设实现的是最短路径路由，因此 s1、s3、s4 处的流入与流出流转发规则会受到影响，而 s2 的运行不变。我们还假设 OpenFlow 用作通信层协议，并且控制平面除链路状态路由外不执行其他功能。</p>
+<figure>
+  <img src="../images/ch05/fig-5-16.svg" alt="图 5.16 SDN 控制器场景：链路状态变化">
+  <figcaption>图 5.16 · SDN 控制器场景：链路状态变化（SDN controller scenario: Link-state change）</figcaption>
+</figure>
+
+<ol>
+<li>交换机 s1 检测到它自身与 s2 之间的链路故障，使用 OpenFlow 的 <strong>port-status</strong> 报文把链路状态变化通知 SDN 控制器。</li>
+<li>SDN 控制器收到指示链路状态变化的 OpenFlow 报文，并通知链路状态管理器，后者更新链路状态数据库。</li>
+<li>实现 Dijkstra 链路状态路由的网络控制应用，此前已注册为在链路状态变化时收到通知。该应用收到链路状态变化的通知。</li>
+<li>链路状态路由应用与链路状态管理器交互，获取更新后的链路状态；它也可能咨询状态管理层中的其他组件。随后它计算新的最小代价路径。</li>
+<li>链路状态路由应用随后与流表管理器交互，后者确定要更新的流表。</li>
+<li>流表管理器随后使用 OpenFlow 协议，在受影响的交换机处更新流表表项——s1（现在它将把发往 s2 的分组经 s4 路由）、s2（现在它将开始经中间交换机 s4 接收来自 s1 的分组）以及 s4（现在它必须转发来自 s1、发往 s2 的分组）。</li>
+</ol>
+<p>这个例子很简单，但它说明了 SDN 控制平面如何提供控制平面服务（在这个例子中是网络层路由），而这些服务此前是通过在每一台网络路由器中实行的逐路由器控制来实现的。现在人们可以很容易地体会到：一个启用 SDN 的 ISP 可以多么轻松地从最小代价路径路由切换为一种更手工定制的路由方法。事实上，由于控制器可以随意定制流表，它就能实现它所喜欢的任何形式的转发——只需改变它的应用控制软件即可。这种变更的轻松性，应当与传统逐路由器控制平面的情形相对照：在那种情形下，所有路由器中的软件（可能由多个独立厂商提供给 ISP）都必须被改变。</p>
+<h3 id="554-sdn">5.5.4 SDN：过去与未来<a class="headerlink" href="#554-sdn" title="Permanent link">&para;</a></h3>
+<p>虽然对 SDN 的浓厚兴趣是一个相对较新的现象，但 SDN 的技术根源——尤其是数据平面与控制平面的分离——可以追溯到相当久以前。2004 年，[Feamster 2004, Lakshman 2004, RFC 3746] 都主张网络数据平面与控制平面的分离。[van der Merwe 1998] 描述了一个 ATM 网络 [Black 1995] 的控制框架，其中有多个控制器，每个控制若干台 ATM 交换机。Ethane 项目 [Casado 2007] 开创了这样一个概念：一个由简单的、基于流的以太网交换机组成的网络，具有“匹配加动作”流表；一个集中式控制器管理流接纳与路由；并把不匹配的分组从交换机转发到控制器。2007 年，一个由 300 多台 Ethane 交换机组成的网络投入运行。Ethane 很快演进为 OpenFlow 项目，剩下的（如俗话所说）就是历史了！</p>
+<p>大量的研究工作致力于开发未来的 SDN 架构与能力。正如我们所见，SDN 革命正在导致对专用单块式交换机/路由器（数据平面与控制平面合一）的颠覆性替换，取而代之的是简单的商用交换硬件与一个精密的软件控制平面。一种称为<ins class="critic">网络功能虚拟化（network functions virtualization）</ins>（<strong><abbr title="Network Functions Virtualization，网络功能虚拟化">NFV</abbr></strong>）的 SDN 泛化（我们此前在 4.5 节讨论过），同样旨在以简单的商用服务器、交换与存储，颠覆性地替换精密的中件盒（例如用于媒体缓存/服务的、拥有专用硬件与专有软件的中件盒）。第二个重要的研究领域，是把 SDN 概念从域内（intra-AS）场景扩展到域间（inter-AS）场景 [Gupta 2014]。</p>
+<div class="admonition quote">
+<p class="admonition-title">原理与实践：SDN 控制器案例研究——OpenDaylight 与 ONOS 控制器</p>
+<p>在 SDN 的最早日子里，只有一个 SDN 协议（OpenFlow [McKeown 2008; OpenFlow 2009]）和一个 SDN 控制器（NOX [Gude 2008]）。自那以后，SDN 控制器的数量显著增长 [Kreutz 2015]。一些 SDN 控制器是公司专用的、专有的，特别是在用于控制内部专有网络（例如公司数据中心内部或之间）时。但更多的控制器是开源的，并用多种编程语言实现 [Erickson 2013]。最近，OpenDaylight 控制器 [OpenDaylight 2020] 与 ONOS 控制器 [ONOS 2020] 获得了相当大的产业支持。它们都是开源的，并且是与 Linux 基金会合作开发的。</p>
+<p><strong>OpenDaylight 控制器</strong></p>
+<p>图 5.17 给出了 OpenDaylight（ODL）控制器平台 [OpenDaylight 2020, Eckel 2017] 的简化视图。</p>
+<p><figure>
+  <img src="../images/ch05/fig-5-17.svg" alt="图 5.17 OpenDaylight 控制器的简化视图">
+  <figcaption>图 5.17 · OpenDaylight 控制器的简化视图（A simplified view of the OpenDaylight controller）</figcaption>
+</figure></p>
+<p>ODL 的<strong>基础网络功能（Basic Network Functions）<strong>位于控制器的核心，与我们图 5.15 所遇到的</strong>全网状态管理能力</strong>紧密对应。**服务抽象层（Service Abstraction Layer, <abbr title="Service Abstraction Layer，服务抽象层">SAL</abbr>）**是控制器的神经中枢，它允许控制器组件与应用调用彼此的服务、访问配置与运行数据，并订阅它们生成的事件。<abbr title="Service Abstraction Layer，服务抽象层">SAL</abbr> 还为运行在 ODL 控制器与被控制设备之间的具体协议提供统一的抽象接口。这些协议包括 OpenFlow（我们在 4.5 节覆盖过），以及简单网络管理协议（SNMP）与网络配置（NETCONF）协议——这两者我们将在 5.7 节覆盖。开放虚拟交换机数据库管理协议（<abbr title="Open vSwitch Database Management Protocol，开放虚拟交换机数据库管理协议">OVSDB</abbr>）用于管理数据中心交换，这是 SDN 技术的一个重要应用领域。我们将在第 6 章介绍数据中心网络。</p>
+<p>网络编排与应用决定数据平面转发与其他服务（如防火墙与负载均衡）如何在被控制设备中完成。ODL 提供两种方式，让应用与控制器原生服务（进而与设备）以及彼此之间互操作。在**API 驱动（AD-<abbr title="Service Abstraction Layer，服务抽象层">SAL</abbr>）<strong>方法（见图 5.17）中，应用使用运行在 HTTP 之上的 REST 请求-响应 API 与控制器模块通信。OpenDaylight 控制器的早期版本只提供 AD-<abbr title="Service Abstraction Layer，服务抽象层">SAL</abbr>。随着 ODL 越来越多地被用于网络配置与管理，后来的 ODL 版本引入了</strong>模型驱动（MD-<abbr title="Service Abstraction Layer，服务抽象层">SAL</abbr>）**方法。这里，YANG 数据建模语言 [RFC 6020] 定义设备、协议、网络配置与运行状态数据的模型。随后通过使用 NETCONF 协议操纵这些数据来配置与管理设备。</p>
+<p><strong>ONOS 控制器</strong></p>
+<p>图 5.18 给出了 ONOS 控制器 [ONOS 2020] 的简化视图。与图 5.15 的规范控制器类似，在 ONOS 控制器中可以识别出三个层次：</p>
+<p><figure>
+  <img src="../images/ch05/fig-5-18.svg" alt="图 5.18 ONOS 控制器架构">
+  <figcaption>图 5.18 · ONOS 控制器架构（ONOS controller architecture）</figcaption>
+</figure></p>
+<ul>
+<li><strong>北向抽象与协议</strong>。ONOS 的一个独特特性是它的<strong>意图（intent）框架</strong>，它允许应用请求一个高层服务（例如，在主机 A 与主机 B 之间建立一条连接，或者相反地不允许主机 A 与主机 B 通信），而不必知道该服务如何执行的细节。状态信息通过北向 API 同步地（经由查询）或异步地（经由监听器回调，例如在网络状态变化时）提供给网络控制应用。</li>
+<li><strong>分布式核心</strong>。网络的链路、主机与设备状态保存在 ONOS 的分布式核心中。ONOS 作为服务部署在一组互连的服务器上，每台服务器运行一份相同的 ONOS 软件副本；服务器数量增加则服务容量增加。ONOS 核心提供服务实例之间的复制与协调机制，为上面的应用与下面的网络设备提供逻辑上集中的核心服务抽象。</li>
+<li><strong>南向抽象与协议</strong>。南向抽象掩盖了底层主机、链路、交换机与协议的异构性，使分布式核心既设备无关又协议无关。由于这种抽象，分布式核心之下的南向接口在逻辑上比我们图 5.14 的规范控制器或图 5.17 的 ODL 控制器中的南向接口更高。</li>
+</ul>
+</div>
+<h2 id="56-icmp">5.6 ICMP：因特网控制报文协议<a class="headerlink" href="#56-icmp" title="Permanent link">&para;</a></h2>
+<p><ins class="critic">因特网控制报文协议（Internet Control Message Protocol）</ins>（<strong>ICMP</strong>）规定在 [RFC 792] 中，主机与路由器用它来彼此通信网络层信息。ICMP 最典型的用途是差错报告。例如，在运行 HTTP 会话时，你可能遇到过诸如 “Destination network unreachable”（目的网络不可达）这样的错误报文。这条报文就起源于 ICMP。在某个时刻，一台 IP 路由器无法找到通往你 HTTP 请求中所指定主机的路径。那台路由器就创建并向你的主机发送了一条 ICMP 报文，指示该错误。</p>
+<p>ICMP 常被认为是 IP 的一部分，但从架构上看它位于 IP 之上，因为 ICMP 报文是承载在 IP 数据报内部的。也就是说，ICMP 报文作为 IP 载荷承载，正如 TCP 或 UDP 报文段作为 IP 载荷承载一样。类似地，当主机收到一个把 ICMP 指定为上层协议（上层协议号为 1）的 IP 数据报时，它把该数据报的内容解复用给 ICMP，正如它会把数据报内容解复用给 TCP 或 UDP 一样。</p>
+<p>ICMP 报文具有**类型（type）<strong>与</strong>代码（code）**字段，并包含“最初导致该 ICMP 报文被生成的那个 IP 数据报”的首部以及前 8 字节（这样发送方就能确定是哪个数据报导致了错误）。图 5.19 展示了一些选定的 ICMP 报文类型。注意，ICMP 报文不仅用于指示差错状态。</p>
+<figure>
+  <img src="../images/ch05/fig-5-19.svg" alt="图 5.19 ICMP 报文类型">
+  <figcaption>图 5.19 · ICMP 报文类型（ICMP message types）</figcaption>
+</figure>
+
+<p>著名的 <strong>ping</strong> 程序向指定主机发送一条 ICMP 类型 8 代码 0 的报文。目的主机看到回显请求后，发回一条类型 0 代码 0 的 ICMP 回显应答。大多数 TCP/IP 实现直接在操作系统中支持 ping 服务器；也就是说，该服务器不是一个进程。[Stevens 1990] 的第 11 章给出了 ping 客户端程序的源代码。注意，客户端程序需要能够指示操作系统生成一条类型 8 代码 0 的 ICMP 报文。</p>
+<p>另一种有趣的 ICMP 报文是**源抑制（source quench）**报文。这种报文在实践中很少使用。它的最初目的是执行拥塞控制——让一台拥塞的路由器向主机发送 ICMP 源抑制报文，以强制该主机降低发送速率。我们在第 3 章已经看到，TCP 拥有自己的、在运输层运行的拥塞控制机制，而且显式拥塞通知（ECN）位可以被网络层设备用来指示拥塞。</p>
+<p>在第 1 章中，我们介绍了 <strong>Traceroute</strong> 程序，它让我们能够追踪从一台主机到世界任何其他主机的一条路由。有趣的是，Traceroute 是用 ICMP 报文实现的。为了确定源与目的地之间路由器的名称与地址，源中的 Traceroute 向目的地发送一系列普通的 IP 数据报。这些数据报各自携带一个 UDP 报文段，其 UDP 端口号是一个“不太可能出现”的端口号。这些数据报中的第一个 TTL 为 1，第二个为 2，第三个为 3，如此继续。源还为每个数据报启动定时器。当第 <span class="arithmatex">\(n\)</span> 个数据报到达第 <span class="arithmatex">\(n\)</span> 台路由器时，第 <span class="arithmatex">\(n\)</span> 台路由器观察到该数据报的 TTL 刚好到期。按照 IP 协议的规则，路由器丢弃该数据报并向源发送一条 ICMP 告警报文（类型 11 代码 0）。这条告警报文包含路由器的名称及其 IP 地址。当这条 ICMP 报文回到源时，源从定时器获得往返时间，并从 ICMP 报文获得第 <span class="arithmatex">\(n\)</span> 台路由器的名称与 IP 地址。</p>
+<p>Traceroute 源如何知道何时停止发送 UDP 报文段？回想源对它发送的每个数据报递增 TTL 字段。因此，其中一个数据报最终会一路到达目的主机。因为这个数据报包含一个端口号“不太可能出现”的 UDP 报文段，目的主机就向源发回一条<strong>端口不可达</strong> ICMP 报文（类型 3 代码 3）。当源主机收到这条特定的 ICMP 报文时，它就知道不再需要发送额外的探测分组了。（标准的 Traceroute 程序实际上每次发送<strong>三个</strong>具有相同 TTL 的分组；因此 Traceroute 输出对每个 TTL 提供三个结果。）</p>
+<p>这样，源主机就了解到位于它与目的主机之间的路由器的数量与身份，以及两台主机之间的往返时间。注意，Traceroute 客户端程序必须能够指示操作系统生成具有特定 TTL 值的 UDP 数据报，还必须在 ICMP 报文到达时能够被其操作系统通知。现在你理解了 Traceroute 的工作原理，也许想回去再玩玩它。</p>
+<p>IPv6 的新版 ICMP 定义在 RFC 4443 中。除了重新组织现有的 ICMP 类型与代码定义之外，ICMPv6 还增加了新的 IPv6 功能所需的类型与代码。这些包括 “Packet Too Big”（分组过大）类型与 “unrecognized IPv6 options”（无法识别的 IPv6 选项）错误代码。</p>
+<h2 id="57-snmpnetconfyang">5.7 网络管理与 SNMP、NETCONF/YANG<a class="headerlink" href="#57-snmpnetconfyang" title="Permanent link">&para;</a></h2>
+<p>在即将结束对网络层的研究、只差链路层之际，我们清楚地知道：一个网络由许多复杂、交互的硬件与软件部件组成——从构成网络物理组件的链路、交换机、路由器、主机及其他设备，到控制与协调这些设备的众多协议。当一个组织把成百上千个这样的组件汇集起来组成一个网络时，网络管理员要让网络“保持运行”的工作无疑是一项挑战。我们在 5.5 节看到，在 SDN 语境下，逻辑集中式控制器可以帮助完成这一过程。但网络管理的挑战在 SDN 出现之前很久就存在了，有着丰富的网络管理工具与方法帮助网络管理员监控、管理并控制网络。本节将研究这些工具与技术，以及随 SDN 共同演进而来的新工具与新技术。</p>
+<p>一个常被问到的问题是：“什么是网络管理？”[Saydam 1996] 给出了一个构思精当、一句话（尽管是一句相当长的流水句）的网络管理定义：</p>
+<blockquote>
+<p>网络管理包括对硬件、软件与人的要素的部署、集成与协调，以监控、测试、轮询、配置、分析、评估并控制网络与网元资源，从而以合理的成本满足实时性、运行性能与服务质量需求。</p>
+</blockquote>
+<p>鉴于这个宽泛的定义，我们在本节只覆盖网络管理的基础——网络管理员在执行其任务时所用的架构、协议与数据。我们不覆盖管理员的决策过程，其中会涉及故障识别 [Labovitz 1997; Steinder 2002; Feamster 2005; Wu 2005; Teixeira 2006]、异常检测 [Lakhina 2005; Barford 2009]、为满足合同规定的服务水平协议（SLA）而进行的网络设计/工程 [Huston 1999a] 等主题。因此我们的关注点是有意收窄的；有兴趣的读者应查阅这些参考文献、[Subramanian 2000; Schonwalder 2010; Claise 2019] 中的出色综述，以及本书网站上更详细的网络管理论述。</p>
+<h3 id="571">5.7.1 网络管理框架<a class="headerlink" href="#571" title="Permanent link">&para;</a></h3>
+<p>图 5.20 展示了网络管理的关键组件：</p>
+<ul>
+<li><strong>管理服务器（managing server）</strong>。管理服务器是一个应用，通常有人类网络管理员参与其中，运行在网络运营中心（<strong><abbr title="Network Operations Center，网络运营中心">NOC</abbr></strong>）的一个集中式网络管理站中。管理服务器是网络管理活动的中心：它控制网络管理信息与命令的收集、处理、分析与分发。正是在这里发起动作来配置、监控并控制网络的被管理设备。在实践中，一个网络可能有若干台这样的管理服务器。</li>
+<li><strong>被管理设备（managed device）</strong>。被管理设备是一台位于被管理网络中的网络设备（包括其软件）。被管理设备可以是主机、路由器、交换机、中件盒、调制解调器、温度计或其他联网设备。设备本身会有许多可管理的组件（例如，一个网络接口只是主机或路由器的组件之一），以及这些硬件与软件组件的配置参数（例如域内路由协议，如 OSPF）。</li>
+<li><strong>数据（data）</strong>。每台被管理设备都有与之关联的数据，也称为“状态”。数据有几种不同类型。<strong>配置数据</strong>是网络管理器显式配置的设备信息，例如管理器为设备接口分配/配置的 IP 地址或接口速率。<strong>运行数据</strong>是设备在运行过程中获得的信息，例如 OSPF 协议中直接邻居的列表。<strong>设备统计</strong>是随设备运行而更新的状态指示与计数（例如某接口丢弃的分组数，或设备散热风扇的转速）。网络管理器可以查询远程设备数据，在某些情况下，还可以通过写入设备数据值来控制远程设备，如下文所述。如图 5.17 所示，管理服务器还维护着它自己的、来自其被管理设备的配置、运行与统计数据的副本，以及全网数据（例如网络拓扑）。</li>
+<li><strong>网络管理代理（network management agent）</strong>。网络管理代理是运行在被管理设备中的一个软件进程，它与管理服务器通信，在管理服务器的命令与控制下，在被管理设备处执行本地动作。网络管理代理类似于我们在图 5.2 中看到的路由代理。</li>
+<li><strong>网络管理协议（network management protocol）</strong>。网络管理框架的最后一个组件是网络管理协议。该协议运行在管理服务器与被管理设备之间，允许管理服务器查询被管理设备的状态，并通过其代理在这些设备处采取动作。代理可以使用网络管理协议把异常事件（例如组件故障或违反性能阈值）通知管理服务器。重要的是注意：网络管理协议本身并不管理网络。相反，它提供网络管理器可以用来管理（“监控、测试、轮询、配置、分析、评估与控制”）网络的能力。这是一个微妙但重要的区别。</li>
+</ul>
+<figure>
+  <img src="../images/ch05/fig-5-20.svg" alt="图 5.20 网络管理的要素">
+  <figcaption>图 5.20 · 网络管理的要素（Elements of network management）</figcaption>
+</figure>
+
+<p>在实践中，网络运营商使用上述组件管理网络，有三种常用的方式：</p>
+<ul>
+<li><strong>CLI</strong>。网络运营商可以向设备直接发出命令行界面（<strong>CLI</strong>）命令。这些命令可以直接在被管理设备的控制台上键入（如果运营商就在设备旁），也可以通过管理服务器/控制器与被管理设备之间的 Telnet 或安全外壳（SSH）连接（可能经由脚本）发出。CLI 命令因厂商与设备而异，而且可能相当晦涩。虽然经验丰富的网络“巫师”也许能使用 CLI 完美地配置网络设备，但 CLI 的使用容易出错，而且难以自动化或高效地扩展到大型网络。面向消费者的网络设备（如你的无线路由器）可能导出一个管理菜单，你（网络管理员！）可以通过 HTTP 访问它来配置该设备。虽然这种方法对单一、简单的设备可能很有效，而且比 CLI 更不易出错，但它也无法扩展到更大规模的网络。</li>
+<li><strong>SNMP/<abbr title="Management Information Base，管理信息库">MIB</abbr></strong>。在这种方法中，网络运营商可以使用<ins class="critic">简单网络管理协议（Simple Network Management Protocol）</ins>（<strong>SNMP</strong>）查询/设置设备<ins class="critic">管理信息库（Management Information Base）</ins>（<strong><abbr title="Management Information Base，管理信息库">MIB</abbr></strong>）对象中所包含的数据。一些 <abbr title="Management Information Base，管理信息库">MIB</abbr> 因设备与厂商而异，而另一些 <abbr title="Management Information Base，管理信息库">MIB</abbr>（例如，因 IP 数据报首部错误而在路由器处被丢弃的 IP 数据报数量，或主机收到的 UDP 报文段数量）则与设备无关，提供了抽象与通用性。网络运营商最典型的是使用这种方法来查询并监控运行状态与设备统计，然后用 CLI 主动控制/配置设备。我们要着重指出，这两种方法都是<strong>逐台设备</strong>地管理设备。我们将在下面的 5.7.2 节覆盖自 20 世纪 80 年代末以来一直使用的 SNMP 与 <abbr title="Management Information Base，管理信息库">MIB</abbr>。2002 年，因特网架构委员会（IAB）召集的网络管理研讨会 [RFC 3535] 不仅指出了 SNMP/<abbr title="Management Information Base，管理信息库">MIB</abbr> 方法在设备监控方面的价值，也指出了它的不足，特别是在设备配置与大规模网络管理方面。这催生了最新的网络管理方法，即使用 NETCONF 与 YANG。</li>
+<li><strong>NETCONF/YANG</strong>。NETCONF/YANG 方法对网络管理采取了一种更抽象、更全网的、更整体的视角，更强调配置管理，包括规定正确性约束，以及在多台被控制设备上提供原子性的管理操作。YANG [RFC 6020] 是一种用于对配置与运行数据进行建模的数据建模语言。NETCONF 协议 [RFC 6241] 用于在远程设备之间/之间传递与 YANG 兼容的动作与数据。我们在图 5.17 的 OpenDaylight 控制器案例研究中简要接触过 NETCONF 与 YANG，并将在下面的 5.7.3 节研究它们。</li>
+</ul>
+<h3 id="572-snmpmib">5.7.2 简单网络管理协议（SNMP）与管理信息库（<abbr title="Management Information Base，管理信息库">MIB</abbr>）<a class="headerlink" href="#572-snmpmib" title="Permanent link">&para;</a></h3>
+<p>简单网络管理协议第 3 版（<strong>SNMPv3</strong>）[RFC 3410] 是一个应用层协议，用于在管理服务器与代表该管理服务器执行的代理之间传递网络管理控制与信息报文。SNMP 最常见的用法是请求-响应模式：SNMP 管理服务器向 SNMP 代理发送一个请求，代理收到请求、执行某个动作，并向该请求发送一个应答。通常，请求用于查询（获取）或修改（设置）与被管理设备关联的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象值。SNMP 的第二种常见用法，是代理向管理服务器发送一条未经请求的报文，称为<ins class="critic">陷阱报文（trap message）</ins>。陷阱报文用于把异常情况（例如链路接口 up 或 down）通知管理服务器——这种异常情况导致了 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象值的变化。</p>
+<p><abbr title="Management Information Base，管理信息库">MIB</abbr> 对象用称为 <strong><abbr title="Structure of Management Information，管理信息结构">SMI</abbr>（Structure of Management Information，管理信息结构）</strong> 的数据描述语言来规定 [RFC 2578; RFC 2579; RFC 2580]——这是网络管理框架中一个名字起得相当怪异的组件，其名字丝毫没有透露它的功能。使用形式化的定义语言，是为了确保网络管理数据的语法与语义定义良好且无歧义。相关的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象被汇集进 <strong><abbr title="Management Information Base，管理信息库">MIB</abbr> 模块</strong>。截至 2019 年底，有 400 多个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 相关 RFC，以及数量多得多的厂商专用（私有）<abbr title="Management Information Base，管理信息库">MIB</abbr> 模块。</p>
+<p>SNMPv3 定义了七种报文类型，通常称为协议数据单元——<strong><abbr title="Protocol Data Unit，协议数据单元">PDU</abbr></strong>——如表 5.2 所示并在下面描述。<abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 的格式如图 5.21 所示。</p>
+<table>
+<thead>
+<tr>
+<th>SNMPv3 <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 类型</th>
+<th>发送方—接收方</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetRequest</td>
+<td>管理器→代理</td>
+<td>获取一个或多个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象实例的值</td>
+</tr>
+<tr>
+<td>GetNextRequest</td>
+<td>管理器→代理</td>
+<td>获取列表或表中下一个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象实例的值</td>
+</tr>
+<tr>
+<td>GetBulkRequest</td>
+<td>管理器→代理</td>
+<td>获取一大块数据中的值，例如一个大表中的值</td>
+</tr>
+<tr>
+<td>InformRequest</td>
+<td>管理器→管理器</td>
+<td>把接收方远程访问不到的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 值通知远程管理实体</td>
+</tr>
+<tr>
+<td>SetRequest</td>
+<td>管理器→代理</td>
+<td>设置一个或多个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象实例的值</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>代理→管理器 或 管理器→管理器</td>
+<td>响应 GetRequest、GetNextRequest、GetBulkRequest、SetRequest <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 或 InformRequest 而生成</td>
+</tr>
+<tr>
+<td>SNMPv2-Trap</td>
+<td>代理→管理器</td>
+<td>把异常事件通知管理器</td>
+</tr>
+</tbody>
+</table>
+<p>表 5.2 · SNMPv3 <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 类型（SNMPv3 <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> types）</p>
+<ul>
+<li><strong>GetRequest、GetNextRequest 与 GetBulkRequest</strong> <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 都从管理服务器发往代理，以请求代理的被管理设备处一个或多个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象的值。要请求其值的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象，规定在 <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 的**变量绑定（variable binding）**部分。GetRequest、GetNextRequest 与 GetBulkRequest 的区别在于数据请求的粒度。GetRequest 可以请求任意一组 <abbr title="Management Information Base，管理信息库">MIB</abbr> 值；多个 GetNextRequest 可以用于按顺序遍历一个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象的列表或表；GetBulkRequest 允许返回一大块数据，避免发送多个 GetRequest 或 GetNextRequest 报文所产生的开销。在所有三种情况下，代理都以一个包含对象标识符及其关联值的 Response <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 来应答。</li>
+<li><strong>SetRequest</strong> <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 由管理服务器用来设置被管理设备中一个或多个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象的值。代理以带有 “noError” 错误状态的 Response <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 来应答，以确认值确实已被设置。</li>
+<li><strong>InformRequest</strong> <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 由管理服务器用来把接收服务器远程访问不到的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 信息通知另一台管理服务器。</li>
+<li><strong>Response</strong> <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 通常从被管理设备发往管理服务器，以响应来自该服务器的请求报文，返回所请求的信息。</li>
+<li>SNMPv3 <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 的最后一种类型是<strong>陷阱（trap）报文</strong>。陷阱报文是异步生成的；也就是说，它们不是响应收到的请求而生成，而是响应“管理服务器要求通知的事件”而生成。RFC 3418 定义了一些众所周知的陷阱类型，包括设备冷启动或热启动、链路 up 或 down、邻居丢失，或鉴别失败事件。收到的陷阱请求不需要管理服务器响应。</li>
+</ul>
+<figure>
+  <img src="../images/ch05/fig-5-21.svg" alt="图 5.21 SNMP PDU 格式">
+  <figcaption>图 5.21 · SNMP PDU 格式（SNMP PDU format）</figcaption>
+</figure>
+
+<p>鉴于 SNMP 的请求-响应本质，这里值得指出：虽然 SNMP <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 可以经由许多不同的运输协议承载，但 SNMP <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 通常承载在 UDP 数据报的载荷中。事实上，RFC 3417 指出 UDP 是“首选的运输映射”。然而，由于 UDP 是不可靠的运输协议，无法保证请求或其响应会在预期目的地被收到。<abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 的**请求 ID（request ID）**字段（见图 5.21）被管理服务器用来给它发给代理的请求编号；代理的响应从所收到请求中取得其请求 ID。因此，请求 ID 字段可以被管理服务器用来检测丢失的请求或应答。是否重传由管理服务器决定——如果在给定时间之后没有收到相应响应。特别地，SNMP 标准并不强制规定任何特定的重传过程，甚至不规定是否要重传。它只要求管理服务器“在重传的频率与持续时间方面负责任地行事”。这当然会让人好奇：一个“负责任”的协议应当如何行事！</p>
+<p>SNMP 已经经历了三个版本。SNMPv3 的设计者说：“可以把 SNMPv3 视为带附加安全与管理能力的 SNMPv2” [RFC 3410]。当然，SNMPv3 相对 SNMPv2 有变化，但没有任何地方的变化比管理与安全领域更明显。安全在 SNMPv3 中的核心作用尤为重要，因为缺乏足够的安全导致 SNMP 主要用于监控而非控制（例如，SetRequest 在 SNMPv1 中很少使用）。我们再次看到，安全——一个我们将在第 8 章详细覆盖的主题——是至关重要的关注点，但也是一个其重要性被认识到得也许有点晚、然后才被“追加”上去的关注点。</p>
+<h4 id="mib">管理信息库（<abbr title="Management Information Base，管理信息库">MIB</abbr>）<a class="headerlink" href="#mib" title="Permanent link">&para;</a></h4>
+<p>我们早先了解到，在 SNMP/<abbr title="Management Information Base，管理信息库">MIB</abbr> 网络管理方法中，被管理设备的运行状态数据（在一定程度上还有它的配置数据）被表示为对象，并汇集进该设备的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 中。一个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象可以是：一个计数器，例如因 IP 数据报首部错误而在路由器处被丢弃的 IP 数据报数量，或以太网接口卡中的载波侦听错误数量；描述性信息，例如 DNS 服务器上运行的软件版本；状态信息，例如某个设备是否运行正常；或协议特定信息，例如到某个目的地的路由路径。相关的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象被汇集进 <abbr title="Management Information Base，管理信息库">MIB</abbr> 模块。在各种 IETF RFC 中定义了 400 多个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 模块；还有多得多的设备专用、厂商专用的 <abbr title="Management Information Base，管理信息库">MIB</abbr>。[RFC 4293] 规定了为管理 IP 及其关联的 ICMP 实现而定义被管理对象（包括 ipSystemStatsInDelivers）的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 模块。[RFC 4022] 规定 TCP 的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 模块，[RFC 4113] 规定 UDP 的 <abbr title="Management Information Base，管理信息库">MIB</abbr> 模块。</p>
+<p>虽然 <abbr title="Management Information Base，管理信息库">MIB</abbr> 相关 RFC 读起来相当乏味枯燥，但考虑一个 <abbr title="Management Information Base，管理信息库">MIB</abbr> 对象的例子仍然是有教益的（也就是说，就像吃蔬菜，它“对你有好处”）。来自 [RFC 4293] 的 <strong>ipSystemStatsInDelivers</strong> 对象类型定义，定义了一个 32 位只读计数器，它记录在受管理设备处收到、并被成功交付给上层协议的 IP 数据报数量。在下面的例子中，Counter32 是 <abbr title="Structure of Management Information，管理信息结构">SMI</abbr> 中定义的基本数据类型之一。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span>
+<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>ipSystemStatsInDelivers OBJECT-TYPE
+    SYNTAX      Counter32
+    MAX-ACCESS  read-only
+    STATUS      current
+    DESCRIPTION
+        "The total number of datagrams successfully de-
+         livered to IP user-protocols (including ICMP).
+         When tracking interface statistics, the coun-
+         ter of the interface to which these datagrams
+         were addressed is incremented. This interface
+         might not be the same as the input interface
+         for some of the datagrams.
+
+         Discontinuities in the value of this counter can
+         occur at re-initialization of the management
+         system, and at other times as indicated by the
+         value of ipSystemStatsDiscontinuityTime."
+    ::= { ipSystemStatsEntry 18 }
+</code></pre></div></td></tr></table></div>
+<h3 id="573-netconf-yang">5.7.3 网络配置协议（NETCONF）与 YANG<a class="headerlink" href="#573-netconf-yang" title="Permanent link">&para;</a></h3>
+<p><ins class="critic">网络配置协议（Network Configuration Protocol）</ins>（<strong>NETCONF</strong>）运行在管理服务器与被管理网络设备之间，提供报文传递功能，以：（i）在被管理设备处获取、设置并修改配置数据；（ii）在被管理设备处查询运行数据与统计；（iii）订阅被管理设备生成的通知。管理服务器通过向被管理设备发送配置（在一个结构化的 XML 文档中规定）并激活该设备处的一个配置，来主动控制被管理设备。NETCONF 使用远程过程调用（<strong><abbr title="Remote Procedure Call，远程过程调用">RPC</abbr></strong>）范式，协议报文也用 XML 编码，并在管理服务器与被管理设备之间通过一个安全的、面向连接的会话（例如 TCP 之上的 TLS（运输层安全）协议，在第 8 章讨论）交换。</p>
+<figure>
+  <img src="../images/ch05/fig-5-22.svg" alt="图 5.22 管理服务器/控制器与被管理设备之间的 NETCONF 会话">
+  <figcaption>图 5.22 · 管理服务器/控制器与被管理设备之间的 NETCONF 会话（NETCONF session between managing server/controller and managed device）</figcaption>
+</figure>
+
+<p>图 5.22 展示了一个 NETCONF 会话示例。首先，管理服务器与被管理设备建立一条安全连接。（按 NETCONF 的说法，管理服务器实际上被称为“客户端”，被管理设备被称为“服务器”，因为管理服务器向被管理设备发起连接。但为了与图 5.20 所示更悠久的网络管理服务器/客户端术语保持一致，我们这里忽略这一点。）一旦安全连接建立，管理服务器与被管理设备就交换 <code>&lt;hello&gt;</code> 报文，声明它们的“能力（capabilities）”——即实现 [RFC 6241] 中基础 NETCONF 规范的 NETCONF 功能。管理服务器与被管理设备之间的交互采用远程过程调用的形式，使用 <code>&lt;rpc&gt;</code> 与 <code>&lt;rpc-response&gt;</code> 报文。这些报文用于获取、设置、查询并修改设备配置、运行数据与统计，以及订阅设备通知。设备通知本身使用 NETCONF <code>&lt;notification&gt;</code> 报文，从被管理设备主动发往管理服务器。会话用 <code>&lt;session-close&gt;</code> 报文关闭。</p>
+<p>表 5.3 展示了管理服务器可以在被管理设备处执行的若干重要 NETCONF 操作。与 SNMP 的情形一样，我们看到有获取运行状态数据（<code>&lt;get&gt;</code>）的操作，也有事件通知操作。然而，<code>&lt;get-config&gt;</code>、<code>&lt;edit-config&gt;</code>、<code>&lt;lock&gt;</code> 与 <code>&lt;unlock&gt;</code> 操作展示了 NETCONF 对设备配置的特别强调。使用表 5.3 所示的基本操作，还可以创建一组更复杂的网络管理事务，它们要么原子地（即作为一个整体）在一组设备上完成并成功，要么完全回滚、使设备回到事务前的状态。这种多设备事务——“使运营商能够专注于把网络<strong>作为一个整体</strong>来配置，而不是专注于单个设备”——是 [RFC 3535] 中提出的一项重要运营商需求。</p>
+<table>
+<thead>
+<tr>
+<th>NETCONF 操作</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;get-config&gt;</code></td>
+<td>获取给定配置的全部或一部分。一台设备可以有多个配置。总有一个 running（运行）配置，描述设备当前（运行）的配置。</td>
+</tr>
+<tr>
+<td><code>&lt;get&gt;</code></td>
+<td>获取配置状态与运行状态数据的全部或一部分。</td>
+</tr>
+<tr>
+<td><code>&lt;edit-config&gt;</code></td>
+<td>在被管理设备处修改指定配置的全部或一部分。如果指定的是 running 配置，那么设备当前（运行）的配置将被修改。如果被管理设备能满足请求，就发送一个包含 <code>&lt;ok&gt;</code> 元素的 <code>&lt;rpc-reply&gt;</code>；否则返回 <code>&lt;rpc-error&gt;</code> 响应。出错时，设备的配置状态可以回滚到它先前的状态。</td>
+</tr>
+<tr>
+<td><code>&lt;lock&gt;</code>, <code>&lt;unlock&gt;</code></td>
+<td><code>&lt;lock&gt;</code>（<code>&lt;unlock&gt;</code>）操作允许管理服务器锁定（解锁）被管理设备的整个配置数据存储系统。锁应是短期的，允许客户端做出变更，而无需担心与其他来源的 NETCONF、SNMP 或 CLI 命令交互。</td>
+</tr>
+<tr>
+<td><code>&lt;create-subscription&gt;</code>, <code>&lt;notification&gt;</code></td>
+<td>该操作发起一个事件通知订阅，它将把所关注指定事件的异步事件 <code>&lt;notification&gt;</code> 从被管理设备发往管理服务器，直到订阅终止。</td>
+</tr>
+</tbody>
+</table>
+<p>表 5.3 · 选定的 NETCONF 操作（Selected NETCONF operations）</p>
+<p>NETCONF 的完整描述超出我们的范围；[RFC 6241, RFC 5277, Claise 2019; Schonwalder 2010] 提供了更深入的覆盖。</p>
+<p>不过，由于这是我们第一次看到格式化为 XML 文档（而不是传统的、带首部字段与报文主体的报文，例如图 5.21 所示的 SNMP <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr>）的协议报文，让我们用两个例子来结束对 NETCONF 的简要研究。</p>
+<p>在第一个例子中，从管理服务器发往被管理设备的 XML 文档是一条 NETCONF <code>&lt;get&gt;</code> 命令，请求所有设备配置与运行数据。有了这条命令，服务器就能了解设备的配置。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>01<span class="w"> </span><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+02<span class="w"> </span><span class="nt">&lt;rpc</span><span class="w"> </span><span class="na">message-id=</span><span class="s">"101"</span>
+<span class="err">03</span><span class="w">      </span><span class="na">xmlns=</span><span class="s">"urn:ietf:params:xml:ns:netconf:base:1.0"</span><span class="nt">&gt;</span>
+04<span class="w">   </span><span class="nt">&lt;get/&gt;</span>
+05<span class="w"> </span><span class="nt">&lt;/rpc&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>虽然很少有人能完全直接解析 XML，但我们可以看到，NETCONF 命令是相对人类可读的，而且比图 5.21 中 SNMP <abbr title="Protocol Data Unit，协议数据单元">PDU</abbr> 格式的协议报文格式更让人联想到 HTTP 与 HTML。<abbr title="Remote Procedure Call，远程过程调用">RPC</abbr> 报文本身跨第 02–05 行（这里为了教学目的加上了行号）。该 <abbr title="Remote Procedure Call，远程过程调用">RPC</abbr> 有一个报文 ID 值 101（在第 02 行声明），并包含一条单独的 NETCONF <code>&lt;get&gt;</code> 命令。来自设备的应答包含匹配的 ID 号（101），以及设备的所有配置数据（当然是 XML 格式），从第 04 行开始，最终以一个闭合的 <code>&lt;/rpc-reply&gt;</code> 结束。</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>01<span class="w"> </span><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+02<span class="w"> </span><span class="nt">&lt;rpc-reply</span><span class="w"> </span><span class="na">message-id=</span><span class="s">"101"</span>
+<span class="err">03</span><span class="w">      </span><span class="na">xmlns=</span><span class="s">"urn:ietf:params:xml:ns:netconf:base:1.0"</span><span class="nt">&gt;</span>
+04<span class="w">   </span><span class="cm">&lt;!-- . . . all configuration data returned... --&gt;</span>
+.<span class="w"> </span>.<span class="w"> </span>.
+<span class="nt">&lt;/rpc-reply&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p>在下面第二个例子中（改编自 [RFC 6241]），从管理服务器发往被管理设备的 XML 文档，把一个名为 “Ethernet0/0” 的接口的最大传输单元（MTU）设为 1500 字节：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span>
+<span class="normal">13</span>
+<span class="normal">14</span>
+<span class="normal">15</span>
+<span class="normal">16</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code>01<span class="w"> </span><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+02<span class="w"> </span><span class="nt">&lt;rpc</span><span class="w"> </span><span class="na">message-id=</span><span class="s">"101"</span>
+<span class="err">03</span><span class="w">  </span><span class="na">xmlns=</span><span class="s">"urn:ietf:params:xml:ns:netconf:base:1.0"</span><span class="nt">&gt;</span>
+04<span class="w">   </span><span class="nt">&lt;edit-config&gt;</span>
+05<span class="w">       </span><span class="nt">&lt;target&gt;</span>
+06<span class="w">          </span><span class="nt">&lt;running/&gt;</span>
+07<span class="w">       </span><span class="nt">&lt;/target&gt;</span>
+08<span class="w">       </span><span class="nt">&lt;config&gt;</span>
+09<span class="w">   </span><span class="nt">&lt;top</span><span class="w"> </span><span class="na">xmlns=</span><span class="s">"http://example.com/schema/1.2/config"</span><span class="nt">&gt;</span>
+10<span class="w">             </span><span class="nt">&lt;interface&gt;</span>
+11<span class="w">                 </span><span class="nt">&lt;name&gt;</span>Ethernet0/0<span class="nt">&lt;/name&gt;</span>
+12<span class="w">                 </span><span class="nt">&lt;mtu&gt;</span>1500<span class="nt">&lt;/mtu&gt;</span>
+13<span class="w">             </span><span class="nt">&lt;/interface&gt;</span>
+14<span class="w">         </span><span class="nt">&lt;/top&gt;</span>
+15<span class="w">       </span><span class="nt">&lt;/config&gt;</span>
+16<span class="w">   </span><span class="nt">&lt;/edit-config&gt;</span>
+17<span class="w"> </span><span class="nt">&lt;/rpc&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p><abbr title="Remote Procedure Call，远程过程调用">RPC</abbr> 报文本身跨第 02–17 行，报文 ID 值为 101，并包含一条单独的 NETCONF <code>&lt;edit-config&gt;</code> 命令，跨第 04–15 行。第 06 行指示：被管理设备处的 running 设备配置将被修改。第 11 行与第 12 行指定要设置的 Ethernet0/0 接口的 MTU 大小。</p>
+<p>一旦被管理设备在配置中修改了该接口的 MTU 大小，它就（同样在一个 XML 文档内）向管理服务器回送一个 OK 应答（下面第 04 行）：</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>01<span class="w"> </span><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+02<span class="w"> </span><span class="nt">&lt;rpc-reply</span><span class="w"> </span><span class="na">message-id=</span><span class="s">"101"</span>
+<span class="err">03</span><span class="w">      </span><span class="na">xmlns=</span><span class="s">"urn:ietf:params:xml:ns:netconf:base:1.0"</span><span class="nt">&gt;</span>
+04<span class="w">    </span><span class="nt">&lt;ok/&gt;</span>
+05<span class="w"> </span><span class="nt">&lt;/rpc-reply&gt;</span>
+</code></pre></div></td></tr></table></div>
+<h4 id="yang">YANG<a class="headerlink" href="#yang" title="Permanent link">&para;</a></h4>
+<p>YANG 是用于精确规定 NETCONF 所用网络管理数据的结构、语法与语义的数据建模语言，其方式与 <abbr title="Structure of Management Information，管理信息结构">SMI</abbr> 用于规定 SNMP 中 <abbr title="Management Information Base，管理信息库">MIB</abbr> 的方式非常相似。所有 YANG 定义都包含在模块（module）中，而且可以从一个 YANG 模块生成描述设备及其能力的 XML 文档。</p>
+<p>YANG 有一小组内建数据类型（与 <abbr title="Structure of Management Information，管理信息结构">SMI</abbr> 的情形一样），还允许数据建模者表达一个有效 NETCONF 配置必须满足的约束——这是一个强大的辅助手段，有助于确保 NETCONF 配置满足规定的正确性与一致性约束。YANG 还用于规定 NETCONF 通知。</p>
+<p>对 YANG 的更完整讨论超出我们的范围。欲了解更多信息，我们向有兴趣的读者推荐优秀的著作 [Claise 2019]。</p>
+<h2 id="58">5.8 小结<a class="headerlink" href="#58" title="Permanent link">&para;</a></h2>
+<p>我们现在完成了深入网络核心的两章旅程——它始于第 4 章对网络层数据平面的研究，结束于本章对网络层控制平面的研究。我们了解到：控制平面是网络级的逻辑，它不仅控制数据报如何沿着端到端路径在路由器之间从源主机转发到目的主机，也控制网络层组件与服务如何被配置与管理。</p>
+<p>我们了解到，构建控制平面有两大方法：传统的<strong>逐路由器控制</strong>（路由算法在每一台路由器中运行，路由器中的路由组件与其他路由器中的路由组件通信），以及<strong>软件定义网络（SDN）控制</strong>（一个逻辑集中式控制器计算并分发供每一台路由器使用的转发表）。我们在 5.2 节研究了两种计算图中最小代价路径的基本路由算法——链路状态路由与距离向量路由；这些算法在逐路由器控制与 SDN 控制中都有应用。这些算法是两种广泛部署的因特网路由协议——我们在 5.3 节与 5.4 节覆盖的 OSPF 与 BGP——的基础。我们在 5.5 节覆盖了网络层控制平面的 SDN 方法，研究了 SDN 网络控制应用、SDN 控制器，以及用于控制器与 SDN 控制设备之间通信的 OpenFlow 协议。在 5.6 节与 5.7 节，我们覆盖了管理 IP 网络的一些具体细节：ICMP（因特网控制报文协议），以及使用 SNMP 与 NETCONF/YANG 的网络管理。</p>
+<p>完成对网络层的研究之后，我们的旅程现在把我们带到协议栈的更下一层，即链路层。与网络层一样，链路层是每一台联网设备的一部分。但我们将在下一章看到，链路层的任务要本地化得多：在同一链路或局域网上的节点之间移动分组。虽然这个任务表面上似乎比网络层的任务简单，但我们将会看到，链路层涉及许多重要而迷人的问题，足以让我们忙上好一阵子。</p>
+<h2 id="_5">附录：章末实验与作业<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>本章原书附有三个章末实验/作业，均为动手实践内容。按翻译约定，仅保留说明文字与目标，完整步骤、代码框架与实验材料见原书课程网站（www.pearsonhighered.com/cs-resources）。</p>
+<div class="admonition note">
+<p class="admonition-title">Socket Programming Assignment 5: ICMP Ping</p>
+<p>Ping 是一种流行的联网应用，用于从远程位置测试某台主机是否在线、是否可达，也常用于测量客户端主机与目标主机之间的时延。它通过向目标主机发送 ICMP “echo request”（回显请求，即 ping 分组）分组，并监听 ICMP “echo response”（回显应答，即 pong 分组）应答来工作。Ping 测量往返时间（RTT）、记录分组丢失，并对多次 ping-pong 交换计算统计摘要（往返时间的最小值、均值、最大值与标准差）。</p>
+<p>在这个实验中，你将用 Python 编写你自己的 Ping 应用，使用 ICMP 协议。为保持程序简单，你不必严格遵循 RFC 1739 的官方规范。你只需编写程序的客户端部分，因为服务器端所需的功能几乎内建在所有操作系统中。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Programming Assignment: Routing</p>
+<p>在这个编程作业中，你将编写一组“分布式的”过程，为一个给定拓扑（节点 0 到 3，代价分别为 1、3、7 等）实现分布式异步距离向量路由。具体要编写 <code>rtinit0()</code>…<code>rtinit3()</code> 与 <code>rtupdate0()</code>…<code>rtupdate3()</code> 共八个过程，它们共同实现该拓扑距离表的分布式异步计算；只有直接相连的节点之间才交换路由分组。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Wireshark Lab: ICMP</p>
+<p>在教材网站（www.pearsonhighered.com/cs-resources）上，有一个 Wireshark 实验，考察 ICMP 协议在 ping 与 traceroute 命令中的使用。</p>
+</div>
+<h2 id="term-glossary">术语速查<a class="headerlink" href="#term-glossary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>英文</th>
+<th>中文</th>
+<th>缩写 / 说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>control plane</td>
+<td>控制平面</td>
+<td>决定路由如何计算、维护与下发的网络级逻辑</td>
+</tr>
+<tr>
+<td>data plane</td>
+<td>数据平面</td>
+<td>执行逐分组转发的部分</td>
+</tr>
+<tr>
+<td>per-router control</td>
+<td>逐路由器控制</td>
+<td>每台路由器各自运行路由算法</td>
+</tr>
+<tr>
+<td>logically centralized control</td>
+<td>逻辑集中式控制</td>
+<td>由中心控制器计算并分发转发表</td>
+</tr>
+<tr>
+<td>control agent</td>
+<td>控制代理</td>
+<td>CA，与控制器通信、执行其命令</td>
+</tr>
+<tr>
+<td>forwarding table</td>
+<td>转发表</td>
+<td>目的地址到出链路的映射</td>
+</tr>
+<tr>
+<td>flow table</td>
+<td>流表</td>
+<td>通用转发中的“匹配加动作”规则表</td>
+</tr>
+<tr>
+<td>SDN</td>
+<td>软件定义网络</td>
+<td>Software-Defined Networking</td>
+</tr>
+<tr>
+<td>routing algorithm</td>
+<td>路由选择算法</td>
+<td>计算最小代价路径</td>
+</tr>
+<tr>
+<td>graph</td>
+<td>图</td>
+<td><span class="arithmatex">\(G=(N,E)\)</span>，节点与边的集合</td>
+</tr>
+<tr>
+<td>link cost</td>
+<td>链路代价</td>
+<td>边上的值，反映长度/速率/成本</td>
+</tr>
+<tr>
+<td>least-cost path</td>
+<td>最小代价路径</td>
+<td>代价之和最小的路径</td>
+</tr>
+<tr>
+<td>link-state (LS) algorithm</td>
+<td>链路状态算法</td>
+<td>基于全局信息的算法</td>
+</tr>
+<tr>
+<td>distance-vector (DV) algorithm</td>
+<td>距离向量算法</td>
+<td>分布式、迭代、异步算法</td>
+</tr>
+<tr>
+<td>Dijkstra's algorithm</td>
+<td>Dijkstra 算法</td>
+<td>链路状态最短路径算法</td>
+</tr>
+<tr>
+<td>Bellman-Ford equation</td>
+<td>Bellman-Ford 方程</td>
+<td>DV 算法的核心递推式</td>
+</tr>
+<tr>
+<td>count-to-infinity</td>
+<td>无穷计数</td>
+<td>DV 中坏消息传播慢的问题</td>
+</tr>
+<tr>
+<td>poisoned reverse</td>
+<td>毒性逆转</td>
+<td>对“反向路径”通告无穷大</td>
+</tr>
+<tr>
+<td>routing loop</td>
+<td>路由环路</td>
+<td>分组在两节点间往返</td>
+</tr>
+<tr>
+<td>autonomous system</td>
+<td>自治系统</td>
+<td>AS，同一管理控制下的路由器组</td>
+</tr>
+<tr>
+<td><abbr title="Autonomous System Number，自治系统号">ASN</abbr></td>
+<td>自治系统号</td>
+<td>Autonomous System Number</td>
+</tr>
+<tr>
+<td>intra-AS routing protocol</td>
+<td>域内路由协议</td>
+<td>AS 内路由协议</td>
+</tr>
+<tr>
+<td>inter-AS routing protocol</td>
+<td>域间路由协议</td>
+<td>AS 间路由协议</td>
+</tr>
+<tr>
+<td>OSPF</td>
+<td>开放最短路径优先</td>
+<td>Open Shortest Path First</td>
+</tr>
+<tr>
+<td>flooding</td>
+<td>洪泛</td>
+<td>向所有路由器广播链路状态</td>
+</tr>
+<tr>
+<td>area</td>
+<td>区域</td>
+<td>OSPF 内的层次单元</td>
+</tr>
+<tr>
+<td>area border router</td>
+<td>区域边界路由器</td>
+<td>负责区域外路由</td>
+</tr>
+<tr>
+<td>backbone area</td>
+<td>主干区域</td>
+<td>连接各区域的 OSPF 区域</td>
+</tr>
+<tr>
+<td>BGP</td>
+<td>边界网关协议</td>
+<td>Border Gateway Protocol</td>
+</tr>
+<tr>
+<td>eBGP</td>
+<td>外部 BGP</td>
+<td>external BGP，跨 AS 的会话</td>
+</tr>
+<tr>
+<td>iBGP</td>
+<td>内部 BGP</td>
+<td>internal BGP，AS 内会话</td>
+</tr>
+<tr>
+<td>gateway router</td>
+<td>网关路由器</td>
+<td>AS 边缘、连其他 AS</td>
+</tr>
+<tr>
+<td>internal router</td>
+<td>内部路由器</td>
+<td>仅连本 AS 的主机与路由器</td>
+</tr>
+<tr>
+<td>prefix</td>
+<td>前缀</td>
+<td>CIDR 化地址范围</td>
+</tr>
+<tr>
+<td>route</td>
+<td>路由</td>
+<td>BGP 中“前缀 + 属性”</td>
+</tr>
+<tr>
+<td>AS-PATH</td>
+<td>AS 路径属性</td>
+<td>通告所经过的 AS 列表</td>
+</tr>
+<tr>
+<td>NEXT-HOP</td>
+<td>下一跳属性</td>
+<td>AS-PATH 起始接口的 IP 地址</td>
+</tr>
+<tr>
+<td>hot potato routing</td>
+<td>热土豆路由</td>
+<td>尽快以最小代价送出本 AS</td>
+</tr>
+<tr>
+<td>local preference</td>
+<td>本地偏好</td>
+<td>由 AS 策略决定的属性</td>
+</tr>
+<tr>
+<td>IP-anycast</td>
+<td>IP 任播</td>
+<td>多台服务器共用同一 IP</td>
+</tr>
+<tr>
+<td>routing policy</td>
+<td>路由策略</td>
+<td>选择性通告路由</td>
+</tr>
+<tr>
+<td>network-control application</td>
+<td>网络控制应用</td>
+<td>SDN 控制平面的“大脑”</td>
+</tr>
+<tr>
+<td>SDN controller</td>
+<td>SDN 控制器</td>
+<td>维护全网状态、编排转发</td>
+</tr>
+<tr>
+<td>northbound interface</td>
+<td>北向接口</td>
+<td>控制器与应用之间</td>
+</tr>
+<tr>
+<td>southbound interface</td>
+<td>南向接口</td>
+<td>控制器与设备之间</td>
+</tr>
+<tr>
+<td>OpenFlow</td>
+<td>OpenFlow 协议</td>
+<td>控制器与交换机通信协议</td>
+</tr>
+<tr>
+<td><abbr title="Network Functions Virtualization，网络功能虚拟化">NFV</abbr></td>
+<td>网络功能虚拟化</td>
+<td>Network Functions Virtualization</td>
+</tr>
+<tr>
+<td>ICMP</td>
+<td>因特网控制报文协议</td>
+<td>Internet Control Message Protocol</td>
+</tr>
+<tr>
+<td>echo request / reply</td>
+<td>回显请求 / 应答</td>
+<td>ping 所用类型 8/0</td>
+</tr>
+<tr>
+<td>Traceroute</td>
+<td>Traceroute 程序</td>
+<td>用 ICMP 追踪路由</td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>生存时间</td>
+<td>Time To Live，逐跳递减</td>
+</tr>
+<tr>
+<td>network management</td>
+<td>网络管理</td>
+<td>监控、测试、配置与控制网络</td>
+</tr>
+<tr>
+<td>managing server</td>
+<td>管理服务器</td>
+<td>网络运营中心的管理应用</td>
+</tr>
+<tr>
+<td>managed device</td>
+<td>被管理设备</td>
+<td>被管理的网络设备</td>
+</tr>
+<tr>
+<td>network management agent</td>
+<td>网络管理代理</td>
+<td>设备内与管理服务器通信的进程</td>
+</tr>
+<tr>
+<td>SNMP</td>
+<td>简单网络管理协议</td>
+<td>Simple Network Management Protocol</td>
+</tr>
+<tr>
+<td><abbr title="Management Information Base，管理信息库">MIB</abbr></td>
+<td>管理信息库</td>
+<td>Management Information Base</td>
+</tr>
+<tr>
+<td><abbr title="Structure of Management Information，管理信息结构">SMI</abbr></td>
+<td>管理信息结构</td>
+<td>Structure of Management Information</td>
+</tr>
+<tr>
+<td><abbr title="Protocol Data Unit，协议数据单元">PDU</abbr></td>
+<td>协议数据单元</td>
+<td>Protocol Data Unit</td>
+</tr>
+<tr>
+<td>trap message</td>
+<td>陷阱报文</td>
+<td>异步事件通知</td>
+</tr>
+<tr>
+<td>NETCONF</td>
+<td>网络配置协议</td>
+<td>Network Configuration Protocol</td>
+</tr>
+<tr>
+<td>YANG</td>
+<td>YANG</td>
+<td>NETCONF 的数据建模语言</td>
+</tr>
+<tr>
+<td><abbr title="Network Operations Center，网络运营中心">NOC</abbr></td>
+<td>网络运营中心</td>
+<td>Network Operations Center</td>
+</tr>
+<tr>
+<td><abbr title="Remote Procedure Call，远程过程调用">RPC</abbr></td>
+<td>远程过程调用</td>
+<td>Remote Procedure Call</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">版权与说明</p>
+<p>本章原文版权归 Pearson Education 及作者 James F. Kurose、Keith W. Ross 所有；本页为学习用途的中文翻译，图表按原书重绘。如译文与英文原书有出入，以英文原书为准。</p>
+</div>
+<div class="footnote">
+<hr />
+<ol>
+<li id="fn:fig57">
+<p><strong>译者注</strong>：原文此处写作 “Figure 5.5(b)”，但无穷计数环路出现在图 5.7(b)（链路代价由 4 增至 60 的场景），此处应为 5.7(b)。&#160;<a class="footnote-backref" href="#fnref:fig57" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:3d">
+<p><strong>译者注</strong>：原文此处写作 “router 2d”，但热土豆路由涉及的 NEXT-HOP 路由器是 2a 与 3d，此处应为 3d。&#160;<a class="footnote-backref" href="#fnref:3d" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025~2026 Weary Bird
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/juanniaoxx" target="_blank" rel="noopener" title="GitHub" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../javascripts/mathjax.js"></script>
+      
+        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
+      
+        <script src="../../../../theme/js/main.js"></script>
+      
+        <script src="../../../../theme/js/video-player.js"></script>
+      
+        <script src="../../../../theme/js/pdf-viewer.js"></script>
+      
+    
+  </body>
+</html>

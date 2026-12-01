@@ -2,6 +2,24 @@
    表格 Table
    ======================================== */
 
+/* Material 默认把表格包进 .md-typeset__table，且该容器是
+   display:inline-block（收缩到内容宽度），表格因此靠左、右侧留白。
+   这里改成满宽块级容器，让窄表居中、宽表最多占满正文。 */
+.md-typeset .md-typeset__table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    overflow-x: auto;
+}
+
+.md-typeset .md-typeset__table > table:not([class]) {
+    width: auto;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .md-typeset table:not([class]) {
     display: table;
     width: 100%;
