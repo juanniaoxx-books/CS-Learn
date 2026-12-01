@@ -137,6 +137,15 @@ nav:
           - P1 · User Programs: systems/CS162-OperatingSystem/Project/P1.md
           - P2 · Threads: systems/CS162-OperatingSystem/Project/P2.md
           - P3 · File Systems: systems/CS162-OperatingSystem/Project/P3.md
+      - 作业:
+          - HW0 · Introduction（环境与工具）: systems/CS162-OperatingSystem/Homework/HW0.md
+          - HW1 · List（链表与多线程词频）: systems/CS162-OperatingSystem/Homework/HW1.md
+          - HW2 · Shell（进程控制与管道）: systems/CS162-OperatingSystem/Homework/HW2.md
+          - HW3 · HTTP（服务器与代理）: systems/CS162-OperatingSystem/Homework/HW3.md
+          - HW4 · Memory（sbrk 与 malloc）: systems/CS162-OperatingSystem/Homework/HW4.md
+          - HW5 · MapReduce（容错调度）: systems/CS162-OperatingSystem/Homework/HW5.md
+          - HW6 · KV Service + Raft: systems/CS162-OperatingSystem/Homework/HW6.md
+          - RPC Lab（RPC 与 KV Store）: systems/CS162-OperatingSystem/Homework/RPCLab.md
       - L1 · 什么是操作系统: systems/CS162-OperatingSystem/L1/L1.md
   - CS144 计算机网络:
       - 导读与 8 周计划: systems/CS144-ComputerNetwork/cs144.md
