@@ -235,7 +235,7 @@ extra_css:
 
 extra_javascript:
   # 内部按需加载 mathjax/tex-mml-svg.js（只有含公式的页面才会下载 2MB 的引擎）
-  - javascripts/mathjax.js
+  - javascripts/mathjax.js?v=20251204-mathfix
   - theme/js/main.js
   - theme/js/video-player.js
   - theme/js/pdf-viewer.js

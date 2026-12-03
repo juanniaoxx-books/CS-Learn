@@ -27,13 +27,24 @@
         return !!(document.querySelector('.arithmatex') || document.querySelector('mjx-container'));
     }
 
+    var queueTimer = null;
+    var running = false;
+
     function typeset() {
-        if (!window.MathJax || typeof MathJax.typesetPromise !== 'function') return;
+        if (running || !window.MathJax || typeof MathJax.typesetPromise !== 'function') return;
+        running = true;
         if (typeof MathJax.typesetClear === 'function') MathJax.typesetClear();
         if (typeof MathJax.texReset === 'function') MathJax.texReset();
         return MathJax.typesetPromise().catch(function (err) {
             console.warn('[mathjax] typeset failed', err);
+        }).then(function () {
+            running = false;
         });
+    }
+
+    function schedule() {
+        window.clearTimeout(queueTimer);
+        queueTimer = window.setTimeout(typeset, 30);
     }
 
     function loadMathJax() {
@@ -55,9 +66,15 @@
         el.src = basePath() + 'mathjax/tex-mml-svg.js';
         el.async = true;
         el.addEventListener('load', function () {
-            typeset();
+            if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+                MathJax.startup.promise.then(schedule).catch(function (err) {
+                    console.warn('[mathjax] startup failed', err);
+                });
+            } else {
+                schedule();
+            }
             if (typeof document$ !== 'undefined') {
-                document$.subscribe(typeset);
+                document$.subscribe(schedule);
             }
         });
         document.head.appendChild(el);
