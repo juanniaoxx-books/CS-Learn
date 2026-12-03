@@ -51,6 +51,7 @@ RusTub 使用带**模糊检查点（fuzzy checkpoints）**的 ARIES 恢复算法
 对于本题，假设对象 A、B、C 分别存放在三个不同的页面 A、B、C 中。
 
 ??? note "本题的假设与术语"
+
     - 对象 A、B、C 分别位于三个不同的页面 A、B、C 中；即页面 A 中存放对象 A，页面 B 中存放对象 B，页面 C 中存放对象 C。
     - 系统使用**模糊检查点（fuzzy checkpoints）**，另有后台线程可能随时把脏的缓冲池页面刷到磁盘。
     - **ATT**（Active Transaction Table）：检查点记录中的活跃事务表。

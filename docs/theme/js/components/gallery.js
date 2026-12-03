@@ -71,16 +71,29 @@ class GalleryLightbox {
     }
     
     bindGalleryImages() {
-        const images = document.querySelectorAll('.gallery-img-wrapper img');
+        // 画廊图片 + 正文里的普通图片都能点开看大图
+        const images = document.querySelectorAll('.gallery-img-wrapper img, .md-typeset img');
         images.forEach(img => {
-            img.removeEventListener('click', this.handleClick);
+            if (img.dataset.lightboxBound === '1') return;
+            if (img.classList.contains('no-lightbox')) return;
+            if (img.classList.contains('twemoji') || img.classList.contains('emojione')) return;
+            if (img.closest('a')) return;          // 包在链接里的图交给链接本身
+
+            img.dataset.lightboxBound = '1';
             img.addEventListener('click', this.handleClick.bind(this));
-            img.style.cursor = 'pointer';
+            img.style.cursor = 'zoom-in';
         });
     }
     
     handleClick(e) {
         const img = e.currentTarget;
+        const rect = img.getBoundingClientRect();
+        const isSvg = /\.svg(\?|#|$)/i.test(img.currentSrc || img.src || '');
+
+        // 图标、表情这类小图不弹层；SVG 是矢量图，不按固有像素判断
+        if (rect.width < 60) return;
+        if (!isSvg && img.naturalWidth && img.naturalWidth < 200) return;
+
         this.open(img);
     }
     
@@ -88,16 +101,25 @@ class GalleryLightbox {
         const imgSrc = imgElement.src;
         const imgAlt = imgElement.alt || '';
         
-        // 获取卡片中的标题
+        // 获取卡片中的标题 / 正文图片的图注
         const card = imgElement.closest('.gallery-scroll-item');
+        const figure = imgElement.closest('figure');
         let title = imgAlt;
         if (card) {
             const titleEl = card.querySelector('.gallery-title');
             if (titleEl) title = titleEl.innerText;
+        } else if (figure) {
+            const caption = figure.querySelector('figcaption');
+            if (caption) title = caption.innerText.trim();
         }
         
         this.lightboxImg.src = imgSrc;
         this.lightboxInfo.textContent = title;
+
+        // SVG 往往是窄的矢量图，按固有尺寸显示会很小；放大到可读宽度
+        const isSvg = /\.svg(\?|#|$)/i.test(imgSrc);
+        this.lightboxImg.style.width = isSvg ? 'min(80vw, 1000px)' : '';
+
         this.lightbox.classList.add('active');
         this.isActive = true;
         
@@ -114,6 +136,7 @@ class GalleryLightbox {
         setTimeout(() => {
             if (!this.isActive && this.lightboxImg) {
                 this.lightboxImg.src = '';
+                this.lightboxImg.style.width = '';
             }
         }, 300);
     }

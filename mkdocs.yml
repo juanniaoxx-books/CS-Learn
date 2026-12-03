@@ -22,6 +22,7 @@ theme:
     - navigation.tracking
     - navigation.top
     - navigation.indexes
+    - navigation.footer
     - toc.follow
     - search.suggest
     - search.highlight
@@ -33,7 +34,7 @@ theme:
 
 # ----- 仓库 -----
 repo_url: https://github.com/juanniaoxx/Algorithm-notes
-repo_name: juanniaoxx/Algorithm-notes
+repo_name: 笔记源码
 edit_uri: edit/main/docs
 
 # ----- 版权 -----
@@ -78,7 +79,6 @@ nav:
   - 算法:
       - AcWing 算法基础班(基础算法ing):
           - 导读与十二周计划: algorithms/Acwing-Basic.md
-          - 学习法与验收: algorithms/acwing-basic/00_Method_and_Review.md
           - 第 1 章 · 基础算法: algorithms/acwing-basic/01_Basic_Algorithms.md
           - 第 2 章 · 数据结构: algorithms/acwing-basic/02_Data_Structures.md
           - 第 3 章 · 搜索与图论: algorithms/acwing-basic/03_Search_and_Graph.md
@@ -87,7 +87,6 @@ nav:
           - 第 6 章 · 贪心与时空复杂度: algorithms/acwing-basic/06_Greedy_and_Complexity.md
       - AcWing 算法进阶班(未开始):
           - 导读与二十一周计划: algorithms/Acwing-Advanced.md
-          - 学习法与验收: algorithms/acwing-advanced/00_Study_Plan.md
           - 第 1 章 · 动态规划: algorithms/acwing-advanced/01_Dynamic_Programming.md
           - 第 2 章 · 搜索: algorithms/acwing-advanced/02_Search.md
           - 第 3 章 · 图论: algorithms/acwing-advanced/03_Graph_Theory.md
@@ -167,14 +166,33 @@ nav:
 not_in_nav: |
   tag.md
   systems/CMU15-445-DataSystem/L2/HW1-note.md
+  algorithms/LC-Hot100/Hash.md
+  languages/cpp/effective/chapter_1.md
+  languages/cpp/effective/chapter_2.md
+  languages/cpp/primer/08_Squential_Containers.md
+  大厂面试/CTCI/数组与字符串.md
+
+# 演示数据只给构建钩子（hooks/algo_player.py）读取，不发布成页面
+exclude_docs: |
+  _demos/
 
 # ----- 插件 -----
 plugins:
-  - search
+  - search:
+      # 中文没有空格，不切词的话「快排」搜不到「快速排序」
+      lang:
+        - zh
 
 # ----- 构建钩子（algo-player 围栏 → 播放器 HTML）-----
 hooks:
   - hooks/algo_player.py
+  - hooks/term.py
+  - hooks/checklist.py
+  - hooks/columns.py
+  - hooks/intro.py
+  - hooks/updates.py
+  - hooks/nav_bounds.py
+  - hooks/backlinks.py
 
 # ----- Markdown 扩展 -----
 markdown_extensions:
@@ -189,7 +207,6 @@ markdown_extensions:
   - pymdownx.betterem
   - pymdownx.critic
   - pymdownx.details
-  - pymdownx.inlinehilite
   - pymdownx.keys
   - pymdownx.mark
   - pymdownx.snippets
@@ -204,9 +221,9 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: false
-      linenums: true
-      linenums_style: table
-      auto_title: false
+      linenums: false
+      # 在代码框左上角显示语言名（由下方 code-block.css 压成小标签）
+      auto_title: true
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
@@ -222,8 +239,8 @@ extra_css:
   - theme/css/main.css
 
 extra_javascript:
+  # 内部按需加载 mathjax/tex-mml-svg.js（只有含公式的页面才会下载 2MB 的引擎）
   - javascripts/mathjax.js
-  - javascripts/mathjax/tex-mml-svg.js
   - theme/js/main.js
   - theme/js/video-player.js
   - theme/js/pdf-viewer.js

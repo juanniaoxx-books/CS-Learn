@@ -28,6 +28,10 @@ jobs:
       - name: 安装依赖
         run: pip install -r requirements.txt
 
+      # 新笔记忘了加进 nav 会在这里拦住（或加到 not_in_nav 明确放行）
+      - name: 检查 nav 覆盖
+        run: python3 scripts/check_nav.py
+
       # 有警告即失败：链接写错、元数据缺失都会在这里拦住
       - name: 构建站点（严格模式）
         run: mkdocs build --strict

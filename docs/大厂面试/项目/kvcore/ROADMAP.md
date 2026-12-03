@@ -52,11 +52,13 @@ strace -c -p "$(pgrep kvcore-server)"   # 系统调用只该有 accept4/read/wri
 **产物**：`redis-cli -p 6380 ping / set / get / del` 全部可用。
 
 **学习目标（提示，不给结论）**
+
 - RESP 的 bulk string 是长度前缀：缓冲区里只到了半行长度时，解析器应该返回什么、游标停在哪？
 - 一次 `read` 进来 3 条完整命令 + 半条命令，怎么切才不丢状态？
 - 为什么解析时尽量用 `string_view` 指向缓冲区，而不是先 `substr` 成 `std::string`？悬垂风险在哪？
 
 **最小实现**
+
 - `InputBuffer` + `RespDecoder`（增量、无跨次状态）；
 - `Dict`：链地址 + 渐进式 rehash，写路径每次搬 `kRehashStep` 个桶；
 - `OutputBuffer` 处理 `EAGAIN`；`Server::dispatch` 用表驱动分发。
@@ -76,16 +78,19 @@ redis-cli -p 6380 set k v; redis-cli -p 6380 get k
 **产物**：`EXPIRE` / `TTL` 生效；`maxmemory` 触顶后 RSS 收敛；`INFO` 有数。
 
 **学习目标（提示，不给结论）**
+
 - 抽样过期的期望复杂度是多少？为什么采样比例超过 25% 要"继续下一轮"？
 - 每 key 一个 `timerfd` 在 1000 万 key 时多花多少内存和多少个 fd？
 - 采样 5 个做 LRU，命中率会掉多少？怎么用实验估这个损失？
 
 **最小实现**
+
 - `Expirer`：惰性删除 + 每 100ms 一轮主动抽样；
 - `LruEvictor`：`maxmemory` 超限时采样 5 个淘汰最久未访问；
 - `Metrics` + `INFO`；cron 定时器挂在 `EventLoop::run_after`。
 
 **验证方式**
+
 - 设 1000 个 key 的 TTL，观察 `TTL` 倒计时与 `DBSIZE` 回落；
 - 灌 100w key 并把 `maxmemory` 调到一半，观察 RSS 与 `evicted_keys`；
 - 让 80% 的 key 集中过期，用 `perf top` 看 `active_expire_cycle` 的占比。
@@ -99,11 +104,13 @@ redis-cli -p 6380 set k v; redis-cli -p 6380 get k
 **产物**：`kill -9` 后重启，group commit 窗口外的数据一条不少。
 
 **学习目标（提示，不给结论）**
+
 - `fdatasync` 返回成功，目录项一定安全吗？新建段文件什么时候需要 `fsync` 目录？
 - 段文件尾部被截断一半，恢复时该信任长度字段还是 CRC32？
 - group commit 的批越大吞吐越高、丢数据窗口越大：你的 SLA 允许多大窗口？
 
 **最小实现**
+
 - 记录格式：`magic | len | crc32 | payload`；
 - 主线程 `write` 进 `pending_`，提交线程按 64 条或 2ms `fdatasync`；
 - 段滚动（64MB）+ `replay_tail`：找到最新 checkpoint 只重放其后段。
@@ -126,11 +133,13 @@ truncate -s -7 <segment>
 **产物**：一份可复现的 bench 报告 + 火焰图 + ADR "重估记录"回填。
 
 **学习目标（提示，不给结论）**
+
 - p99 与 pipeline 深度是什么关系？为什么 pipeline 越深，p99 越"好看"？
 - coordinated omission 是怎么让压测结果偏乐观的？open-loop 怎么修？
 - 怎么证明瓶颈在 syscall 而不是哈希表？`perf stat` 的哪个计数能说话？
 
 **最小实现**
+
 - `tests/bench/loadgen`：open-loop 定速发射，记录 `intended_at`；
 - 跑 `tests/bench/bench_plan.md` 的 E1–E5；
 - `scripts/perf_flamegraph.sh` 采火焰图。
@@ -146,6 +155,7 @@ truncate -s -7 <segment>
 **产物**：`experiment/sharded` 分支上的对照数据，结论进 ADR，主线保持单线程。
 
 **学习目标（提示，不给结论）**
+
 - 多分片下，哪些字段会落在同一 cache line 上产生伪共享？
 - 跨分片 `MGET` 怎么保证语义？两阶段提交的代价是多少？
 - MPSC 队列的 backpressure 怎么反压到网络线程？

@@ -44,10 +44,13 @@
 
     /* ---------- 3. 模块清单 ---------- */
     var commonModules = [
+        'components/nav-drill.js',
         'components/sidebar-toggle.js',
+        'components/toc-mobile.js',
         'components/scroll-progress.js',
         'components/scroll-memory.js',
-        'components/gallery.js'
+        'components/gallery.js',
+        'components/page-nav.js'
     ];
 
     function pageModules() {
@@ -83,9 +86,8 @@
     }
 
     function loadAll(list) {
-        return list.reduce(function (chain, item) {
-            return chain.then(function () { return loadScript(item); });
-        }, Promise.resolve());
+        // 各模块互不依赖，并行加载，避免串行请求把首屏拖成一串瀑布
+        return Promise.all(list.map(loadScript));
     }
 
     function boot() {

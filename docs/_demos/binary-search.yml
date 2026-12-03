@@ -1,0 +1,39 @@
+title: 二分查找 · 折半
+meta: LC 704 · C++ · O(log n)
+lang: cpp
+array: [1, 3, 5, 7, 9, 11]
+target: 9
+code: |
+  int search(vector<int>& a, int target) {
+      int lo = 0, hi = (int)a.size() - 1;
+      while (lo <= hi) {
+          int mid = lo + (hi - lo) / 2;
+          if (a[mid] == target) return mid;
+          if (a[mid] < target) lo = mid + 1;
+          else hi = mid - 1;
+      }
+      return -1;
+  }
+frames:
+  - line: 2
+    duration: 2000
+    caption: 在有序数组里找 9。先把整个区间 [0, 5] 圈起来。
+    pointers: {lo: 0, hi: 5}
+  - line: 4
+    caption: mid = 0 + (5 − 0) / 2 = 2，看 a[2] = 5。
+    pointers: {lo: 0, hi: 5, mid: 2}
+  - line: 6
+    caption: 5 < 9，答案只可能在右半边，lo 移到 mid + 1。
+    tone: warn
+    pointers: {lo: 3, hi: 5}
+    visited: [0, 1, 2]
+  - line: 4
+    caption: 新区间 [3, 5]，mid = 3 + (5 − 3) / 2 = 4，a[4] = 9。
+    pointers: {lo: 3, hi: 5, mid: 4}
+  - line: 5
+    duration: 2600
+    caption: a[mid] == target，命中，返回下标 4。三步就砍完了 6 个数。
+    tone: ok
+    pointers: {lo: 3, hi: 5, mid: 4}
+    result: [4]
+    visited: [0, 1, 2, 3]

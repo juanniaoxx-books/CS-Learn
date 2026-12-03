@@ -2,8 +2,9 @@
 title: C++ Primer 5th
 ---
 
-!!! tip "C++ Primer 5th"
-    *Stanley B. Lippman / Josée Lajoie / Barbara E. Moo · 5th Edition · 基于 C++11*
+:::intro
+**教材**：*Stanley B. Lippman / Josée Lajoie / Barbara E. Moo · 5th Edition · 基于 C++11*
+:::
 
 
 <div class="schedule-wrapper">
@@ -81,106 +82,73 @@ title: C++ Primer 5th
 </div>
 
 ## 笔记打卡
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 I 部分 · 基础<span class="collapsible-count">(3)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">语言的地基：类型、变量、复合类型、string/vector/数组</p>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 1 章 · 开始</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 2 章 · 变量和基本类型</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 3 章 · 字符串、向量和数组</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 II 部分 · C++ 基础<span class="collapsible-count">(4)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">表达式 / 语句 / 函数 / 类，写「像样代码」的必需品</p>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 4 章 · 表达式</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 5 章 · 语句</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 6 章 · 函数</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="07_Classes/" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 7 章 · 类</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 III 部分 · 类设计者的工具<span class="collapsible-count">(5)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">IO、容器、泛型算法、关联容器、动态内存</p>
-        <a href="08_IO_Library/" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 8 章 · IO 库</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 9 章 · 顺序容器</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 10 章 · 泛型算法</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 11 章 · 关联容器</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 12 章 · 动态内存</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 IV 部分 · 高级主题<span class="collapsible-count">(4)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <p style="margin:.4rem .7rem .2rem;font-size:.72rem;color:var(--text-3);">拷贝控制与移动、运算符重载、OOP、模板</p>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 13 章 · 拷贝控制</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 14 章 · 重载运算与类型转换</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 15 章 · 面向对象程序设计</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="#" class="collapsible-item">
-            <span><span class="item-icon">📖</span>第 16 章 · 模板与泛型编程</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
+```checklist
+title: "第 I 部分 · 基础"
+icon: "📚"
+items:
+  - text: "第 1 章 · 开始"
+    icon: "📖"
+    status: todo
+  - text: "第 2 章 · 变量和基本类型"
+    icon: "📖"
+    status: todo
+  - text: "第 3 章 · 字符串、向量和数组"
+    icon: "📖"
+    status: todo
+```
+```checklist
+title: "第 II 部分 · C++ 基础"
+icon: "📚"
+items:
+  - text: "第 4 章 · 表达式"
+    icon: "📖"
+    status: todo
+  - text: "第 5 章 · 语句"
+    icon: "📖"
+    status: todo
+  - text: "第 6 章 · 函数"
+    icon: "📖"
+    status: todo
+  - text: "第 7 章 · 类"
+    href: "07_Classes/"
+    icon: "📖"
+    status: todo
+```
+```checklist
+title: "第 III 部分 · 类设计者的工具"
+icon: "📚"
+items:
+  - text: "第 8 章 · IO 库"
+    href: "08_IO_Library/"
+    icon: "📖"
+    status: todo
+  - text: "第 9 章 · 顺序容器"
+    icon: "📖"
+    status: todo
+  - text: "第 10 章 · 泛型算法"
+    icon: "📖"
+    status: todo
+  - text: "第 11 章 · 关联容器"
+    icon: "📖"
+    status: todo
+  - text: "第 12 章 · 动态内存"
+    icon: "📖"
+    status: todo
+```
+```checklist
+title: "第 IV 部分 · 高级主题"
+icon: "📚"
+items:
+  - text: "第 13 章 · 拷贝控制"
+    icon: "📖"
+    status: todo
+  - text: "第 14 章 · 重载运算与类型转换"
+    icon: "📖"
+    status: todo
+  - text: "第 15 章 · 面向对象程序设计"
+    icon: "📖"
+    status: todo
+  - text: "第 16 章 · 模板与泛型编程"
+    icon: "📖"
+    status: todo
+```

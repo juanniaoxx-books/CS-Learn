@@ -2,9 +2,10 @@
 title: 从项目 0 中学到的内容
 ---
 
-> [🔗项目0-C++ Primer](../Project/P0.md)
-> 
-> [🔗CMU15445-bootcamp](https://github.com/cmu-db/15445-bootcamp)
+:::intro
+**项目**：[🔗项目0-C++ Primer](../Project/P0.md) ｜ [🔗CMU15445-bootcamp](https://github.com/cmu-db/15445-bootcamp)
+:::
+
 
 ## Bootcamp
 
@@ -68,6 +69,7 @@ title: 从项目 0 中学到的内容
     static_cast<std::vector<int>&&>(int_array)
     ```
     这一步**并不移动数据**,仅仅告诉编译器 "我要准备窃取int_array的资源了"
+
     - 然后在用这个**右值**去**移动构造** `stealing_ints`.此时`std::vector`的移动构造函数负责去窃取`int_array`
     内部的资源.
 
@@ -279,6 +281,7 @@ title: 从项目 0 中学到的内容
     template <typename T>
     void print_msg<std::vector<T>>() { /* ... */ }
     ```
+
     - ⚠️ **特化不是重载**：特化与主模板共享同一个名字和签名，只是对特定类型提供不同实现；重载则是**不同的函数**（参数列表不同）。
 
     ```cpp

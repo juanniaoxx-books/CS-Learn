@@ -2,8 +2,9 @@
 title: How to Succeed in Your First Programming Course
 ---
 
-!!! info "Reading"
-    [How to Succeed in Your First Programming Course](Study.pdf)
+:::intro
+**阅读材料**：[How to Succeed in Your First Programming Course](Study.pdf)
+:::
 
 These quotes are from students who were nearing the end of their first programming course. They were asked to provide advice to future students about how to be successful in this course.
 

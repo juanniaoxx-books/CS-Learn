@@ -1,0 +1,61 @@
+/* ========================================
+   导读卡 Intro
+   ========================================
+   :::intro ... ::: 渲染成标题下的一条紧凑信息带，
+   不再是一个占地方的灰盒子。
+   ======================================== */
+
+.md-typeset .note-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem 1.4rem;
+    margin: .2rem 0 1.8rem;
+    padding: .55rem .9rem;
+    background: var(--accent-soft);
+    border: 0;
+    border-radius: var(--radius-sm);
+    font-size: .8rem;
+    line-height: 1.7;
+    color: var(--text-2);
+}
+
+.md-typeset .note-intro::before {
+    content: "导读";
+    flex: none;
+    padding: .06rem .45rem;
+    border-radius: var(--radius-full);
+    background: #fff;
+    color: var(--accent);
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.md-typeset .note-intro p {
+    display: inline;
+    margin: 0;
+}
+
+.md-typeset .note-intro p strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.md-typeset .note-intro a {
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent-border);
+}
+
+.md-typeset .note-intro a:hover {
+    color: var(--accent-hover);
+}
+
+@media screen and (max-width: 44.9375em) {
+    .md-typeset .note-intro {
+        gap: .2rem .8rem;
+        margin-bottom: 1.4rem;
+        padding: .5rem .75rem;
+        font-size: .78rem;
+    }
+}

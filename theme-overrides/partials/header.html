@@ -14,9 +14,10 @@
 {% set hide_nav = page.meta and page.meta.hide and "navigation" in page.meta.hide %}
 {% set hide_toc = page.meta and page.meta.hide and "toc" in page.meta.hide %}
 {% set toc_items = (page.toc | list) if page.toc else [] %}
+{% set home_url = config.extra.homepage | d(nav.homepage.url, true) | url %}
 <header class="{{ class }}" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="{{ lang.t('header') }}">
-    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
+    <a href="{{ home_url }}" title="{{ config.site_name | e }}" class="md-header__button md-logo" aria-label="{{ config.site_name }}" data-md-component="logo">
       {% include "partials/logo.html" %}
     </a>
     <label class="md-header__button md-icon" for="__drawer">
@@ -25,8 +26,7 @@
     </label>
     {% if nav and not hide_nav %}
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        {% set icon = config.theme.icon.menu or "material/menu" %}
-        {% include ".icons/" ~ icon ~ ".svg" %}
+        {% include ".icons/material/dock-left.svg" %}
       </button>
     {% endif %}
     <div class="md-header__title" data-md-component="header-title">
@@ -47,6 +47,14 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="{{ home_url }}" class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     {% if config.theme.palette %}
       {% if not config.theme.palette is mapping %}
         {% include "partials/palette.html" %}
@@ -59,8 +67,11 @@
       {% include "partials/alternate.html" %}
     {% endif %}
     {% if toc_items and not hide_toc and "toc.integrate" not in features %}
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        {% include ".icons/material/format-list-bulleted.svg" %}
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        {% include ".icons/material/table-of-contents.svg" %}
+        {% include ".icons/material/dock-right.svg" %}
       </button>
     {% endif %}
     {% if "material/search" in config.plugins %}

@@ -44,6 +44,17 @@
     // ========================================
     // 外部链接处理：添加图标 + 新窗口打开
     // ========================================
+    function faviconUrl(href) {
+        try {
+            const url = new URL(href);
+            if (url.protocol !== 'http:' && url.protocol !== 'https:') return '';
+            // 直接取目标站点的 /favicon.ico，不经过第三方服务
+            return url.origin + '/favicon.ico';
+        } catch (err) {
+            return '';
+        }
+    }
+
     function enhanceExternalLinks() {
         const content = document.querySelector(CONFIG.contentSelector);
         if (!content) return;
@@ -53,22 +64,51 @@
             // 排除本站链接
             if (link.href.includes(window.location.hostname)) return;
 
-            // 添加 class
             link.classList.add(CONFIG.externalLinkClass);
-
-            // 新窗口打开
             link.setAttribute('target', '_blank');
             link.setAttribute('rel', 'noopener noreferrer');
 
-            // 添加外部链接图标（如果还没有）
-            if (!link.querySelector('.external-icon')) {
-                const icon = document.createElement('span');
-                icon.className = 'external-icon';
-                icon.innerHTML = ' ↗';
-                icon.style.fontSize = '0.7em';
-                icon.style.opacity = '0.6';
-                link.appendChild(icon);
+            if (link.querySelector('.external-icon')) return;
+
+            // 目标站点的 favicon；取不到就退回一个小箭头
+            const makeArrow = () => {
+                const arrow = document.createElement('span');
+                arrow.className = 'external-icon external-icon--fallback';
+                arrow.textContent = '↗';
+                return arrow;
+            };
+
+            const src = faviconUrl(link.href);
+            if (!src) {
+                link.appendChild(makeArrow());
+                return;
             }
+
+            const icon = document.createElement('img');
+            icon.className = 'external-icon';
+            icon.alt = '';
+            icon.width = 14;
+            icon.height = 14;
+            icon.decoding = 'async';
+            icon.referrerPolicy = 'no-referrer';
+            icon.style.opacity = '0';      // 加载成功前不露破图标
+
+            let settled = false;
+            const useFallback = () => {
+                if (settled) return;
+                settled = true;
+                icon.replaceWith(makeArrow());
+            };
+
+            icon.addEventListener('load', () => {
+                settled = true;
+                icon.style.opacity = '';
+            });
+            icon.addEventListener('error', useFallback);
+            setTimeout(() => { if (!settled) useFallback(); }, 3500);
+
+            icon.src = src;
+            link.appendChild(icon);
         });
     }
 
@@ -79,19 +119,20 @@
         const hash = window.location.hash;
         if (!hash) return;
 
-        const target = document.querySelector(hash);
+        // hash 里可能有中文 / 数字开头的 id，直接 querySelector 会抛错
+        let target = null;
+        try {
+            target = document.querySelector(hash);
+        } catch (err) {
+            return;
+        }
         if (!target) return;
 
-        // 滚动到目标
-        setTimeout(() => {
-            const top = target.getBoundingClientRect().top + window.pageYOffset - 80;
-            window.scrollTo({ top, behavior: 'smooth' });
-        }, 100);
-
-        // 高亮效果
+        // 滚动交给 Material（配合 CSS 的 scroll-padding-top）；
+        // 这里只做一次短暂高亮，避免两套代码抢着滚、点目录时跳两下。
         target.style.transition = 'background 0.3s ease, box-shadow 0.3s ease';
-        target.style.background = 'rgba(0, 212, 255, 0.1)';
-        target.style.boxShadow = '0 0 0 4px rgba(0, 212, 255, 0.15)';
+        target.style.background = 'var(--accent-soft)';
+        target.style.boxShadow = '0 0 0 4px var(--accent-soft)';
         target.style.borderRadius = 'var(--radius-sm)';
 
         setTimeout(() => {

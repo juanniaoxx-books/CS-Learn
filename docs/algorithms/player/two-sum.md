@@ -9,75 +9,7 @@ title: 题解动画 · 两数之和
 这里把同一件事换成了「数据版」：不存图片，只存每一步的状态，浏览器实时把数组、指针、哈希表和当前代码行画出来。好处是能任意跳步、变速，字号跟着主题走，放大也不糊。
 
 ```algo-player
-title: 两数之和 · 一次遍历哈希表
-meta: LC 1 · C++ · O(n)
-lang: cpp
-array: [2, 7, 11, 15]
-target: 13
-mapTitle: seen（值 → 下标）
-code: |
-  vector<int> twoSum(vector<int>& nums, int target) {
-      unordered_map<int, int> seen;
-      for (int i = 0; i < (int)nums.size(); ++i) {
-          int need = target - nums[i];
-          auto it = seen.find(need);
-          if (it != seen.end()) {
-              return {it->second, i};
-          }
-          seen[nums[i]] = i;
-      }
-      return {};
-  }
-frames:
-  - line: 2
-    duration: 2000
-    caption: 准备一张空哈希表，用来记录「值 → 下标」。查表 O(1)，这才是它能快过暴力枚举的原因。
-  - line: 3
-    caption: i = 0，取出 nums[0] = 2。
-    pointers: {i: 0}
-  - line: 4
-    caption: 还差 13 − 2 = 11。need 才是能和当前数配对的数。
-    need: 11
-  - line: 5
-    caption: 在 seen 里找 11 —— 表还是空的，什么也没有。
-    need: 11
-    tone: warn
-  - line: 9
-    caption: 把 2 → 0 记进表里，留给后面的数来查。
-    map: [[2, 0]]
-    visited: [0]
-  - line: 3
-    caption: i = 1，取出 7。
-    pointers: {i: 1}
-  - line: 4
-    caption: need = 13 − 7 = 6。
-    need: 6
-  - line: 5
-    caption: seen 里只有 2，没有 6。
-    need: 6
-    tone: warn
-  - line: 9
-    caption: 记下 7 → 1。
-    map: [[2, 0], [7, 1]]
-    visited: [0, 1]
-  - line: 3
-    caption: i = 2，取出 11。
-    pointers: {i: 2}
-  - line: 4
-    caption: need = 13 − 11 = 2 —— 这次 2 在表里。
-    need: 2
-  - line: 5
-    caption: 表中命中 key = 2，对应下标 0。
-    need: 2
-    tone: ok
-    mapHit: 2
-  - line: 7
-    duration: 2600
-    caption: 返回 [0, 2]：下标 0 的 2 加上下标 2 的 11，正好是 13。一次遍历，O(n)。
-    tone: ok
-    mapHit: 2
-    result: [0, 2]
-    visited: [0, 1, 2]
+demo: two-sum
 ```
 
 ## 它为什么能「动」
@@ -93,50 +25,21 @@ frames:
 同一个组件，换一份 frames 就能讲别的题——`lo` / `hi` / `mid` 三个指针会自动分到不同颜色。
 
 ```algo-player
-title: 二分查找 · 折半
-meta: LC 704 · C++ · O(log n)
-lang: cpp
-array: [1, 3, 5, 7, 9, 11]
-target: 9
-code: |
-  int search(vector<int>& a, int target) {
-      int lo = 0, hi = (int)a.size() - 1;
-      while (lo <= hi) {
-          int mid = lo + (hi - lo) / 2;
-          if (a[mid] == target) return mid;
-          if (a[mid] < target) lo = mid + 1;
-          else hi = mid - 1;
-      }
-      return -1;
-  }
-frames:
-  - line: 2
-    duration: 2000
-    caption: 在有序数组里找 9。先把整个区间 [0, 5] 圈起来。
-    pointers: {lo: 0, hi: 5}
-  - line: 4
-    caption: mid = 0 + (5 − 0) / 2 = 2，看 a[2] = 5。
-    pointers: {lo: 0, hi: 5, mid: 2}
-  - line: 6
-    caption: 5 < 9，答案只可能在右半边，lo 移到 mid + 1。
-    tone: warn
-    pointers: {lo: 3, hi: 5}
-    visited: [0, 1, 2]
-  - line: 4
-    caption: 新区间 [3, 5]，mid = 3 + (5 − 3) / 2 = 4，a[4] = 9。
-    pointers: {lo: 3, hi: 5, mid: 4}
-  - line: 5
-    duration: 2600
-    caption: a[mid] == target，命中，返回下标 4。三步就砍完了 6 个数。
-    tone: ok
-    pointers: {lo: 3, hi: 5, mid: 4}
-    result: [4]
-    visited: [0, 1, 2, 3]
+demo: binary-search
 ```
 
 ## 在笔记里怎么用
 
-在任意 `.md` 里顶格写一个 `algo-player` 围栏（三个反引号 + 语言名），里面是 YAML：
+优先**引用现成演示**——演示文件集中在 `docs/_demos/`，一处维护、多处复用：
+
+```yaml
+# 写在 algo-player 围栏里，就这一行
+demo: two-sum
+```
+
+`demo` 后面是 `_demos/` 里的文件名（不含 `.yml`）。块里可以再写 `title` / `autoplay` / `loop` 覆盖演示里的同名字段；改一次 YAML，所有引用它的页面一起更新。
+
+需要在页内当场写一份，再用内联 YAML（字段和演示文件完全一样）：
 
 ```yaml
 title: 两数之和 · 一次遍历哈希表
@@ -159,6 +62,7 @@ frames:
 
 | 顶层字段 | 作用 |
 |---|---|
+| `demo` | 引用 `docs/_demos/<名字>.yml`，可与其它字段同时写（覆盖） |
 | `title` | 卡片标题 |
 | `meta` | 右上角小字，默认是「语言 · N 步」 |
 | `lang` | 代码角标：`cpp` / `python` / `java` / `js` / `go` / `rust` … |

@@ -144,269 +144,184 @@ title: "Computer System: A Programmer's Perspective"
 
 一个「单元」≈ 2–4 天，等于上面一个阶段里的一块知识或一个实验，**不再按小节拆**。点 ❌ 即可标记完成，状态存在浏览器本地；折叠头会显示 `(已完成 / 总数)`。
 
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">🌱</span>阶段 0 · 起步<span class="collapsible-count">(2)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.1 计算机系统漫游</span>
-            <span class="item-badge item-badge-complete">✅</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🛠</span>工具链：gcc · objdump · gdb · make</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 1 · 数据表示<span class="collapsible-count">(3)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.2.1–2.3 信息存储 · 整数表示 · 整数运算</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.2.4–2.5 浮点数与 IEEE 754</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Data Lab：位运算 / 整数 / 浮点</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 2 · 机器级程序<span class="collapsible-count">(6)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.3.1–3.5 汇编基础：编码 · 数据格式 · 访问 · 算术逻辑</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.3.6 控制：条件码 · 跳转 · 循环 · switch</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.3.7–3.9 过程调用 · 栈帧 · 数组与结构体</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Bomb Lab：6 个 phase + secret</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.3.10–3.11 缓冲区溢出 · 浮点代码</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Attack Lab：代码注入 + ROP</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 3 · 处理器架构<span class="collapsible-count">(3)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.4.1–4.3 Y86-64 · HCL · 顺序实现</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.4.4–4.5 流水线 · 冒险 · 转发</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Arch Lab（选做）：Y86-64 汇编与优化</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 4 · 程序优化<span class="collapsible-count">(3)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.5.1–5.6 性能度量 · 消除低效</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.5.7–5.11 现代处理器 · 循环展开 · 并行性</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.5.12–5.15 内存性能 · 瓶颈定位</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 5 · 存储层次<span class="collapsible-count">(4)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.6.1–6.4 存储技术 · 局部性 · 缓存结构</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.6.5–6.7 缓存友好代码 · 性能影响</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Cache Lab A：csim 缓存模拟器</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Cache Lab B：矩阵转置优化</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 6 · 链接<span class="collapsible-count">(2)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.7.1–7.7 目标文件 · ELF · 符号解析 · 重定位</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.7.8–7.15 加载 · 动态链接 · PIC · 打桩</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 7 · 异常控制流<span class="collapsible-count">(4)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.8.1–8.4 异常 · 进程 · 进程控制</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.8.5 信号</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.8.6–8.8 非本地跳转 · 进程工具</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Shell Lab：作业控制 shell</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 8 · 虚拟内存<span class="collapsible-count">(5)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.9.1–9.6 地址空间 · 页表 · 地址翻译</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.9.7–9.8 案例 · 内存映射</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.9.9 动态内存分配</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.9.10–9.12 垃圾回收 · 常见内存错误</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Malloc Lab：malloc / free / realloc</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>阶段 9 · I/O · 网络 · 并发<span class="collapsible-count">(7)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.10 系统级 I/O</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.11.1–11.3 网络与 IP</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.11.4–11.7 套接字 · HTTP · Tiny</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.12.1–12.2 进程并发 · I/O 多路复用</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.12.3–12.5 线程 · 共享变量 · 信号量</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📖</span>Ch.12.6–12.7 并行 · 线程安全 · 死锁</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">🧪</span>Proxy Lab：并发缓存代理</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📝</span>阶段 10 · 复盘<span class="collapsible-count">(2)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a class="collapsible-item">
-            <span><span class="item-icon">📝</span>复盘（一）：Ch.2–5 数据 · 程序 · 性能</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a class="collapsible-item">
-            <span><span class="item-icon">📝</span>复盘（二）：Ch.6–12 存储 · 系统 · 一页图</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
+```checklist
+title: "阶段 0 · 起步"
+icon: "🌱"
+items:
+  - text: "Ch.1 计算机系统漫游"
+    icon: "📖"
+    status: done
+  - text: "工具链：gcc · objdump · gdb · make"
+    icon: "🛠"
+    status: todo
+```
+```checklist
+title: "阶段 1 · 数据表示"
+icon: "📚"
+items:
+  - text: "Ch.2.1–2.3 信息存储 · 整数表示 · 整数运算"
+    icon: "📖"
+    status: todo
+  - text: "Ch.2.4–2.5 浮点数与 IEEE 754"
+    icon: "📖"
+    status: todo
+  - text: "Data Lab：位运算 / 整数 / 浮点"
+    icon: "🧪"
+    status: todo
+```
+```checklist
+title: "阶段 2 · 机器级程序"
+icon: "📚"
+items:
+  - text: "Ch.3.1–3.5 汇编基础：编码 · 数据格式 · 访问 · 算术逻辑"
+    icon: "📖"
+    status: todo
+  - text: "Ch.3.6 控制：条件码 · 跳转 · 循环 · switch"
+    icon: "📖"
+    status: todo
+  - text: "Ch.3.7–3.9 过程调用 · 栈帧 · 数组与结构体"
+    icon: "📖"
+    status: todo
+  - text: "Bomb Lab：6 个 phase + secret"
+    icon: "🧪"
+    status: todo
+  - text: "Ch.3.10–3.11 缓冲区溢出 · 浮点代码"
+    icon: "📖"
+    status: todo
+  - text: "Attack Lab：代码注入 + ROP"
+    icon: "🧪"
+    status: todo
+```
+```checklist
+title: "阶段 3 · 处理器架构"
+icon: "📚"
+items:
+  - text: "Ch.4.1–4.3 Y86-64 · HCL · 顺序实现"
+    icon: "📖"
+    status: todo
+  - text: "Ch.4.4–4.5 流水线 · 冒险 · 转发"
+    icon: "📖"
+    status: todo
+  - text: "Arch Lab（选做）：Y86-64 汇编与优化"
+    icon: "🧪"
+    status: todo
+```
+```checklist
+title: "阶段 4 · 程序优化"
+icon: "📚"
+items:
+  - text: "Ch.5.1–5.6 性能度量 · 消除低效"
+    icon: "📖"
+    status: todo
+  - text: "Ch.5.7–5.11 现代处理器 · 循环展开 · 并行性"
+    icon: "📖"
+    status: todo
+  - text: "Ch.5.12–5.15 内存性能 · 瓶颈定位"
+    icon: "📖"
+    status: todo
+```
+```checklist
+title: "阶段 5 · 存储层次"
+icon: "📚"
+items:
+  - text: "Ch.6.1–6.4 存储技术 · 局部性 · 缓存结构"
+    icon: "📖"
+    status: todo
+  - text: "Ch.6.5–6.7 缓存友好代码 · 性能影响"
+    icon: "📖"
+    status: todo
+  - text: "Cache Lab A：csim 缓存模拟器"
+    icon: "🧪"
+    status: todo
+  - text: "Cache Lab B：矩阵转置优化"
+    icon: "🧪"
+    status: todo
+```
+```checklist
+title: "阶段 6 · 链接"
+icon: "📚"
+items:
+  - text: "Ch.7.1–7.7 目标文件 · ELF · 符号解析 · 重定位"
+    icon: "📖"
+    status: todo
+  - text: "Ch.7.8–7.15 加载 · 动态链接 · PIC · 打桩"
+    icon: "📖"
+    status: todo
+```
+```checklist
+title: "阶段 7 · 异常控制流"
+icon: "📚"
+items:
+  - text: "Ch.8.1–8.4 异常 · 进程 · 进程控制"
+    icon: "📖"
+    status: todo
+  - text: "Ch.8.5 信号"
+    icon: "📖"
+    status: todo
+  - text: "Ch.8.6–8.8 非本地跳转 · 进程工具"
+    icon: "📖"
+    status: todo
+  - text: "Shell Lab：作业控制 shell"
+    icon: "🧪"
+    status: todo
+```
+```checklist
+title: "阶段 8 · 虚拟内存"
+icon: "📚"
+items:
+  - text: "Ch.9.1–9.6 地址空间 · 页表 · 地址翻译"
+    icon: "📖"
+    status: todo
+  - text: "Ch.9.7–9.8 案例 · 内存映射"
+    icon: "📖"
+    status: todo
+  - text: "Ch.9.9 动态内存分配"
+    icon: "📖"
+    status: todo
+  - text: "Ch.9.10–9.12 垃圾回收 · 常见内存错误"
+    icon: "📖"
+    status: todo
+  - text: "Malloc Lab：malloc / free / realloc"
+    icon: "🧪"
+    status: todo
+```
+```checklist
+title: "阶段 9 · I/O · 网络 · 并发"
+icon: "📚"
+items:
+  - text: "Ch.10 系统级 I/O"
+    icon: "📖"
+    status: todo
+  - text: "Ch.11.1–11.3 网络与 IP"
+    icon: "📖"
+    status: todo
+  - text: "Ch.11.4–11.7 套接字 · HTTP · Tiny"
+    icon: "📖"
+    status: todo
+  - text: "Ch.12.1–12.2 进程并发 · I/O 多路复用"
+    icon: "📖"
+    status: todo
+  - text: "Ch.12.3–12.5 线程 · 共享变量 · 信号量"
+    icon: "📖"
+    status: todo
+  - text: "Ch.12.6–12.7 并行 · 线程安全 · 死锁"
+    icon: "📖"
+    status: todo
+  - text: "Proxy Lab：并发缓存代理"
+    icon: "🧪"
+    status: todo
+```
+```checklist
+title: "阶段 10 · 复盘"
+icon: "📝"
+items:
+  - text: "复盘（一）：Ch.2–5 数据 · 程序 · 性能"
+    icon: "📝"
+    status: todo
+  - text: "复盘（二）：Ch.6–12 存储 · 系统 · 一页图"
+    icon: "📝"
+    status: todo
+```
 ## 实验一览 {#labs}
 
 <div class="schedule-wrapper">

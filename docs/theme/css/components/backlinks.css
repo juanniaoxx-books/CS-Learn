@@ -1,0 +1,94 @@
+/* ========================================
+   双向链接 / 相关笔记（正文末尾）
+   ======================================== */
+
+.backlinks {
+    margin-top: 2.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+}
+
+.backlinks__title {
+    margin-bottom: .55rem;
+    font-size: .6rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--text-3);
+    text-transform: uppercase;
+}
+
+.backlinks__row {
+    display: grid;
+    grid-template-columns: 4.8rem minmax(0, 1fr);
+    gap: .2rem .8rem;
+    align-items: baseline;
+    margin-top: .35rem;
+}
+
+.backlinks__label {
+    font-size: .68rem;
+    color: var(--text-3);
+    white-space: nowrap;
+}
+
+.md-typeset .backlinks__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem .9rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset .backlinks__list li {
+    margin: 0;
+}
+
+.md-typeset .backlinks__list a {
+    font-size: .74rem;
+    color: var(--text-2);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--border-strong);
+}
+
+.md-typeset .backlinks__list a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent-border);
+}
+
+@media screen and (max-width: 44.9375em) {
+    .backlinks__row {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+    }
+
+    .backlinks__label {
+        font-size: .62rem;
+    }
+}
+
+/* Material 的 .md-typeset ul:not([hidden]) 会把列表强制成 flow-root，
+   这里用更高特异性把它恢复成横向标签列表。 */
+.md-typeset ul.backlinks__list:not([hidden]) {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.md-typeset ul.backlinks__list:not([hidden]) li {
+    margin: 0;
+}
+
+.md-typeset ul.backlinks__list:not([hidden]) a {
+    font-size: .74rem;
+    color: var(--text-2);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--border-strong);
+}
+
+.md-typeset ul.backlinks__list:not([hidden]) a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent-border);
+}

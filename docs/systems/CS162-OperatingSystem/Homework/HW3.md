@@ -150,6 +150,7 @@ HTTP 响应报文的格式是：
     ![HTTP 代理示意图](https://cs162.org/static/hw/hw-http/assets/images/http_proxy_diagram.png)
 
     `httpserver` 会处于**文件模式**或**代理模式**之一；它不会同时做这两件事。
+
 6. 把恰当的 HTTP 响应头与所附文件/文档（或一条错误消息）回送给客户端
 
 骨架代码已经实现了第 2–4 步。

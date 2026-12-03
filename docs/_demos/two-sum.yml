@@ -1,0 +1,69 @@
+title: 两数之和 · 一次遍历哈希表
+meta: LC 1 · C++ · O(n)
+lang: cpp
+array: [2, 7, 11, 15]
+target: 13
+mapTitle: seen（值 → 下标）
+code: |
+  vector<int> twoSum(vector<int>& nums, int target) {
+      unordered_map<int, int> seen;
+      for (int i = 0; i < (int)nums.size(); ++i) {
+          int need = target - nums[i];
+          auto it = seen.find(need);
+          if (it != seen.end()) {
+              return {it->second, i};
+          }
+          seen[nums[i]] = i;
+      }
+      return {};
+  }
+frames:
+  - line: 2
+    duration: 2000
+    caption: 准备一张空哈希表，用来记录「值 → 下标」。查表 O(1)，这才是它能快过暴力枚举的原因。
+  - line: 3
+    caption: i = 0，取出 nums[0] = 2。
+    pointers: {i: 0}
+  - line: 4
+    caption: 还差 13 − 2 = 11。need 才是能和当前数配对的数。
+    need: 11
+  - line: 5
+    caption: 在 seen 里找 11 —— 表还是空的，什么也没有。
+    need: 11
+    tone: warn
+  - line: 9
+    caption: 把 2 → 0 记进表里，留给后面的数来查。
+    map: [[2, 0]]
+    visited: [0]
+  - line: 3
+    caption: i = 1，取出 7。
+    pointers: {i: 1}
+  - line: 4
+    caption: need = 13 − 7 = 6。
+    need: 6
+  - line: 5
+    caption: seen 里只有 2，没有 6。
+    need: 6
+    tone: warn
+  - line: 9
+    caption: 记下 7 → 1。
+    map: [[2, 0], [7, 1]]
+    visited: [0, 1]
+  - line: 3
+    caption: i = 2，取出 11。
+    pointers: {i: 2}
+  - line: 4
+    caption: need = 13 − 11 = 2 —— 这次 2 在表里。
+    need: 2
+  - line: 5
+    caption: 表中命中 key = 2，对应下标 0。
+    need: 2
+    tone: ok
+    mapHit: 2
+  - line: 7
+    duration: 2600
+    caption: 返回 [0, 2]：下标 0 的 2 加上下标 2 的 11，正好是 13。一次遍历，O(n)。
+    tone: ok
+    mapHit: 2
+    result: [0, 2]
+    visited: [0, 1, 2]

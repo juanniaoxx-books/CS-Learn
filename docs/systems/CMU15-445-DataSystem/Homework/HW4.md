@@ -4,7 +4,10 @@ title: "Homework #4 · Sorting, Joins & Query Optimization"
 
 # Homework #4 - Sorting, Joins & Query Optimization
 
-> 时间 20261201(开始) ～
+:::intro
+**时间**：20261201(开始) ～
+:::
+
 
 !!! info "原文与说明"
     - **PDF 来源：** [CMU 15-445/645 Database Systems（Fall 2024）](https://15445.courses.cs.cmu.edu/fall2024/) 的 Homework #4，PDF 标题为 *Homework #4 (by William)*，共 8 页，修订于 2024/10/23 08:25。

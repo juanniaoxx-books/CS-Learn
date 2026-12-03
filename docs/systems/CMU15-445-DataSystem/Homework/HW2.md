@@ -4,7 +4,10 @@ title: "Homework #2 · Slotted Pages, Storage Models & Compression"
 
 # Homework #2 - Slotted Pages, Storage Models & Compression
 
-> 时间 20261201(开始) ～
+:::intro
+**时间**：20261201(开始) ～
+:::
+
 
 !!! info "原文与说明"
     本文是 [Carnegie Mellon University 15-445/645 Database Systems（Fall 2024）Homework #2](https://15445.courses.cs.cmu.edu/fall2024/) 的中文翻译。原文标题页信息：Carnegie Mellon University，Computer Science Department，15-445/645 – Database Systems（Fall 2024），授课教师 **Prof. Andy Pavlo**，Homework #2（by William and Prashanth），修订版本 2024/09/12 13:53，全文共 5 页。
@@ -74,6 +77,7 @@ $$
 其中 `event_id` 是主键，所有属性的宽度都相同（定长）。假设 $E$ 有 10,000 个元组，这些元组正好能放进 100 页。你应当忽略该表任何额外的存储开销（例如页头、元组头）。此外，你还应当做如下假设：
 
 ???+ note "题目假设（原文全文，默认展开）"
+
     - DBMS 不保存任何额外的元数据（meta-data）。
     - $E$ 上没有任何索引（包括主键 `event_id` 上的索引）。
     - $E$ 的任何页都还不在内存中。DBMS 可以在内存中存放无限多页。
@@ -231,4 +235,3 @@ $$
     - [ ] 以上都不是。
 
 ---
-

@@ -4,7 +4,10 @@ title: "Homework #3 · Hashing, B+Tree, Bloom Filter & Index Structures"
 
 # Homework #3 - Hashing, B+Tree, Bloom Filter & Index Structures
 
-> 时间 20261201(开始) ～
+:::intro
+**时间**：20261201(开始) ～
+:::
+
 
 !!! info "原文与说明"
     本文是 [Carnegie Mellon University 15-445/645 Database Systems（Fall 2024）Homework #3](https://15445.courses.cs.cmu.edu/fall2024/) 的中文翻译，按原文顺序逐节对应。

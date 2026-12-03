@@ -4,7 +4,10 @@ title: "Homework #5 · Serializability, Locking & OCC"
 
 # Homework #5 - Serializability, Locking & OCC
 
-> 时间 20261201(开始) ～
+:::intro
+**时间**：20261201(开始) ～
+:::
+
 
 !!! info "原文与说明"
     本文是 [CMU 15-445/645（Fall 2024）Homework #5](https://15445.courses.cs.cmu.edu/fall2024/files/hw5-clean.pdf) 的中文翻译，按 PDF 原文顺序逐题对应；原 PDF 共 9 页，封面标注的作业标题为 "Homework #5 (by William)"。

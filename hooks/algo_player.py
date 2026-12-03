@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import textwrap
 from typing import Any
@@ -43,6 +44,12 @@ __all__ = ["on_config", "on_page_markdown"]
 
 # 当前正在渲染的页面（仅用于报错定位；MkDocs 逐页顺序构建）
 _current_page = ""
+
+# docs 目录与演示缓存（on_config 时填）
+_docs_dir = ""
+_demo_cache = {}
+
+_DEMO_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
 
 _FENCE_RE = re.compile(
     r"(?m)^(?P<indent>[ \t]*)```algo-player[ \t]*\r?\n"
@@ -84,6 +91,54 @@ class _SpecError(Abort):
 
 def _where() -> str:
     return f"{_current_page}: " if _current_page else ""
+
+
+def _available_demos() -> list[str]:
+    folder = os.path.join(_docs_dir, "_demos")
+    try:
+        return sorted(
+            os.path.splitext(name)[0]
+            for name in os.listdir(folder)
+            if name.endswith((".yml", ".yaml"))
+        )
+    except OSError:
+        return []
+
+
+def _load_demo(name: Any) -> dict:
+    if not isinstance(name, str) or not _DEMO_NAME_RE.match(name):
+        raise _SpecError(
+            f"{_where()}algo-player 的 demo 名不合法：{name!r}（只能用字母、数字、- 和 _）"
+        )
+
+    if name in _demo_cache:
+        return _demo_cache[name]
+
+    path = os.path.join(_docs_dir, "_demos", f"{name}.yml")
+    if not os.path.isfile(path):
+        options = "、".join(_available_demos()) or "（docs/_demos 下还没有文件）"
+        raise _SpecError(f"{_where()}找不到演示 {name!r}；可用：{options}")
+
+    with open(path, encoding="utf-8") as handle:
+        data = yaml.safe_load(handle)
+
+    if not isinstance(data, dict):
+        raise _SpecError(f"{_where()}演示文件 {name}.yml 必须是一个 YAML 映射")
+
+    _demo_cache[name] = data
+    return data
+
+
+def _resolve_demo(raw: dict) -> dict:
+    """把 demo: <名字> 展开成对应 YAML，块内其它字段作为覆盖。"""
+    if "demo" not in raw:
+        return raw
+
+    spec = dict(_load_demo(raw.get("demo")))
+    for key, value in raw.items():
+        if key != "demo":
+            spec[key] = value
+    return spec
 
 
 def _as_int(value: Any, name: str) -> int:
@@ -308,6 +363,8 @@ class _AlgoPlayerPreprocessor(Preprocessor):
                 raw = yaml.safe_load(body)
             except yaml.YAMLError as exc:
                 raise _SpecError(f"{_where()}algo-player 的 YAML 解析失败：{exc}") from None
+            if isinstance(raw, dict):
+                raw = _resolve_demo(raw)
             spec, code_lines = _normalize(raw)
             return match.group("indent") + _render(spec, code_lines)
 
@@ -322,6 +379,8 @@ class _AlgoPlayerExtension(Extension):
 
 
 def on_config(config):
+    global _docs_dir
+    _docs_dir = config["docs_dir"]
     config["markdown_extensions"].append(_AlgoPlayerExtension())
     return config
 

@@ -3,43 +3,47 @@
    克制配色：浅底 + 左描边 + 无重阴影
    ======================================== */
 
+/*
+ * 视觉：去掉外圈描边和「左侧色条 + 色条底色」叠加，
+ * 只留一层很浅的语义底色 + 圆角；标题透明、用语义色。
+ * 这样不会再出现「框里套条」的割裂感。
+ */
 .md-typeset .admonition,
 .md-typeset details {
     background: var(--bg-subtle);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--border-strong);
-    border-radius: var(--radius-sm);
+    border: 0;
+    border-radius: var(--radius);
     box-shadow: none;
-    font-size: .78rem;
+    font-size: .8rem;
     margin: 1.2em 0;
     padding: 0;
     overflow: hidden;
 }
 
-.md-typeset .admonition-title,
-.md-typeset summary {
+.md-typeset .admonition > .admonition-title,
+.md-typeset details > summary {
     background: transparent;
     color: var(--text);
     font-weight: 600;
-    font-size: .78rem;
+    font-size: .8rem;
     margin: 0;
-    padding: .6rem .9rem .6rem 1.9rem;
+    padding: .65rem .95rem .35rem 2rem;
     border: none;
 }
 
 .md-typeset .admonition-title::before,
 .md-typeset summary::before {
-    left: .7rem;
-    top: .62rem;
-    width: .9rem;
-    height: .9rem;
+    left: .8rem;
+    top: .68rem;
+    width: .95rem;
+    height: .95rem;
     background-color: currentColor;
 }
 
 .md-typeset .admonition > :not(.admonition-title),
 .md-typeset details > :not(summary) {
-    margin-left: .9rem;
-    margin-right: .9rem;
+    margin-left: .95rem;
+    margin-right: .95rem;
 }
 
 .md-typeset .admonition > :last-child,
@@ -56,7 +60,7 @@
 .md-typeset .info,
 .md-typeset .abstract,
 .md-typeset .todo {
-    border-left-color: var(--accent);
+    background: var(--accent-soft);
 }
 
 .md-typeset .note > .admonition-title,

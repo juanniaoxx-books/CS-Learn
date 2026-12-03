@@ -14,11 +14,11 @@
             <span class="hero__eyebrow">学习记录 · 持续更新</span>
             <h1 class="hero__title">把学过的，<em>留下来</em></h1>
             <p class="hero__desc">
-                CSAPP、C++、CS61A —— 读书笔记、实验过程与踩过的坑，
-                整理成一份可检索的个人知识库。
+                算法、数据库、操作系统、计算机网络与 C++ ——
+                读书笔记、实验过程和踩过的坑，按课程整理成一份能检索、能接着读的知识库。
             </p>
             <div class="hero__actions">
-                <a class="btn btn--primary" href="{{ base_url }}/systems/CSAPP/csapp/">从 CSAPP 开始</a>
+                <a class="btn btn--primary" href="{{ base_url }}/algorithms/Acwing-Basic/">从算法基础开始</a>
                 <a class="btn" href="{{ base_url }}/blog/学习计划/">查看学习计划</a>
             </div>
         </section>
@@ -44,15 +44,24 @@
             <div class="section__head">
                 <div>
                     <h2 class="section__title">知识库</h2>
-                    <p class="section__sub">虚线灰显的条目为规划中，笔记尚未撰写。</p>
+                    <p class="section__sub" id="librarySummary">正在加载…</p>
                 </div>
-                <div class="sorts">
-                    <button class="sort-btn active" data-sort="default">默认</button>
+                <div class="sorts" id="sortBar">
+                    <button class="sort-btn active" data-sort="updated-desc">最近更新</button>
                     <button class="sort-btn" data-sort="difficulty-asc">难度 ↑</button>
                     <button class="sort-btn" data-sort="difficulty-desc">难度 ↓</button>
                     <button class="sort-btn" data-sort="stars-desc">评分</button>
                     <button class="sort-btn" data-sort="name-asc">A–Z</button>
                 </div>
+            </div>
+
+            <div class="view-tabs" id="viewTabs" role="group" aria-label="知识库视图">
+                <button class="view-tab is-active" data-view="ready" aria-pressed="true">
+                    已整理 <span class="view-tab__count" id="readyTabCount">—</span>
+                </button>
+                <button class="view-tab" data-view="all" aria-pressed="false">
+                    全部书目 <span class="view-tab__count" id="allTabCount">—</span>
+                </button>
             </div>
 
             <div class="toolbar">
@@ -68,6 +77,7 @@
                 <div class="chips" id="categorySection">
                     <button class="chip active" data-category="all">全部</button>
                     <button class="chip" data-category="languages">编程语言</button>
+                    <button class="chip" data-category="cs-basics">CS 基础</button>
                     <button class="chip" data-category="systems">系统与体系</button>
                     <button class="chip" data-category="algorithms">算法</button>
                     <button class="chip" data-category="math">数学与理论</button>
@@ -83,6 +93,10 @@
             </div>
 
             <div class="topic-grid" id="topicContainer"></div>
+
+            <div class="topic-more">
+                <button class="btn btn--more" id="loadMore" type="button" hidden>显示更多</button>
+            </div>
         </section>
 
         <!-- ===== 页脚 ===== -->

@@ -1,7 +1,7 @@
 /**
  * ========================================
  * 侧栏开关 Sidebar Toggle
- * 桌面端：默认折叠左右栏，点击顶栏按钮展开 / 收起
+ * 桌面端：默认展开左右栏，点击顶栏按钮收起 / 展开（选择会记住）
  * ========================================
  */
 
@@ -66,12 +66,15 @@
      * HTML 头部的内联脚本已经按 localStorage 打过类；
      * 这里只处理「没有内联脚本」的兜底情况（例如旧页面缓存），
      * 并把 aria 状态同步给按钮。
+     *
+     * 默认展开：只有存过 'closed' 才折叠。旧版本存的是 'open'/'closed'，
+     * 语义不变，因此老用户的偏好会继续生效。
      */
     function syncInitialState() {
-        if (readSaved(STATE.nav.storageKey, 'closed') !== 'open') {
+        if (readSaved(STATE.nav.storageKey, 'open') === 'closed') {
             root.classList.add(STATE.nav.className);
         }
-        if (readSaved(STATE.toc.storageKey, 'closed') !== 'open') {
+        if (readSaved(STATE.toc.storageKey, 'open') === 'closed') {
             root.classList.add(STATE.toc.className);
         }
         syncButtons();

@@ -56,8 +56,9 @@ body {
 
 /* ---------- 正文排版尺度 ---------- */
 .md-typeset {
-    font-size: .82rem;
-    line-height: 1.8;
+    font-family: var(--font-reading);
+    font-size: .88rem;
+    line-height: 1.95;
     color: var(--text);
 }
 
@@ -70,8 +71,18 @@ body {
 /* ---------- 内容区宽度（保证阅读行长约 40~45 汉字） ---------- */
 .md-content__inner {
     max-width: var(--maxw-content);
-    margin: 0 auto;
     padding: 1.6rem 1.5rem 4rem;
+}
+
+/*
+  Material 在左右栏存在时会把正文 margin 固定成 1.2rem
+  （[dir=ltr] .md-sidebar--primary:not([hidden]) ~ .md-content > ...），
+  宽屏上正文就贴着左栏，右侧留一大块空白。这里强制水平居中，
+  让正文始终落在两栏中间。
+*/
+.md-content > .md-content__inner {
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
 
 @media screen and (min-width: 76.25em) {
@@ -83,6 +94,15 @@ body {
 /* ---------- 内容区与侧栏的分隔线 ---------- */
 .md-main__inner {
     margin-top: .6rem;
+}
+
+/*
+  Material 默认容器只有 61rem（1440 屏两侧各留 110px），
+  加上左右栏后正文只剩约 688px。这里放宽容器，让正文用满
+  --maxw-content，同时顶栏与内容左边缘保持对齐。
+*/
+.md-grid {
+    max-width: 80rem;
 }
 
 /* ---------- 图片 ---------- */

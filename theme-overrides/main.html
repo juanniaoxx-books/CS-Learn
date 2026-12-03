@@ -4,9 +4,14 @@
   全站基础模板：继承 Material 的 base.html。
 
   只做一件事：在 <head> 里根据 localStorage 提前给 <html> 打上
-  nav-collapsed / toc-collapsed，让侧栏在首屏渲染前就是折叠状态，
-  避免刷新时先闪一下宽侧栏再收起。
+  nav-collapsed / toc-collapsed。侧栏默认展开（和普通文档站一致），
+  只有用户主动收起过才折叠，避免首屏闪一下再展开。
 #}
+
+{% block content %}
+  {{ super() }}
+  {% if wb_backlinks %}{{ wb_backlinks | safe }}{% endif %}
+{% endblock %}
 
 {% block extrahead %}
   {{ super() }}
@@ -20,11 +25,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 {% endblock %}
