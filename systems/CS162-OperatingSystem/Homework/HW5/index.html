@@ -4776,6 +4776,8 @@
       
         
       
+        
+      
     
     
     
@@ -4999,6 +5001,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -5994,7 +6024,7 @@ Example MapReduce job、Job submission、Tasks、Fault tolerance、Conclusion �
 <hr />
 <h3 id="getting-started">开始（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>要开始，请登录你的开发环境并获取起始代码（starter code）。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal
 git pull staff main
 cd hw-map-reduce
 </code></pre></div>
@@ -6073,7 +6103,7 @@ cd hw-map-reduce
 <p class="admonition-title">代码看起来很多，但大半已经写好了</p>
 <p>这段代码看起来可能很多，但其中大部分已经为你写好。完成本作业你只需要理解并修改大约 3 个文件。</p>
 </div>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>.
+<div class="highlight highlight--text-only"><pre><span></span><code>.
 ├── Makefile
 ├── app
 │   ├── app.c
@@ -6164,19 +6194,19 @@ cd hw-map-reduce
 </li>
 <li>
 <p>不带参数运行 <code>mr-coordinator</code> 可执行文件来启动协调者。具体来说，可以运行：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-coordinator
+<div class="highlight highlight--text-only"><pre><span></span><code>./bin/mr-coordinator
 </code></pre></div>
 </li>
 <li>
 <p>在多个终端窗口中（或在同一终端的后台多次）不带参数运行 <code>mr-worker</code> 可执行文件，启动一个或多个工作者。它们随后会连接到协调者的 RPC 服务器请求任务，并且一旦协调者被杀掉，它们也会随之退出。</p>
 <p>我们强烈建议使用 <a href="https://github.com/tmux/tmux/wiki"><code>tmux</code></a>。下面给出了运行单个工作者（应在多个终端中运行）和多个工作者（在一个终端的后台运行）的命令：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-worker                                 # 多个终端
+<div class="highlight highlight--text-only"><pre><span></span><code>./bin/mr-worker                                 # 多个终端
 for i in {1..5}; do (./bin/mr-worker &amp;); done   # 单个终端（5 个工作者）
 </code></pre></div>
 </li>
 <li>
 <p>运行 <code>mr-client submit</code> 提交一个或多个作业。参数解析这一步已经为你实现好了。用法细节如下。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Usage: mr-client submit [OPTION...] [FILES]...
+<div class="highlight highlight--text-only"><pre><span></span><code>Usage: mr-client submit [OPTION...] [FILES]...
 Submit a job to a MapReduce cluster
 
   -a, --app=APP                     The name of the MapReduce application
@@ -6205,12 +6235,12 @@ Submit a job to a MapReduce cluster
 <p>提供给所指定 MapReduce 应用的辅助参数（对 grep 应用来说就是被搜索的那个词）。</p>
 </blockquote>
 <p>例如，要在整个 <code>gutenberg</code> 数据集上提交一个词频统计作业并等它完成，你可以在作业的根目录下运行：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-client submit -a wc -o out -w -n 10 data/gutenberg/*
+<div class="highlight highlight--text-only"><pre><span></span><code>./bin/mr-client submit -a wc -o out -w -n 10 data/gutenberg/*
 </code></pre></div>
 </li>
 <li>
 <p>作业完成后，通过调用 <code>mr-client process</code> 对最终输出做后续处理。用法细节如下。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Usage: mr-client process [OPTION...]
+<div class="highlight highlight--text-only"><pre><span></span><code>Usage: mr-client process [OPTION...]
 Post-process the output of a completed MapReduce job.
 
   -a, --app=APP                     The name of the MapReduce application
@@ -6221,7 +6251,7 @@ Post-process the output of a completed MapReduce job.
 </code></pre></div>
 <p>这些选项与上面相同。不过请注意，这里不需要指定输入文件。</p>
 <p>要处理上一步提交的那个示例作业，你可以在作业的根目录下运行：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-client process -a wc -o out -n 10
+<div class="highlight highlight--text-only"><pre><span></span><code>./bin/mr-client process -a wc -o out -n 10
 </code></pre></div>
 </li>
 </ol>
@@ -6595,7 +6625,7 @@ Post-process the output of a completed MapReduce job.
 <ol>
 <li>
 <p>一个客户端（<code>mr-client</code>）通过 <code>SUBMIT_JOB</code> RPC 提交这个作业：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>files = [
+<div class="highlight highlight--text-only"><pre><span></span><code>files = [
   "data/gutenberg/p.txt",
   "data/gutenberg/q.txt",
   "data/gutenberg/r.txt",
@@ -6807,7 +6837,7 @@ args = [1, 2, 3]
 <h3 id="submit_job-rpc">SUBMIT_JOB RPC<a class="headerlink" href="#submit_job-rpc" title="Permanent link">&para;</a></h3>
 <p>现在你要实现 <code>SUBMIT_JOB</code> RPC，让客户端可以把作业排入 MapReduce 集群。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef string path&lt;&gt;;
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef string path&lt;&gt;;
 
 struct submit_job_request {
   path files&lt;&gt;; 
@@ -6849,7 +6879,7 @@ program COORDINATOR {
 <p>合法的作业 ID 应当是非负整数。如果作业非法（具体地说，如果提供的 <code>app</code> 不存在），就返回一个负的作业 ID。你可以用 <code>app/app.h</code> 中的 <code>get_app</code> 函数检查应用是否存在。</p>
 <p><code>submit_job_request</code> 的 <code>args</code> 字段是一串字节。它应当作为 <code>aux</code> 参数传给应用的 <code>map</code> 与 <code>reduce</code> 函数。不同应用可能对 <code>args</code> 有不同的解释；你不应以任何方式修改 <code>args</code>。</p>
 <p>回想一下 <code>map</code> 与 <code>reduce</code> 函数的签名，它们定义在 <code>lib/lib.h</code> 与 <code>app/app.h</code> 中：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef struct {
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef struct {
   ssize_t length;
   char* buffer;
 } sized_buffer;
@@ -6860,7 +6890,7 @@ typedef key_value (*reduce_fn)(sized_buffer, key_value_array, sized_buffer);
 <h3 id="poll_job-rpc">POLL_JOB RPC<a class="headerlink" href="#poll_job-rpc" title="Permanent link">&para;</a></h3>
 <p>现在你要实现 <code>POLL_JOB</code> RPC，让客户端可以检查作业的状态。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct poll_job_reply {
+<div class="highlight highlight--text-only"><pre><span></span><code>struct poll_job_reply {
   bool done;
   bool failed;
   bool invalid_job_id;
@@ -6893,7 +6923,7 @@ program COORDINATOR {
 <h3 id="receiving-tasks">接收任务（Receiving tasks）<a class="headerlink" href="#receiving-tasks" title="Permanent link">&para;</a></h3>
 <p>现在你要实现 <code>GET_TASK</code> RPC，使工作者能够完成已提交作业对应的任务。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct get_task_reply {
+<div class="highlight highlight--text-only"><pre><span></span><code>struct get_task_reply {
   int job_id;
   int task;
   path file;
@@ -6939,7 +6969,7 @@ program COORDINATOR {
 <h3 id="finishing-tasks">完成任务（Finishing tasks）<a class="headerlink" href="#finishing-tasks" title="Permanent link">&para;</a></h3>
 <p>如果一个任务完成（无论成功与否），工作者会向协调者发送 <code>FINISH_TASK</code> RPC。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct finish_task_request {
+<div class="highlight highlight--text-only"><pre><span></span><code>struct finish_task_request {
   int job_id;
   int task;
   bool reduce;

@@ -64,6 +64,7 @@
             list.push('components/checklist.js');
             list.push('components/video-bookmark.js');
             list.push('components/algo-player.js');
+            list.push('components/scene-player.js');
             list.push('pages/docs.js');
         }
         return list;

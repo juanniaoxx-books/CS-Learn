@@ -18,6 +18,8 @@
         <link rel="prev" href="../../../blog/vscode/">
       
       
+        <link rel="next" href="../scene-types/">
+      
       
         
       
@@ -3893,6 +3895,8 @@
       
         
       
+        
+      
     
     
     
@@ -4193,7 +4197,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        在笔记里怎么用
+        只看图解（不显示代码）
       
     </span>
   </a>
@@ -4202,6 +4206,17 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在笔记里怎么用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         和力扣那个播放器的差别
@@ -4215,6 +4230,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -4306,7 +4349,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        在笔记里怎么用
+        只看图解（不显示代码）
       
     </span>
   </a>
@@ -4315,6 +4358,17 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        在笔记里怎么用
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         和力扣那个播放器的差别
@@ -4348,7 +4402,7 @@
 <h1 id="_1">题解动画 · 两数之和<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p>力扣那条<a href="https://leetcode.cn/problems/two-sum/solutions/6873/jie-suan-fa-1-liang-shu-zhi-he-by-guanpengchn/">「画解算法」题解</a>顶部的播放器，拆开看其实很朴素：<strong>5 张手绘图 + 一条只有「播放 / 上一张 / 下一张」和 <code>1 / 5</code> 计数的控制栏</strong>。</p>
 <p>这里把同一件事换成了「数据版」：不存图片，只存每一步的状态，浏览器实时把数组、指针、哈希表和当前代码行画出来。好处是能任意跳步、变速，字号跟着主题走，放大也不糊。</p>
-<div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="两数之和 · 一次遍历哈希表 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"两数之和 · 一次遍历哈希表","lang":"cpp","meta":"LC 1 · C++ · O(n)","array":[2,7,11,15],"frames":[{"line":2,"caption":"准备一张空哈希表，用来记录「值 → 下标」。查表 O(1)，这才是它能快过暴力枚举的原因。","duration":2000},{"line":3,"caption":"i = 0，取出 nums[0] = 2。","pointers":{"i":0}},{"line":4,"caption":"还差 13 − 2 = 11。need 才是能和当前数配对的数。","need":11},{"line":5,"caption":"在 seen 里找 11 —— 表还是空的，什么也没有。","tone":"warn","need":11},{"line":9,"caption":"把 2 → 0 记进表里，留给后面的数来查。","visited":[0],"map":[[2,0]]},{"line":3,"caption":"i = 1，取出 7。","pointers":{"i":1}},{"line":4,"caption":"need = 13 − 7 = 6。","need":6},{"line":5,"caption":"seen 里只有 2，没有 6。","tone":"warn","need":6},{"line":9,"caption":"记下 7 → 1。","visited":[0,1],"map":[[2,0],[7,1]]},{"line":3,"caption":"i = 2，取出 11。","pointers":{"i":2}},{"line":4,"caption":"need = 13 − 11 = 2 —— 这次 2 在表里。","need":2},{"line":5,"caption":"表中命中 key = 2，对应下标 0。","tone":"ok","mapHit":2,"need":2},{"line":7,"caption":"返回 [0, 2]：下标 0 的 2 加上下标 2 的 11，正好是 13。一次遍历，O(n)。","duration":2600,"tone":"ok","visited":[0,1,2],"result":[0,2],"mapHit":2}],"target":13,"mapTitle":"seen（值 → 下标）"}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">两数之和 · 一次遍历哈希表</span><span class="algo-player__meta">LC 1 · C++ · O(n)</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {</span><span class="algo-line" data-line="2">    unordered_map&lt;int, int&gt; seen;</span><span class="algo-line" data-line="3">    for (int i = 0; i &lt; (int)nums.size(); ++i) {</span><span class="algo-line" data-line="4">        int need = target - nums[i];</span><span class="algo-line" data-line="5">        auto it = seen.find(need);</span><span class="algo-line" data-line="6">        if (it != seen.end()) {</span><span class="algo-line" data-line="7">            return {it-&gt;second, i};</span><span class="algo-line" data-line="8">        }</span><span class="algo-line" data-line="9">        seen[nums[i]] = i;</span><span class="algo-line" data-line="10">    }</span><span class="algo-line" data-line="11">    return {};</span><span class="algo-line" data-line="12">}</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 13</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div>
+<div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="两数之和 · 一次遍历哈希表 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"两数之和 · 一次遍历哈希表","lang":"cpp","meta":"LC 1 · C++ · O(n)","array":[2,7,11,15],"frames":[{"caption":"准备一张空哈希表，用来记录「值 → 下标」。查表 O(1)，这才是它能快过暴力枚举的原因。","line":2,"duration":2000},{"caption":"i = 0，取出 nums[0] = 2。","line":3,"pointers":{"i":0}},{"caption":"还差 13 − 2 = 11。need 才是能和当前数配对的数。","line":4,"need":11},{"caption":"在 seen 里找 11 —— 表还是空的，什么也没有。","line":5,"tone":"warn","need":11},{"caption":"把 2 → 0 记进表里，留给后面的数来查。","line":9,"visited":[0],"map":[[2,0]]},{"caption":"i = 1，取出 7。","line":3,"pointers":{"i":1}},{"caption":"need = 13 − 7 = 6。","line":4,"need":6},{"caption":"seen 里只有 2，没有 6。","line":5,"tone":"warn","need":6},{"caption":"记下 7 → 1。","line":9,"visited":[0,1],"map":[[2,0],[7,1]]},{"caption":"i = 2，取出 11。","line":3,"pointers":{"i":2}},{"caption":"need = 13 − 11 = 2 —— 这次 2 在表里。","line":4,"need":2},{"caption":"表中命中 key = 2，对应下标 0。","line":5,"tone":"ok","mapHit":2,"need":2},{"caption":"返回 [0, 2]：下标 0 的 2 加上下标 2 的 11，正好是 13。一次遍历，O(n)。","line":7,"duration":2600,"tone":"ok","visited":[0,1,2],"result":[0,2],"mapHit":2}],"target":13,"mapTitle":"seen（值 → 下标）"}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">两数之和 · 一次遍历哈希表</span><span class="algo-player__meta">LC 1 · C++ · O(n)</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">vector&lt;int&gt; twoSum(vector&lt;int&gt;&amp; nums, int target) {</span><span class="algo-line" data-line="2">    unordered_map&lt;int, int&gt; seen;</span><span class="algo-line" data-line="3">    for (int i = 0; i &lt; (int)nums.size(); ++i) {</span><span class="algo-line" data-line="4">        int need = target - nums[i];</span><span class="algo-line" data-line="5">        auto it = seen.find(need);</span><span class="algo-line" data-line="6">        if (it != seen.end()) {</span><span class="algo-line" data-line="7">            return {it-&gt;second, i};</span><span class="algo-line" data-line="8">        }</span><span class="algo-line" data-line="9">        seen[nums[i]] = i;</span><span class="algo-line" data-line="10">    }</span><span class="algo-line" data-line="11">    return {};</span><span class="algo-line" data-line="12">}</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 13</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div>
 
 <h2 id="_2">它为什么能「动」<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
@@ -4359,9 +4413,13 @@
 <p>没有第三方动画库，也不吃 WebGL：一份 JSON + 不到 500 行原生 JS，零依赖，gzip 后约 8 KB。</p>
 <h2 id="_3">换个算法：二分查找<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>同一个组件，换一份 frames 就能讲别的题——<code>lo</code> / <code>hi</code> / <code>mid</code> 三个指针会自动分到不同颜色。</p>
-<div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="二分查找 · 折半 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"二分查找 · 折半","lang":"cpp","meta":"LC 704 · C++ · O(log n)","array":[1,3,5,7,9,11],"frames":[{"line":2,"caption":"在有序数组里找 9。先把整个区间 [0, 5] 圈起来。","duration":2000,"pointers":{"lo":0,"hi":5}},{"line":4,"caption":"mid = 0 + (5 − 0) / 2 = 2，看 a[2] = 5。","pointers":{"lo":0,"hi":5,"mid":2}},{"line":6,"caption":"5 \u003c 9，答案只可能在右半边，lo 移到 mid + 1。","tone":"warn","pointers":{"lo":3,"hi":5},"visited":[0,1,2]},{"line":4,"caption":"新区间 [3, 5]，mid = 3 + (5 − 3) / 2 = 4，a[4] = 9。","pointers":{"lo":3,"hi":5,"mid":4}},{"line":5,"caption":"a[mid] == target，命中，返回下标 4。三步就砍完了 6 个数。","duration":2600,"tone":"ok","pointers":{"lo":3,"hi":5,"mid":4},"visited":[0,1,2,3],"result":[4]}],"target":9}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">二分查找 · 折半</span><span class="algo-player__meta">LC 704 · C++ · O(log n)</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">int search(vector&lt;int&gt;&amp; a, int target) {</span><span class="algo-line" data-line="2">    int lo = 0, hi = (int)a.size() - 1;</span><span class="algo-line" data-line="3">    while (lo &lt;= hi) {</span><span class="algo-line" data-line="4">        int mid = lo + (hi - lo) / 2;</span><span class="algo-line" data-line="5">        if (a[mid] == target) return mid;</span><span class="algo-line" data-line="6">        if (a[mid] &lt; target) lo = mid + 1;</span><span class="algo-line" data-line="7">        else hi = mid - 1;</span><span class="algo-line" data-line="8">    }</span><span class="algo-line" data-line="9">    return -1;</span><span class="algo-line" data-line="10">}</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 5</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div>
+<div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="二分查找 · 折半 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"二分查找 · 折半","lang":"cpp","meta":"LC 704 · C++ · O(log n)","array":[1,3,5,7,9,11],"frames":[{"caption":"在有序数组里找 9。先把整个区间 [0, 5] 圈起来。","line":2,"duration":2000,"pointers":{"lo":0,"hi":5}},{"caption":"mid = 0 + (5 − 0) / 2 = 2，看 a[2] = 5。","line":4,"pointers":{"lo":0,"hi":5,"mid":2}},{"caption":"5 < 9，答案只可能在右半边，lo 移到 mid + 1。","line":6,"tone":"warn","pointers":{"lo":3,"hi":5},"visited":[0,1,2]},{"caption":"新区间 [3, 5]，mid = 3 + (5 − 3) / 2 = 4，a[4] = 9。","line":4,"pointers":{"lo":3,"hi":5,"mid":4}},{"caption":"a[mid] == target，命中，返回下标 4。三步就砍完了 6 个数。","line":5,"duration":2600,"tone":"ok","pointers":{"lo":3,"hi":5,"mid":4},"visited":[0,1,2,3],"result":[4]}],"target":9}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">二分查找 · 折半</span><span class="algo-player__meta">LC 704 · C++ · O(log n)</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">int search(vector&lt;int&gt;&amp; a, int target) {</span><span class="algo-line" data-line="2">    int lo = 0, hi = (int)a.size() - 1;</span><span class="algo-line" data-line="3">    while (lo &lt;= hi) {</span><span class="algo-line" data-line="4">        int mid = lo + (hi - lo) / 2;</span><span class="algo-line" data-line="5">        if (a[mid] == target) return mid;</span><span class="algo-line" data-line="6">        if (a[mid] &lt; target) lo = mid + 1;</span><span class="algo-line" data-line="7">        else hi = mid - 1;</span><span class="algo-line" data-line="8">    }</span><span class="algo-line" data-line="9">    return -1;</span><span class="algo-line" data-line="10">}</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 5</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div>
 
-<h2 id="_4">在笔记里怎么用<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_4">只看图解（不显示代码）<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>有些题的重点是指针怎么移动、表怎么变，不需要逐行代码。用 <code>diagram-player</code> 就行：字段和 <code>algo-player</code> 一样，但<strong>不需要 <code>code</code>，也不需要 <code>line</code></strong>。</p>
+<div class="algo-player algo-player--diagram" data-algo-player data-tone="info" role="region" aria-label="两数之和 · 只看图解 · 图解播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"两数之和 · 只看图解","lang":"","meta":"LC 1 · 图解 · 5 步","array":[2,7,11,15],"frames":[{"caption":"先准备一张空哈希表，用来记录「值 → 下标」。"},{"caption":"i = 0，当前数是 2；还差 13 − 2 = 11。","tone":"warn","pointers":{"i":0},"need":11},{"caption":"2 不在表里，把 2 → 0 记下来，指针移到下一个数。","pointers":{"i":1},"visited":[0],"map":[[2,0]],"need":6},{"caption":"7 也不够，记下 7 → 1；现在表里有 2 和 7。","tone":"ok","pointers":{"i":2},"visited":[0,1],"map":[[2,0],[7,1]],"mapHit":2,"need":2},{"caption":"当前数是 11，需要 2；2 在表里，命中下标 0，返回 [0, 2]。","tone":"ok","pointers":{"i":2},"visited":[0,1,2],"result":[0,2],"map":[[2,0],[7,1]],"mapHit":2,"need":2}],"target":13,"mapTitle":"seen（值 → 下标）"}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">两数之和 · 只看图解</span><span class="algo-player__meta">LC 1 · 图解 · 5 步</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 5</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+
+<h2 id="_5">在笔记里怎么用<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>优先<strong>引用现成演示</strong>——演示文件集中在 <code>docs/_demos/</code>，一处维护、多处复用：</p>
 <div class="highlight"><span class="filename">YAML</span><pre><span></span><code><span class="c1"># 写在 algo-player 围栏里，就这一行</span>
 <span class="nt">demo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">two-sum</span>
@@ -4489,7 +4547,7 @@
 <li><code>line</code> 对应的是 <code>code</code> 里的第几行，改代码后记得顺手核对一遍。</li>
 </ul>
 </div>
-<h2 id="_5">和力扣那个播放器的差别<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_6">和力扣那个播放器的差别<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -4579,6 +4637,22 @@
             </div>
           </a>
         
+        
+          
+          <a href="../scene-types/" class="md-footer__link md-footer__link--next" aria-label="下一页: 图解播放器 · 树 / 链表 / 图 / 复杂图">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                图解播放器 · 树 / 链表 / 图 / 复杂图
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
         
       </nav>
     

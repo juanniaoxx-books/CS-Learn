@@ -4255,6 +4255,8 @@
       
         
       
+        
+      
     
     
     
@@ -4478,6 +4480,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -4921,12 +4951,12 @@
 <p>例如，当你运行一个 <code>bash</code> 脚本时，你就是在非交互地使用 <code>bash</code>。而在不带参数调用 <code>bash</code>，或显式提供 <code>-i</code> 标志时，<code>bash</code> 是交互式的。操作系统内核为构建 shell 提供了文档齐全的接口。通过构建你自己的 shell，你会更熟悉这些接口，并且很可能也会对其他 shell 有更多了解。</p>
 <h3 id="getting-started">开始（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>首先，登录你的开发环境并获取起始代码。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal/
 git pull staff main
 cd hw-shell 
 </code></pre></div>
 <p>我们已经为你的 shell 添加了起始代码，其中包含一个字符串分词器（tokenizer），它把字符串切分成单词。要运行这个 shell，执行：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/hw-shell
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal/hw-shell
 make
 ./shell
 </code></pre></div>
@@ -4946,7 +4976,7 @@ make
 <p>实现好这个功能后，你应当能够执行程序了。</p>
 <div class="admonition example">
 <p class="admonition-title">运行 <code>/usr/bin/wc</code></p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./shell
+<div class="highlight highlight--text-only"><pre><span></span><code>./shell
 0: /usr/bin/wc shell.c
     77      262     1843 shell.c
 1: exit
@@ -4955,7 +4985,7 @@ make
 <!-- 原文页面：docs/path-resolution/ -->
 <h2 id="path-resolution">路径解析（Path resolution）<a class="headerlink" href="#path-resolution" title="Permanent link">&para;</a></h2>
 <p>你大概已经发现，上一部分里测试 shell 很痛苦，因为每个程序都得敲完整路径。幸运的是，每个程序（包括你的 shell 程序）都能访问一组<strong>环境变量</strong>（environment variable），其结构是一张从字符串键到字符串值的哈希表。其中一个环境变量就是 <code>PATH</code>。你可以打印出你开发环境的 <code>PATH</code> 变量：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>echo $PATH
+<div class="highlight highlight--text-only"><pre><span></span><code>echo $PATH
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:...
 </code></pre></div>
 <p>当 <code>bash</code> 或任何其他 shell 执行 <code>wc</code> 这样的程序时，它会在 <code>PATH</code> 环境变量列出的每个目录里查找名为 <code>wc</code> 的程序，并运行它找到的第一个。<code>PATH</code> 中的各目录用冒号分隔。你可能会发现 <code>strtok_r</code> 函数在解析 <code>PATH</code> 字符串时很有用。</p>
@@ -4978,14 +5008,14 @@ make
 </li>
 <li>
 <p>启动你的 shell 可执行文件并运行：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./shell
+<div class="highlight highlight--text-only"><pre><span></span><code>./shell
 0: /usr/bin/wc &lt; test_redirection_in &gt; test_redirection_out
 1: exit
 </code></pre></div>
 </li>
 <li>
 <p>检查其输出：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> 1  5 24
+<div class="highlight highlight--text-only"><pre><span></span><code> 1  5 24
 </code></pre></div>
 </li>
 <li>
@@ -4999,7 +5029,7 @@ make
 <p>另一些时候，把一个程序的输出作为另一个程序的输入会很有用。语法 <code>[process A] |[process B]</code> 告诉你的 shell 把进程 A 的输出管道接到进程 B 的输入。换句话说，程序 A 的输出成为程序 B 的输入。</p>
 <p>修改你的 shell，使其支持程序之间的管道。你可以假设特殊字符 <code>|</code> 的两侧总有空格。</p>
 <p>你必须支持<strong>任意多个</strong>管道串联，如下例所示。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>[process A] | [process B] | [process C]
+<div class="highlight highlight--text-only"><pre><span></span><code>[process A] | [process B] | [process C]
 </code></pre></div>
 <p>要实现 shell 的这一部分，你需要使用 <code>pipe</code> 系统调用。下面提供了关于该系统调用如何工作的解释。历史上，本作业的这一部分一直是学生实现起来最困难的部分，原因是学生没有完全理解创建管道时到底发生了什么。因此，我们<strong>强烈建议</strong>你先在概念层面完全理解管道如何工作，然后再开始写代码。<strong>课程 staff 保留以下权利：如果有证据表明你没有先尝试理解下面列出的基本概念就开始写代码，我们将不帮你调试代码。</strong></p>
 <h3 id="background">背景（Background）<a class="headerlink" href="#background" title="Permanent link">&para;</a></h3>
@@ -5071,7 +5101,7 @@ make
 <!-- 原文页面：docs/signal-handling/shells-in-shells/ -->
 <h3 id="shell-shell">示例：shell 里套 shell<a class="headerlink" href="#shell-shell" title="Permanent link">&para;</a></h3>
 <p>在你的 Docker 环境里，你将执行一小串命令，以便更好地理解正确的行为。我们主要会用到两个命令：<code>ps</code> 与 <code>jobs</code>。回想一下，<code>ps</code> 给出系统中所有正在运行的进程的信息，而 <code>jobs</code> 给出当前 shell 正在管理的作业列表。在你的终端里输入下列命令，你应当看到类似的行为：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>workspace $ ps
+<div class="highlight highlight--text-only"><pre><span></span><code>workspace $ ps
 PID TTY TIME CMD
 20970 ttys002 0:01.30 bash
 workspace $ sh
@@ -5081,7 +5111,7 @@ PID TTY TIME CMD
 22323 ttys004 0:00.01 sh
 </code></pre></div>
 <p>到这一步，我们已经在 <code>bash</code> shell 里启动了一个 <code>sh</code> shell。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cat
+<div class="highlight highlight--text-only"><pre><span></span><code>$ cat
 hello
 hello
 world
@@ -5096,7 +5126,7 @@ PID TTY TIME CMD
 </code></pre></div>
 <p>注意，在 <code>cat</code> 程序运行时发送 <code>CTRL-Z</code>，既没有挂起 <code>sh</code> 程序，也没有挂起 <code>bash</code> 程序。</p>
 <p>查看过 <code>jobs</code> 的输出之后，用 <code>CTRL-C</code> 停掉 <code>cat</code> 程序。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ jobs
+<div class="highlight highlight--text-only"><pre><span></span><code>$ jobs
 [1]+ Stopped(SIGTSTP) cat
 $ fg
 cat

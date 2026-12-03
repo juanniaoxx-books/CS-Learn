@@ -4141,6 +4141,8 @@
       
         
       
+        
+      
     
     
     
@@ -4364,6 +4366,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -4660,7 +4690,7 @@
 </blockquote>
 <h2 id="1">1. 这个项目是什么<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>你要做的是<strong>一个能通过网络被别的程序访问的键值仓库</strong>：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>别的程序 ──网络──&gt; 你的进程 ──&gt; 一个哈希表（key → value）
+<div class="highlight highlight--text-only"><pre><span></span><code>别的程序 ──网络──&gt; 你的进程 ──&gt; 一个哈希表（key → value）
 </code></pre></div>
 <p>为什么不能直接 <code>std::map</code> 完事？因为那个"别的程序"在<strong>另一个进程</strong>里，看不见你的内存。所以必须有一个<strong>长期运行、坐在端口上等人来连</strong>的进程。</p>
 <blockquote>
@@ -5219,7 +5249,7 @@ ls<span class="w"> </span>/proc/<span class="nv">$PID</span>/fd<span class="w"> 
 <li>你的服务器平时 <code>%CPU</code> 应该是多少？如果 100%，最可能是什么原因？</li>
 </ol>
 <h2 id="13">13. 交作业：把这段贴给我<a class="headerlink" href="#13" title="Permanent link">&para;</a></h2>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>T1：a/b/c/d 四个答案
+<div class="highlight highlight--text-only"><pre><span></span><code>T1：a/b/c/d 四个答案
 T2：为什么要 EPOLLIN|EPOLLET
 T3：accept4 的 flags、while 而不是 if 的理由（一句话）
 T4：SIGPIPE 处理方式

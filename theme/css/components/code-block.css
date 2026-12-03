@@ -304,3 +304,100 @@
         display: none;
     }
 }
+
+/* ---------- 语法高亮：比默认更接近编辑器 ---------- */
+.md-typeset .highlight .k,
+.md-typeset .highlight .kc,
+.md-typeset .highlight .kd,
+.md-typeset .highlight .kn,
+.md-typeset .highlight .kp,
+.md-typeset .highlight .kr {
+    color: #8250df;
+    font-weight: 600;
+}
+
+.md-typeset .highlight .kt {
+    color: #0550ae;
+    font-weight: 600;
+}
+
+.md-typeset .highlight .nc,
+.md-typeset .highlight .nn {
+    color: #953800;
+}
+
+.md-typeset .highlight .nf,
+.md-typeset .highlight .fm {
+    color: #6639ba;
+}
+
+.md-typeset .highlight .s,
+.md-typeset .highlight .sa,
+.md-typeset .highlight .sb,
+.md-typeset .highlight .sc,
+.md-typeset .highlight .sd,
+.md-typeset .highlight .s1,
+.md-typeset .highlight .s2,
+.md-typeset .highlight .se,
+.md-typeset .highlight .sh,
+.md-typeset .highlight .si,
+.md-typeset .highlight .sx,
+.md-typeset .highlight .sr,
+.md-typeset .highlight .ss {
+    color: #0a7d33;
+}
+
+.md-typeset .highlight .m,
+.md-typeset .highlight .mb,
+.md-typeset .highlight .mf,
+.md-typeset .highlight .mh,
+.md-typeset .highlight .mi,
+.md-typeset .highlight .mo,
+.md-typeset .highlight .il {
+    color: #0550ae;
+}
+
+.md-typeset .highlight .cp,
+.md-typeset .highlight .cpf {
+    color: #116329;
+}
+
+.md-typeset .highlight .o,
+.md-typeset .highlight .ow {
+    color: #24292f;
+}
+
+.md-typeset .highlight .c,
+.md-typeset .highlight .c1,
+.md-typeset .highlight .cm,
+.md-typeset .highlight .cs {
+    color: #6e7781;
+    font-style: italic;
+}
+
+/* 旧构建可能留下空行号栏：隐藏它，避免代码左侧出现大块空白 */
+.md-typeset .highlighttable td.linenos:empty {
+    display: none;
+}
+
+/* 横向滚动时给出可见的滚动条颜色 */
+.md-typeset .highlight > pre,
+.md-typeset .highlighttable td.code {
+    scrollbar-color: var(--border-strong) transparent;
+    overscroll-behavior-x: contain;
+}
+
+
+/* 无语言代码块：去掉 Text Only 后连顶部空栏一起收紧 */
+.md-typeset .highlight--text-only {
+    padding-top: .35rem;
+}
+
+.md-typeset .highlight--text-only::before {
+    display: none;
+}
+
+.md-typeset .highlight--text-only > pre > code {
+    padding-top: .55rem;
+    padding-right: 2.6rem;
+}

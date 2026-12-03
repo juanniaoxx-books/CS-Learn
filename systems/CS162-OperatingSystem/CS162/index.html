@@ -4002,6 +4002,8 @@
       
         
       
+        
+      
     
     
     
@@ -4238,6 +4240,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4393,24 +4423,6 @@
 <p>课程主页：<a href="https://cs162.org/calendar/">Calendar</a> ｜ <a href="https://cs162.org/policies/">Policies</a> ｜ <a href="https://cs162.org/resources/">Resources</a> ｜ <a href="https://cs162.org/staff/">Staff</a></p>
 <p>教材：<a href="http://ospp.cs.washington.edu/"><em>Operating Systems: Principles and Practice</em> (2<sup>nd</sup> Ed.)</a>（下文简称 <strong>A&amp;D</strong>） ｜ 辅助：<a href="http://pages.cs.wisc.edu/~remzi/OSTEP/"><em>Operating Systems: Three Easy Pieces</em></a>（免费）
 代码：<a href="https://cs162.org/static/proj/pintos-docs/">Pintos 文档</a> ｜ 归档：<a href="https://inst.eecs.berkeley.edu/~cs162/archives.html">inst.eecs</a> ｜ 视频需 Berkeley 账号，见 Calendar 每讲的 Lecture Video</p>
-</div>
-<div class="admonition abstract">
-<p class="admonition-title">学完本课能学会什么</p>
-<p>本课教的是操作系统<strong>如何设计</strong>，以及那些在别的系统里也会反复出现的 OS 概念——多程序系统（进程、IPC、同步）、内存分配（分段、分页）、资源分配与调度、文件系统、基本网络（socket、分层、API、可靠性）、事务、安全与隐私</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 讲清 OS 的四大抽象（线程、进程、地址空间、文件），画出 <code>trap → 内核 → iret</code> 的完整切换路径</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 用 GDB 定位内核崩溃：读寄存器与栈、反汇编出错指令、在 <code>syscall_handler</code> 下断点单步</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 给 Pintos 补上用户程序支持：参数压栈、用户指针校验、<code>exit / exec / wait / fork</code> 与 9 个文件类 syscall</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现线程调度：<code>timer_sleep</code> 去忙等、严格优先级 + 同级轮转、多源 / 撤销 / 嵌套的优先级捐赠</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 正确使用锁、信号量、条件变量与管程，识别竞态、优先级反转与死锁，说清加锁顺序为什么可验证</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 解释虚拟内存：分段与多级页表、TLB、缺页处理，以及 OPT / LRU / Clock 等置换策略的取舍</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 读懂并改造文件系统：写回式 buffer cache、索引 inode 与双间接、子目录与路径解析</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 分析 I/O 与存储性能：设备驱动、磁盘调度、排队论，以及崩溃一致性与事务</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 解释网络与 IPC：socket 与分层、可靠传输、管道 / 共享内存 / 信号</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 理解分布式系统：RPC 语义、2PC、Raft、NFS / AFS，以及端到端原则</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 独立完成 7 次作业 + RPC Lab：侵入式链表、shell、HTTP 服务器、页表与置换、MapReduce、Raft KV Server</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 在大型 C 代码库里做增量开发：写设计文档、过 design review、自己补测试并用 <code>make check</code> 验证</li>
-</ul>
 </div>
 <h2 id="schedule">10 周日程<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
 <div class="weeks" data-weeks>

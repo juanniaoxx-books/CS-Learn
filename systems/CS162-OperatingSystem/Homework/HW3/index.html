@@ -4255,6 +4255,8 @@
       
         
       
+        
+      
     
     
     
@@ -4478,6 +4480,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -4923,7 +4953,7 @@
 <hr />
 <h3 id="getting-started">准备（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>先登录你的开发环境，然后拉取起始代码。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal/
 git pull staff main
 cd hw-http 
 </code></pre></div>
@@ -4943,7 +4973,7 @@ cd hw-http
 <p>下面是一条由 Google Chrome 浏览器发给运行在 localhost（<code>127.0.0.1</code>）8000 端口上的 HTTP Web 服务器的示例请求报文（其中的 CRLF 用转义序列写出）：</p>
 <div class="admonition example">
 <p class="admonition-title">示例：Chrome 发出的 HTTP 请求报文</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>GET /hello.html HTTP/1.0\r\n
+<div class="highlight highlight--text-only"><pre><span></span><code>GET /hello.html HTTP/1.0\r\n
 Host: 127.0.0.1:8000\r\n
 Connection: keep-alive\r\n
 Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8\r\n
@@ -4974,7 +5004,7 @@ Accept-Language: en-US,en;q=0.8\r\n
 <p>下面是一个状态码为 200、响应体为一个 HTML 文件的示例响应（其中的 CRLF 用转义序列写出）：</p>
 <div class="admonition example">
 <p class="admonition-title">示例：200 OK 响应报文（body 是 HTML 文件）</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>HTTP/1.0 200 OK\r\n
+<div class="highlight highlight--text-only"><pre><span></span><code>HTTP/1.0 200 OK\r\n
 Content-Type: text/html\r\n
 Content-Length: 84\r\n
 \r\n
@@ -5027,7 +5057,7 @@ Let's see if this works\n
 <p>骨架代码已经实现了第 2–4 步。</p>
 <h4 id="usage">用法（Usage）<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h4>
 <p>下面说明如何在 shell 中调用 <code>http_server</code>。参数解析这一步已经为你实现好了：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./httpserver --help
+<div class="highlight highlight--text-only"><pre><span></span><code>./httpserver --help
 Usage: ./httpserver --files any_directory_with_files/ [--port 8000 --num-threads 5]
        ./httpserver --proxy inst.eecs.berkeley.edu:80 [--port 8000 --num-threads 5]
 </code></pre></div>
@@ -5060,20 +5090,20 @@ Usage: ./httpserver --files any_directory_with_files/ [--port 8000 --num-threads
 <h4 id="accessing-your-server">访问你的服务器（Accessing your server）<a class="headerlink" href="#accessing-your-server" title="Permanent link">&para;</a></h4>
 <p>要运行服务器，你应当先 <code>ssh</code> 进入工作区，然后按所示命令执行。</p>
 <p>你可以用 <code>curl</code> 程序发送 HTTP 请求。使用 <code>curl</code> 的一个例子是：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>curl -v http://0.0.0.0:8000/
+<div class="highlight highlight--text-only"><pre><span></span><code>curl -v http://0.0.0.0:8000/
 curl -v http://0.0.0.0:8000/index.html
 curl -v http://0.0.0.0:8000/path/to/file
 </code></pre></div>
 <p>你也可以用 netcat（<code>nc</code>）直接在网络套接字上打开一条到 HTTP 服务器的连接，然后手敲你的 HTTP 请求（或者把它从文件里管道输入）。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>&gt; nc -v 0.0.0.0 8000
+<div class="highlight highlight--text-only"><pre><span></span><code>&gt; nc -v 0.0.0.0 8000
 Connection to 0.0.0.0 8000 port [tcp/*] succeeded!
 &gt; (Now, type out your HTTP request here.)
 </code></pre></div>
 <p>完成 <a href="https://cs162.org/static/hw/hw-http/docs/tasks/get_request/#get-request-directories">GET 请求（目录）</a>任务之后，你就可以通过 Web 浏览器访问自己的 HTTP 服务器了。你需要在执行 <code>ssh</code> 进入工作区时，用<a href="https://www.ssh.com/academy/ssh/tunneling-example?hs_amp=true">端口转发（port forwarding）</a>把本地机器配置成能把连接隧道到工作区。下面给出了一个典型的端口转发命令的示例。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ssh -L local_port:destination_server_ip:remote_port ssh_server_hostname
+<div class="highlight highlight--text-only"><pre><span></span><code>ssh -L local_port:destination_server_ip:remote_port ssh_server_hostname
 </code></pre></div>
 <p>此时你应当从自己的本地机器执行该命令，命令大致如下：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ssh -L 8000:127.0.0.1:8000 workspace
+<div class="highlight highlight--text-only"><pre><span></span><code>ssh -L 8000:127.0.0.1:8000 workspace
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">提示</p>
@@ -5160,7 +5190,7 @@ Connection to 0.0.0.0 8000 port [tcp/*] succeeded!
 <p>完成这部分后，<code>curl</code> 根目录 <code>/</code> 应当输出 <code>index.html</code> 文件的内容。自动评分器上 Basic Server 的所有测试都应该通过。</p>
 <div class="admonition example">
 <p class="admonition-title">译者注：目录请求的处理路径（按原文要点整理）</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>收到请求              GET /images/ HTTP/1.0
+<div class="highlight highlight--text-only"><pre><span></span><code>收到请求              GET /images/ HTTP/1.0
 ↓ 拼接文件系统路径     &lt;--files 目录&gt;/images
 ↓ stat                S_ISDIR 为真 → 目录
 ↓ 尝试 index.html     &lt;--files 目录&gt;/images/index.html 存在？

@@ -3969,6 +3969,8 @@
       
         
       
+        
+      
     
     
     
@@ -4205,6 +4207,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4328,25 +4358,6 @@
 讲义：见下方「官方讲义索引」（PDF + Google Docs + 部分 YouTube 回放）</p>
 <p>教材（可选）：<a href="https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/mitres6_033_s09_textbook.pdf">Kaashoek &amp; Saltzer, Ch.7–8</a> ｜ <a href="https://www.amazon.com/Computer-Networking-Global-James-Kurose/dp/1292405465/">Kurose &amp; Ross</a>｜ <a href="https://book.systemsapproach.org/">Peterson &amp; Davie</a></p>
 <p>代码：<a href="https://github.com/cs144/imp">Lab 骨架 <code>imp</code></a>（公开；官方要求不公开自己的解答）</p>
-</div>
-<div class="admonition abstract">
-<p class="admonition-title">学完本课能学会什么?</p>
-<p>以 Internet 为主线的网络<strong>原理与实践</strong>——分组交换、分层、路由，TCP 在不可靠网络上的可靠传输、流量控制与拥塞控制，命名 / 地址 / 以太网交换，并配有大量 C++ 编程。</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 讲清分层与封装：一次 HTTP 请求经过 DNS → TCP → IP → Ethernet 时，每层各自加了什么头、解决了什么问题</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 用 socket 写网络程序（<code>webget</code>），并用 tcpdump / Wireshark 抓包复述一次真实请求的完整过程</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 <code>ByteStream</code>：读指针、写指针、容量上限与 EOF 语义，理解「字节流」这个抽象为什么够用</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 <code>StreamReassembler</code>：乱序、重复、重叠子串如何拼回有序字节流，容量与 FIN 如何收尾</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 TCP receiver：32 位序号回绕、seqno ↔ stream index 的换算、ACK 号与窗口通告</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 TCP sender：分段、RTO 与指数退避、重传、零窗口探测，并说清流量控制与拥塞控制的区别</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 用 tcpdump / tshark 测量真实 TCP：RTT、重传、窗口变化，据此解释慢启动、AIMD 与公平性</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 解释「为什么 / 是什么 / 怎么做」拥塞控制，以及缓冲区、排队与 Elastic Buffers 对端到端时延的影响</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 <code>NetworkInterface</code>：ARP 请求 / 应答与 30 秒缓存、Ethernet 帧的收发与 <code>tick</code> 过期</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 IP 路由器：路由表、最长前缀匹配、TTL 递减与 ICMP 差错，理解距离向量与链路状态路由</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 组装完整协议栈：把自己的 TCP / 网络接口 / 路由器接成一个小 Internet，跑通应用层程序并做一个创意扩展</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 解释命名与家庭网络：DNS 解析链路、DHCP、NAT，以及为什么「端到端」在中间盒面前会变形</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 在大型 C++ 骨架里做增量开发：CMake 构建、单测与 <code>speed</code> 测试、<code>format</code> / <code>tidy</code>，并按官方风格标准写可读代码</li>
-</ul>
 </div>
 <h2 id="schedule">8 周日程<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
 <div class="weeks" data-weeks>

@@ -4646,6 +4646,8 @@
       
         
       
+        
+      
     
     
     
@@ -4869,6 +4871,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -5710,7 +5740,7 @@ Part 1: Key-Value Server / Part 2: Distributed Lock / Part 3: Raft / Part 4: Fau
 </ol>
 <h3 id="getting-started">准备（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>拉取起始代码（starter code），构建并确认项目能编译通过。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal
 git pull staff main
 cd kvsrv-c-starter
 
@@ -5720,7 +5750,7 @@ make
 <p>构建会产出五个二进制：<code>kv_server</code>、<code>raft_server</code>，以及下面三个测试二进制。</p>
 <h4 id="testing">测试（Testing）<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h4>
 <p>每个测试二进制都会 fork 子进程以做隔离，所以请一次只跑一个：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code># Parts 1-2: Single-server KV and Distributed Lock
+<div class="highlight highlight--text-only"><pre><span></span><code># Parts 1-2: Single-server KV and Distributed Lock
 ./test_kvsrv
 
 # Part 3: Raft
@@ -5739,7 +5769,7 @@ make
 <!-- 原文页面：background/ -->
 <h2 id="background">背景（Background）<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <h3 id="code">代码（Code）<a class="headerlink" href="#code" title="Permanent link">&para;</a></h3>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>.
+<div class="highlight highlight--text-only"><pre><span></span><code>.
 ├── Makefile
 ├── lib/                           # Infrastructure library (provided)
 │   ├── rpc.c / rpc.h              # RPC framework
@@ -5844,16 +5874,16 @@ make
 <p>你的服务器与客户端通过 HTTP 通信，使用 <code>lib/rpc.h</code> 中定义的一套简单 RPC 框架。</p>
 <h4 id="server-dispatch">服务端分发（Server dispatch）<a class="headerlink" href="#server-dispatch" title="Permanent link">&para;</a></h4>
 <p>每个服务器都暴露一个如下类型的分发（dispatch）函数：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef char *(*rpc_dispatch_fn)(void *ctx, const char *method,
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef char *(*rpc_dispatch_fn)(void *ctx, const char *method,
                                  const char *body, int client_id);
 </code></pre></div>
 <p>框架把 <code>POST /:method</code> 的 HTTP 请求路由到 <code>dispatch(ctx, method, body, client_id)</code>。你的 dispatch 负责解析 JSON 报文体、处理请求，并返回一个用 <code>malloc</code> 分配的 JSON 回复字符串（框架负责 <code>free</code> 它）。</p>
 <p>用下面的方式启动一个 RPC 服务器：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>uint16_t port = rpc_server_start(ctx, dispatch);
+<div class="highlight highlight--text-only"><pre><span></span><code>uint16_t port = rpc_server_start(ctx, dispatch);
 </code></pre></div>
 <h4 id="rpcclient">RpcClient<a class="headerlink" href="#rpcclient" title="Permanent link">&para;</a></h4>
 <p>客户端用 <code>rpc_client_t</code> 发送 RPC：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>rpc_client_t *rpc_client_new(const char *url, int client_id);
+<div class="highlight highlight--text-only"><pre><span></span><code>rpc_client_t *rpc_client_new(const char *url, int client_id);
 char *rpc_call(rpc_client_t *c, const char *method, const char *body);
 char *rpc_call_timeout(rpc_client_t *c, const char *method,
                        const char *body, int timeout_sec);
@@ -5861,7 +5891,7 @@ char *rpc_call_timeout(rpc_client_t *c, const char *method,
 <p>当网络丢弃了请求或回复时，<code>rpc_call</code> 返回 <code>NULL</code>。你的客户端必须处理这种情况。</p>
 <h4 id="rpcdefining-rpcs">定义 RPC（Defining RPCs）<a class="headerlink" href="#rpcdefining-rpcs" title="Permanent link">&para;</a></h4>
 <p>这里没有 <code>.proto</code> 文件，也没有代码生成。你自己定义 RPC 的类型，并用 <code>cJSON</code> 把它们序列化成 JSON：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>// Typed form on the stack (optional, for readability)
+<div class="highlight highlight--text-only"><pre><span></span><code>// Typed form on the stack (optional, for readability)
 typedef struct {
     char *key;
 } get_args_t;
@@ -5876,7 +5906,7 @@ cJSON_Delete(j);
 char *reply = rpc_call(endpoint, "get", body);
 </code></pre></div>
 <p>你的 dispatch 函数对方法名做模式匹配，再把报文体解析回来：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>char *kv_server_dispatch(void *ctx, const char *method,
+<div class="highlight highlight--text-only"><pre><span></span><code>char *kv_server_dispatch(void *ctx, const char *method,
                          const char *body, int client_id) {
     if (strcmp(method, "get") == 0) {
         cJSON *args = cJSON_Parse(body);
@@ -5890,11 +5920,11 @@ char *reply = rpc_call(endpoint, "get", body);
 <h3 id="kv-kv-types">KV 类型（KV types）<a class="headerlink" href="#kv-kv-types" title="Permanent link">&para;</a></h3>
 <p><code>lib/kv_types.h</code> 提供 KV 服务共用的类型：</p>
 <h4 id="version_t">version_t<a class="headerlink" href="#version_t" title="Permanent link">&para;</a></h4>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef uint64_t version_t;
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef uint64_t version_t;
 </code></pre></div>
 <p>每个键都有一个版本号。版本 <code>0</code> 表示该键不存在。第一次成功的 <code>put</code> 把它设为 <code>1</code>，之后每次成功的 <code>put</code> 都把它加一。</p>
 <h4 id="kv_err_t">kv_err_t<a class="headerlink" href="#kv_err_t" title="Permanent link">&para;</a></h4>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef enum {
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef enum {
     KV_OK = 0,       // Operation succeeded
     KV_NO_KEY,       // Key does not exist
     KV_VERSION,      // Put's version didn't match server's version
@@ -5908,7 +5938,7 @@ char *reply = rpc_call(endpoint, "get", body);
 <p><code>KV_OK</code>：操作成功；<code>KV_NO_KEY</code>：键不存在；<code>KV_VERSION</code>：put 的版本号与服务器上的版本号不匹配；<code>KV_MAYBE</code>：客户端重试过，该 put 可能已生效、也可能没有；<code>KV_WRONG_LEADER</code>：本机不是 Raft 领导者，换一台服务器试试。</p>
 </div>
 <h4 id="kv_client_t-kv_client_t-vtable">kv_client_t 虚表（kv_client_t vtable）<a class="headerlink" href="#kv_client_t-kv_client_t-vtable" title="Permanent link">&para;</a></h4>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef struct kv_client {
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef struct kv_client {
     void *ctx;
     void (*get)(void *ctx, const char *key,
                 char **out_value, version_t *out_version, kv_err_t *out_err);
@@ -5919,7 +5949,7 @@ char *reply = rpc_call(endpoint, "get", body);
 <p>单机客户端（第 1 部分）与 Raft 客户端（第 4 部分）都通过一个 <code>..._as_kv_client</code> 辅助函数暴露这张虚表。<code>lock_t</code>（第 2、4 部分）接收一个 <code>kv_client_t *</code>，所以同一份锁代码可以在两种后端（backend）上都工作。</p>
 <h3 id="persister">Persister<a class="headerlink" href="#persister" title="Permanent link">&para;</a></h3>
 <p><code>lib/persister.h</code> 为 Raft 状态提供崩溃安全的文件持久化：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef struct { char path[512]; } persister_t;
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef struct { char path[512]; } persister_t;
 
 void persister_init(persister_t *p, const char *path);
 void persister_save(persister_t *p, const char *data);  // write-tmp + rename
@@ -5964,7 +5994,7 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 <p>你应当用 <code>rpc_call(c-&gt;endpoint, "get", body)</code> 发送 RPC。在可靠网络上，<code>rpc_call</code> 总是返回非 NULL 的回复。记得在完成后 <code>free()</code> 回复字符串。</p>
 <h4 id="testing_1">测试（Testing）<a class="headerlink" href="#testing_1" title="Permanent link">&para;</a></h4>
 <p>运行可靠网络下的测试：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_reliable
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_kvsrv test_reliable
 </code></pre></div>
 <p>你应当通过所有名字以 <code>test_reliable</code> 开头的测试。</p>
 <h3 id="reliability">可靠性（Reliability）<a class="headerlink" href="#reliability" title="Permanent link">&para;</a></h3>
@@ -5984,7 +6014,7 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 </div>
 <h4 id="testing_2">测试（Testing）<a class="headerlink" href="#testing_2" title="Permanent link">&para;</a></h4>
 <p>运行全部单机 KV 测试：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_reliable
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_kvsrv test_reliable
 ./test_kvsrv test_concurrent
 ./test_kvsrv test_unreliable
 </code></pre></div>
@@ -6009,7 +6039,7 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 </ul>
 <h4 id="testing_3">测试（Testing）<a class="headerlink" href="#testing_3" title="Permanent link">&para;</a></h4>
 <p>运行可靠网络下的锁测试：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_lock_basic
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_kvsrv test_lock_basic
 ./test_kvsrv test_lock_reacquire
 ./test_kvsrv test_lock_nested
 ./test_kvsrv test_lock_1_client_reliable
@@ -6025,7 +6055,7 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 <p>你的锁应当重新读取该键，检查自己现在是否已经持有锁。</p>
 <h4 id="testing_4">测试（Testing）<a class="headerlink" href="#testing_4" title="Permanent link">&para;</a></h4>
 <p>运行全部锁测试：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_lock
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_kvsrv test_lock
 </code></pre></div>
 <!-- 原文页面：raft/ -->
 <h2 id="3-raftpart-3-raft">第 3 部分：Raft（Part 3: Raft）<a class="headerlink" href="#3-raftpart-3-raft" title="Permanent link">&para;</a></h2>
@@ -6037,7 +6067,7 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 <p>你的实现放在 <code>src/kv_raft/raft.c</code> 中。</p>
 <h3 id="raft-raft-interface">Raft 接口（Raft interface）<a class="headerlink" href="#raft-raft-interface" title="Permanent link">&para;</a></h3>
 <p>起始代码定义了三个公开函数。请不要改动这些签名，因为测试需要它们。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>/* Return (current_term, is_leader). */
+<div class="highlight highlight--text-only"><pre><span></span><code>/* Return (current_term, is_leader). */
 void raft_get_state(raft_t *r, uint64_t *term, bool *is_leader);
 
 /* Submit a command to the leader's log. Returns a 1-based index, or 0
@@ -6129,7 +6159,7 @@ char *raft_get_committed(raft_t *r, int index);
 </table>
 </div>
 <h4 id="testing_5">测试（Testing）<a class="headerlink" href="#testing_5" title="Permanent link">&para;</a></h4>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft test_initial_election
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_raft test_initial_election
 ./test_raft test_re_election
 ./test_raft test_many_elections
 </code></pre></div>
@@ -6168,7 +6198,7 @@ char *raft_get_committed(raft_t *r, int index);
 </ul>
 <h4 id="testing_6">测试（Testing）<a class="headerlink" href="#testing_6" title="Permanent link">&para;</a></h4>
 <p>除了领导者选举的测试之外，你现在还应通过：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft test_basic_agree
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_raft test_basic_agree
 ./test_raft test_follower_failure
 ./test_raft test_leader_failure
 ./test_raft test_fail_no_agree
@@ -6200,13 +6230,13 @@ char *raft_get_committed(raft_t *r, int index);
 </ul>
 <h4 id="testing_7">测试（Testing）<a class="headerlink" href="#testing_7" title="Permanent link">&para;</a></h4>
 <p>你现在应当通过 <code>./test_raft</code> 的每一个测试，包括：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft test_persist
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_raft test_persist
 ./test_raft test_figure8
 ./test_raft test_reliable_churn
 ./test_raft test_unreliable_churn
 </code></pre></div>
 <p>运行全部 Raft 测试：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_raft
 </code></pre></div>
 <p>完整的 Raft 测试套件应当在 120 秒内跑完。</p>
 <div class="admonition note">
@@ -6218,7 +6248,7 @@ char *raft_get_committed(raft_t *r, int index);
 <p>在最后这部分，你要把自己的 Raft 实现与复制状态机（replicated state machine, RSM）组合起来，构建一个<strong>容错</strong>的键值服务。该服务在多台服务器上维护完全相同的 KV 数据库，并且只要多数派（majority）服务器存活，它就能继续对外服务。</p>
 <h3 id="architecture">架构（Architecture）<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h3>
 <p>系统分为三层：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>┌───────────┐
+<div class="highlight highlight--text-only"><pre><span></span><code>┌───────────┐
 │   Client  │  Sends get/put RPCs to servers; retries on failure
 ├───────────┤
 │    RSM    │  Submits operations to Raft, applies committed ops to KV state
@@ -6284,7 +6314,7 @@ char *raft_get_committed(raft_t *r, int index);
 </ol>
 </div>
 <h4 id="testing_8">测试（Testing）<a class="headerlink" href="#testing_8" title="Permanent link">&para;</a></h4>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvraft test_basic_kvraft
+<div class="highlight highlight--text-only"><pre><span></span><code>./test_kvraft test_basic_kvraft
 ./test_kvraft test_concurrent_kvraft
 ./test_kvraft test_leader_failure_kvraft
 ./test_kvraft test_persist_kvraft

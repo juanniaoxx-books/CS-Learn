@@ -3990,6 +3990,8 @@
       
         
       
+        
+      
     
     
     
@@ -4213,6 +4215,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -4489,7 +4519,7 @@
 </tbody>
 </table>
 <h2 id="2">2. 决策依赖（改一个会牵动谁）<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>D2 单线程 ──&gt; D3（暂不需要 MPSC）──&gt; D12（cron 定时器足够）
+<div class="highlight highlight--text-only"><pre><span></span><code>D2 单线程 ──&gt; D3（暂不需要 MPSC）──&gt; D12（cron 定时器足够）
 D4 渐进式 rehash ──&gt; D5/D6（采样扫描必须能安全遍历）
 D7 WAL ──&gt; D8（不需要 SHUTDOWN 前先落 RDB）
 D1 ET ──&gt; 写侧缓冲（buffer.cpp 的 write_remaining）

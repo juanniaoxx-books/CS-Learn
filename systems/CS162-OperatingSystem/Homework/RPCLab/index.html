@@ -4161,6 +4161,8 @@
       
         
       
+        
+      
     
     
     
@@ -4384,6 +4386,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -4744,12 +4774,12 @@
 <p>关于 <code>rpcgen</code> 的工作原理，请阅读<a href="https://docs.oracle.com/cd/E19683-01/816-1435/rpcgenpguide-21470/index.html">这份指南</a>。不过，即将到来的 MapReduce 作业所需的全部相关内容，我们都会在本实验中覆盖。</p>
 <h3 id="getting-started">准备（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>开始之前，先登录你的开发环境（development environment）并获取起始代码（starter code）。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal
 git pull staff main
 cd lab-rpc
 </code></pre></div>
 <p>你需要安装 <code>rpcbind</code>：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sudo apt-get install rpcbind
+<div class="highlight highlight--text-only"><pre><span></span><code>sudo apt-get install rpcbind
 </code></pre></div>
 <h3 id="usage">使用（Usage）<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h3>
 <p>安装好 <code>rpcbind</code> 之后，你需要运行 <code>sudo service rpcbind start</code>，这会让 Docker 工作区能够开始处理 <code>rpcbind</code> 调用。<strong>每次重启你的 Docker 工作区，你都需要重新运行一次这条命令。</strong></p>
@@ -4758,14 +4788,14 @@ cd lab-rpc
 <li>在作业的根目录下运行 <code>./bin/server</code>，以不带任何参数的方式启动 <code>server</code> 二进制。</li>
 <li>
 <p>在另一个终端里，用相应的子命令运行客户端：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>  client subcommands:
+<div class="highlight highlight--text-only"><pre><span></span><code>  client subcommands:
        example Make an EXAMPLE RPC
        echo    Make an ECHO RPC
        put     Make a PUT RPC
        get     Make a GET RPC
 </code></pre></div>
 <p>目前只实现了 EXAMPLE RPC（它只是把输入加 1），但你将要实现的所有 RPC 的用法细节都列在下面：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> client example [INPUT]
+<div class="highlight highlight--text-only"><pre><span></span><code> client example [INPUT]
  client echo [MSG]
  client put [KEY] [VALUE]
  client get [KEY]
@@ -4784,7 +4814,7 @@ cd lab-rpc
 <p>为了能把 RPC 请求从客户端发到服务器，我们需要规定如何序列化与反序列化客户端的请求与服务端的回复。</p>
 <p><code>rpcgen</code> 让这件事变得更简单：它接收用 <a href="https://docs.oracle.com/cd/E19683-01/816-1435/6m7rrfn9f/index.html">XDR 规范语言（XDR specification language）</a> 定义的消息协议，并自动生成所需的桩代码。</p>
 <p>让我们看看当前的协议规范，它位于 <code>kv_store.x</code> 中。如你所见，XDR 语法与 C 非常相似，但要记住它们是两种不同的语言（所以文件扩展名是 <code>.x</code>）。凡是与本实验相关的差异，我们都会指出来。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> program KVSTORE {
+<div class="highlight highlight--text-only"><pre><span></span><code> program KVSTORE {
     version KVSTORE_V1 {
         int EXAMPLE(int) = 1;
     } = 1;
@@ -4861,7 +4891,7 @@ cd lab-rpc
 <p>现在你已经在协议里规定了 <code>ECHO</code> RPC，接下来要实现它真正的功能。</p>
 <h3 id="example">示例（Example）<a class="headerlink" href="#example" title="Permanent link">&para;</a></h3>
 <p>为了让你对 RPC 的实现长什么样有个概念，<code>server.c</code> 里已经给出了 <code>EXAMPLE</code> RPC 的实现。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int* example_1_svc(int *argp, struct svc_req *rqstp) {
+<div class="highlight highlight--text-only"><pre><span></span><code>int* example_1_svc(int *argp, struct svc_req *rqstp) {
   static int result;
   result = *argp + 1;
   return &amp;result;
@@ -4878,7 +4908,7 @@ cd lab-rpc
 <p>现在你已经完整实现了 <code>ECHO</code> RPC。接下来你要从客户端调用它。</p>
 <h3 id="example_1">示例（Example）<a class="headerlink" href="#example_1" title="Permanent link">&para;</a></h3>
 <p><code>kv_store_client.c</code> 里的 <code>example</code> 函数展示了一个发起 RPC 的例子：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int example(int input) {
+<div class="highlight highlight--text-only"><pre><span></span><code>int example(int input) {
   CLIENT *clnt = clnt_connect(HOST);
 
   int *result;
@@ -4914,10 +4944,10 @@ cd lab-rpc
 <div class="admonition note">
 <p class="admonition-title">用 typedef 简化代码</p>
 <p>你可能想用<a href="https://docs.oracle.com/cd/E18752_01/html/816-1435/rpcproto-24229.html#rpcproto-23">类型定义（type definitions）</a>来简化代码。我们已经在 <code>kv_store.x</code> 里为你定义了下面这个类型，供你的键和值使用：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef char buf &lt;&gt;;
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef char buf &lt;&gt;;
 </code></pre></div>
 <p>正如你可以在 <code>kv_store.h</code> 里看到的，它会被编译成下面这段 C 代码：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef struct {
+<div class="highlight highlight--text-only"><pre><span></span><code>typedef struct {
     u_int buf_len;
     char *buf_val;
 } buf;
@@ -4951,7 +4981,7 @@ cd lab-rpc
 <p class="admonition-title">用 GHashTable 与 GBytes 存数据库</p>
 <p>你需要使用 <a href="https://docs.gtk.org/glib/struct.HashTable.html"><code>GHashTable</code></a> 与 <a href="https://docs.gtk.org/glib/struct.Bytes.html"><code>GBytes</code></a> 来存放这个「数据库」以及其中的键和值。</p>
 <p>下面是一段示例代码，展示你可以如何使用这些数据结构：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>GHashTable *ht;
+<div class="highlight highlight--text-only"><pre><span></span><code>GHashTable *ht;
 
 void init() {
   ht = g_hash_table_new(g_bytes_hash, g_bytes_equal);
@@ -4984,7 +5014,7 @@ void lookup() {
 <h3 id="rpc-rpc-implementation_1">RPC 实现（RPC implementation）<a class="headerlink" href="#rpc-rpc-implementation_1" title="Permanent link">&para;</a></h3>
 <p>在 <code>server.c</code> 里实现 <code>PUT</code> 与 <code>GET</code> RPC 的服务端 stub。相关的函数签名可以在 <code>kv_store.h</code> 里找到。</p>
 <p>你的 stub 大致应当长成这样，不过其中的类型取决于你在 <code>kv_store.x</code> 里如何定义协议：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void *put_1_svc(put_request *argp, struct svc_req *rqstp) {
+<div class="highlight highlight--text-only"><pre><span></span><code>void *put_1_svc(put_request *argp, struct svc_req *rqstp) {
   static void *result;
 
   /* TODO */
@@ -5001,7 +5031,7 @@ buf *get_1_svc(buf *argp, struct svc_req *rqstp) {
 }
 </code></pre></div>
 <p>如果你 <code>malloc</code> 了任何东西，你应当在这个 stub 下一次被调用时把它 <code>free</code> 掉。这是因为 <code>result</code> 是 static 的，会在函数调用之间保留下来。例如，如果我们想在 <code>get_1_svc</code> 里 <code>malloc</code> 这个 <code>buf result</code>，我们会这样写：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>free(result.buf_val);
+<div class="highlight highlight--text-only"><pre><span></span><code>free(result.buf_val);
 result.buf_val = malloc(5);
 </code></pre></div>
 <p>对于 <code>GET</code>，如果没有与所提供的键对应的值，就返回一个长度为 0 的 <code>buf</code>。</p>

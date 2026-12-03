@@ -4722,6 +4722,8 @@
       
         
       
+        
+      
     
     
     
@@ -4945,6 +4947,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -5857,7 +5887,7 @@
 </ul>
 <h2 id="setup">准备（Setup）<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
 <p>你应当已经拥有来自 Project User Programs 的 Pintos 代码，本项目将在它之上继续开发。我们建议为你上一项目的最终代码打一个 tag，因为 Project File Systems 很可能也要基于它开发。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/group
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/group
 git tag proj-userprog-completed
 git push group main --tags
 </code></pre></div>
@@ -5876,7 +5906,7 @@ git push group main --tags
 <!-- 原文页面：docs/tasks/efficient-alarm-clock/ -->
 
 <p>在 Pintos 中，线程可以调用下面这个函数让自己休眠：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>/**
+<div class="highlight highlight--text-only"><pre><span></span><code>/**
  * 该函数挂起调用线程的执行，直到时间至少推进 x 个 timer tick。
  * 除非系统本来处于空闲状态，线程不必恰好在 x 个 tick 之后醒来。
  * 只需在等待了正确的 tick 数之后把它放回就绪队列。
@@ -6002,7 +6032,7 @@ void timer_sleep (int64_t ticks);
 <p>为降低实现难度，我们不要求你为多线程程序实现细粒度的同步系统调用。你被允许按进程串行化操作（但不能全局串行化）。</p>
 <h5 id="implementation-hints">实现提示（Implementation hints）<a class="headerlink" href="#implementation-hints" title="Permanent link">&para;</a></h5>
 <p><code>setup_thread</code> 函数（位于 <code>process.c</code>）应负责创建用户线程的栈（以及其他内容，详见其 docstring）。在 Project User Programs 中，由于每个进程只有一个线程，该线程的栈总是被分配到 [<code>PHYS_BASE - PGSIZE</code>, <code>PHYS_BASE</code>) 范围内的虚拟地址。而在本项目中，一个进程可以有多个线程，每个线程都有自己的栈。因此你需要选择如何为每个线程的栈分配虚拟地址。下图是一个进程存在多个用户栈时的虚拟内存示例。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> PHYS_BASE +----------------------------------+
+<div class="highlight highlight--text-only"><pre><span></span><code> PHYS_BASE +----------------------------------+
            |            user stack 1          |
            |                |                 |
            |                |                 |
@@ -6065,7 +6095,7 @@ void timer_sleep (int64_t ticks);
 <li><code>tid_t sys_pthread_create(stub_fun sfun, pthread_fun tfun, const void* arg)</code>：<code>sys_pthread_create</code> 函数创建一个新线程来运行 <code>stub_fun sfun</code>，并传给它一个 <code>pthread_fun</code> 和一个 <code>void*</code> 指针作为实参，后者意在作为该 <code>pthread_fun</code> 的实参。它把所创建线程的 TID 返回给父线程；若线程创建失败则返回 <code>TID_ERROR</code>。</li>
 </ul>
 <p>什么是 stub 函数？这里我们只关心一个 stub 函数，名为 <code>_pthread_start_stub</code>，定义在 <code>lib/user/pthread.c</code>，其实现抄录如下。该函数没有返回值，但接收两个实参：要运行的函数，以及该函数的实参。这个 stub 函数在该实参上调用该函数，然后调用 <code>pthread_exit()</code>。<code>pthread_exit()</code> 是一个系统调用，作用就是杀死当前用户线程。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>/* 新建线程时，OS 会跳转到这个函数。
+<div class="highlight highlight--text-only"><pre><span></span><code>/* 新建线程时，OS 会跳转到这个函数。
    OS 需要为该函数建立栈，并把 %eip 设为该函数的起始地址 */
 void _pthread_start_stub(pthread_fun fun, void* arg) {
   (*fun)(arg);      // 调用线程函数
@@ -6103,7 +6133,7 @@ void _pthread_start_stub(pthread_fun fun, void* arg) {
 <li>当定时器中断处理程序调用 <code>thread_tick</code> 函数时，它运行在哪个栈上？</li>
 <li>假设系统中有两个内核线程：线程 A 运行 <code>functionA</code>，线程 B 运行 <code>functionB</code>。给出一种调度顺序，使下面的代码可能导致死锁。</li>
 </ol>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct lock lockA;  // 全局锁
+<div class="highlight highlight--text-only"><pre><span></span><code>struct lock lockA;  // 全局锁
 struct lock lockB;  // 全局锁
 
 void functionA() {
@@ -6280,7 +6310,7 @@ void functionB() {
 
 <h4 id="q1">Q1 · 我需要写多少代码？<a class="headerlink" href="#q1" title="Permanent link">&para;</a></h4>
 <p>下面是我们参考解答的统计摘要。参考解答只代表一种可能的解法。许多其他解法同样可行，其中不少与参考解答差异很大。一些优秀的解法可能不会修改参考解答修改过的全部文件，也可能修改了参考解答没有修改的文件。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>devices/timer.c | 35 +++
+<div class="highlight highlight--text-only"><pre><span></span><code>devices/timer.c | 35 +++
 threads/interrupt.c | 19 +
 threads/synch.c | 105 ++++++++++-
 threads/synch.h | 9

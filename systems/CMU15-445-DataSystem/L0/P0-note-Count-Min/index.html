@@ -3962,6 +3962,8 @@
       
         
       
+        
+      
     
     
     
@@ -4198,6 +4200,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4329,7 +4359,7 @@
 <p class="admonition-title">返回类型</p>
 <p>为什么不直接返回<code>lambda</code>而是返回<code>std::function</code>呢?  查看这个函数的使用, 要把 <code>depth_</code> 个哈希函数存进同一个 <code>std::vector</code>，而每个 lambda 的类型都是独一无二的，必须<strong>类型擦除</strong>才能放进同一个容器</p>
 </div>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>seed = 0 → h2₀ = hash({0, 15445})   ┐
+<div class="highlight highlight--text-only"><pre><span></span><code>seed = 0 → h2₀ = hash({0, 15445})   ┐
 seed = 1 → h2₁ = hash({1, 15445})   ├─ 三行各有一个固定盐
 seed = 2 → h2₂ = hash({2, 15445})   ┘
 
@@ -4341,7 +4371,7 @@ col₂ = hash({h1, h2₂}) % width
 </div>
 <div class="tabbed-block">
 <p>先看一下测试文档有哪些内容是需要测试
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>26:TEST(CountMinSketchTest, BasicTest1) 
+<div class="highlight highlight--text-only"><pre><span></span><code>26:TEST(CountMinSketchTest, BasicTest1) 
 72:TEST(CountMinSketchTest, BasicTest2) 
 126:TEST(CountMinSketchTest, EdgeTest1) 
 134:TEST(CountMinSketchTest, EdgeTest2) 

@@ -3969,6 +3969,8 @@
       
         
       
+        
+      
     
     
     
@@ -4205,6 +4207,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4326,27 +4356,6 @@
 <p>视频：<a href="https://www.youtube.com/playlist?list=PLSE8ODhjZXjYDBpQnSymaectKjxCy6BYq">YouTube 播放列表</a></p>
 <p>教材：<a href="https://www.db-book.com/"><em>Database System Concepts</em> (7<sup>th</sup> Ed.)</a> — 下文「阅读」列的章节号都指这本书</p>
 <p>代码：<a href="https://github.com/cmu-db/bustub">BusTub</a>（C++17）｜ 补 C++：<a href="https://github.com/cmu-db/15445-bootcamp">15-445 Bootcamp</a></p>
-</div>
-<div class="admonition abstract">
-<p class="admonition-title">学完本课能学会什么?</p>
-<p>主题包括数据模型（关系、文档、键值）、存储模型（n-ary、decomposition）、查询语言（SQL、存储过程）、存储架构（堆文件、日志结构）、索引与过滤器（保序树、哈希表、向量索引）、事务处理（ACID、并发控制）、恢复（日志、检查点）、查询处理（连接、排序、聚合、优化）与并行架构（多核、分布式）；并用开源 / 商业系统的案例讲清这些技术的取舍：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 讲清 DBMS 的分层：SQL → parser / binder → planner / optimizer → executor → storage，并能在 BusTub 里指出每层的入口</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 关系模型与 SQL 互译：bag 语义、外连接、聚合的代数表达，能判断两条 SQL 是否等价</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 设计存储架构：页与元组布局（slotted page、变长字段）、堆文件 vs 日志结构、行存 vs 列存与压缩的取舍</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现缓冲池：pin / unpin、脏页、ARC 自适应替换器、磁盘调度与写回（P1），并比较 clock / LRU 等置换策略的代价</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 选择索引与过滤器：extendible hashing、Bloom filter、保序索引的适用场景与并发代价（L7–L10）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现 B+Tree：查找 / 插入 / 删除、分裂与合并、迭代器，以及 latch crabbing 的加锁顺序（P2）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 写外部归并排序与聚合：fan-in、多趟归并，hash 聚合 vs sort 聚合的取舍（L11）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现连接算法：nested loop、sort-merge、hash join，能按数据分布与内存预算选算法（L12）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现查询执行器：volcano vs vectorized 模型、表达式求值、访问方法 / 聚合 / 连接 / 排序 / limit 算子（P3）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 做查询优化：选择率估计、代价模型、join order、规则优化 vs 代价优化、索引选择（L15）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 解释事务与可串行化：ACID、冲突可串行化、2PL、时间戳排序，以及死锁与饿死的处理（L16–L18）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 实现乐观 MVCC：时间戳、版本链、可见性判断，说清它和 2PL 的并发差异（P4 + L19）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 解释日志与恢复：WAL、checkpoint、ARIES 的三阶段与 undo / redo 边界（L20–L21）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 理解分布式数据库：分片、复制、2PC、分布式 OLTP 与 OLAP 的架构差异（L22–L24）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 在 C++17 大型代码库里做系统编程：内存安全、并发正确性、<code>make check-*</code> / <code>format</code> / clang-tidy；并用 Count-Min Sketch 理解概率估计的空间—误差权衡（P0）</li>
-</ul>
 </div>
 <h2 id="schedule">8 周日程<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
 <div class="weeks" data-weeks>

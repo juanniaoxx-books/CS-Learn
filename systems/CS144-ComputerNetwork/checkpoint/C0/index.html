@@ -4154,6 +4154,8 @@
       
         
       
+        
+      
     
     
     
@@ -4377,6 +4379,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -4774,7 +4804,7 @@
 <p>现在，你要亲手做浏览器刚才做的事。</p>
 <p><strong>（a）</strong> 在你的虚拟机上（或者你自己的电脑上，比如 macOS 的「终端」程序），运行 <code>telnet cs144.keithw.org http</code>。这条命令告诉 <code>telnet</code> 程序：在你的电脑与另一台电脑（名为 <code>cs144.keithw.org</code>）之间打开一条可靠的字节流，并连接那台电脑上运行的某个特定服务——即 <code>http</code> 服务，也就是万维网所用的<strong>超文本传输协议</strong>（Hyper-Text Transfer Protocol）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。</p>
 <p>如果你的电脑配置得当并且接入了 Internet，你会看到：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>user@computer:~$ telnet cs144.keithw.org http
+<div class="highlight highlight--text-only"><pre><span></span><code>user@computer:~$ telnet cs144.keithw.org http
 Trying 171.64.65.14...
 Connected to cs144.keithw.org.
 Escape character is '^]'.
@@ -4792,7 +4822,7 @@ Escape character is '^]'.
 <ol>
 <li>
 <p>SSH 登录 <code>sunetid@cardinal.stanford.edu</code>（以确保你在 Stanford 的网络内）<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>，然后运行 <code>telnet 67.231.149.169 smtp</code>。<code>smtp</code> 服务指的是<strong>简单邮件传输协议</strong>（Simple Mail Transfer Protocol），用来发送电子邮件。如果一切顺利，你会看到：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>user@computer:~$ telnet 67.231.149.169 smtp
+<div class="highlight highlight--text-only"><pre><span></span><code>user@computer:~$ telnet 67.231.149.169 smtp
 Trying 67.231.149.169...
 Connected to 67.231.149.169.
 Escape character is '^]'.
@@ -4813,7 +4843,7 @@ Escape character is '^]'.
 </li>
 <li>
 <p>现在你在给自己写一封邮件。首先输入你在邮件客户端里会看到的那些<strong>首部</strong>，并在首部末尾留一个空行：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;
+<div class="highlight highlight--text-only"><pre><span></span><code>354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;
 From: sunetid@cs144.net
 To: sunetid@stanford.edu
 Subject: Hello from CS144 Lab 0!
@@ -4831,7 +4861,7 @@ Subject: Hello from CS144 Lab 0!
 <ol>
 <li>
 <p>在一个终端窗口里，在你的虚拟机上运行 <code>netcat -v -l -p 9090</code>。你会看到：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>user@computer:~$ netcat -v -l -p 9090
+<div class="highlight highlight--text-only"><pre><span></span><code>user@computer:~$ netcat -v -l -p 9090
 Listening on [0.0.0.0] (family 0, port 9090)
 </code></pre></div>
 </li>
@@ -4935,7 +4965,7 @@ Listening on [0.0.0.0] (family 0, port 9090)
 <li>运行 <code>./apps/webget cs144.keithw.org /hello</code> 测试你的程序。这和你在浏览器里访问 <a href="http://cs144.keithw.org/hello">http://cs144.keithw.org/hello</a> 看到的结果相比如何？和 4.1 节的结果相比又如何？随便实验——用它去访问任何你喜欢的 http URL！</li>
 <li>
 <p>当你觉得它能正常工作时，运行 <code>cmake --build build --target check_webget</code> 执行自动测试。在实现 <code>get_URL</code> 函数之前，你应该会看到下面这样的输出：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cmake --build build --target check_webget
+<div class="highlight highlight--text-only"><pre><span></span><code>$ cmake --build build --target check_webget
 Test project /home/cs144/imp/build
      Start 1: compile with bug-checkers
 1/2 Test #1: compile with bug-checkers ........        Passed     1.02 sec
@@ -4946,7 +4976,7 @@ DEBUG: get_URL() function not yet implemented
 ERROR: webget returned output that did not match the test's expectations
 </code></pre></div>
 <p>完成作业后，你会看到：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cmake --build build --target check_webget
+<div class="highlight highlight--text-only"><pre><span></span><code>$ cmake --build build --target check_webget
 Test project /home/cs144/imp/build
      Start 1: compile with bug-checkers
 1/2 Test #1: compile with bug-checkers ........        Passed     1.09 sec

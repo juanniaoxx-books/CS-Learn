@@ -29,7 +29,7 @@
     
     
       
-        <title>Project #1 · Buffer Pool Manager - Weary Bird</title>
+        <title>P1 · Buffer Pool Manager - Weary Bird</title>
       
     
     
@@ -96,7 +96,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#project-1-buffer-pool-manager" class="md-skip">
+        <a href="#_1" class="md-skip">
           跳转至
         </a>
       
@@ -140,7 +140,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Project #1 · Buffer Pool Manager
+              P1 · Buffer Pool Manager
             
           </span>
         </div>
@@ -2048,8 +2048,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-        
-      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -2091,8 +2089,6 @@
 <nav class="md-nav md-nav--secondary" aria-label="目录">
   
   
-  
-    
   
   
     <label class="md-nav__title" for="__toc">
@@ -2345,57 +2341,7 @@
   <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       
-        评分标准
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        迟交政策
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         提交
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="提交">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#gradescope" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        关于 Gradescope 与自动评分器
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        合作政策
       
     </span>
   </a>
@@ -4245,6 +4191,8 @@
       
         
       
+        
+      
     
     
     
@@ -4481,6 +4429,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -4531,8 +4507,6 @@
 <nav class="md-nav md-nav--secondary" aria-label="目录">
   
   
-  
-    
   
   
     <label class="md-nav__title" for="__toc">
@@ -4785,57 +4759,7 @@
   <a href="#_15" class="md-nav__link">
     <span class="md-ellipsis">
       
-        评分标准
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_16" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        迟交政策
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_17" class="md-nav__link">
-    <span class="md-ellipsis">
-      
         提交
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="提交">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#gradescope" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        关于 Gradescope 与自动评分器
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#_18" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        合作政策
       
     </span>
   </a>
@@ -4863,24 +4787,8 @@
   
 
 
-<h1 id="project-1-buffer-pool-manager">Project #1 - Buffer Pool Manager<a class="headerlink" href="#project-1-buffer-pool-manager" title="Permanent link">&para;</a></h1>
-<p>最后更新：2025-09-22</p>
-<p><strong>不要将你的项目发布到公开的 GitHub 仓库。</strong></p>
-<div class="admonition info">
-<p class="admonition-title">原文与说明</p>
-<p>本文是 <a href="https://15445.courses.cs.cmu.edu/fall2025/project1/">CMU 15-445/645（Fall 2025）Project #1</a> 的中文翻译，按原文顺序逐节对应，未删减任何段落、列表、代码块或链接。
-代码标识符、函数签名、命令、路径与链接保持原样；如与英文原文有出入，以英文原文为准。
-该页面对应 Fall 2025 版本；本学期页面大小改为 8 KB，替换策略由 LRU-K 改为 ARC。</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">开始前请记住</p>
-<ul>
-<li>本项目的开发环境与私有仓库基于 Project #0 的说明创建（见「说明」一节）。</li>
-<li>提交前必须通过 <code>make format</code> 与 <code>make check-clang-tidy-p1</code>；只要有一项检查不通过，项目成绩记 <strong>0 分</strong>。</li>
-<li>迟交政策见教学大纲；排行榜测试<strong>不能</strong>使用迟交天数。</li>
-<li>这是单人项目，必须独立完成；不要把代码发布到公开的 GitHub 仓库或公开 fork。</li>
-</ul>
-</div>
+  <h1>P1 · Buffer Pool Manager</h1>
+
 <h2 id="_1">概述<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>本学期，你将构建一个名为 <a href="https://github.com/cmu-db/bustub">BusTub</a> 的<em>面向磁盘的数据库管理系统</em>（DBMS）。面向磁盘的架构意味着该 DBMS 的主要存储位置位于持久化存储中，例如硬盘（HDD）或闪存（SSD）。这与内存数据库（in-memory DBMS）不同——后者的数据存储在易失性内存中。</p>
 <p>第一个编程项目是实现该 DBMS 的<strong>缓冲池管理器（buffer pool manager）</strong>。缓冲池负责在主内存中的缓冲区与持久化存储之间来回搬运数据的物理页面。它同时充当缓存：把频繁使用的页面保留在内存中以加快访问，并把未使用或冷的页面逐出回存储。</p>
@@ -5050,7 +4958,7 @@
 <p>本项目的排行榜挑战是：用一个特殊的存储后端对你的缓冲池管理器做基准测试。</p>
 <p>为排行榜做优化是可选的（即完成前面所有任务后你就能在本项目中拿到满分）。不过，你的解决方案必须让排行榜测试以正确结果完成，且不出现死锁和段错误。</p>
 <p>排行榜测试使用 release 配置编译：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>mkdir cmake-build-relwithdebinfo
+<div class="highlight highlight--text-only"><pre><span></span><code>mkdir cmake-build-relwithdebinfo
 cd cmake-build-relwithdebinfo
 cmake .. -DCMAKE_BUILD_TYPE=RelWithDebInfo
 make -j `nproc` bpm-bench
@@ -5066,7 +4974,7 @@ make -j `nproc` bpm-bench
 </ol>
 <p>我们会在内存存储后端上运行基准测试三次，每次 30 秒。第一、第二次会使用不同的缓冲池与替换器设置直接运行。第三次，我们会为每个随机读 / 写操作加 1 毫秒延迟，并为顺序 / 局部读 / 写操作加 0.1 毫秒延迟。更多信息见 <code>DiskManagerUnlimitedMemory</code> 类。</p>
 <p>最终得分计算为 scan 与 get 操作各自在有、无延迟情况下的加权 QPS：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>scan_qps_large / 1000 + get_qps_large / 1000 + scan_qps_small / 1000 + get_qps_small / 1000 + scan_qps_1ms + get_qps_1ms
+<div class="highlight highlight--text-only"><pre><span></span><code>scan_qps_large / 1000 + get_qps_large / 1000 + scan_qps_small / 1000 + get_qps_small / 1000 + scan_qps_1ms + get_qps_1ms
 </code></pre></div>
 <p><strong>推荐优化</strong></p>
 <ol>
@@ -5100,7 +5008,7 @@ make -j `nproc` bpm-bench
 <li><code>BufferPoolManager</code>：<a href="https://github.com/cmu-db/bustub/blob/master/test/buffer/buffer_pool_manager_test.cpp" title="View Source Code"><code>test/buffer/buffer_pool_manager_test.cpp</code></a></li>
 </ul>
 <p>你可以从命令行单独编译并运行每个测试：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ make arc_replacer_test -j `nproc`
+<div class="highlight highlight--text-only"><pre><span></span><code>$ make arc_replacer_test -j `nproc`
 $ ./test/arc_replacer_test
 </code></pre></div>
 <p>你也可以运行 <code>make check-tests</code> 来运行<strong>所有</strong>测试用例。注意有些测试被禁用了，因为你还没有实现后续项目。你可以通过在测试名上加 <code>DISABLED_</code> 前缀来在 GTest 中禁用测试。</p>
@@ -5108,61 +5016,32 @@ $ ./test/arc_replacer_test
 <h3 id="_12">格式<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>你的代码必须遵循 <a href="https://google.github.io/styleguide/cppguide.html">Google C++ Style Guide</a>。我们使用 <a href="https://clang.llvm.org/">Clang</a> 来自动检查源代码质量。如果你的提交未通过任何这些检查，你的项目成绩将为<strong>零分</strong>。</p>
 <p>执行以下命令来检查你的语法。<code>format</code> 目标会自动修正你的代码。<code>check-lint</code> 和 <code>check-clang-tidy-p1</code> 目标会打印错误，并指导你如何修改以符合我们的风格指南。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ make format
+<div class="highlight highlight--text-only"><pre><span></span><code>$ make format
 $ make check-clang-tidy-p1
 </code></pre></div>
 <h3 id="_13">内存泄漏<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>在本项目中，我们使用 <a href="https://clang.llvm.org/docs/AddressSanitizer.html">LLVM Address Sanitizer（ASAN）与 Leak Sanitizer（LSAN）</a>来检查内存错误。要启用 ASAN 与 LSAN，请以 debug 模式配置 CMake，然后像平常一样运行测试。如果存在内存错误，你会看到内存错误报告。注意 macOS <strong>只支持 address sanitizer，不支持 leak sanitizer</strong>。</p>
 <p>在某些情况下，address sanitizer 可能影响调试器的可用性。此时，你可能需要通过以下方式配置 CMake 项目来禁用所有 sanitizer：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cmake -DCMAKE_BUILD_TYPE=Debug -DBUSTUB_SANITIZER= ..
+<div class="highlight highlight--text-only"><pre><span></span><code>$ cmake -DCMAKE_BUILD_TYPE=Debug -DBUSTUB_SANITIZER= ..
 </code></pre></div>
 <h3 id="_14">开发提示<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <p>你可以在 debug 模式下使用 <code>BUSTUB_ASSERT</code> 进行断言。注意 <code>BUSTUB_ASSERT</code> 中的语句在 release 模式下<strong>不会</strong>被执行。如果你有在所有情况下都要断言的内容，请改用 <code>BUSTUB_ENSURE</code>。</p>
 <p>把与本项目相关的所有问题发到 Piazza。<strong>不要</strong>直接给助教发邮件提问。</p>
 <p>如果你遇到问题，我们鼓励你使用图形化调试器来调试项目。</p>
 <p>如果你遇到编译问题，运行 <code>make clean</code> 并不会完全重置编译过程。你需要删除你的 build 目录并再次运行 <code>cmake ..</code>，然后重新运行 <code>make</code>。</p>
-<h2 id="_15">评分标准<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
-<p>每个项目提交将根据以下标准评分：</p>
-<ol>
-<li>提交是否成功执行所有测试用例并产生正确答案？</li>
-<li>提交是否在没有任何内存泄漏的情况下执行？</li>
-<li>提交是否遵循代码格式和风格政策？</li>
-</ol>
-<p>请注意，我们将使用比我们提供的示例测试用例更复杂的额外测试用例来评分。</p>
-<h2 id="_16">迟交政策<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
-<p>请参阅教学大纲中的<a href="https://15445.courses.cs.cmu.edu/fall2025/syllabus.html#late-policy">迟交政策</a>。</p>
-<h2 id="_17">提交<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
+<h2 id="_15">提交<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <p>完成作业后，你可以把你的实现提交到 Gradescope：</p>
 <ul>
 <li><strong><a href="https://www.gradescope.com/courses/1074751">https://www.gradescope.com/courses/1074751</a></strong></li>
 </ul>
 <p>在你的 <code>build/</code> 目录中运行 <code>make submit-p1</code> 会生成一个名为 <code>project1-submission.zip</code> 的 zip 压缩包（位于你的项目根目录下），你可以把它提交到 Gradescope。</p>
 <p>你可以任意多次提交答案，并获得即时反馈。</p>
-<h3 id="gradescope">关于 Gradescope 与自动评分器<a class="headerlink" href="#gradescope" title="Permanent link">&para;</a></h3>
-<ol>
-<li>如果你在 Gradescope 上超时，很可能是你的代码中有死锁，或者你的代码太慢、无法在 60 秒内运行完。如果你的代码太慢，可能是因为你的 <code>ArcReplacer</code> 不够高效。</li>
-<li>如果你在提交中打印了太多日志，自动评分器将无法工作。</li>
-<li>如果自动评分器没有正常工作，请确认你的格式化命令能正常运行，并且你提交的是正确的文件。</li>
-<li>排行榜基准分数将通过压力测试你的 <code>buffer_pool_manager</code> 实现来计算。</li>
-</ol>
-<p>CMU 学生应使用 Piazza 上公布的 Gradescope 课程代码。</p>
-<h2 id="_18">合作政策<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
-<ul>
-<li>每位学生必须独立完成本作业。</li>
-<li>允许学生与他人讨论项目的高层细节。</li>
-<li>学生<strong>不得</strong>在与其他学生的小组会议后复制白板内容。</li>
-<li>学生<strong>不得</strong>复制其他同学的解决方案。</li>
-</ul>
-<p><strong>警告：</strong> 本项目的所有代码必须是你自己的。你不得复制其他学生或你在网上找到的其他来源的源代码。抄袭<strong>不会</strong>被容忍。更多信息请参阅 CMU 的<a href="https://www.cmu.edu/policies/student-and-student-life/academic-integrity.html">学术诚信政策</a>。</p>
 
 
 
 
 
 
-
-  
-  
 
 
 

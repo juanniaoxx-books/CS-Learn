@@ -4605,6 +4605,8 @@
       
         
       
+        
+      
     
     
     
@@ -4828,6 +4830,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -5614,12 +5644,12 @@
 <h2 id="setup">准备（Setup）<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
 <p>本项目将建立在你 Project User Programs 的解答之上。</p>
 <p>首先登录你的虚拟机（VM）。与开始 Project Threads 时类似，我们建议先给 Project Threads 的最终代码打一个标签，以便日后需要回看时能找到它。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/group
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/group
 git tag proj-threads-completed
 git push group main --tags
 </code></pre></div>
 <p>接着，把你的代码恢复到 Project User Programs 的解答。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>git fetch --all --tags --jobs=2
+<div class="highlight highlight--text-only"><pre><span></span><code>git fetch --all --tags --jobs=2
 rm -rf src/
 git pull group main
 git checkout proj-userprog-completed -- src/
@@ -5690,7 +5720,7 @@ git pull staff main
 <p>更新 <code>open</code> 系统调用，使它也能打开目录。你<strong>不应当</strong>支持对指向目录的文件描述符做 <code>read</code> 或 <code>write</code>。目录相关操作请改用 <code>readdir</code> 与 <code>mkdir</code> 系统调用实现。你<strong>应当</strong>支持对目录调用 <code>close</code>，它只是关闭该目录。</p>
 <p>更新 <code>remove</code> 系统调用，使它除普通文件之外也能删除空目录（根目录除外）。只有当目录不包含任何文件或子目录（<code>.</code> 与 <code>..</code> 除外）时才可删除。至于是否允许删除「被某进程打开」或「正被用作某进程当前工作目录」的目录，由你决定。如果允许，那么此后尝试在已删除的目录中打开文件（包括 <code>.</code> 与 <code>..</code>）或创建新文件都必须被禁止。</p>
 <p>下面是一些代码，可帮助你把文件系统路径拆分为各个分量。它支持测试所要求的所有特性。是否使用它、在哪里使用、如何使用，由你决定。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>/* 从 *SRCP 中取出一个文件名分量放入 PART，并更新 *SRCP，
+<div class="highlight highlight--text-only"><pre><span></span><code>/* 从 *SRCP 中取出一个文件名分量放入 PART，并更新 *SRCP，
    使下一次调用返回下一个文件名分量。成功返回 1，字符串结束返回 0，
    文件名分量过长返回 -1。 */
 static int get_next_part(char part[NAME_MAX + 1], const char** srcp) {
@@ -5721,26 +5751,26 @@ static int get_next_part(char part[NAME_MAX + 1], const char** srcp) {
 <h4 id="syscall-signatures">系统调用签名（Syscall signatures）<a class="headerlink" href="#syscall-signatures" title="Permanent link">&para;</a></h4>
 <p>实现以下新的系统调用：</p>
 <h5 id="chdir">chdir<a class="headerlink" href="#chdir" title="Permanent link">&para;</a></h5>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bool chdir(const char* dir)
+<div class="highlight highlight--text-only"><pre><span></span><code>bool chdir(const char* dir)
 </code></pre></div>
 <p>把进程的当前工作目录改为 <code>dir</code>，它可以是相对路径或绝对路径。成功返回 true，失败返回 false。</p>
 <h5 id="mkdir">mkdir<a class="headerlink" href="#mkdir" title="Permanent link">&para;</a></h5>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bool mkdir(const char* dir)
+<div class="highlight highlight--text-only"><pre><span></span><code>bool mkdir(const char* dir)
 </code></pre></div>
 <p>创建名为 <code>dir</code> 的目录，它可以是相对路径或绝对路径。成功返回 true，失败返回 false。若 <code>dir</code> 已存在，或 <code>dir</code> 中除最后一段之外的任何一个目录名尚不存在，则失败。也就是说，<code>mkdir("/a/b/c")</code> 仅当 <code>/a/b</code> 已存在且 <code>/a/b/c</code> 不存在时才成功。</p>
 <h5 id="readdir">readdir<a class="headerlink" href="#readdir" title="Permanent link">&para;</a></h5>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bool readdir(int fd, char* name)
+<div class="highlight highlight--text-only"><pre><span></span><code>bool readdir(int fd, char* name)
 </code></pre></div>
 <p>从文件描述符 <code>fd</code> 读取一个目录项，<code>fd</code> 必须表示一个目录。成功时把以空字符结尾的文件名存入 <code>name</code>（<code>name</code> 必须有容纳 <code>READDIR_MAX_LEN + 1</code> 字节的空间），并返回 true。若目录中已没有剩余目录项，返回 false。</p>
 <p><code>.</code> 与 <code>..</code> 不应被 <code>readdir</code> 返回。</p>
 <p>如果在目录打开期间目录发生了改动，那么某些目录项完全没被读到、或被读到多次，都是可以接受的。除此之外，每个目录项都应当被读到一次，顺序不限。</p>
 <p><code>READDIR_MAX_LEN</code> 定义在 <code>lib/user/syscall.h</code> 中。如果你的文件系统支持比基本文件系统更长的文件名，你应当把该值从默认的 14 增大。</p>
 <h5 id="isdir">isdir<a class="headerlink" href="#isdir" title="Permanent link">&para;</a></h5>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bool isdir(int fd)
+<div class="highlight highlight--text-only"><pre><span></span><code>bool isdir(int fd)
 </code></pre></div>
 <p>若 <code>fd</code> 表示目录则返回 <code>true</code>；若它表示普通文件则返回 <code>false</code>。</p>
 <h5 id="inumber">inumber<a class="headerlink" href="#inumber" title="Permanent link">&para;</a></h5>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int inumber(int fd)
+<div class="highlight highlight--text-only"><pre><span></span><code>int inumber(int fd)
 </code></pre></div>
 <p>返回与 <code>fd</code> 关联的索引节点的索引节点号，<code>fd</code> 可以表示普通文件，也可以表示目录。</p>
 <p>索引节点号持久地标识一个文件或目录。在文件存在期间它是唯一的。在 Pintos 中，索引节点所在的扇区号适合用作索引节点号。</p>
@@ -5756,7 +5786,7 @@ static int get_next_part(char part[NAME_MAX + 1], const char** srcp) {
 </div>
 <p>两个操作「独立」是什么意思？对本项目而言，<strong>只要两个操作作用于不同的磁盘扇区，它们就被认为是独立的，并且应当被允许并发执行。</strong> 如果两个操作在写同一个扇区，或在扩展同一个文件，那么它们<strong>不</strong>被认为是独立的，你可以把这些操作串行化以维护数据一致性。并发读不是必须支持的。</p>
 <p>下面是一些例子。假设我们有以下文件描述符。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int notes = open("/my_files/notes.txt");
+<div class="highlight highlight--text-only"><pre><span></span><code>int notes = open("/my_files/notes.txt");
 int test = open("/my_files/test.c");
 </code></pre></div>
 <p><code>read(notes)</code> 与 <code>write(test)</code> 应当被允许并发执行，因为它们操作的是存放在不同扇区上的两个不同文件。<code>read(notes)</code> 与 <code>write(notes)</code> 不必被允许并发执行，因为它们操作的是同一个扇区。注意 open 之后读写位置在文件开头，所以它们操作的是扇区 0。<code>read(notes)</code> 与 <code>read(notes)</code> 也不必被允许并发执行，因为它们从同一个扇区读取。这一要求适用于所有任务。如果你在 Project User Programs 中添加过一把全局文件系统锁，记得把它移除！</p>
@@ -5947,7 +5977,7 @@ int test = open("/my_files/test.c");
 </ol>
 <h3 id="faq-code-amount">Q：我需要写多少代码？<a class="headerlink" href="#faq-code-amount" title="Permanent link">&para;</a></h3>
 <p>以下是我们参考解答（reference solution）的摘要。注意该 diff 是相对于 Project User Programs 的 staff 解答生成的。参考解答只代表一种可能的方案。许多其他方案也是可行的，其中不少与参考解答差别很大。一些优秀的解答可能不会修改参考解答修改过的所有文件，也可能修改参考解答没有修改的文件。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>filesys/directory.c |   43 ++-
+<div class="highlight highlight--text-only"><pre><span></span><code>filesys/directory.c |   43 ++-
 filesys/directory.h |    2
 filesys/filesys.c   |  182 +++++++++++-
 filesys/filesys.h   |    5

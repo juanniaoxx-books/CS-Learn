@@ -4023,6 +4023,8 @@
       
         
       
+        
+      
     
     
     
@@ -4246,6 +4248,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -5071,7 +5101,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <p><div class="admonition note">
 <p class="admonition-title">先看动画，再回去读上面的语义</p>
 <p>下面用<strong>显式双指针循环</strong>复现 <code>std::remove_if</code> 的内部动作：<code>read</code> 扫描全部元素，<code>write</code> 指向“下一个要保留的位置”。这正好解释了为什么 <code>remove_if</code> 不需要改变容器大小，却能把保留的元素挤到前面。</p></p>
-<p><div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="remove_if + erase · 双指针压缩 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"remove_if + erase · 双指针压缩","lang":"cpp","meta":"C++ · vector\u003cint&gt; · O(n)","array":[3,37,1,37,5,2],"frames":[{"line":1,"caption":"write = 0，指向“下一个要保留的位置”；它之前的位置都已经是最终结果。","duration":2000,"pointers":{"write":0}},{"line":2,"caption":"read = 0，从数组开头扫描。","pointers":{"write":0,"read":0}},{"line":3,"caption":"v[0] = 3，不是要删除的 37，保留。","tone":"ok","pointers":{"write":0,"read":0}},{"line":4,"caption":"把 3 写到 v[write]；write 前进到 1。此时 v[0] 仍是 3，看不出变化。","pointers":{"write":1,"read":0},"visited":[0]},{"line":2,"caption":"read = 1，遇到第一个 37。","pointers":{"write":1,"read":1},"visited":[0]},{"line":3,"caption":"37 == 37，谓词为真，直接跳过；write 不动，这就是“删除”。","tone":"warn","pointers":{"write":1,"read":1},"visited":[0]},{"line":2,"caption":"read = 2，v[2] = 1，保留。","pointers":{"write":1,"read":2},"visited":[0]},{"line":4,"caption":"v[1] = 1，把 1 挤到前面；write = 2。数组变成 [3, 1, 1, 37, 5, 2]。","pointers":{"write":2,"read":2},"visited":[0,2],"array":[3,1,1,37,5,2]},{"line":2,"caption":"read = 3，又一个 37，跳过。","pointers":{"write":2,"read":3},"visited":[0,2]},{"line":2,"caption":"read = 4，v[4] = 5，保留。","pointers":{"write":2,"read":4},"visited":[0,2]},{"line":4,"caption":"v[2] = 5，write = 3；数组变成 [3, 1, 5, 37, 5, 2]。","pointers":{"write":3,"read":4},"visited":[0,2,4],"array":[3,1,5,37,5,2]},{"line":2,"caption":"read = 5，v[5] = 2，保留。","pointers":{"write":3,"read":5},"visited":[0,2,4]},{"line":4,"caption":"v[3] = 2，write = 4；数组变成 [3, 1, 5, 2, 5, 2]。","pointers":{"write":4,"read":5},"visited":[0,2,4,5],"array":[3,1,5,2,5,2]},{"line":7,"caption":"write = 4 就是新的逻辑结尾；erase 掉 [4, 6)，得到 [3, 1, 5, 2]。remove_if 本身只搬移，erase 才真正改大小。","duration":2600,"tone":"ok","pointers":{"write":4},"visited":[0,2,4,5],"result":[3,1,5,2]}]}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">remove_if + erase · 双指针压缩</span><span class="algo-player__meta">C++ · vector&lt;int&gt; · O(n)</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">int write = 0;</span><span class="algo-line" data-line="2">for (int read = 0; read &lt; (int)v.size(); ++read) {</span><span class="algo-line" data-line="3">    if (v[read] != 37) {</span><span class="algo-line" data-line="4">        v[write++] = v[read];</span><span class="algo-line" data-line="5">    }</span><span class="algo-line" data-line="6">}</span><span class="algo-line" data-line="7">v.erase(v.begin() + write, v.end());</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 14</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div>
+<p><div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="remove_if + erase · 双指针压缩 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"remove_if + erase · 双指针压缩","lang":"cpp","meta":"C++ · vector<int> · O(n)","array":[3,37,1,37,5,2],"frames":[{"caption":"write = 0，指向“下一个要保留的位置”；它之前的位置都已经是最终结果。","line":1,"duration":2000,"pointers":{"write":0}},{"caption":"read = 0，从数组开头扫描。","line":2,"pointers":{"write":0,"read":0}},{"caption":"v[0] = 3，不是要删除的 37，保留。","line":3,"tone":"ok","pointers":{"write":0,"read":0}},{"caption":"把 3 写到 v[write]；write 前进到 1。此时 v[0] 仍是 3，看不出变化。","line":4,"pointers":{"write":1,"read":0},"visited":[0]},{"caption":"read = 1，遇到第一个 37。","line":2,"pointers":{"write":1,"read":1},"visited":[0]},{"caption":"37 == 37，谓词为真，直接跳过；write 不动，这就是“删除”。","line":3,"tone":"warn","pointers":{"write":1,"read":1},"visited":[0]},{"caption":"read = 2，v[2] = 1，保留。","line":2,"pointers":{"write":1,"read":2},"visited":[0]},{"caption":"v[1] = 1，把 1 挤到前面；write = 2。数组变成 [3, 1, 1, 37, 5, 2]。","line":4,"pointers":{"write":2,"read":2},"visited":[0,2],"array":[3,1,1,37,5,2]},{"caption":"read = 3，又一个 37，跳过。","line":2,"pointers":{"write":2,"read":3},"visited":[0,2]},{"caption":"read = 4，v[4] = 5，保留。","line":2,"pointers":{"write":2,"read":4},"visited":[0,2]},{"caption":"v[2] = 5，write = 3；数组变成 [3, 1, 5, 37, 5, 2]。","line":4,"pointers":{"write":3,"read":4},"visited":[0,2,4],"array":[3,1,5,37,5,2]},{"caption":"read = 5，v[5] = 2，保留。","line":2,"pointers":{"write":3,"read":5},"visited":[0,2,4]},{"caption":"v[3] = 2，write = 4；数组变成 [3, 1, 5, 2, 5, 2]。","line":4,"pointers":{"write":4,"read":5},"visited":[0,2,4,5],"array":[3,1,5,2,5,2]},{"caption":"write = 4 就是新的逻辑结尾；erase 掉 [4, 6)，得到 [3, 1, 5, 2]。remove_if 本身只搬移，erase 才真正改大小。","line":7,"duration":2600,"tone":"ok","pointers":{"write":4},"visited":[0,2,4,5],"result":[3,1,5,2]}]}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">remove_if + erase · 双指针压缩</span><span class="algo-player__meta">C++ · vector&lt;int&gt; · O(n)</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">int write = 0;</span><span class="algo-line" data-line="2">for (int read = 0; read &lt; (int)v.size(); ++read) {</span><span class="algo-line" data-line="3">    if (v[read] != 37) {</span><span class="algo-line" data-line="4">        v[write++] = v[read];</span><span class="algo-line" data-line="5">    }</span><span class="algo-line" data-line="6">}</span><span class="algo-line" data-line="7">v.erase(v.begin() + write, v.end());</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="14" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 14</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div>
 </div></p>
 <div class="admonition tip">
 <p class="admonition-title">和 <code>std::remove_if</code> 对上</p>

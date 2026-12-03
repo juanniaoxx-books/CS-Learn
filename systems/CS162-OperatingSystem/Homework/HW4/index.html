@@ -4328,6 +4328,8 @@
       
         
       
+        
+      
     
     
     
@@ -4551,6 +4553,34 @@
     
   
     题解动画示意-两数之和 · 哈希表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../algorithms/player/scene-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解播放器 · 树 / 链表 / 图 / 复杂图
   
 
     
@@ -5069,7 +5099,7 @@ Library functions（Introduction / Memory allocator）、Submission 等页面组
 <hr />
 <h3 id="getting-started">准备（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>登录你的虚拟机（VM），从 staff 仓库拉取骨架代码：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal
 git pull staff main
 cd hw-memory
 </code></pre></div>
@@ -5092,7 +5122,7 @@ cd hw-memory
 <p>作业的这一部分，你需要用 <code>sbrk</code> 系统调用来扩展 Pintos，好让你的动态内存分配器能够向操作系统申请内存。</p>
 <h3 id="compilation">编译（Compilation）<a class="headerlink" href="#compilation" title="Permanent link">&para;</a></h3>
 <p>要编译这一部分的代码并运行测试：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/hw-memory/pintos/src/memory
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal/hw-memory/pintos/src/memory
 make check
 </code></pre></div>
 <h3 id="skeleton">骨架代码（Skeleton）<a class="headerlink" href="#skeleton" title="Permanent link">&para;</a></h3>
@@ -5153,13 +5183,13 @@ make check
 <h2 id="pages">页（Pages）<a class="headerlink" href="#pages" title="Permanent link">&para;</a></h2>
 <h3 id="allocating-pages">分配页（Allocating pages）<a class="headerlink" href="#allocating-pages" title="Permanent link">&para;</a></h3>
 <p>用 <code>threads/palloc.h</code> 中的下列函数在 Pintos 内核中分配与释放页。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void* palloc_get_page(enum palloc_flags);
+<div class="highlight highlight--text-only"><pre><span></span><code>void* palloc_get_page(enum palloc_flags);
 void* palloc_get_multiple(enum palloc_flags, size_t page_cnt);
 void palloc_free_page(void* page);
 void palloc_free_multiple(void* pages, size_t page_cnt);
 </code></pre></div>
 <p><code>palloc</code> 系列函数用一张位图（bitmap）来跟踪哪些页空闲、哪些页已分配。<code>flags</code> 参数是下列取值的位掩码。</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>enum palloc_flags {
+<div class="highlight highlight--text-only"><pre><span></span><code>enum palloc_flags {
   PAL_ASSERT = 001, /* 失败即 panic。 */
   PAL_ZERO = 002,   /* 把页内容清零。 */
   PAL_USER = 004    /* 用户页。 */
@@ -5182,7 +5212,7 @@ void palloc_free_multiple(void* pages, size_t page_cnt);
 <p>一个简单的示例见 <code>process.c</code> 中的 <code>setup_stack</code> 与 <code>install_page</code> 函数。<strong>我们强烈建议你在动手做本作业之前先复习这两个函数并理解这个简单示例。</strong></p>
 <div class="admonition example">
 <p class="admonition-title">译者注：一次「映射一个新页」的走查</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>目标            在用户虚拟地址 uaddr（页对齐）处放一页全新的、内容全零的页
+<div class="highlight highlight--text-only"><pre><span></span><code>目标            在用户虚拟地址 uaddr（页对齐）处放一页全新的、内容全零的页
 ↓ palloc        palloc_get_page(PAL_ZERO | PAL_USER)  →  得到内核虚拟地址 kva
                  （用户池、内容已清零，不会泄漏上一任使用者的数据）
 ↓ pagedir       pagedir_set_page(thread-&gt;pagedir, uaddr, kva, writable)
@@ -5209,7 +5239,7 @@ void palloc_free_multiple(void* pages, size_t page_cnt);
 <p>在本作业中，你会在已映射区（mapped region）中分配内存块，并在需要扩展已映射区时相应地移动断点。</p>
 <div class="admonition example">
 <p class="admonition-title">译者注：堆的三个边界与已映射区的关系</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>高地址
+<div class="highlight highlight--text-only"><pre><span></span><code>高地址
   ┌─────────────────────────────┐  ← 硬上限（本作业不实现；break 不得越过）
   │      未映射（访问会出错）      │
   ├─────────────────────────────┤  ← break（段断点，随 sbrk 上下移动）
@@ -5224,7 +5254,7 @@ void palloc_free_multiple(void* pages, size_t page_cnt);
 </div>
 <h3 id="requesting-memory-from-the-operating-system">向操作系统申请内存（Requesting memory from the operating system）<a class="headerlink" href="#requesting-memory-from-the-operating-system" title="Permanent link">&para;</a></h3>
 <p>堆的已映射区最初大小为 0。要扩展已映射区，我们就必须操作断点的位置。做法是通过 <code>sbrk</code>，它声明在 <code>lib/user/syscall.c</code> 中：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void* sbrk(intptr_t increment);
+<div class="highlight highlight--text-only"><pre><span></span><code>void* sbrk(intptr_t increment);
 </code></pre></div>
 <p>你的任务是：在 <code>src/userprog/syscall.c</code> 中实现一个 <code>syscall_sbrk</code> 函数，从而实现 <code>sbrk</code> 系统调用；它把断点的位置增加 <code>increment</code> 个字节，并返回<strong>先前</strong>断点的地址（也就是说，如果 <code>increment</code> 为正，返回的就是新映射内存的起始地址）。你需要对 <code>src/lib/syscall-nr.h</code>、<code>src/lib/user/syscall.c</code> 以及 <code>src/userprog/syscall.c</code> 中的系统调用处理程序做相应的修改。要取得断点的当前位置，传入 <code>increment</code> 为 0。在 Linux 上运行 <code>man 2 sbrk</code> 可获得更多有用信息。</p>
 <p>要实现 <code>syscall_sbrk</code> 函数，你需要为每个进程跟踪两个变量：堆的起始位置，以及段断点（堆的末尾）。它们应当保存在 <code>struct thread</code> 中。下面我们说明如何使用这两个变量。</p>
@@ -5239,7 +5269,7 @@ void palloc_free_multiple(void* pages, size_t page_cnt);
 <p>最后，真实操作系统可能会像栈增长那样<strong>懒</strong>地为 <code>sbrk</code> 分配页：<code>sbrk</code> 只移动段断点，直到用户程序真正访问其堆中的数据时才分配页。<strong>为简单起见，不要求你实现这个优化。</strong></p>
 <div class="admonition example">
 <p class="admonition-title">译者注：<code>sbrk</code> 的语义走查（堆起点 0x0804a000，断点 0x0804a000）</p>
-<p><div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sbrk(0)        → 返回 0x0804a000（旧断点）；断点不变，不分配页
+<p><div class="highlight highlight--text-only"><pre><span></span><code>sbrk(0)        → 返回 0x0804a000（旧断点）；断点不变，不分配页
 sbrk(100)      → 返回 0x0804a000（旧断点，即新内存起点）
                  0x0804a064 仍在同一页内 → 断点变为 0x0804a064，不需要分配页
 sbrk(4096)     → 返回 0x0804a064
@@ -5285,7 +5315,7 @@ sbrk(巨量)     → palloc 失败 → 撤销已做的映射与断点改动，�
 <p>作业的这一部分，你要从零实现自己的内存分配器。</p>
 <h3 id="compilation_1">编译（Compilation）<a class="headerlink" href="#compilation_1" title="Permanent link">&para;</a></h3>
 <p>要编译这一部分的代码：</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/hw-memory/mm_alloc
+<div class="highlight highlight--text-only"><pre><span></span><code>cd ~/code/personal/hw-memory/mm_alloc
 make
 </code></pre></div>
 <h3 id="skeleton_1">骨架代码（Skeleton）<a class="headerlink" href="#skeleton_1" title="Permanent link">&para;</a></h3>
@@ -5314,7 +5344,7 @@ make
 <p>你也可以考虑使用<a href="https://en.wikipedia.org/wiki/Flexible_array_member">柔性数组成员（flexible array member）</a>来充当指向内存块的指针。</p>
 <div class="admonition example">
 <p class="admonition-title">译者注：块与元数据头的布局</p>
-<p><div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ptr 是 mm_malloc 返回给用户的地址，必须指向「可用空间」的起点，而不是 header：
+<p><div class="highlight highlight--text-only"><pre><span></span><code>ptr 是 mm_malloc 返回给用户的地址，必须指向「可用空间」的起点，而不是 header：
 
   ┌──────────────┬───────────────────────────────┐
   │  header       │  用户可用空间（size 字节）        │
@@ -5336,7 +5366,7 @@ make
 <h2 id="memory-allocator">内存分配器（Memory allocator）<a class="headerlink" href="#memory-allocator" title="Permanent link">&para;</a></h2>
 <p>组织内存分配器的方式有很多种。在作业的这一部分，你将用上一节所述的内存块链表来实现一个内存分配器。这一节我们说明在这个方案中分配、释放与重新分配应当如何工作。要让你的实现通过，你需要修改 <code>mm_alloc.c</code>。</p>
 <h3 id="allocation">分配（Allocation）<a class="headerlink" href="#allocation" title="Permanent link">&para;</a></h3>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void* mm_malloc(size_t size);
+<div class="highlight highlight--text-only"><pre><span></span><code>void* mm_malloc(size_t size);
 </code></pre></div>
 <p>用户会传入所请求的分配大小 <code>size</code>。务必让返回的指针指向已分配空间的起始处，而不是你的元数据头。一种简单的寻找可用内存的算法叫做<strong>首次适配</strong>（first fit）。当你的内存分配器被调用去分配内存时，它会遍历自己的块，直到找到一个足够大的空闲内存块。</p>
 <p>下面是一些需要注意的实现细节。</p>
@@ -5350,7 +5380,7 @@ make
 </ul>
 <div class="admonition example">
 <p class="admonition-title">译者注：first fit 的分裂与剩余空间</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>请求 mm_malloc(100)（假设 header 16 字节、需要 100 字节可用空间，并向上对齐）
+<div class="highlight highlight--text-only"><pre><span></span><code>请求 mm_malloc(100)（假设 header 16 字节、需要 100 字节可用空间，并向上对齐）
 
 遍历空闲块：
   [ header | size=64  ]  太小，跳过
@@ -5365,7 +5395,7 @@ make
 </code></pre></div>
 </div>
 <h3 id="deallocation">释放（Deallocation）<a class="headerlink" href="#deallocation" title="Permanent link">&para;</a></h3>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void mm_free(void* ptr);
+<div class="highlight highlight--text-only"><pre><span></span><code>void mm_free(void* ptr);
 </code></pre></div>
 <p>当用户用完自己的内存时，会调用你的内存分配器来释放内存，并传入他们从 <code>mm_malloc</code> 得到的那个指针 <code>ptr</code>。注意，释放并不意味着你必须把内存还给操作系统；你只需要从现在起能够把那个块用于未来的分配即可。</p>
 <p>下面是一些需要注意的实现细节。</p>
@@ -5375,7 +5405,7 @@ make
 </ul>
 <div class="admonition example">
 <p class="admonition-title">译者注：合并（coalesce）的三种情形</p>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>1) 只与右邻空闲块相邻
+<div class="highlight highlight--text-only"><pre><span></span><code>1) 只与右邻空闲块相邻
    [ 已释放块 ] [ 空闲块 ]      →   [        一个更大的空闲块        ]
 
 2) 只与左邻空闲块相邻
@@ -5388,7 +5418,7 @@ make
 </code></pre></div>
 </div>
 <h3 id="reallocation">重新分配（Reallocation）<a class="headerlink" href="#reallocation" title="Permanent link">&para;</a></h3>
-<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void* mm_realloc(void* ptr, size_t size);
+<div class="highlight highlight--text-only"><pre><span></span><code>void* mm_realloc(void* ptr, size_t size);
 </code></pre></div>
 <p>重新分配应当把 <code>ptr</code> 处已分配的块调整到 <code>size</code> 大小。一个建议的实现是：先用 <code>mm_malloc</code> 分配一个指定大小的块，用 <code>memcpy</code> 把旧数据拷贝到新块，最后再调用 <code>mm_free(ptr)</code>。请确保你处理了下列边界情形。</p>
 <ul>
