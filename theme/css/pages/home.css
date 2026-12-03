@@ -502,3 +502,7 @@
     justify-content: center;
     gap: .5rem;
 }
+
+.chip[hidden] {
+    display: none;
+}

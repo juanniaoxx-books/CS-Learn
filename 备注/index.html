@@ -4829,6 +4829,10 @@
 <td>构建钩子：<code>:::intro</code> 导读/资源卡</td>
 </tr>
 <tr>
+<td><code>hooks/topics.py</code></td>
+<td>首页卡片：从 <code>nav</code> + 正文自动生成 <code>topics.json</code>，不手写 JSON</td>
+</tr>
+<tr>
 <td><code>hooks/updates.py</code></td>
 <td>首页「最近更新」：扫描相关笔记 mtime，生成 <code>updates.json</code></td>
 </tr>
@@ -5379,28 +5383,18 @@ Markdown 链接按源文件校验，HTML 链接按渲染后的页面解析。静
 <li>适合讲双指针、滑动窗口、哈希表更新、BFS/DFS 状态变化</li>
 </ul>
 <h2 id="_17">首页卡片数据<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
-<p>所有卡片数据在 <code>docs/theme/js/data/topics.json</code>，每本书一个对象：</p>
-<div class="highlight"><span class="filename">JSON</span><pre><span></span><code><span class="p">{</span>
-<span class="w">    </span><span class="nt">"cate"</span><span class="p">:</span><span class="w"> </span><span class="s2">"systems"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CSAPP"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">"📖"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"iconBg"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rgba(0,255,136,0.15)"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"desc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"体系结构 · 经典"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"intro"</span><span class="p">:</span><span class="w"> </span><span class="s2">"深入理解计算机系统，从位运算到虚存，打通软硬件壁垒。"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"difficulty"</span><span class="p">:</span><span class="w"> </span><span class="s2">"beginner"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"books"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"stars"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"link"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/systems/CSAPP/csapp/"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"ready"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
-<span class="p">}</span>
-</code></pre></div>
+<p>首页卡片不再手写 JSON。构建时会根据 <strong>mkdocs.yml 的 nav + 页面正文</strong>自动生成卡片，只保留真正有内容的页面。</p>
+<p>规则：</p>
 <ul>
-<li><code>cate</code> 决定分类筛选（<code>languages</code> / <code>systems</code> / <code>algorithms</code> / …）</li>
-<li><code>difficulty</code> 取 <code>beginner</code> / <code>intermediate</code> / <code>advanced</code></li>
-<li><code>ready: true</code> 表示笔记已成稿，卡片可点击；<code>false</code> 会显示为「规划中」的虚线卡片</li>
-<li>可选 <code>img</code> 字段放封面图路径（当前设计未启用）</li>
+<li>顶层 nav 组有导读页：整组一张卡，链接指向导读页</li>
+<li>没有导读页、只有子章节：每个子章节一张卡</li>
+<li>一组里直接列多个页面（如杂记）：每个页面一张卡</li>
+<li>正文少于 20 个有效字符（空文件 / TODO）不会生成卡片</li>
+<li>标题取 nav 标签；简介取正文第一段；分类、图标、难度按所属顶层组推导</li>
+<li>不维护 docs/theme/js/data/topics.json；构建产物在 site/theme/js/data/topics.json</li>
+<li>updates.json 也基于自动生成的卡片计算</li>
 </ul>
-<p>新增书目时<strong>别忘了同步 <code>mkdocs.yml</code> 的 <code>nav</code></strong>，否则只能从首页卡片进入。</p>
+<p>新增卡片：把页面加进 nav，写正文，构建即可。不需要再改任何 JSON。</p>
 <h2 id="_18">阅读体验<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
 <ul>
 <li>顶栏右侧图标：<code>←</code> 回浏览器上一页（没有历史时回首页），<code>⌂</code> 回首页；尺寸约 1.8rem</li>

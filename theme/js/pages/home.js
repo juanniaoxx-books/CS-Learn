@@ -118,7 +118,7 @@
 
     function emptyHTML() {
         if (currentView === 'ready' && !currentSearch && currentCate === 'all') {
-            return '<div class="topic-empty">还没有成稿的笔记。切换到「全部书目」看看正在计划的课程。</div>';
+            return '<div class="topic-empty">还没有可展示的笔记。把页面加进 nav，卡片会自动生成。</div>';
         }
         if (currentView === 'ready') {
             return '<div class="topic-empty">这个范围内还没有成稿的笔记。' +
@@ -281,11 +281,6 @@
         render(sorted.slice(0, shown), sorted.length);
         updateSummary(sorted.length, readyNum);
 
-        var sortBar = document.getElementById('sortBar');
-        if (sortBar) {
-            // 「已整理」只有几篇，排序没有意义，隐藏以免分散注意力
-            sortBar.hidden = currentView === 'ready';
-        }
     }
 
     /* 点「显示更多」：保留当前分页，多渲染一页 */
@@ -391,6 +386,15 @@
         ]);
     }
 
+    function hideEmptyChips() {
+        var used = {};
+        topics.forEach(function (t) { used[t.cate] = 1; });
+        document.querySelectorAll('.chip[data-category]').forEach(function (btn) {
+            var cate = btn.getAttribute('data-category');
+            btn.hidden = cate !== 'all' && !used[cate];
+        });
+    }
+
     function init() {
         bindViewTabs();
         bindChips();
@@ -413,6 +417,7 @@
                 topic.latestTitle = update.latestTitle;
             });
 
+            hideEmptyChips();
             updateStats();
             setView('ready');
         });
