@@ -1,0 +1,60 @@
+view: board
+title: 单链表 · 指针实现 vs 数组模拟
+meta: 同一个逻辑链：20 → 40 → 10 → 30
+canvas: {width: 1200, height: 620}
+elements:
+  - {type: group, id: g_ptr, x: 30, y: 65, width: 690, height: 430, dashed: true, label: "指针版：节点分散在堆上"}
+  - {type: group, id: g_arr, x: 740, y: 65, width: 430, height: 430, dashed: true, label: "数组模拟：data[] + next[] 下标"}
+
+  - {type: box, id: head_p, x: 55, y: 220, width: 70, height: 42, label: "head"}
+  - {type: box, id: n0, x: 160, y: 210, width: 130, height: 62, label: "10"}
+  - {type: box, id: n1, x: 330, y: 210, width: 130, height: 62, label: "20"}
+  - {type: box, id: n2, x: 500, y: 210, width: 130, height: 62, label: "30"}
+  - {type: box, id: n3, x: 500, y: 360, width: 130, height: 62, label: "40"}
+  - {type: label, id: addr0, x: 225, y: 300, label: "0x10", size: 12}
+  - {type: label, id: addr1, x: 395, y: 300, label: "0x24", size: 12}
+  - {type: label, id: addr2, x: 565, y: 300, label: "0x38", size: 12}
+  - {type: label, id: addr3, x: 565, y: 445, label: "0x4C", size: 12}
+
+  - {type: arrow, id: hp, from: {id: head_p, side: right}, to: {id: n0, side: left}}
+  - {type: arrow, id: p01, from: {id: n0, side: right}, to: {id: n1, side: left}}
+  - {type: arrow, id: p12, from: {id: n1, side: right}, to: {id: n2, side: left}}
+  - {type: arrow, id: p23, from: {id: n2, side: bottom}, to: {id: n3, side: top}}
+  - {type: label, id: p_end, x: 565, y: 470, label: "next = null", size: 12}
+
+  - type: table
+    id: arr
+    x: 800
+    y: 170
+    width: 320
+    columns: [idx, data, next]
+    rows:
+      - ["0", "10", "2"]
+      - ["1", "20", "3"]
+      - ["2", "30", "—"]
+      - ["3", "40", "0"]
+  - {type: box, id: head_a, x: 720, y: 205, width: 64, height: 40, label: "head=1"}
+  - {type: label, id: arr_note, x: 800, y: 390, label: "数组下标连续；next 里存的是下标，不是地址。", size: 12}
+
+  - {type: arrow, id: ha, from: {id: head_a, side: right}, to: {id: arr, row: 1, side: left}}
+  - {type: arrow, id: a13, from: {id: arr, row: 1, side: right}, to: {id: arr, row: 3, side: left}, via: [[1135, 225], [1135, 293]]}
+  - {type: arrow, id: a30, from: {id: arr, row: 3, side: right}, to: {id: arr, row: 0, side: left}, via: [[1152, 293], [1152, 191]]}
+  - {type: arrow, id: a02, from: {id: arr, row: 0, side: right}, to: {id: arr, row: 2, side: left}, via: [[1169, 191], [1169, 259]]}
+
+frames:
+  - focus: [g_ptr, head_p, n0, hp]
+    camera: {x: 20, y: 40, width: 700, height: 450}
+    caption: 指针版：head 指向首节点 10；节点可以散落在堆的任意地址，0x10 只是示意。
+  - focus: [g_ptr, head_p, n0, n1, n2, n3, hp, p01, p12, p23]
+    camera: {x: 20, y: 40, width: 700, height: 450}
+    caption: 每个节点自己保存 next 地址：10 → 20 → 30 → 40。访问下一项要读指针并跳转，节点之间不要求连续。
+  - focus: [g_arr, head_a, arr, ha]
+    camera: {x: 700, y: 40, width: 490, height: 450}
+    caption: 数组模拟：data[] 和 next[] 是连续数组；head=1，从下标 1 开始，逻辑链是 20 → 40 → 10 → 30。
+  - focus: [arr:1, arr:3, arr:0, arr:2, a13, a30, a02]
+    camera: {x: 760, y: 120, width: 440, height: 330}
+    caption: next 存的是数组下标，不是内存地址：1 → 3 → 0 → 2 → 结束。访问时用 next[i] 直接索引，连续数组更缓存友好。
+  - focus: [g_ptr, g_arr, head_p, head_a, n0, n1, n2, n3, arr, hp, p01, p12, p23, ha, a13, a30, a02]
+    camera: {x: 0, y: 30, width: 1200, height: 500}
+    tone: ok
+    caption: 对比：指针链表 = 节点 + 真实地址，插入删除灵活但节点分散；数组模拟 = 连续 data/next + 下标，遍历更紧凑但需要预先分配和空闲槽管理。
