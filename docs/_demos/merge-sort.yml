@@ -1,0 +1,64 @@
+view: board
+title: 归并排序 · 拆分与合并
+meta: 分治 · [5, 2, 4, 1]
+canvas: {width: 1200, height: 760}
+elements:
+  - {type: label, id: split_title, x: 70, y: 36, label: "① 拆分"}
+  - {type: label, id: merge_title, x: 810, y: 36, label: "② 合并"}
+
+  - {type: box, id: s0, x: 150, y: 78, width: 300, height: 54, label: "[5, 2, 4, 1]"}
+  - {type: box, id: sL, x: 90, y: 215, width: 190, height: 54, label: "[5, 2]"}
+  - {type: box, id: sR, x: 330, y: 215, width: 190, height: 54, label: "[4, 1]"}
+  - {type: box, id: s1, x: 70, y: 355, width: 64, height: 50, label: "5"}
+  - {type: box, id: s2, x: 190, y: 355, width: 64, height: 50, label: "2"}
+  - {type: box, id: s3, x: 330, y: 355, width: 64, height: 50, label: "4"}
+  - {type: box, id: s4, x: 450, y: 355, width: 64, height: 50, label: "1"}
+
+  - {type: arrow, id: a0l, from: {id: s0, side: bottom}, to: {id: sL, side: top}}
+  - {type: arrow, id: a0r, from: {id: s0, side: bottom}, to: {id: sR, side: top}}
+  - {type: arrow, id: aL1, from: {id: sL, side: bottom}, to: {id: s1, side: top}}
+  - {type: arrow, id: aL2, from: {id: sL, side: bottom}, to: {id: s2, side: top}}
+  - {type: arrow, id: aR3, from: {id: sR, side: bottom}, to: {id: s3, side: top}}
+  - {type: arrow, id: aR4, from: {id: sR, side: bottom}, to: {id: s4, side: top}}
+
+  - {type: box, id: mFinal, x: 810, y: 78, width: 300, height: 54, label: "[1, 2, 4, 5]"}
+  - {type: box, id: mL, x: 690, y: 215, width: 170, height: 54, label: "[2, 5]"}
+  - {type: box, id: mR, x: 960, y: 215, width: 170, height: 54, label: "[1, 4]"}
+  - {type: box, id: m5, x: 680, y: 355, width: 64, height: 50, label: "5"}
+  - {type: box, id: m2, x: 780, y: 355, width: 64, height: 50, label: "2"}
+  - {type: box, id: m4, x: 950, y: 355, width: 64, height: 50, label: "4"}
+  - {type: box, id: m1, x: 1050, y: 355, width: 64, height: 50, label: "1"}
+
+  - {type: arrow, id: am5, from: {id: m5, side: top}, to: {id: mL, side: bottom}}
+  - {type: arrow, id: am2, from: {id: m2, side: top}, to: {id: mL, side: bottom}}
+  - {type: arrow, id: am4, from: {id: m4, side: top}, to: {id: mR, side: bottom}}
+  - {type: arrow, id: am1, from: {id: m1, side: top}, to: {id: mR, side: bottom}}
+  - {type: arrow, id: amL, from: {id: mL, side: top}, to: {id: mFinal, side: bottom}}
+  - {type: arrow, id: amR, from: {id: mR, side: top}, to: {id: mFinal, side: bottom}}
+
+frames:
+  - focus: [s0]
+    camera: {x: 40, y: 20, width: 520, height: 470}
+    caption: 从整个数组 [5, 2, 4, 1] 开始；归并排序先一路拆到单元素，再合并回来。
+  - focus: [s0, sL, sR, a0l, a0r]
+    camera: {x: 40, y: 20, width: 520, height: 470}
+    caption: 第一次拆分：左半 [5, 2]，右半 [4, 1]。拆分只是分组，不改变元素顺序。
+  - focus: [sL, sR, s1, s2, s3, s4, aL1, aL2, aR3, aR4]
+    camera: {x: 40, y: 20, width: 520, height: 470}
+    caption: 继续拆到单元素：5、2、4、1。每个单元素本身就是一个有序段。
+  - focus: [m5, m2, mL, am5, am2]
+    camera: {x: 650, y: 20, width: 520, height: 470}
+    tone: ok
+    caption: 合并左边：5 和 2 比较，先放 2 再放 5，得到有序段 [2, 5]。
+  - focus: [m4, m1, mR, am4, am1]
+    camera: {x: 650, y: 20, width: 520, height: 470}
+    tone: ok
+    caption: 合并右边：4 和 1 比较，先放 1 再放 4，得到有序段 [1, 4]。
+  - focus: [mL, mR, mFinal, amL, amR]
+    camera: {x: 640, y: 20, width: 540, height: 470}
+    tone: ok
+    caption: 最后合并两个有序段 [2, 5] 和 [1, 4]：每次取两段头部较小的元素，得到 [1, 2, 4, 5]。
+  - focus: [mFinal]
+    camera: {x: 770, y: 40, width: 380, height: 200}
+    tone: ok
+    caption: 合并完成。重点不是 i/j 指针扫来扫去，而是「拆分到单元素，再逐层合并有序段」。
