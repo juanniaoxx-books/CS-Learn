@@ -4280,78 +4280,451 @@
 <aside class="note-intro">
 <p><strong>教材</strong>：<em>Stanley B. Lippman / Josée Lajoie / Barbara E. Moo · 5<sup>th</sup> Edition · 基于 C++11</em></p>
 </aside>
-<div class="schedule-wrapper">
-<table class="schedule-table schedule-table--fluid">
-  <thead>
-    <tr><th>日期</th><th>章节</th><th>学习内容</th><th>练习 · 产出</th></tr>
-  </thead>
-  <tbody>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W1</span> Day 1–7 · 第 1–3 章起步：类型与 string/vector</td></tr>
-    <tr><td>第1天</td><td><span class="schedule-chap">Ch.1</span></td><td>§1.1 编写一个简单的程序；§1.2 初识输入输出；§1.3 注释</td><td>编译第一个 main，理解 cout / cin / endl </td></tr>
-    <tr><td>第2天</td><td><span class="schedule-chap">Ch.1</span></td><td>§1.4 控制流；§1.5 类简介；§1.6 书店程序</td><td>写 while / for 求和；跑通 Sales_item 示例 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第3天</td><td><span class="schedule-chap">Ch.2</span></td><td>§2.1 基本内置类型</td><td>列表初始化、sizeof、有无符号混用的坑 </td></tr>
-    <tr><td>第4天</td><td><span class="schedule-chap">Ch.2</span></td><td>§2.2 变量</td><td>默认初始化、声明与定义、extern </td></tr>
-    <tr><td>第5天</td><td><span class="schedule-chap">Ch.2</span></td><td>§2.3 复合类型</td><td>引用与指针；指针 + const 的四种组合 </td></tr>
-    <tr><td>第6天</td><td><span class="schedule-chap">Ch.2</span></td><td>§2.4 const；§2.5 处理类型；§2.6 自定义数据结构</td><td>auto / decltype；写一个 Sales_data <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第7天</td><td><span class="schedule-chap">Ch.3</span></td><td>§3.1 using 声明；§3.2 string</td><td>string 的构造与常用操作 </td></tr>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W2</span> Day 8–14 · 第 3–5 章：数组、表达式、语句</td></tr>
-    <tr><td>第8天</td><td><span class="schedule-chap">Ch.3</span></td><td>§3.3 vector</td><td>push_back、范围 for、size_type </td></tr>
-    <tr><td>第9天</td><td><span class="schedule-chap">Ch.3</span></td><td>§3.4 迭代器</td><td>begin / end、迭代器运算、失效场景 </td></tr>
-    <tr><td>第10天</td><td><span class="schedule-chap">Ch.3</span></td><td>§3.5 数组；§3.6 多维数组</td><td>数组与指针、C 风格字符串、范围 for 的坑 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第11天</td><td><span class="schedule-chap">Ch.4</span></td><td>§4.1–4.6 基础 / 算术 / 逻辑 / 赋值 / 递增 / 成员访问</td><td>求值顺序、短路求值、左值右值 </td></tr>
-    <tr><td>第12天</td><td><span class="schedule-chap">Ch.4</span></td><td>§4.7–4.12 条件 / 位 / sizeof / 逗号 / 类型转换 / 优先级</td><td>隐式转换规则、位运算、优先级表 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第13天</td><td><span class="schedule-chap">Ch.5</span></td><td>§5.1–5.4 简单语句 / 作用域 / 条件 / 迭代</td><td>悬垂 else、switch 的 case 标号与 break </td></tr>
-    <tr><td>第14天</td><td><span class="schedule-chap">Ch.5</span></td><td>§5.5 跳转语句；§5.6 try 语句块和异常处理</td><td>break / continue / goto、try-catch <span class="schedule-lab">✓</span></td></tr>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W3</span> Day 15–21 · 第 6–7 章：函数与类</td></tr>
-    <tr><td>第15天</td><td><span class="schedule-chap">Ch.6</span></td><td>§6.1 函数基础；§6.2 参数传递</td><td>局部静态对象、引用传参、数组形参 </td></tr>
-    <tr><td>第16天</td><td><span class="schedule-chap">Ch.6</span></td><td>§6.3 返回类型和 return；§6.4 函数重载</td><td>返回引用、重载与 const 形参 </td></tr>
-    <tr><td>第17天</td><td><span class="schedule-chap">Ch.6</span></td><td>§6.5 特殊用途；§6.6 函数匹配；§6.7 函数指针</td><td>默认实参 / inline / constexpr；函数指针 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第18天</td><td><span class="schedule-chap">Ch.7</span></td><td>§7.1 定义抽象数据类型</td><td>成员函数、this、const 成员函数 </td></tr>
-    <tr><td>第19天</td><td><span class="schedule-chap">Ch.7</span></td><td>§7.2 访问控制与封装；§7.3 类的其他特性</td><td>friend、类型成员、内联函数 </td></tr>
-    <tr><td>第20天</td><td><span class="schedule-chap">Ch.7</span></td><td>§7.4 类的作用域；§7.5 构造函数再探</td><td>名字查找、初始化列表、委托构造 </td></tr>
-    <tr><td>第21天</td><td><span class="schedule-chap">Ch.7</span></td><td>§7.6 类的静态成员</td><td>static 成员的定义与使用 <span class="schedule-lab">✓</span></td></tr>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W4</span> Day 22–28 · 第 8–10 章：IO、容器、算法</td></tr>
-    <tr><td>第22天</td><td><span class="schedule-chap">Ch.8</span></td><td>§8.1 IO 类</td><td>流的状态、缓冲区、条件状态 </td></tr>
-    <tr><td>第23天</td><td><span class="schedule-chap">Ch.8</span></td><td>§8.2 文件输入输出；§8.3 string 流</td><td>ifstream / ofstream / stringstream <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第24天</td><td><span class="schedule-chap">Ch.9</span></td><td>§9.1 顺序容器概述；§9.2 容器库概览</td><td>容器选型、迭代器范围 </td></tr>
-    <tr><td>第25天</td><td><span class="schedule-chap">Ch.9</span></td><td>§9.3 顺序容器操作；§9.4 vector 增长</td><td>insert / erase 的迭代器失效、capacity </td></tr>
-    <tr><td>第26天</td><td><span class="schedule-chap">Ch.9</span></td><td>§9.5 额外的 string 操作；§9.6 容器适配器</td><td>数值转换、stack / queue / priority_queue <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第27天</td><td><span class="schedule-chap">Ch.10</span></td><td>§10.1 概述；§10.2 初识泛型算法</td><td>find / count / accumulate / sort </td></tr>
-    <tr><td>第28天</td><td><span class="schedule-chap">Ch.10</span></td><td>§10.3 定制操作</td><td>lambda、bind、可调用对象 </td></tr>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W5</span> Day 29–35 · 第 10–12 章：算法收尾、关联容器、动态内存</td></tr>
-    <tr><td>第29天</td><td><span class="schedule-chap">Ch.10</span></td><td>§10.4–10.6 再探迭代器 / 算法结构 / 特定容器算法</td><td>插入迭代器、算法分类、list 的成员算法 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第30天</td><td><span class="schedule-chap">Ch.11</span></td><td>§11.1 使用关联容器；§11.2 关联容器概述</td><td>map / set、pair、关键字类型的要求 </td></tr>
-    <tr><td>第31天</td><td><span class="schedule-chap">Ch.11</span></td><td>§11.3 关联容器操作</td><td>下标、insert、find、范围查询 </td></tr>
-    <tr><td>第32天</td><td><span class="schedule-chap">Ch.11</span></td><td>§11.4 无序容器</td><td>桶、哈希、自定义类型做关键字 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第33天</td><td><span class="schedule-chap">Ch.12</span></td><td>§12.1 智能指针</td><td>shared_ptr / unique_ptr / weak_ptr </td></tr>
-    <tr><td>第34天</td><td><span class="schedule-chap">Ch.12</span></td><td>§12.1 动态内存与异常</td><td>new / delete、RAII、引用计数 </td></tr>
-    <tr><td>第35天</td><td><span class="schedule-chap">Ch.12</span></td><td>§12.2 动态数组</td><td>allocator、动态数组的坑 </td></tr>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W6</span> Day 36–42 · 第 12–14 章：动态内存收尾、拷贝控制、重载</td></tr>
-    <tr><td>第36天</td><td><span class="schedule-chap">Ch.12</span></td><td>§12.3 文本查询程序</td><td>用智能指针重写 TextQuery <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第37天</td><td><span class="schedule-chap">Ch.13</span></td><td>§13.1 拷贝、赋值与销毁</td><td>拷贝构造 / 拷贝赋值 / 析构 </td></tr>
-    <tr><td>第38天</td><td><span class="schedule-chap">Ch.13</span></td><td>§13.2 拷贝控制和资源管理</td><td>三法则 / 五法则、引用计数 </td></tr>
-    <tr><td>第39天</td><td><span class="schedule-chap">Ch.13</span></td><td>§13.3 交换；§13.4 拷贝控制示例；§13.5 动态内存管理类</td><td>swap、StrVec 的移动与拷贝 </td></tr>
-    <tr><td>第40天</td><td><span class="schedule-chap">Ch.13</span></td><td>§13.6 对象移动</td><td>右值引用、移动构造 / 移动赋值、std::move <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第41天</td><td><span class="schedule-chap">Ch.14</span></td><td>§14.1–14.4 基本概念 / IO 运算符 / 算术与关系 / 赋值</td><td>重载的原则、IO 运算符的写法 </td></tr>
-    <tr><td>第42天</td><td><span class="schedule-chap">Ch.14</span></td><td>§14.5–14.7 下标 / 递增递减 / 成员访问</td><td>operator[]、operator++、operator-&gt; </td></tr>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W7</span> Day 43–49 · 第 14–16 章：重载收尾、OOP、模板</td></tr>
-    <tr><td>第43天</td><td><span class="schedule-chap">Ch.14</span></td><td>§14.8 函数调用；§14.9 类型转换与运算符</td><td>函数对象、转换运算符 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第44天</td><td><span class="schedule-chap">Ch.15</span></td><td>§15.1 概述；§15.2 定义基类和派生类</td><td>虚函数、override、动态绑定 </td></tr>
-    <tr><td>第45天</td><td><span class="schedule-chap">Ch.15</span></td><td>§15.3 虚函数；§15.4 抽象基类</td><td>纯虚函数、抽象类、final </td></tr>
-    <tr><td>第46天</td><td><span class="schedule-chap">Ch.15</span></td><td>§15.5 访问控制；§15.6 作用域；§15.7 构造与拷贝控制</td><td>protected、继承中的构造 / 析构顺序 </td></tr>
-    <tr><td>第47天</td><td><span class="schedule-chap">Ch.15</span></td><td>§15.8 容器与继承；§15.9 文本查询再探</td><td>用指针容器保存多态对象 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第48天</td><td><span class="schedule-chap">Ch.16</span></td><td>§16.1 定义模板（函数模板）</td><td>模板参数、实例化、模板与 inline </td></tr>
-    <tr><td>第49天</td><td><span class="schedule-chap">Ch.16</span></td><td>§16.1 定义模板（类模板）</td><td>类模板成员、模板友元、成员模板 </td></tr>
-    <tr class="week-separator"><td colspan="4"><span>⚡ W8</span> Day 50–56 · 第 16 章收尾 + 缓冲 + 总复习</td></tr>
-    <tr><td>第50天</td><td><span class="schedule-chap">Ch.16</span></td><td>§16.2 模板实参推断</td><td>推断规则、显式实参、引用折叠 </td></tr>
-    <tr><td>第51天</td><td><span class="schedule-chap">Ch.16</span></td><td>§16.3 重载与模板；§16.4 可变参数模板</td><td>重载决议、参数包展开 </td></tr>
-    <tr><td>第52天</td><td><span class="schedule-chap">Ch.16</span></td><td>§16.5 模板特例化</td><td>全特化 / 偏特化、特例化的匹配 <span class="schedule-lab">✓</span></td></tr>
-    <tr><td>第53天</td><td><span class="schedule-chap">缓冲</span></td><td>缓冲：补第 1–12 章练习</td><td>把错题 / 没跑通的示例补完 </td></tr>
-    <tr><td>第54天</td><td><span class="schedule-chap">缓冲</span></td><td>缓冲：补第 13–16 章练习</td><td>移动语义、模板练习 </td></tr>
-    <tr><td>第55天</td><td><span class="schedule-chap">缓冲</span></td><td>综合：复刻 TextQuery + StrVec</td><td>脱离书本，从零写一遍 </td></tr>
-    <tr><td>第56天</td><td><span class="schedule-chap">缓冲</span></td><td>总复习：过目录 + 自测</td><td>每个知识点能写出最小示例 <span class="schedule-lab">✓</span></td></tr>
-  </tbody>
-</table>
+<div class="weeks" data-weeks>
+<div class="weeks__bar">
+<button type="button" class="weeks__nav" data-week-prev aria-label="上一周" title="上一周">←</button>
+<div class="weeks__tabs" role="tablist" aria-label="周计划">
+<button type="button" class="weeks__tab is-active" id="weeks-0-0-tab" data-week-tab="0" role="tab" aria-selected="true" aria-controls="weeks-0-0-panel" tabindex="0">W1</button><button type="button" class="weeks__tab" id="weeks-0-1-tab" data-week-tab="1" role="tab" aria-selected="false" aria-controls="weeks-0-1-panel" tabindex="-1">W2</button><button type="button" class="weeks__tab" id="weeks-0-2-tab" data-week-tab="2" role="tab" aria-selected="false" aria-controls="weeks-0-2-panel" tabindex="-1">W3</button><button type="button" class="weeks__tab" id="weeks-0-3-tab" data-week-tab="3" role="tab" aria-selected="false" aria-controls="weeks-0-3-panel" tabindex="-1">W4</button><button type="button" class="weeks__tab" id="weeks-0-4-tab" data-week-tab="4" role="tab" aria-selected="false" aria-controls="weeks-0-4-panel" tabindex="-1">W5</button><button type="button" class="weeks__tab" id="weeks-0-5-tab" data-week-tab="5" role="tab" aria-selected="false" aria-controls="weeks-0-5-panel" tabindex="-1">W6</button><button type="button" class="weeks__tab" id="weeks-0-6-tab" data-week-tab="6" role="tab" aria-selected="false" aria-controls="weeks-0-6-panel" tabindex="-1">W7</button><button type="button" class="weeks__tab" id="weeks-0-7-tab" data-week-tab="7" role="tab" aria-selected="false" aria-controls="weeks-0-7-panel" tabindex="-1">W8</button>
+</div>
+<button type="button" class="weeks__nav" data-week-next aria-label="下一周" title="下一周">→</button>
+<span class="weeks__count" data-week-count aria-live="polite">1 / 8</span>
+</div>
+<div class="weeks__panels">
+
+<div class="weeks__panel is-active" id="weeks-0-0-panel" data-week-panel="0" role="tabpanel" aria-labelledby="weeks-0-0-tab"><div class="weeks__title">W1 Day 1–7 · 第 1–3 章起步：类型与 string/vector</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1天</td>
+<td><span class="schedule-chap">Ch.1</span></td>
+<td>§1.1 编写一个简单的程序；§1.2 初识输入输出；§1.3 注释</td>
+<td>编译第一个 main，理解 cout / cin / endl</td>
+</tr>
+<tr>
+<td>第2天</td>
+<td><span class="schedule-chap">Ch.1</span></td>
+<td>§1.4 控制流；§1.5 类简介；§1.6 书店程序</td>
+<td>写 while / for 求和；跑通 Sales_item 示例 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第3天</td>
+<td><span class="schedule-chap">Ch.2</span></td>
+<td>§2.1 基本内置类型</td>
+<td>列表初始化、sizeof、有无符号混用的坑</td>
+</tr>
+<tr>
+<td>第4天</td>
+<td><span class="schedule-chap">Ch.2</span></td>
+<td>§2.2 变量</td>
+<td>默认初始化、声明与定义、extern</td>
+</tr>
+<tr>
+<td>第5天</td>
+<td><span class="schedule-chap">Ch.2</span></td>
+<td>§2.3 复合类型</td>
+<td>引用与指针；指针 + const 的四种组合</td>
+</tr>
+<tr>
+<td>第6天</td>
+<td><span class="schedule-chap">Ch.2</span></td>
+<td>§2.4 const；§2.5 处理类型；§2.6 自定义数据结构</td>
+<td>auto / decltype；写一个 Sales_data <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第7天</td>
+<td><span class="schedule-chap">Ch.3</span></td>
+<td>§3.1 using 声明；§3.2 string</td>
+<td>string 的构造与常用操作</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-1-panel" data-week-panel="1" role="tabpanel" aria-labelledby="weeks-0-1-tab"><div class="weeks__title">W2 Day 8–14 · 第 3–5 章：数组、表达式、语句</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第8天</td>
+<td><span class="schedule-chap">Ch.3</span></td>
+<td>§3.3 vector</td>
+<td>push_back、范围 for、size_type</td>
+</tr>
+<tr>
+<td>第9天</td>
+<td><span class="schedule-chap">Ch.3</span></td>
+<td>§3.4 迭代器</td>
+<td>begin / end、迭代器运算、失效场景</td>
+</tr>
+<tr>
+<td>第10天</td>
+<td><span class="schedule-chap">Ch.3</span></td>
+<td>§3.5 数组；§3.6 多维数组</td>
+<td>数组与指针、C 风格字符串、范围 for 的坑 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第11天</td>
+<td><span class="schedule-chap">Ch.4</span></td>
+<td>§4.1–4.6 基础 / 算术 / 逻辑 / 赋值 / 递增 / 成员访问</td>
+<td>求值顺序、短路求值、左值右值</td>
+</tr>
+<tr>
+<td>第12天</td>
+<td><span class="schedule-chap">Ch.4</span></td>
+<td>§4.7–4.12 条件 / 位 / sizeof / 逗号 / 类型转换 / 优先级</td>
+<td>隐式转换规则、位运算、优先级表 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第13天</td>
+<td><span class="schedule-chap">Ch.5</span></td>
+<td>§5.1–5.4 简单语句 / 作用域 / 条件 / 迭代</td>
+<td>悬垂 else、switch 的 case 标号与 break</td>
+</tr>
+<tr>
+<td>第14天</td>
+<td><span class="schedule-chap">Ch.5</span></td>
+<td>§5.5 跳转语句；§5.6 try 语句块和异常处理</td>
+<td>break / continue / goto、try-catch <span class="schedule-lab">✓</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-2-panel" data-week-panel="2" role="tabpanel" aria-labelledby="weeks-0-2-tab"><div class="weeks__title">W3 Day 15–21 · 第 6–7 章：函数与类</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第15天</td>
+<td><span class="schedule-chap">Ch.6</span></td>
+<td>§6.1 函数基础；§6.2 参数传递</td>
+<td>局部静态对象、引用传参、数组形参</td>
+</tr>
+<tr>
+<td>第16天</td>
+<td><span class="schedule-chap">Ch.6</span></td>
+<td>§6.3 返回类型和 return；§6.4 函数重载</td>
+<td>返回引用、重载与 const 形参</td>
+</tr>
+<tr>
+<td>第17天</td>
+<td><span class="schedule-chap">Ch.6</span></td>
+<td>§6.5 特殊用途；§6.6 函数匹配；§6.7 函数指针</td>
+<td>默认实参 / inline / constexpr；函数指针 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第18天</td>
+<td><span class="schedule-chap">Ch.7</span></td>
+<td>§7.1 定义抽象数据类型</td>
+<td>成员函数、this、const 成员函数</td>
+</tr>
+<tr>
+<td>第19天</td>
+<td><span class="schedule-chap">Ch.7</span></td>
+<td>§7.2 访问控制与封装；§7.3 类的其他特性</td>
+<td>friend、类型成员、内联函数</td>
+</tr>
+<tr>
+<td>第20天</td>
+<td><span class="schedule-chap">Ch.7</span></td>
+<td>§7.4 类的作用域；§7.5 构造函数再探</td>
+<td>名字查找、初始化列表、委托构造</td>
+</tr>
+<tr>
+<td>第21天</td>
+<td><span class="schedule-chap">Ch.7</span></td>
+<td>§7.6 类的静态成员</td>
+<td>static 成员的定义与使用 <span class="schedule-lab">✓</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-3-panel" data-week-panel="3" role="tabpanel" aria-labelledby="weeks-0-3-tab"><div class="weeks__title">W4 Day 22–28 · 第 8–10 章：IO、容器、算法</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第22天</td>
+<td><span class="schedule-chap">Ch.8</span></td>
+<td>§8.1 IO 类</td>
+<td>流的状态、缓冲区、条件状态</td>
+</tr>
+<tr>
+<td>第23天</td>
+<td><span class="schedule-chap">Ch.8</span></td>
+<td>§8.2 文件输入输出；§8.3 string 流</td>
+<td>ifstream / ofstream / stringstream <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第24天</td>
+<td><span class="schedule-chap">Ch.9</span></td>
+<td>§9.1 顺序容器概述；§9.2 容器库概览</td>
+<td>容器选型、迭代器范围</td>
+</tr>
+<tr>
+<td>第25天</td>
+<td><span class="schedule-chap">Ch.9</span></td>
+<td>§9.3 顺序容器操作；§9.4 vector 增长</td>
+<td>insert / erase 的迭代器失效、capacity</td>
+</tr>
+<tr>
+<td>第26天</td>
+<td><span class="schedule-chap">Ch.9</span></td>
+<td>§9.5 额外的 string 操作；§9.6 容器适配器</td>
+<td>数值转换、stack / queue / priority_queue <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第27天</td>
+<td><span class="schedule-chap">Ch.10</span></td>
+<td>§10.1 概述；§10.2 初识泛型算法</td>
+<td>find / count / accumulate / sort</td>
+</tr>
+<tr>
+<td>第28天</td>
+<td><span class="schedule-chap">Ch.10</span></td>
+<td>§10.3 定制操作</td>
+<td>lambda、bind、可调用对象</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-4-panel" data-week-panel="4" role="tabpanel" aria-labelledby="weeks-0-4-tab"><div class="weeks__title">W5 Day 29–35 · 第 10–12 章：算法收尾、关联容器、动态内存</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第29天</td>
+<td><span class="schedule-chap">Ch.10</span></td>
+<td>§10.4–10.6 再探迭代器 / 算法结构 / 特定容器算法</td>
+<td>插入迭代器、算法分类、list 的成员算法 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第30天</td>
+<td><span class="schedule-chap">Ch.11</span></td>
+<td>§11.1 使用关联容器；§11.2 关联容器概述</td>
+<td>map / set、pair、关键字类型的要求</td>
+</tr>
+<tr>
+<td>第31天</td>
+<td><span class="schedule-chap">Ch.11</span></td>
+<td>§11.3 关联容器操作</td>
+<td>下标、insert、find、范围查询</td>
+</tr>
+<tr>
+<td>第32天</td>
+<td><span class="schedule-chap">Ch.11</span></td>
+<td>§11.4 无序容器</td>
+<td>桶、哈希、自定义类型做关键字 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第33天</td>
+<td><span class="schedule-chap">Ch.12</span></td>
+<td>§12.1 智能指针</td>
+<td>shared_ptr / unique_ptr / weak_ptr</td>
+</tr>
+<tr>
+<td>第34天</td>
+<td><span class="schedule-chap">Ch.12</span></td>
+<td>§12.1 动态内存与异常</td>
+<td>new / delete、RAII、引用计数</td>
+</tr>
+<tr>
+<td>第35天</td>
+<td><span class="schedule-chap">Ch.12</span></td>
+<td>§12.2 动态数组</td>
+<td>allocator、动态数组的坑</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-5-panel" data-week-panel="5" role="tabpanel" aria-labelledby="weeks-0-5-tab"><div class="weeks__title">W6 Day 36–42 · 第 12–14 章：动态内存收尾、拷贝控制、重载</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第36天</td>
+<td><span class="schedule-chap">Ch.12</span></td>
+<td>§12.3 文本查询程序</td>
+<td>用智能指针重写 TextQuery <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第37天</td>
+<td><span class="schedule-chap">Ch.13</span></td>
+<td>§13.1 拷贝、赋值与销毁</td>
+<td>拷贝构造 / 拷贝赋值 / 析构</td>
+</tr>
+<tr>
+<td>第38天</td>
+<td><span class="schedule-chap">Ch.13</span></td>
+<td>§13.2 拷贝控制和资源管理</td>
+<td>三法则 / 五法则、引用计数</td>
+</tr>
+<tr>
+<td>第39天</td>
+<td><span class="schedule-chap">Ch.13</span></td>
+<td>§13.3 交换；§13.4 拷贝控制示例；§13.5 动态内存管理类</td>
+<td>swap、StrVec 的移动与拷贝</td>
+</tr>
+<tr>
+<td>第40天</td>
+<td><span class="schedule-chap">Ch.13</span></td>
+<td>§13.6 对象移动</td>
+<td>右值引用、移动构造 / 移动赋值、std::move <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第41天</td>
+<td><span class="schedule-chap">Ch.14</span></td>
+<td>§14.1–14.4 基本概念 / IO 运算符 / 算术与关系 / 赋值</td>
+<td>重载的原则、IO 运算符的写法</td>
+</tr>
+<tr>
+<td>第42天</td>
+<td><span class="schedule-chap">Ch.14</span></td>
+<td>§14.5–14.7 下标 / 递增递减 / 成员访问</td>
+<td>operator[]、operator++、operator-&gt;</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-6-panel" data-week-panel="6" role="tabpanel" aria-labelledby="weeks-0-6-tab"><div class="weeks__title">W7 Day 43–49 · 第 14–16 章：重载收尾、OOP、模板</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第43天</td>
+<td><span class="schedule-chap">Ch.14</span></td>
+<td>§14.8 函数调用；§14.9 类型转换与运算符</td>
+<td>函数对象、转换运算符 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第44天</td>
+<td><span class="schedule-chap">Ch.15</span></td>
+<td>§15.1 概述；§15.2 定义基类和派生类</td>
+<td>虚函数、override、动态绑定</td>
+</tr>
+<tr>
+<td>第45天</td>
+<td><span class="schedule-chap">Ch.15</span></td>
+<td>§15.3 虚函数；§15.4 抽象基类</td>
+<td>纯虚函数、抽象类、final</td>
+</tr>
+<tr>
+<td>第46天</td>
+<td><span class="schedule-chap">Ch.15</span></td>
+<td>§15.5 访问控制；§15.6 作用域；§15.7 构造与拷贝控制</td>
+<td>protected、继承中的构造 / 析构顺序</td>
+</tr>
+<tr>
+<td>第47天</td>
+<td><span class="schedule-chap">Ch.15</span></td>
+<td>§15.8 容器与继承；§15.9 文本查询再探</td>
+<td>用指针容器保存多态对象 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第48天</td>
+<td><span class="schedule-chap">Ch.16</span></td>
+<td>§16.1 定义模板（函数模板）</td>
+<td>模板参数、实例化、模板与 inline</td>
+</tr>
+<tr>
+<td>第49天</td>
+<td><span class="schedule-chap">Ch.16</span></td>
+<td>§16.1 定义模板（类模板）</td>
+<td>类模板成员、模板友元、成员模板</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-7-panel" data-week-panel="7" role="tabpanel" aria-labelledby="weeks-0-7-tab"><div class="weeks__title">W8 Day 50–56 · 第 16 章收尾 + 缓冲 + 总复习</div><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>章节</th>
+<th>学习内容</th>
+<th>练习 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第50天</td>
+<td><span class="schedule-chap">Ch.16</span></td>
+<td>§16.2 模板实参推断</td>
+<td>推断规则、显式实参、引用折叠</td>
+</tr>
+<tr>
+<td>第51天</td>
+<td><span class="schedule-chap">Ch.16</span></td>
+<td>§16.3 重载与模板；§16.4 可变参数模板</td>
+<td>重载决议、参数包展开</td>
+</tr>
+<tr>
+<td>第52天</td>
+<td><span class="schedule-chap">Ch.16</span></td>
+<td>§16.5 模板特例化</td>
+<td>全特化 / 偏特化、特例化的匹配 <span class="schedule-lab">✓</span></td>
+</tr>
+<tr>
+<td>第53天</td>
+<td><span class="schedule-chap">缓冲</span></td>
+<td>缓冲：补第 1–12 章练习</td>
+<td>把错题 / 没跑通的示例补完</td>
+</tr>
+<tr>
+<td>第54天</td>
+<td><span class="schedule-chap">缓冲</span></td>
+<td>缓冲：补第 13–16 章练习</td>
+<td>移动语义、模板练习</td>
+</tr>
+<tr>
+<td>第55天</td>
+<td><span class="schedule-chap">缓冲</span></td>
+<td>综合：复刻 TextQuery + StrVec</td>
+<td>脱离书本，从零写一遍</td>
+</tr>
+<tr>
+<td>第56天</td>
+<td><span class="schedule-chap">缓冲</span></td>
+<td>总复习：过目录 + 自测</td>
+<td>每个知识点能写出最小示例 <span class="schedule-lab">✓</span></td>
+</tr>
+</tbody>
+</table></div>
+
+</div>
 </div>
 
 <h2 id="_1">笔记打卡<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>

@@ -50,7 +50,8 @@
         'components/scroll-progress.js',
         'components/scroll-memory.js',
         'components/gallery.js',
-        'components/page-nav.js'
+        'components/page-nav.js',
+        'components/weeks.js'
     ];
 
     function pageModules() {

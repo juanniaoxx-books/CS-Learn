@@ -4349,93 +4349,459 @@
 </ul>
 </div>
 <h2 id="schedule">8 周日程<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
-<div class="schedule-wrapper">
-<table class="schedule-table schedule-table--fluid" style="table-layout: fixed; min-width: 600px">
-  <thead>
-    <tr><th style="width: 13%">日期</th><th style="width: 14%">主题</th><th style="width: 42%">学习内容与任务</th><th style="width: 31%">阅读 · 产出</th></tr>
-  </thead>
-  <tbody>
-    <!-- ==================== WEEK 1 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 1</span> 网络基础 · Day 1-7 · 验收：抓包讲清一次 DNS + HTTP 的全过程</td></tr>
-    <tr><td>第1天</td><td><span class="schedule-chap">导论</span></td><td>课程地图：分层、协议、封装、复用；评分与 8 个 checkpoint 的关系</td><td>读 logistics · <span class="schedule-lab">装环境</span></td></tr>
-    <tr><td>第2天</td><td><span class="schedule-chap">封装</span></td><td>Datagrams, encapsulation, multiplexing：IP 包如何套 TCP、TCP 如何套 HTTP</td><td>看讲义 · <span class="schedule-lab">C0 开</span></td></tr>
-    <tr><td>第3天</td><td><span class="schedule-chap">可靠性</span></td><td>Reliability from unreliability：校验、ACK、重传、序号如何把不可靠变可靠</td><td>看笔记 · 画状态图</td></tr>
-    <tr><td>第4天</td><td><span class="schedule-chap">实验</span></td><td>Linux 环境：UTM / VirtualBox / Docker · C++23 · CMake · tcpdump / tshark</td><td>跑通 <code>cmake --build build</code></td></tr>
-    <tr><td>第5天</td><td><span class="schedule-chap">C0</span></td><td>ByteStream：<code>read/write/peek/pop</code> 的接口与边界（容量、EOF）</td><td><span class="schedule-lab">C0 ByteStream</span></td></tr>
-    <tr><td>第6天</td><td><span class="schedule-chap">C0</span></td><td>压测与边界：读写交错、零长度、超大写入；性能到 0.1 Gbit/s 量级</td><td><span class="schedule-lab">C0 测试</span></td></tr>
-    <tr><td>第7天</td><td><span class="schedule-chap">实验</span></td><td>C0 收尾 + 抓一次真实 DNS/HTTP，对照「分层」看每一层</td><td><span class="schedule-lab">C0 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
+<div class="weeks" data-weeks>
+<div class="weeks__bar">
+<button type="button" class="weeks__nav" data-week-prev aria-label="上一周" title="上一周">←</button>
+<div class="weeks__tabs" role="tablist" aria-label="周计划">
+<button type="button" class="weeks__tab is-active" id="weeks-0-0-tab" data-week-tab="0" role="tab" aria-selected="true" aria-controls="weeks-0-0-panel" tabindex="0">WEEK 1</button><button type="button" class="weeks__tab" id="weeks-0-1-tab" data-week-tab="1" role="tab" aria-selected="false" aria-controls="weeks-0-1-panel" tabindex="-1">WEEK 2</button><button type="button" class="weeks__tab" id="weeks-0-2-tab" data-week-tab="2" role="tab" aria-selected="false" aria-controls="weeks-0-2-panel" tabindex="-1">WEEK 3</button><button type="button" class="weeks__tab" id="weeks-0-3-tab" data-week-tab="3" role="tab" aria-selected="false" aria-controls="weeks-0-3-panel" tabindex="-1">WEEK 4</button><button type="button" class="weeks__tab" id="weeks-0-4-tab" data-week-tab="4" role="tab" aria-selected="false" aria-controls="weeks-0-4-panel" tabindex="-1">WEEK 5</button><button type="button" class="weeks__tab" id="weeks-0-5-tab" data-week-tab="5" role="tab" aria-selected="false" aria-controls="weeks-0-5-panel" tabindex="-1">WEEK 6</button><button type="button" class="weeks__tab" id="weeks-0-6-tab" data-week-tab="6" role="tab" aria-selected="false" aria-controls="weeks-0-6-panel" tabindex="-1">WEEK 7</button><button type="button" class="weeks__tab" id="weeks-0-7-tab" data-week-tab="7" role="tab" aria-selected="false" aria-controls="weeks-0-7-panel" tabindex="-1">WEEK 8</button>
+</div>
+<button type="button" class="weeks__nav" data-week-next aria-label="下一周" title="下一周">→</button>
+<span class="weeks__count" data-week-count aria-live="polite">1 / 8</span>
+</div>
+<div class="weeks__panels">
 
-    <!-- ==================== WEEK 2 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 2</span> 可靠字节流与 TCP · Day 8-14 · 验收：手算序号 / ACK / 窗口</td></tr>
-    <tr><td>第8天</td><td><span class="schedule-chap">TCP</span></td><td>TCP I：字节流语义、序号与确认号、接收窗口、累计确认</td><td>看讲义 + 笔记</td></tr>
-    <tr><td>第9天</td><td><span class="schedule-chap">TCP</span></td><td>TCP I 续：三次握手、状态机、TIME_WAIT、四次挥手</td><td>抓包对照状态迁移</td></tr>
-    <tr><td>第10天</td><td><span class="schedule-chap">C1</span></td><td>StreamReassembler：乱序子串拼回字节流；容量与「已写未读」的边界</td><td><span class="schedule-lab">C1 开</span></td></tr>
-    <tr><td>第11天</td><td><span class="schedule-chap">C1</span></td><td>重复、重叠、跨边界子串；FIN 与 EOF 的处理顺序</td><td><span class="schedule-lab">C1 实现</span></td></tr>
-    <tr><td>第12天</td><td><span class="schedule-chap">C1</span></td><td>C1 测试与性能：内存放大、区间合并、自己补边界用例</td><td><span class="schedule-lab">C1 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
-    <tr><td>第13天</td><td><span class="schedule-chap">TCP细节</span></td><td>TCP Particulars：选项、Nagle、延迟 ACK、keepalive、路径 MTU</td><td>看 Slides</td></tr>
-    <tr><td>第14天</td><td><span class="schedule-chap">复习</span></td><td>回炉：TCP 头逐字段解释 + 一次真实连接的握手/挥手抓包</td><td>抓包报告</td></tr>
+<div class="weeks__panel is-active" id="weeks-0-0-panel" data-week-panel="0" role="tabpanel" aria-labelledby="weeks-0-0-tab"><div class="weeks__title">WEEK 1 网络基础</div><p>Day 1-7 · 验收：抓包讲清一次 DNS + HTTP 的全过程</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1天</td>
+<td><span class="schedule-chap">导论</span></td>
+<td>课程地图：分层、协议、封装、复用；评分与 8 个 checkpoint 的关系</td>
+<td>读 logistics · <span class="schedule-lab">装环境</span></td>
+</tr>
+<tr>
+<td>第2天</td>
+<td><span class="schedule-chap">封装</span></td>
+<td>Datagrams, encapsulation, multiplexing：IP 包如何套 TCP、TCP 如何套 HTTP</td>
+<td>看讲义 · <span class="schedule-lab">C0 开</span></td>
+</tr>
+<tr>
+<td>第3天</td>
+<td><span class="schedule-chap">可靠性</span></td>
+<td>Reliability from unreliability：校验、ACK、重传、序号如何把不可靠变可靠</td>
+<td>看笔记 · 画状态图</td>
+</tr>
+<tr>
+<td>第4天</td>
+<td><span class="schedule-chap">实验</span></td>
+<td>Linux 环境：UTM / VirtualBox / Docker · C++23 · CMake · tcpdump / tshark</td>
+<td>跑通 <code>cmake --build build</code></td>
+</tr>
+<tr>
+<td>第5天</td>
+<td><span class="schedule-chap">C0</span></td>
+<td>ByteStream：<code>read/write/peek/pop</code> 的接口与边界（容量、EOF）</td>
+<td><span class="schedule-lab">C0 ByteStream</span></td>
+</tr>
+<tr>
+<td>第6天</td>
+<td><span class="schedule-chap">C0</span></td>
+<td>压测与边界：读写交错、零长度、超大写入；性能到 0.1 Gbit/s 量级</td>
+<td><span class="schedule-lab">C0 测试</span></td>
+</tr>
+<tr>
+<td>第7天</td>
+<td><span class="schedule-chap">实验</span></td>
+<td>C0 收尾 + 抓一次真实 DNS/HTTP，对照「分层」看每一层</td>
+<td><span class="schedule-lab">C0 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-1-panel" data-week-panel="1" role="tabpanel" aria-labelledby="weeks-0-1-tab"><div class="weeks__title">WEEK 2 可靠字节流与 TCP</div><p>Day 8-14 · 验收：手算序号 / ACK / 窗口</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第8天</td>
+<td><span class="schedule-chap">TCP</span></td>
+<td>TCP I：字节流语义、序号与确认号、接收窗口、累计确认</td>
+<td>看讲义 + 笔记</td>
+</tr>
+<tr>
+<td>第9天</td>
+<td><span class="schedule-chap">TCP</span></td>
+<td>TCP I 续：三次握手、状态机、TIME_WAIT、四次挥手</td>
+<td>抓包对照状态迁移</td>
+</tr>
+<tr>
+<td>第10天</td>
+<td><span class="schedule-chap">C1</span></td>
+<td>StreamReassembler：乱序子串拼回字节流；容量与「已写未读」的边界</td>
+<td><span class="schedule-lab">C1 开</span></td>
+</tr>
+<tr>
+<td>第11天</td>
+<td><span class="schedule-chap">C1</span></td>
+<td>重复、重叠、跨边界子串；FIN 与 EOF 的处理顺序</td>
+<td><span class="schedule-lab">C1 实现</span></td>
+</tr>
+<tr>
+<td>第12天</td>
+<td><span class="schedule-chap">C1</span></td>
+<td>C1 测试与性能：内存放大、区间合并、自己补边界用例</td>
+<td><span class="schedule-lab">C1 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+<tr>
+<td>第13天</td>
+<td><span class="schedule-chap">TCP细节</span></td>
+<td>TCP Particulars：选项、Nagle、延迟 ACK、keepalive、路径 MTU</td>
+<td>看 Slides</td>
+</tr>
+<tr>
+<td>第14天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>回炉：TCP 头逐字段解释 + 一次真实连接的握手/挥手抓包</td>
+<td>抓包报告</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-2-panel" data-week-panel="2" role="tabpanel" aria-labelledby="weeks-0-2-tab"><div class="weeks__title">WEEK 3 TCP 收发端</div><p>Day 15-21 · 验收：自写 TCP 与真实服务器通信</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第15天</td>
+<td><span class="schedule-chap">C2</span></td>
+<td>TCPReceiver：seqno ↔ stream index 的换算、SYN/FIN 各占一个序号</td>
+<td><span class="schedule-lab">C2 开</span></td>
+</tr>
+<tr>
+<td>第16天</td>
+<td><span class="schedule-chap">C2</span></td>
+<td>ACK 号与 window size 的计算；乱序与重复段的处理</td>
+<td><span class="schedule-lab">C2 实现</span></td>
+</tr>
+<tr>
+<td>第17天</td>
+<td><span class="schedule-chap">C2</span></td>
+<td>C2 测试与边界：窗口收缩、零窗口、序号回绕（wraparound）</td>
+<td><span class="schedule-lab">C2 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+<tr>
+<td>第18天</td>
+<td><span class="schedule-chap">C3</span></td>
+<td>TCPSender：把字节流切成段、填窗口、处理对端 ACK</td>
+<td><span class="schedule-lab">C3 开</span></td>
+</tr>
+<tr>
+<td>第19天</td>
+<td><span class="schedule-chap">C3</span></td>
+<td>重传定时器与 RTO 估计（Jacobson/Karels）、指数退避</td>
+<td><span class="schedule-lab">C3 重传</span></td>
+</tr>
+<tr>
+<td>第20天</td>
+<td><span class="schedule-chap">C3</span></td>
+<td>零窗口探测、keepalive、填充段（FIN 也要占序号）</td>
+<td><span class="schedule-lab">C3 边界</span></td>
+</tr>
+<tr>
+<td>第21天</td>
+<td><span class="schedule-chap">C3</span></td>
+<td>C3 收尾：让发送端的行为符合 RFC 793 的「保守」语义</td>
+<td><span class="schedule-lab">C3 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-3-panel" data-week-panel="3" role="tabpanel" aria-labelledby="weeks-0-3-tab"><div class="weeks__title">WEEK 4 分组交换与拥塞</div><p>Day 22-28 · 验收：画出 cwnd 随时间的锯齿</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第22天</td>
+<td><span class="schedule-chap">分组</span></td>
+<td>Packet Switching I：存储转发、排队时延、吞吐与瓶颈链路</td>
+<td>看讲义 + 笔记</td>
+</tr>
+<tr>
+<td>第23天</td>
+<td><span class="schedule-chap">分组</span></td>
+<td>时延 / 吞吐计算；M/M/1 排队直觉；为什么「带宽不是唯一指标」</td>
+<td>做 5 道计算题</td>
+</tr>
+<tr>
+<td>第24天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>期中复习：TCP 全链路（握手 → 序号 → 窗口 → 挥手）+ 分组交换</td>
+<td>错题 + 一页图</td>
+</tr>
+<tr>
+<td>第25天</td>
+<td><span class="schedule-chap">模考</span></td>
+<td>自测期中：21fa / sp23 真题，限时 3 小时</td>
+<td>订正 <span class="schedule-badge badge-hard">考试</span></td>
+</tr>
+<tr>
+<td>第26天</td>
+<td><span class="schedule-chap">拥塞</span></td>
+<td>Why Congestion Control：拥塞崩溃、AIMD 的直觉</td>
+<td>看视频 I/II</td>
+</tr>
+<tr>
+<td>第27天</td>
+<td><span class="schedule-chap">拥塞</span></td>
+<td>What Congestion Control：cwnd、ssthresh、慢启动、拥塞避免</td>
+<td>看视频 III</td>
+</tr>
+<tr>
+<td>第28天</td>
+<td><span class="schedule-chap">拥塞</span></td>
+<td>How Congestion Control：快速重传 / 快速恢复、Reno vs CUBIC</td>
+<td>看视频 IV</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-4-panel" data-week-panel="4" role="tabpanel" aria-labelledby="weeks-0-4-tab"><div class="weeks__title">WEEK 5 测量与路由</div><p>Day 29-35 · 验收：用 tshark 看懂一次重传</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第29天</td>
+<td><span class="schedule-chap">拥塞</span></td>
+<td>cwnd 轨迹手算；比较 Reno / CUBIC / BBR 的取舍</td>
+<td>画 cwnd 曲线</td>
+</tr>
+<tr>
+<td>第30天</td>
+<td><span class="schedule-chap">C4</span></td>
+<td>Checkpoint 4：测量真实世界——用 tcpdump / tshark 观察真实 TCP</td>
+<td><span class="schedule-lab">C4 开</span></td>
+</tr>
+<tr>
+<td>第31天</td>
+<td><span class="schedule-chap">C4</span></td>
+<td>数据分析与书面报告：把抓包现象对应到讲义里的机制</td>
+<td><span class="schedule-lab">C4 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+<tr>
+<td>第32天</td>
+<td><span class="schedule-chap">路由</span></td>
+<td>Routing：距离向量 vs 链路状态；Bellman-Ford / Dijkstra</td>
+<td>看 Slides</td>
+</tr>
+<tr>
+<td>第33天</td>
+<td><span class="schedule-chap">路由</span></td>
+<td>最长前缀匹配、转发表、BGP 的「策略优先于最短路径」</td>
+<td>手算 LPM</td>
+</tr>
+<tr>
+<td>第34天</td>
+<td><span class="schedule-chap">C5</span></td>
+<td>ARP 与 Ethernet：帧格式、广播查询、30 秒软状态</td>
+<td><span class="schedule-lab">C5 开</span></td>
+</tr>
+<tr>
+<td>第35天</td>
+<td><span class="schedule-chap">C5</span></td>
+<td>NetworkInterface 三个方法：<code>send_datagram</code> / <code>recv_frame</code> / <code>tick</code></td>
+<td><span class="schedule-lab">C5 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-5-panel" data-week-panel="5" role="tabpanel" aria-labelledby="weeks-0-5-tab"><div class="weeks__title">WEEK 6 路由器与家庭网络</div><p>Day 36-42 · 验收：多路由器互联跑通</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第36天</td>
+<td><span class="schedule-chap">C6</span></td>
+<td>IP 路由器：路由表、最长前缀匹配的数据结构（trie / 多级表）</td>
+<td><span class="schedule-lab">C6 开</span></td>
+</tr>
+<tr>
+<td>第37天</td>
+<td><span class="schedule-chap">C6</span></td>
+<td>转发、TTL 递减、ICMP 差错；接口选择与下一跳</td>
+<td><span class="schedule-lab">C6 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+<tr>
+<td>第38天</td>
+<td><span class="schedule-chap">家庭网</span></td>
+<td>The eras tour of home networking I：NAT、DHCP、DNS、端口映射</td>
+<td>看笔记</td>
+</tr>
+<tr>
+<td>第39天</td>
+<td><span class="schedule-chap">家庭网</span></td>
+<td>Home networking II：Wi-Fi、缓冲膨胀、为什么家里「网速慢」</td>
+<td>看笔记</td>
+</tr>
+<tr>
+<td>第40天</td>
+<td><span class="schedule-chap">C7</span></td>
+<td>Checkpoint 7：把自己的 TCP 接到网络接口，接上真实链路</td>
+<td><span class="schedule-lab">C7 开</span></td>
+</tr>
+<tr>
+<td>第41天</td>
+<td><span class="schedule-chap">C7</span></td>
+<td>多路由器互联：转发环路、TTL、端到端连通性</td>
+<td><span class="schedule-lab">C7 互联</span></td>
+</tr>
+<tr>
+<td>第42天</td>
+<td><span class="schedule-chap">C7</span></td>
+<td>端到端测试 + 创意扩展（做一个自己的小应用）</td>
+<td><span class="schedule-lab">C7 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-6-panel" data-week-panel="6" role="tabpanel" aria-labelledby="weeks-0-6-tab"><div class="weeks__title">WEEK 7 弹性缓冲与安全</div><p>Day 43-49 · 验收：解释 bufferbloat 与 AQM</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第43天</td>
+<td><span class="schedule-chap">缓冲</span></td>
+<td>Elastic Buffers：排队、缓冲膨胀（bufferbloat）、时延的代价</td>
+<td>看笔记</td>
+</tr>
+<tr>
+<td>第44天</td>
+<td><span class="schedule-chap">缓冲</span></td>
+<td>AQM / CoDel / BBR：为什么「丢包」不是唯一的拥塞信号</td>
+<td>读 1 篇论文摘要</td>
+</tr>
+<tr>
+<td>第45天</td>
+<td><span class="schedule-chap">安全</span></td>
+<td>Internet security history：从 Morris 蠕虫到现代攻击面</td>
+<td>看往年 Slides</td>
+</tr>
+<tr>
+<td>第46天</td>
+<td><span class="schedule-chap">安全</span></td>
+<td>Internet security：TLS、证书链、中间人、DNS 劫持</td>
+<td>看往年笔记</td>
+</tr>
+<tr>
+<td>第47天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>期末复习一：TCP、拥塞控制、测量</td>
+<td>错题 + 一页图</td>
+</tr>
+<tr>
+<td>第48天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>期末复习二：路由、ARP、NAT、安全</td>
+<td>错题 + 一页图</td>
+</tr>
+<tr>
+<td>第49天</td>
+<td><span class="schedule-chap">模考</span></td>
+<td>真题 21fa final，限时 3 小时</td>
+<td>订正 <span class="schedule-badge badge-hard">考试</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-7-panel" data-week-panel="7" role="tabpanel" aria-labelledby="weeks-0-7-tab"><div class="weeks__title">WEEK 8 真题与收尾</div><p>Day 50-56 · 验收：两套真题 80 分以上</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>主题</th>
+<th>学习内容与任务</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第50天</td>
+<td><span class="schedule-chap">模考</span></td>
+<td>真题 sp23 final，限时 3 小时；对照答案标出错因</td>
+<td>订正 <span class="schedule-badge badge-hard">考试</span></td>
+</tr>
+<tr>
+<td>第51天</td>
+<td><span class="schedule-chap">实验</span></td>
+<td>C7 打磨：把「创意扩展」写成一小段可演示的功能</td>
+<td>演示脚本</td>
+</tr>
+<tr>
+<td>第52天</td>
+<td><span class="schedule-chap">抓包</span></td>
+<td>大作业：抓一次完整网页加载，从 DNS → TCP → TLS → HTTP 逐层解释</td>
+<td>抓包报告</td>
+</tr>
+<tr>
+<td>第53天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>知识图谱：分层 / 封装 / 协议 / 设备，一张总图</td>
+<td>一页总图</td>
+</tr>
+<tr>
+<td>第54天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>补漏：按错题回读 Kurose &amp; Ross 对应章节</td>
+<td>错题清单</td>
+</tr>
+<tr>
+<td>第55天</td>
+<td><span class="schedule-chap">模考</span></td>
+<td>模拟期末：混合两套真题重新组卷，限时 3 小时</td>
+<td>订正</td>
+</tr>
+<tr>
+<td>第56天</td>
+<td><span class="schedule-chap">🎉 完成</span></td>
+<td>复盘：从一条 socket 到一台路由器，写下你真正理解的三件事</td>
+<td>庆祝！</td>
+</tr>
+</tbody>
+</table></div>
 
-    <!-- ==================== WEEK 3 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 3</span> TCP 收发端 · Day 15-21 · 验收：自写 TCP 与真实服务器通信</td></tr>
-    <tr><td>第15天</td><td><span class="schedule-chap">C2</span></td><td>TCPReceiver：seqno ↔ stream index 的换算、SYN/FIN 各占一个序号</td><td><span class="schedule-lab">C2 开</span></td></tr>
-    <tr><td>第16天</td><td><span class="schedule-chap">C2</span></td><td>ACK 号与 window size 的计算；乱序与重复段的处理</td><td><span class="schedule-lab">C2 实现</span></td></tr>
-    <tr><td>第17天</td><td><span class="schedule-chap">C2</span></td><td>C2 测试与边界：窗口收缩、零窗口、序号回绕（wraparound）</td><td><span class="schedule-lab">C2 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
-    <tr><td>第18天</td><td><span class="schedule-chap">C3</span></td><td>TCPSender：把字节流切成段、填窗口、处理对端 ACK</td><td><span class="schedule-lab">C3 开</span></td></tr>
-    <tr><td>第19天</td><td><span class="schedule-chap">C3</span></td><td>重传定时器与 RTO 估计（Jacobson/Karels）、指数退避</td><td><span class="schedule-lab">C3 重传</span></td></tr>
-    <tr><td>第20天</td><td><span class="schedule-chap">C3</span></td><td>零窗口探测、keepalive、填充段（FIN 也要占序号）</td><td><span class="schedule-lab">C3 边界</span></td></tr>
-    <tr><td>第21天</td><td><span class="schedule-chap">C3</span></td><td>C3 收尾：让发送端的行为符合 RFC 793 的「保守」语义</td><td><span class="schedule-lab">C3 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
-
-    <!-- ==================== WEEK 4 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 4</span> 分组交换与拥塞 · Day 22-28 · 验收：画出 cwnd 随时间的锯齿</td></tr>
-    <tr><td>第22天</td><td><span class="schedule-chap">分组</span></td><td>Packet Switching I：存储转发、排队时延、吞吐与瓶颈链路</td><td>看讲义 + 笔记</td></tr>
-    <tr><td>第23天</td><td><span class="schedule-chap">分组</span></td><td>时延 / 吞吐计算；M/M/1 排队直觉；为什么「带宽不是唯一指标」</td><td>做 5 道计算题</td></tr>
-    <tr><td>第24天</td><td><span class="schedule-chap">复习</span></td><td>期中复习：TCP 全链路（握手 → 序号 → 窗口 → 挥手）+ 分组交换</td><td>错题 + 一页图</td></tr>
-    <tr><td>第25天</td><td><span class="schedule-chap">模考</span></td><td>自测期中：21fa / sp23 真题，限时 3 小时</td><td>订正 <span class="schedule-badge badge-hard">考试</span></td></tr>
-    <tr><td>第26天</td><td><span class="schedule-chap">拥塞</span></td><td>Why Congestion Control：拥塞崩溃、AIMD 的直觉</td><td>看视频 I/II</td></tr>
-    <tr><td>第27天</td><td><span class="schedule-chap">拥塞</span></td><td>What Congestion Control：cwnd、ssthresh、慢启动、拥塞避免</td><td>看视频 III</td></tr>
-    <tr><td>第28天</td><td><span class="schedule-chap">拥塞</span></td><td>How Congestion Control：快速重传 / 快速恢复、Reno vs CUBIC</td><td>看视频 IV</td></tr>
-
-    <!-- ==================== WEEK 5 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 5</span> 测量与路由 · Day 29-35 · 验收：用 tshark 看懂一次重传</td></tr>
-    <tr><td>第29天</td><td><span class="schedule-chap">拥塞</span></td><td>cwnd 轨迹手算；比较 Reno / CUBIC / BBR 的取舍</td><td>画 cwnd 曲线</td></tr>
-    <tr><td>第30天</td><td><span class="schedule-chap">C4</span></td><td>Checkpoint 4：测量真实世界——用 tcpdump / tshark 观察真实 TCP</td><td><span class="schedule-lab">C4 开</span></td></tr>
-    <tr><td>第31天</td><td><span class="schedule-chap">C4</span></td><td>数据分析与书面报告：把抓包现象对应到讲义里的机制</td><td><span class="schedule-lab">C4 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
-    <tr><td>第32天</td><td><span class="schedule-chap">路由</span></td><td>Routing：距离向量 vs 链路状态；Bellman-Ford / Dijkstra</td><td>看 Slides</td></tr>
-    <tr><td>第33天</td><td><span class="schedule-chap">路由</span></td><td>最长前缀匹配、转发表、BGP 的「策略优先于最短路径」</td><td>手算 LPM</td></tr>
-    <tr><td>第34天</td><td><span class="schedule-chap">C5</span></td><td>ARP 与 Ethernet：帧格式、广播查询、30 秒软状态</td><td><span class="schedule-lab">C5 开</span></td></tr>
-    <tr><td>第35天</td><td><span class="schedule-chap">C5</span></td><td>NetworkInterface 三个方法：<code>send_datagram</code> / <code>recv_frame</code> / <code>tick</code></td><td><span class="schedule-lab">C5 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
-
-    <!-- ==================== WEEK 6 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 6</span> 路由器与家庭网络 · Day 36-42 · 验收：多路由器互联跑通</td></tr>
-    <tr><td>第36天</td><td><span class="schedule-chap">C6</span></td><td>IP 路由器：路由表、最长前缀匹配的数据结构（trie / 多级表）</td><td><span class="schedule-lab">C6 开</span></td></tr>
-    <tr><td>第37天</td><td><span class="schedule-chap">C6</span></td><td>转发、TTL 递减、ICMP 差错；接口选择与下一跳</td><td><span class="schedule-lab">C6 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
-    <tr><td>第38天</td><td><span class="schedule-chap">家庭网</span></td><td>The eras tour of home networking I：NAT、DHCP、DNS、端口映射</td><td>看笔记</td></tr>
-    <tr><td>第39天</td><td><span class="schedule-chap">家庭网</span></td><td>Home networking II：Wi-Fi、缓冲膨胀、为什么家里「网速慢」</td><td>看笔记</td></tr>
-    <tr><td>第40天</td><td><span class="schedule-chap">C7</span></td><td>Checkpoint 7：把自己的 TCP 接到网络接口，接上真实链路</td><td><span class="schedule-lab">C7 开</span></td></tr>
-    <tr><td>第41天</td><td><span class="schedule-chap">C7</span></td><td>多路由器互联：转发环路、TTL、端到端连通性</td><td><span class="schedule-lab">C7 互联</span></td></tr>
-    <tr><td>第42天</td><td><span class="schedule-chap">C7</span></td><td>端到端测试 + 创意扩展（做一个自己的小应用）</td><td><span class="schedule-lab">C7 ✓</span> <span class="schedule-badge badge-hard">项目</span></td></tr>
-
-    <!-- ==================== WEEK 7 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 7</span> 弹性缓冲与安全 · Day 43-49 · 验收：解释 bufferbloat 与 AQM</td></tr>
-    <tr><td>第43天</td><td><span class="schedule-chap">缓冲</span></td><td>Elastic Buffers：排队、缓冲膨胀（bufferbloat）、时延的代价</td><td>看笔记</td></tr>
-    <tr><td>第44天</td><td><span class="schedule-chap">缓冲</span></td><td>AQM / CoDel / BBR：为什么「丢包」不是唯一的拥塞信号</td><td>读 1 篇论文摘要</td></tr>
-    <tr><td>第45天</td><td><span class="schedule-chap">安全</span></td><td>Internet security history：从 Morris 蠕虫到现代攻击面</td><td>看往年 Slides</td></tr>
-    <tr><td>第46天</td><td><span class="schedule-chap">安全</span></td><td>Internet security：TLS、证书链、中间人、DNS 劫持</td><td>看往年笔记</td></tr>
-    <tr><td>第47天</td><td><span class="schedule-chap">复习</span></td><td>期末复习一：TCP、拥塞控制、测量</td><td>错题 + 一页图</td></tr>
-    <tr><td>第48天</td><td><span class="schedule-chap">复习</span></td><td>期末复习二：路由、ARP、NAT、安全</td><td>错题 + 一页图</td></tr>
-    <tr><td>第49天</td><td><span class="schedule-chap">模考</span></td><td>真题 21fa final，限时 3 小时</td><td>订正 <span class="schedule-badge badge-hard">考试</span></td></tr>
-
-    <!-- ==================== WEEK 8 ==================== -->
-    <tr class="week-separator"><td colspan="4"><span>⚡ WEEK 8</span> 真题与收尾 · Day 50-56 · 验收：两套真题 80 分以上</td></tr>
-    <tr><td>第50天</td><td><span class="schedule-chap">模考</span></td><td>真题 sp23 final，限时 3 小时；对照答案标出错因</td><td>订正 <span class="schedule-badge badge-hard">考试</span></td></tr>
-    <tr><td>第51天</td><td><span class="schedule-chap">实验</span></td><td>C7 打磨：把「创意扩展」写成一小段可演示的功能</td><td>演示脚本</td></tr>
-    <tr><td>第52天</td><td><span class="schedule-chap">抓包</span></td><td>大作业：抓一次完整网页加载，从 DNS → TCP → TLS → HTTP 逐层解释</td><td>抓包报告</td></tr>
-    <tr><td>第53天</td><td><span class="schedule-chap">复习</span></td><td>知识图谱：分层 / 封装 / 协议 / 设备，一张总图</td><td>一页总图</td></tr>
-    <tr><td>第54天</td><td><span class="schedule-chap">复习</span></td><td>补漏：按错题回读 Kurose &amp; Ross 对应章节</td><td>错题清单</td></tr>
-    <tr><td>第55天</td><td><span class="schedule-chap">模考</span></td><td>模拟期末：混合两套真题重新组卷，限时 3 小时</td><td>订正</td></tr>
-    <tr><td>第56天</td><td><span class="schedule-chap">🎉 完成</span></td><td>复盘：从一条 socket 到一台路由器，写下你真正理解的三件事</td><td>庆祝！</td></tr>
-  </tbody>
-</table>
+</div>
 </div>
 
 <h2 id="lectures">笔记完成打卡<a class="headerlink" href="#lectures" title="Permanent link">&para;</a></h2>

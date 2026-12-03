@@ -1,0 +1,180 @@
+/* ========================================
+   周计划 Weeks
+   ======================================== */
+
+.weeks {
+    margin: 1.5rem 0;
+}
+
+.weeks__bar {
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.weeks__tabs {
+    display: flex;
+    flex: 1;
+    gap: .2rem;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.weeks__tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.weeks__tab {
+    flex: none;
+    padding: .3rem .55rem;
+    font-family: var(--font-sans);
+    font-size: .68rem;
+    color: var(--text-3);
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+}
+
+.weeks__tab:hover {
+    color: var(--text-2);
+    background: var(--bg-subtle);
+}
+
+.weeks__tab.is-active {
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.weeks__nav {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    padding: 0;
+    color: var(--text-3);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+}
+
+.weeks__nav:hover:not(:disabled) {
+    color: var(--text);
+    background: var(--bg-subtle);
+}
+
+.weeks__nav:disabled {
+    cursor: default;
+    opacity: .25;
+}
+
+.weeks__count {
+    flex: none;
+    min-width: 2.7rem;
+    font-size: .62rem;
+    color: var(--text-3);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.weeks__panels {
+    padding-top: .75rem;
+}
+
+.weeks__panel {
+    display: none;
+}
+
+.weeks__panel.is-active {
+    display: block;
+    overflow-x: auto;
+}
+
+.weeks__title {
+    margin-bottom: .45rem;
+    font-family: var(--font-sans);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.weeks__panel > p {
+    margin: .25rem 0 .7rem;
+    font-size: .72rem;
+    color: var(--text-3);
+}
+
+/* 周计划里的表格沿用课表的视觉，但不依赖 schedule-table 类 */
+.weeks__panel {
+    overflow-x: auto;
+}
+
+.md-typeset .weeks__panel table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    font-size: .76rem;
+}
+
+.md-typeset .weeks__panel thead th {
+    padding: .55rem .8rem;
+    font-size: .64rem;
+    font-weight: 600;
+    color: var(--text-3);
+    text-align: left;
+    white-space: nowrap;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+}
+
+.md-typeset .weeks__panel td {
+    padding: .5rem .8rem;
+    color: var(--text-2);
+    vertical-align: top;
+    line-height: 1.6;
+    border-top: 1px solid var(--border);
+}
+
+.md-typeset .weeks__panel tbody tr:hover td {
+    background: var(--bg-subtle);
+}
+
+.md-typeset .weeks__panel td:first-child {
+    color: var(--text-3);
+    font-size: .7rem;
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 44.9375em) {
+    .weeks__nav {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    .weeks__tab {
+        font-size: .64rem;
+    }
+
+    .weeks__count {
+        display: none;
+    }
+}
+
+@media print {
+    .weeks__panel {
+        display: block !important;
+    }
+
+    .weeks__bar {
+        display: none;
+    }
+}

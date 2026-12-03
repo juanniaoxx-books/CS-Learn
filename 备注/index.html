@@ -4329,7 +4329,7 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
-        课程表
+        周计划
       
     </span>
   </a>
@@ -4578,7 +4578,7 @@
   <a href="#_12" class="md-nav__link">
     <span class="md-ellipsis">
       
-        课程表
+        周计划
       
     </span>
   </a>
@@ -4751,6 +4751,14 @@
 <tr>
 <td><code>hooks/columns.py</code></td>
 <td>构建钩子：<code>:::columns</code> 左右/三栏排版（会跳过代码围栏里的 <code>:::</code> / <code>|||</code>）</td>
+</tr>
+<tr>
+<td><code>hooks/weeks.py</code></td>
+<td>构建钩子：<code>:::weeks</code> 周计划，一周一标签，左右切换</td>
+</tr>
+<tr>
+<td><code>docs/theme/js/components/weeks.js</code></td>
+<td>周计划标签/箭头切换</td>
 </tr>
 <tr>
 <td><code>hooks/intro.py</code></td>
@@ -5066,39 +5074,91 @@ status: draft
 <li>条目文字是纯文本，不要塞 Markdown；每项可用 <code>icon: 📖</code> 单独指定图标</li>
 <li>带子分组的复杂折叠块仍用 HTML 写法</li>
 </ul>
-<h2 id="_12">课程表<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
-<div class="columns" data-cols="2" style="grid-template-columns:1fr 2fr">
-<div class="columns__col">
-<div class="highlight"><span class="filename">HTML</span><pre><span></span><code><span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">"schedule-wrapper"</span><span class="p">&gt;</span>
-<span class="p">&lt;</span><span class="nt">table</span> <span class="na">class</span><span class="o">=</span><span class="s">"schedule-table"</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>日期<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>章节<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>学习内容<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;</span><span class="nt">th</span><span class="p">&gt;</span>实验<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
-  <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
-  <span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">tr</span> <span class="na">class</span><span class="o">=</span><span class="s">"week-separator"</span><span class="p">&gt;&lt;</span><span class="nt">td</span> <span class="na">colspan</span><span class="o">=</span><span class="s">"4"</span><span class="p">&gt;</span>⚡ 第1周 · 主题<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
-    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>第1天<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">"schedule-chap"</span><span class="p">&gt;</span>Ch.1<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>内容描述<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;</span><span class="nt">td</span><span class="p">&gt;</span>课后练习<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
-  <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
-<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+<h2 id="_12">周计划<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<p>用 <code>:::weeks</code> 写周计划：每一周是一段普通 Markdown 表格，<code>|||</code> 分隔周；页面只显示一周，顶部标签或左右箭头切换。</p>
+<div class="highlight"><span class="filename">Markdown</span><pre><span></span><code>:::weeks
+<span class="gu">### WEEK 1 · 关系模型</span>
+Day 1-7 · 验收：...
+
+| 日期 | 讲次 | 学习内容 | 产出 |
+| --- | --- | --- | --- |
+| 第1天 | L0 | 课程导览 | 读 Syllabus |
+| 第2天 | L1 | 关系模型 | 手写 RA |
+|||
+<span class="gu">### WEEK 2 · 存储引擎</span>
+Day 8-14 · 验收：...
+
+| 日期 | 讲次 | 学习内容 | 产出 |
+| --- | --- | --- | --- |
+| 第8天 | L3 | 存储层级 | 读 Ch.12 |
+:::
 </code></pre></div>
+<p><strong>效果</strong>（点 WEEK 2 或右箭头）：</p>
+<div class="weeks" data-weeks>
+<div class="weeks__bar">
+<button type="button" class="weeks__nav" data-week-prev aria-label="上一周" title="上一周">←</button>
+<div class="weeks__tabs" role="tablist" aria-label="周计划">
+<button type="button" class="weeks__tab is-active" id="weeks-0-0-tab" data-week-tab="0" role="tab" aria-selected="true" aria-controls="weeks-0-0-panel" tabindex="0">WEEK 1</button><button type="button" class="weeks__tab" id="weeks-0-1-tab" data-week-tab="1" role="tab" aria-selected="false" aria-controls="weeks-0-1-panel" tabindex="-1">WEEK 2</button>
 </div>
-<div class="columns__col">
-<div class="schedule-wrapper">
-<table class="schedule-table schedule-table--fluid">
+<button type="button" class="weeks__nav" data-week-next aria-label="下一周" title="下一周">→</button>
+<span class="weeks__count" data-week-count aria-live="polite">1 / 2</span>
+</div>
+<div class="weeks__panels">
+
+<div class="weeks__panel is-active" id="weeks-0-0-panel" data-week-panel="0" role="tabpanel" aria-labelledby="weeks-0-0-tab"><div class="weeks__title">WEEK 1 · 关系模型</div><p>Day 1-7 · 验收：...</p>
+<table>
 <thead>
-    <tr><th>日期</th><th>章节</th><th>内容</th></tr>
-  </thead>
+<tr>
+<th>日期</th>
+<th>讲次</th>
+<th>学习内容</th>
+<th>产出</th>
+</tr>
+</thead>
 <tbody>
-    <tr class="week-separator"><td colspan="3">⚡ 第 1 周 · 示例</td></tr>
-    <tr><td>第 1 天</td><td><span class="schedule-chap">Ch.1</span></td><td>内容描述</td></tr>
-    <tr><td>第 2 天</td><td><span class="schedule-chap">Ch.2</span></td><td><span class="schedule-lab">实验名</span></td></tr>
-  </tbody>
-</table>
+<tr>
+<td>第1天</td>
+<td>L0</td>
+<td>课程导览</td>
+<td>读 Syllabus</td>
+</tr>
+<tr>
+<td>第2天</td>
+<td>L1</td>
+<td>关系模型</td>
+<td>手写 RA</td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-1-panel" data-week-panel="1" role="tabpanel" aria-labelledby="weeks-0-1-tab"><div class="weeks__title">WEEK 2 · 存储引擎</div><p>Day 8-14 · 验收：...</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>讲次</th>
+<th>学习内容</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第8天</td>
+<td>L3</td>
+<td>存储层级</td>
+<td>读 Ch.12</td>
+</tr>
+</tbody>
+</table></div>
+
 </div>
 </div>
-</div>
-<p>重点章节加 <code>&lt;span class="schedule-star"&gt;⭐&lt;/span&gt;</code>，难度标记用 <code>badge-core</code> / <code>badge-hard</code>。</p>
-<p>单元格内容较密时，给表格加 <code>schedule-table--fluid</code>，跟随容器宽度；<code>tr.week-separator</code> 的文案允许换行。</p>
+
+<ul>
+<li>每段第一行 <code>###</code> 是周标签，表格就是普通 Markdown 表格</li>
+<li>表格里仍可写链接、行内代码、<code>&lt;span class="schedule-chap"&gt;</code> 之类的小标签</li>
+<li><code>:::weeks</code> 自身带 <code>:::</code> 结束符，不能塞进 <code>:::columns</code>；需要并排时把语法放左边、效果单独放一栏</li>
+<li>手机端标签横向滚动，表格可左右滑动</li>
+</ul>
 <h2 id="_13">关键字标记<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
 <div class="columns" data-cols="2" style="grid-template-columns:1fr 1fr">
 <div class="columns__col">
