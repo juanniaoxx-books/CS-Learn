@@ -1,6 +1,23 @@
 view: board
 title: 归并排序 · 拆分与合并
 meta: 分治 · [5, 2, 4, 1]
+code: |
+  void merge_sort(vector<int>& a, int l, int r) {
+      if (l >= r) return;
+      int mid = (l + r) >> 1;
+      merge_sort(a, l, mid);
+      merge_sort(a, mid + 1, r);
+      vector<int> tmp;
+      int i = l, j = mid + 1;
+      while (i <= mid && j <= r) {
+          if (a[i] <= a[j]) tmp.push_back(a[i++]);
+          else tmp.push_back(a[j++]);
+      }
+      while (i <= mid) tmp.push_back(a[i++]);
+      while (j <= r) tmp.push_back(a[j++]);
+      for (int k = 0; k < (int)tmp.size(); ++k) a[l + k] = tmp[k];
+  }
+lang: cpp
 canvas: {width: 1200, height: 760}
 elements:
   - {type: label, id: split_title, x: 70, y: 36, label: "① 拆分"}
@@ -38,27 +55,34 @@ elements:
 
 frames:
   - focus: [s0]
+    line: 3
     camera: {x: 40, y: 20, width: 520, height: 470}
     caption: 从整个数组 [5, 2, 4, 1] 开始；归并排序先一路拆到单元素，再合并回来。
   - focus: [s0, sL, sR, a0l, a0r]
+    line: 3
     camera: {x: 40, y: 20, width: 520, height: 470}
     caption: 第一次拆分：左半 [5, 2]，右半 [4, 1]。拆分只是分组，不改变元素顺序。
   - focus: [sL, sR, s1, s2, s3, s4, aL1, aL2, aR3, aR4]
+    line: 2
     camera: {x: 40, y: 20, width: 520, height: 470}
     caption: 继续拆到单元素：5、2、4、1。每个单元素本身就是一个有序段。
   - focus: [m5, m2, mL, am5, am2]
+    line: 9
     camera: {x: 650, y: 20, width: 520, height: 470}
     tone: ok
     caption: 合并左边：5 和 2 比较，先放 2 再放 5，得到有序段 [2, 5]。
   - focus: [m4, m1, mR, am4, am1]
+    line: 9
     camera: {x: 650, y: 20, width: 520, height: 470}
     tone: ok
     caption: 合并右边：4 和 1 比较，先放 1 再放 4，得到有序段 [1, 4]。
   - focus: [mL, mR, mFinal, amL, amR]
+    line: 14
     camera: {x: 640, y: 20, width: 540, height: 470}
     tone: ok
     caption: 最后合并两个有序段 [2, 5] 和 [1, 4]：每次取两段头部较小的元素，得到 [1, 2, 4, 5]。
   - focus: [mFinal]
+    line: 15
     camera: {x: 770, y: 40, width: 380, height: 200}
     tone: ok
     caption: 合并完成。重点不是 i/j 指针扫来扫去，而是「拆分到单元素，再逐层合并有序段」。

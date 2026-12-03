@@ -55,6 +55,7 @@
         var edgeEls = Array.prototype.slice.call(root.querySelectorAll('.scene-edge'));
         var boardMode = root.hasAttribute('data-board-player');
         var boardItems = Array.prototype.slice.call(root.querySelectorAll('[data-board-item]'));
+        var codeEls = Array.prototype.slice.call(root.querySelectorAll('[data-code-line]'));
         var boardSvg = root.querySelector('svg');
         var boardCamera = root.querySelector('[data-board-camera]');
         var zoomValue = root.querySelector('[data-zoom]');
@@ -249,6 +250,10 @@
                     el.classList.toggle('is-error', error.indexOf(id) >= 0);
                 });
                 renderErrorBadges(error);
+                var currentLine = Number(frame.line) || 0;
+                codeEls.forEach(function (el) {
+                    el.classList.toggle('is-current', Number(el.getAttribute('data-line')) === currentLine);
+                });
                 fitFocus(frame);
             } else {
                 if (frame.visited !== undefined) visitedState = (frame.visited || []).slice();

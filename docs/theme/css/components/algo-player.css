@@ -1080,3 +1080,14 @@
         right: .4rem;
     }
 }
+
+/* board + 代码：左右分栏，窄屏再堆叠 */
+.algo-player.algo-player--board-code .algo-player__body {
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+}
+
+@media screen and (max-width: 1100px) {
+    .algo-player.algo-player--board-code .algo-player__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

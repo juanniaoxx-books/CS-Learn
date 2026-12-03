@@ -849,12 +849,40 @@ def _normalize_board(raw: dict) -> dict:
     }
 
 
-def _render_board(spec: dict) -> str:
+def _normalize_board_code(raw: dict) -> tuple[dict, list[str]]:
+    """board + 可选代码面板：给每帧补 line，并校验行号。"""
+    code = raw.get("code")
+    if not isinstance(code, str) or not code.strip():
+        raise _SpecError(f"{_where()}board 代码模式缺少 code")
+    code_lines = code.rstrip("\n").split("\n")
+    spec = _normalize_board(raw)
+    frames_raw = raw.get("frames")
+    for i, frame in enumerate(frames_raw, 1):
+        if "line" not in frame:
+            raise _SpecError(f"{_where()}board 第 {i} 帧缺少 line")
+        line = _as_int(frame["line"], f"board 第 {i} 帧的 line")
+        if not 1 <= line <= len(code_lines):
+            raise _SpecError(
+                f"{_where()}board 第 {i} 帧 line={line} 超出范围 1..{len(code_lines)}"
+            )
+        spec["frames"][i - 1]["line"] = line
+    spec["lang"] = str(raw.get("lang") or "cpp")
+    return spec, code_lines
+
+
+def _render_board(spec: dict, code_lines: list[str] | None = None) -> str:
     title = html.escape(spec["title"])
     frame_total = len(spec["frames"])
     meta = html.escape(spec["meta"]) or f"图解 · {frame_total} 步"
     width, height = spec["width"], spec["height"]
     elements = spec["elements"]
+    has_code = bool(code_lines)
+    lang = html.escape(_LANG_LABEL.get(str(spec.get("lang", "cpp")).lower(), str(spec.get("lang", "cpp")))) if has_code else ""
+    line_html = "".join(
+        '<span class="algo-line" data-code-line data-line="%d">%s</span>'
+        % (no, html.escape(text) if text else " ")
+        for no, text in enumerate(code_lines or [], 1)
+    )
 
     svg: list[str] = [
         '<svg class="board-svg" viewBox="0 0 %s %s" role="img" aria-label="%s">'
@@ -952,16 +980,17 @@ def _render_board(spec: dict) -> str:
     payload = json.dumps(spec, ensure_ascii=False, separators=(",", ":"))
     payload = payload.replace("<", "\\u003c")
 
+    body_class = "algo-player__body"
     parts = [
-        '<div class="algo-player algo-player--diagram algo-player--board" data-scene-player',
+        '<div class="algo-player %s" data-scene-player' % ("algo-player--board-code" if has_code else "algo-player--diagram algo-player--board"),
         ' data-board-player data-tone="info" role="region" aria-label="%s · 图解播放器" tabindex="0">' % title,
         '<script type="application/json" data-scene-spec>%s</script>' % payload,
         '<div class="algo-player__head">',
-        '<span class="algo-player__tag">图解动画</span>',
+        '<span class="algo-player__tag">%s</span>' % ("题解动画" if has_code else "图解动画"),
         '<span class="algo-player__title">%s</span>' % title,
         '<span class="algo-player__meta">%s</span>' % meta,
         "</div>",
-        '<div class="algo-player__body" style="grid-template-columns:minmax(0,1fr)">',
+        '<div class="%s">' % body_class,
         '<div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas>',
         '<div class="board-camera" data-board-camera>',
         '<button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button>',
@@ -971,6 +1000,11 @@ def _render_board(spec: dict) -> str:
         "</div>",
         "".join(svg),
         "</div>",
+        *(['<div class="algo-player__code">',
+             '<div class="algo-player__codebar"><span class="algo-code__lang">%s</span>'
+             '<span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div>' % lang,
+             '<pre class="algo-code__pre">%s</pre>' % line_html,
+             '</div>'] if has_code else []),
         "</div>",
         '<div class="algo-player__caption">',
         '<p class="algo-player__note" data-note aria-live="polite">准备播放</p>',
@@ -1083,11 +1117,14 @@ class _AlgoPlayerPreprocessor(Preprocessor):
                 raise _SpecError(f"{_where()}播放器的 YAML 解析失败：{exc}") from None
             if isinstance(raw, dict):
                 raw = _resolve_demo(raw)
-            if diagram and isinstance(raw, dict):
+            if isinstance(raw, dict):
                 view = str(raw.get("view") or "").strip().lower()
-                if view == "board":
+                if diagram and view == "board":
                     return match.group("indent") + _render_board(_normalize_board(raw))
-                if view in _SCENE_VIEWS:
+                if not diagram and view == "board":
+                    spec, code_lines = _normalize_board_code(raw)
+                    return match.group("indent") + _render_board(spec, code_lines)
+                if diagram and view in _SCENE_VIEWS:
                     return match.group("indent") + _render_scene(_normalize_scene(raw))
             spec, code_lines = _normalize(raw, diagram=diagram)
             return match.group("indent") + _render(spec, code_lines, diagram=diagram)

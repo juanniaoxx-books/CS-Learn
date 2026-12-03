@@ -9,7 +9,7 @@
 | 状态模型 | 视图 | 围栏 | 关键区别 |
 | --- | --- | --- | --- |
 | 单数组 + 下标状态（扫描/双指针/滑动窗口/哈希） | array | algo-player | 有 code，帧用 line + pointers |
-| 多个数组 / 拆分合并 / 递归分治 / 复杂布局 | board | diagram-player | 无 code，box + arrow + focus |
+| 多个数组 / 拆分合并 / 递归分治 / 复杂布局 | board | algo-player 或 diagram-player | 可带 code + line（algo），也可纯图解（diagram） |
 | 节点 + next 指针 | list | diagram-player | nodes + order，按链顺序布局 |
 | 节点 + parent 关系 | tree | diagram-player | nodes + parent，自动树布局 |
 | 节点 + 任意边 | graph | diagram-player | nodes + edges，可给坐标 |
@@ -61,7 +61,7 @@ frames:
 
 ## 适配器 B：board（归并 / 分治 / 多段）
 
-用于归并排序、递归拆分、多个有序段合并、复杂布局。不要写 code 和 line。
+用于归并排序、递归拆分、多个有序段合并、复杂布局。要显示代码时用 algo-player + view: board + code，并给每帧写 line；只画图解时用 diagram-player，不写 code / line。
 
 ```yaml
 view: board
@@ -92,6 +92,7 @@ frames:
 4. 用 arrow 表示拆分向下、合并向上，from/to 绑定 box 的 side。
 5. 至少 7 帧：原数组、第一次拆分、拆到单元素、合并左段、合并右段、最终合并、完成。
 6. 每帧 focus 同时点亮相关 box 和 arrow；必要时用 camera 固定视角。
+7. 要代码面板时用 algo-player + view: board + code，并在每帧写 line；纯图解用 diagram-player。
 
 ## 适配器 C：list（链表）
 
