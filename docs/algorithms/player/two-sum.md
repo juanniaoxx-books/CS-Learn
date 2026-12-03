@@ -28,6 +28,14 @@ demo: two-sum
 demo: binary-search
 ```
 
+## 只看图解（不显示代码）
+
+有些题的重点是指针怎么移动、表怎么变，不需要逐行代码。用 `diagram-player` 就行：字段和 `algo-player` 一样，但**不需要 `code`，也不需要 `line`**。
+
+```diagram-player
+demo: two-sum-diagram
+```
+
 ## 在笔记里怎么用
 
 优先**引用现成演示**——演示文件集中在 `docs/_demos/`，一处维护、多处复用：

@@ -1,0 +1,34 @@
+view: list
+title: 链表 · 顺序遍历
+meta: 单链表 · 5 个节点
+nodes:
+  - {id: A, label: "1"}
+  - {id: B, label: "2"}
+  - {id: C, label: "3"}
+  - {id: D, label: "4"}
+  - {id: E, label: "5"}
+order: [A, B, C, D, E]
+frames:
+  - active: [A]
+    caption: 从头节点 1 开始。
+  - active: [B]
+    visited: [A]
+    edges: [[A, B]]
+    caption: 沿 next 走到 2。
+  - active: [C]
+    visited: [A, B]
+    edges: [[B, C]]
+    caption: 沿 next 走到 3。
+  - active: [D]
+    visited: [A, B, C]
+    edges: [[C, D]]
+    caption: 沿 next 走到 4。
+  - active: [E]
+    visited: [A, B, C, D]
+    edges: [[D, E]]
+    caption: 沿 next 走到尾节点 5。
+  - active: []
+    visited: [A, B, C, D, E]
+    result: [A, B, C, D, E]
+    tone: ok
+    caption: 遍历结束，访问顺序 1 → 2 → 3 → 4 → 5。

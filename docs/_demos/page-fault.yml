@@ -1,0 +1,42 @@
+view: board
+title: 页表 · Page fault
+meta: 地址翻译 · 缺页
+canvas: {width: 1000, height: 650}
+elements:
+  - {type: label, id: title, x: 40, y: 28, label: "(b) Page fault"}
+  - {type: group, id: chip, x: 40, y: 200, width: 500, height: 250, label: "CPU chip", dashed: true}
+  - {type: box, id: proc, x: 70, y: 300, width: 130, height: 54, label: "Processor"}
+  - {type: box, id: mmu, x: 310, y: 260, width: 100, height: 160, label: "MMU"}
+  - {type: box, id: cache, x: 650, y: 250, width: 150, height: 280, label: "Cache/memory"}
+  - {type: box, id: disk, x: 860, y: 300, width: 110, height: 120, label: "Disk"}
+  - {type: box, id: handler, x: 600, y: 90, width: 260, height: 60, label: "Page fault exception handler"}
+
+  - {type: arrow, id: a1, from: {id: proc, side: right}, to: {id: mmu, side: left}, label: "VA"}
+  - {type: arrow, id: a2, from: {id: mmu, side: right}, to: {id: cache, side: left}}
+  - {type: arrow, id: a3, from: {id: cache, side: left}, to: {id: mmu, side: right}}
+  - {type: arrow, id: a4, from: {id: mmu, side: top}, via: [[360, 120]], to: {id: handler, side: left}, label: "Exception"}
+  - {type: arrow, id: a5, from: {id: handler, side: bottom}, to: {id: cache, side: top}}
+  - {type: arrow, id: a6, from: {id: cache, side: right}, to: {id: disk, side: left}}
+  - {type: arrow, id: a7, from: {id: disk, side: left}, to: {id: cache, side: right}}
+  - {type: arrow, id: a8, from: {id: cache, side: left}, via: [[580, 540], [135, 540]], to: {id: proc, side: bottom}, label: "Data"}
+
+frames:
+  - focus: [proc, mmu, a1]
+    caption: CPU 发出 VA，MMU 开始翻译。
+  - focus: [mmu, cache, a2, a3]
+    error: [a3]
+    tone: warn
+    caption: MMU 查页表，发现 PTE 无效：缺页。
+  - focus: [mmu, handler, a4]
+    tone: warn
+    caption: MMU 触发异常，跳到 Page fault exception handler。
+  - focus: [handler, cache, a5]
+    caption: 异常处理器准备从磁盘换入缺失页面。
+  - focus: [cache, disk, a6]
+    tone: warn
+    caption: 如果内存已满，先把 Victim page 写回 Disk。
+  - focus: [disk, cache, a7]
+    caption: 从 Disk 读入 New page，更新页表并重新执行指令。
+  - focus: [proc, cache, a8]
+    tone: ok
+    caption: 页表修复后重新访问，数据返回 Processor。

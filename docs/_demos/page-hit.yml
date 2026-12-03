@@ -1,0 +1,27 @@
+view: board
+title: 页表 · Page hit
+meta: 地址翻译 · 命中
+canvas: {width: 1000, height: 380}
+elements:
+  - {type: label, id: title, x: 40, y: 28, label: "(a) Page hit"}
+  - {type: group, id: chip, x: 40, y: 60, width: 500, height: 250, label: "CPU chip", dashed: true}
+  - {type: box, id: proc, x: 70, y: 160, width: 130, height: 54, label: "Processor"}
+  - {type: box, id: mmu, x: 310, y: 120, width: 100, height: 160, label: "MMU"}
+  - {type: box, id: cache, x: 650, y: 80, width: 150, height: 240, label: "Cache/memory"}
+
+  - {type: arrow, id: a1, from: {id: proc, side: right}, to: {id: mmu, side: left}, label: "VA"}
+  - {type: arrow, id: a2, from: {id: mmu, side: right}, to: {id: cache, side: left}}
+  - {type: arrow, id: a3, from: {id: cache, side: left}, to: {id: mmu, side: right}}
+  - {type: arrow, id: a4, from: {id: mmu, side: right}, to: {id: cache, side: left}, label: "PA"}
+  - {type: arrow, id: a5, from: {id: cache, side: left}, via: [[580, 350], [135, 350]], to: {id: proc, side: bottom}, label: "Data"}
+
+frames:
+  - focus: [proc, mmu, a1]
+    caption: CPU 发出虚拟地址 VA，交给 MMU 翻译。
+  - focus: [mmu, cache, a2, a3]
+    caption: MMU 用 PTEA 到 Cache/memory 查页表项，取回 PTE。
+  - focus: [mmu, cache, a4]
+    caption: 命中后得到物理地址 PA，用 PA 访问 Cache/memory。
+  - focus: [proc, cache, a5]
+    tone: ok
+    caption: 数据沿 Data 路径返回 Processor；整次地址翻译完成。

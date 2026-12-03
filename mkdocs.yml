@@ -160,6 +160,7 @@ nav:
       - 如何上好第一门编程课: blog/HSYFPC.md
       - VSCode 配置: blog/vscode.md
       - 题解动画示意-两数之和 · 哈希表: algorithms/player/two-sum.md
+      - 图解播放器 · 树 / 链表 / 图 / 复杂图: algorithms/player/scene-types.md
   - 站点说明: 备注.md
 
 # 不在侧栏展示的页面（占位页 / 临时笔记），保留可访问，但不算进 nav
@@ -191,6 +192,7 @@ hooks:
   - hooks/columns.py
   - hooks/intro.py
   - hooks/weeks.py
+  - hooks/code_labels.py
   - hooks/updates.py
   - hooks/nav_bounds.py
   - hooks/backlinks.py

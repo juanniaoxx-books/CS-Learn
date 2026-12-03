@@ -755,3 +755,328 @@
         overflow: visible;
     }
 }
+
+/* ---------- 纯图解模式：没有代码栏，画布占满 ---------- */
+.algo-player.algo-player--diagram .algo-player__body {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.algo-player.algo-player--diagram .algo-player__canvas {
+    align-items: center;
+    min-height: 280px;
+}
+
+.algo-player.algo-player--diagram .algo-canvas__bar,
+.algo-player.algo-player--diagram .algo-canvas__bottom {
+    width: 100%;
+}
+
+/* ---------- 通用场景：树 / 链表 / 图 ---------- */
+.algo-player.algo-player--scene .algo-player__canvas {
+    align-items: center;
+    min-height: 340px;
+    padding: 1.2rem 1rem 2.3rem;
+    overflow: auto;
+}
+
+.algo-player.algo-player--scene .scene-svg {
+    display: block;
+    width: 100%;
+    max-height: 430px;
+}
+
+.scene-svg {
+    color: var(--border-strong);
+}
+
+.scene-edge {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.6;
+    transition: stroke .18s ease, stroke-width .18s ease;
+}
+
+.scene-edge.is-active {
+    stroke: var(--accent);
+    stroke-width: 2.4;
+}
+
+.scene-edge__label {
+    fill: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.scene-node__box {
+    fill: var(--bg);
+    stroke: var(--border-strong);
+    stroke-width: 1.6;
+    transition: fill .18s ease, stroke .18s ease;
+}
+
+.scene-node__label {
+    fill: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.scene-node.is-visited .scene-node__box {
+    fill: var(--green-soft);
+    stroke: var(--green);
+}
+
+.scene-node.is-active .scene-node__box {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+    stroke-width: 2.2;
+}
+
+.scene-node.is-active .scene-node__label {
+    fill: var(--accent);
+}
+
+.scene-node.is-result .scene-node__box {
+    fill: var(--amber-soft);
+    stroke: var(--amber);
+}
+
+.scene-node.is-result .scene-node__label {
+    fill: var(--amber);
+}
+
+@media screen and (max-width: 44.9375em) {
+    .algo-player.algo-player--scene .algo-player__canvas {
+        min-height: 280px;
+        padding: 1rem .7rem 2.1rem;
+    }
+}
+
+
+/* ---------- 复杂图解：表格 / 方框 / 分组 / 箭头 ---------- */
+.algo-player.algo-player--board .algo-player__canvas {
+    align-items: center;
+    min-height: 380px;
+    padding: 1rem .8rem 2.3rem;
+    overflow: auto;
+}
+
+.algo-player.algo-player--board .board-svg {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+}
+
+.board-svg {
+    color: var(--border-strong);
+}
+
+.board-label {
+    fill: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 13px;
+}
+
+.board-group__box {
+    fill: transparent;
+    stroke: var(--border-strong);
+    stroke-width: 1.4;
+}
+
+.board-group__box.is-dashed {
+    stroke-dasharray: 5 4;
+}
+
+.board-group__label {
+    fill: var(--text-3);
+    font-family: var(--font-sans);
+    font-size: 12px;
+}
+
+.board-box__rect {
+    fill: var(--bg);
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+}
+
+.board-box__label {
+    fill: var(--text);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.board-table__frame,
+.board-stack__frame {
+    fill: var(--bg);
+    stroke: var(--border-strong);
+    stroke-width: 1.4;
+}
+
+.board-table__head {
+    fill: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.board-row__bg {
+    fill: transparent;
+    stroke: var(--border);
+    stroke-width: 1;
+    transition: fill .18s ease;
+}
+
+.board-cell {
+    fill: var(--text-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+.board-arrow {
+    fill: none;
+    stroke: var(--border-strong);
+    stroke-width: 1.5;
+    transition: stroke .18s ease, stroke-width .18s ease;
+}
+
+.board-arrow__label {
+    fill: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.board-row.is-active .board-row__bg {
+    fill: var(--accent-soft);
+    stroke: var(--accent-border);
+}
+
+.board-row.is-active .board-cell {
+    fill: var(--accent);
+    font-weight: 600;
+}
+
+.board-arrow.is-active {
+    stroke: var(--accent);
+    stroke-width: 2.5;
+}
+
+.board-box.is-active .board-box__rect,
+.board-group.is-active .board-group__box {
+    fill: var(--accent-soft);
+    stroke: var(--accent);
+}
+
+.board-group.is-active .board-group__label,
+.board-box.is-active .board-box__label {
+    fill: var(--accent);
+}
+
+@media screen and (max-width: 44.9375em) {
+    .algo-player.algo-player--board .algo-player__canvas {
+        align-items: flex-start;
+        min-height: 300px;
+        padding: .8rem .5rem 2rem;
+    }
+
+    .algo-player.algo-player--board .board-svg {
+        width: 900px;
+        max-width: none;
+    }
+}
+
+/* ---------- 错误标记：红色 + ✕ ---------- */
+.board-row.is-error .board-row__bg {
+    fill: var(--red-soft);
+    stroke: var(--red);
+}
+
+.board-row.is-error .board-cell {
+    fill: var(--red);
+    font-weight: 600;
+}
+
+.board-arrow.is-error {
+    stroke: var(--red);
+    stroke-width: 2.5;
+}
+
+.board-box.is-error .board-box__rect,
+.board-group.is-error .board-group__box {
+    fill: var(--red-soft);
+    stroke: var(--red);
+}
+
+.board-box.is-error .board-box__label,
+.board-group.is-error .board-group__label {
+    fill: var(--red);
+}
+
+.board-error-badge {
+    fill: var(--red);
+    stroke: var(--bg);
+    stroke-width: 3px;
+    paint-order: stroke;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+/* ---------- board 镜头控制 ---------- */
+.algo-player--board .algo-player__canvas {
+    position: relative;
+}
+
+.board-camera {
+    position: absolute;
+    top: .55rem;
+    right: .65rem;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: .1rem;
+    padding: .15rem .25rem;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-xs);
+}
+
+.board-camera__btn {
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 .35rem;
+    color: var(--text-2);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-full);
+    font-family: var(--font-sans);
+    font-size: .72rem;
+    cursor: pointer;
+}
+
+.board-camera__btn:hover {
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.board-camera__btn--reset {
+    font-size: .6rem;
+}
+
+.board-camera__value {
+    min-width: 2.7rem;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    font-size: .58rem;
+    text-align: center;
+}
+
+@media screen and (max-width: 44.9375em) {
+    .board-camera {
+        top: .4rem;
+        right: .4rem;
+    }
+}

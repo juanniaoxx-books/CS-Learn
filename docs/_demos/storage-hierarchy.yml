@@ -1,0 +1,32 @@
+view: graph
+title: 存储层次 · 从 SSD 到寄存器
+meta: 概念示意 · 4 层
+nodes:
+  - {id: ssd, label: "SSD", x: 80, y: 150}
+  - {id: mem, label: "内存", x: 280, y: 150}
+  - {id: cache, label: "Cache", x: 480, y: 150}
+  - {id: reg, label: "寄存器", x: 680, y: 150}
+edges:
+  - {from: ssd, to: mem}
+  - {from: mem, to: cache}
+  - {from: cache, to: reg}
+frames:
+  - active: [ssd]
+    caption: SSD 容量以 TB 计，随机访问约 100 微秒；数据先读到这里。
+  - active: [mem]
+    visited: [ssd]
+    edges: [[ssd, mem]]
+    caption: 进入内存：GB 级容量，约 100 纳秒，比 SSD 快三个数量级。
+  - active: [cache]
+    visited: [ssd, mem]
+    edges: [[mem, cache]]
+    caption: 热数据被缓存：MB 级，约 1 纳秒；CPU 不必每次都访问内存。
+  - active: [reg]
+    visited: [ssd, mem, cache]
+    edges: [[cache, reg]]
+    caption: 寄存器只有几百字节，但延迟小于 1 纳秒，直接供 CPU 运算。
+  - active: []
+    visited: [ssd, mem, cache, reg]
+    result: [ssd, mem, cache, reg]
+    tone: ok
+    caption: 越靠近 CPU 越快、越贵、容量越小；缓存和寄存器把热数据逐层上移。

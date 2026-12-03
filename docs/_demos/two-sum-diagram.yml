@@ -1,0 +1,31 @@
+title: 两数之和 · 只看图解
+meta: LC 1 · 图解 · 5 步
+array: [2, 7, 11, 15]
+target: 13
+mapTitle: seen（值 → 下标）
+frames:
+  - caption: 先准备一张空哈希表，用来记录「值 → 下标」。
+  - caption: i = 0，当前数是 2；还差 13 − 2 = 11。
+    pointers: {i: 0}
+    need: 11
+    tone: warn
+  - caption: 2 不在表里，把 2 → 0 记下来，指针移到下一个数。
+    pointers: {i: 1}
+    need: 6
+    map: [[2, 0]]
+    visited: [0]
+  - caption: 7 也不够，记下 7 → 1；现在表里有 2 和 7。
+    pointers: {i: 2}
+    need: 2
+    map: [[2, 0], [7, 1]]
+    visited: [0, 1]
+    mapHit: 2
+    tone: ok
+  - caption: 当前数是 11，需要 2；2 在表里，命中下标 0，返回 [0, 2]。
+    pointers: {i: 2}
+    need: 2
+    map: [[2, 0], [7, 1]]
+    visited: [0, 1, 2]
+    mapHit: 2
+    result: [0, 2]
+    tone: ok

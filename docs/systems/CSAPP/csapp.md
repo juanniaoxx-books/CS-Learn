@@ -10,20 +10,6 @@ title: "Computer System: A Programmer's Perspective"
 
     官方材料：[教材主页](https://csapp.cs.cmu.edu/) ｜ [实验与 handout 下载](https://csapp.cs.cmu.edu/3e/labs.html) ｜ [学生站点（代码示例 / 勘误）](https://csapp.cs.cmu.edu/3e/students.html) ｜ [CMU 15-213 日程](https://www.cs.cmu.edu/~213/schedule.html)
 
-!!! abstract "学完这门课能学会什么？"
-    - [ ] 说清 `hello.c` 从源文件到进程的完整链路：预处理 → 编译 → 汇编 → 链接 → 加载 → 运行
-    - [ ] 手算补码、无符号溢出、IEEE 754 编码与舍入，并用受限 C 实现位运算函数（Data Lab）
-    - [ ] 读懂 `objdump -d` 的 x86-64 汇编：寻址、条件码、循环、switch、栈帧与过程调用
-    - [ ] 用 gdb 逆向一个没有源码的二进制（Bomb Lab），并构造栈溢出与 ROP 攻击串（Attack Lab）
-    - [ ] 描述 Y86-64 的顺序与流水线数据通路，说清数据冒险、控制冒险与转发
-    - [ ] 用 CPE 和依赖链分析性能，写出循环展开、多累加器的代码，并知道何时被编译器与硬件限制
-    - [ ] 由地址手算 tag / set / offset，写出 LRU 缓存模拟器并优化矩阵转置（Cache Lab）
-    - [ ] 解释 ELF、符号解析、重定位、动态链接与 PIC，能用 `readelf` / `nm` 定位链接错误
-    - [ ] 用 fork / exec / 信号 / 作业控制实现一个 shell（Shell Lab）
-    - [ ] 手算多级页表地址翻译，解释缺页、TLB 与 mmap，并写出 malloc / free / realloc（Malloc Lab）
-    - [ ] 用 socket 与线程写并发服务器，处理竞争、死锁与线程安全，完成并发缓存代理（Proxy Lab）
-    - [ ] 把 12 章串成一条「数据 → 程序 → 性能 → 存储 → 系统」的主线，对着一页图讲 15 分钟
-
 ## 日程安排 {#schedule}
 
 按 **10 周 / 70 天** 排，每个阶段的最后一天是验收日。天数是预算不是死线：一章读不完就顺延，但**别跳过验收**——那是后面实验的地基。

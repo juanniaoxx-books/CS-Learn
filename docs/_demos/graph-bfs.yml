@@ -1,0 +1,32 @@
+view: graph
+title: 图 · BFS
+meta: 无向图 · 5 个节点
+nodes:
+  - {id: A, label: "A"}
+  - {id: B, label: "B"}
+  - {id: C, label: "C"}
+  - {id: D, label: "D"}
+  - {id: E, label: "E"}
+edges:
+  - {from: A, to: B}
+  - {from: A, to: C}
+  - {from: B, to: D}
+  - {from: C, to: E}
+  - {from: D, to: E}
+frames:
+  - active: [A]
+    caption: 从 A 出发，A 入队。
+  - active: [B, C]
+    visited: [A]
+    edges: [[A, B], [A, C]]
+    caption: 访问 A 的邻居 B、C。
+  - active: [D, E]
+    visited: [A, B, C]
+    edges: [[B, D], [C, E]]
+    caption: 继续扩展 B、C 的邻居 D、E。
+  - active: []
+    visited: [A, B, C, D, E]
+    result: [A, B, C, D, E]
+    edges: [[D, E]]
+    tone: ok
+    caption: 所有节点访问完毕，BFS 顺序 A → B → C → D → E。

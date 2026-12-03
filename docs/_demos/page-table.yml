@@ -1,0 +1,57 @@
+view: board
+title: 页表 · VA 到 PA 的映射
+meta: 概念示意 · 两个进程
+canvas: {width: 1000, height: 620}
+elements:
+  - {type: label, id: pi_label, x: 40, y: 165, label: "Process i"}
+  - {type: label, id: pj_label, x: 40, y: 415, label: "Process j"}
+  - {type: label, id: mem_label, x: 790, y: 88, label: "Physical memory"}
+
+  - type: table
+    id: pt_i
+    x: 180
+    y: 100
+    width: 520
+    columns: [VP, SUP, READ, WRITE, Address]
+    rows:
+      - ["VP 0", "No", "Yes", "No", "PP 6"]
+      - ["VP 1", "No", "Yes", "Yes", "PP 4"]
+      - ["VP 2", "Yes", "Yes", "Yes", "PP 2"]
+
+  - type: table
+    id: pt_j
+    x: 180
+    y: 350
+    width: 520
+    columns: [VP, SUP, READ, WRITE, Address]
+    rows:
+      - ["VP 0", "No", "Yes", "No", "PP 9"]
+      - ["VP 1", "Yes", "Yes", "Yes", "PP 6"]
+      - ["VP 2", "No", "Yes", "Yes", "PP 11"]
+
+  - type: stack
+    id: mem
+    x: 820
+    y: 110
+    width: 110
+    rows: ["PP 0", "PP 2", "PP 4", "PP 6", "PP 9", "PP 11"]
+
+  - {type: arrow, id: a_i0, from: {id: pt_i, row: 0, side: right}, to: {id: mem, row: 3, side: left}}
+  - {type: arrow, id: a_i1, from: {id: pt_i, row: 1, side: right}, to: {id: mem, row: 2, side: left}}
+  - {type: arrow, id: a_i2, from: {id: pt_i, row: 2, side: right}, to: {id: mem, row: 1, side: left}}
+  - {type: arrow, id: a_j0, from: {id: pt_j, row: 0, side: right}, to: {id: mem, row: 4, side: left}}
+  - {type: arrow, id: a_j1, from: {id: pt_j, row: 1, side: right}, to: {id: mem, row: 3, side: left}}
+  - {type: arrow, id: a_j2, from: {id: pt_j, row: 2, side: right}, to: {id: mem, row: 5, side: left}}
+frames:
+  - focus: [pt_i:0, mem:3, a_i0]
+    caption: 进程 i 的 VP 0 通过页表映射到物理页 PP 6。
+  - focus: [pt_i:1, mem:2, a_i1]
+    caption: 进程 i 的 VP 1 映射到 PP 4；不同进程可以映射到不同物理页。
+  - focus: [pt_i:2, mem:1, a_i2]
+    caption: 进程 i 的 VP 2 映射到 PP 2，权限位决定它能不能读、写。
+  - focus: [pt_j:0, mem:4, a_j0]
+    caption: 进程 j 的 VP 0 映射到 PP 9；页表隔离了两个进程的地址空间。
+  - focus: [pt_j:1, mem:3, a_j1]
+    caption: 进程 j 的 VP 1 也映射到 PP 6：两个进程可以共享同一个物理页。
+  - focus: [pt_j:2, mem:5, a_j2]
+    caption: 进程 j 的 VP 2 映射到 PP 11；VA → 页表 → PA 的过程完成。
