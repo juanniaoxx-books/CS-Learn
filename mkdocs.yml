@@ -239,7 +239,7 @@ markdown_extensions:
 
 # ----- 自定义样式与脚本 -----
 extra_css:
-  - theme/css/main.css
+  - theme/css/main.css?v=20251204-camera
 
 extra_javascript:
   # 内部按需加载 mathjax/tex-mml-svg.js（只有含公式的页面才会下载 2MB 的引擎）
