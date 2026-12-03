@@ -16,9 +16,22 @@
 
     function basePath() {
         var script = document.currentScript;
+        if (!script) {
+            // Material 动态加载 / 延迟执行时 currentScript 可能为空；
+            // 从页面里的 mathjax.js 标签反推站点根路径。
+            var scripts = document.querySelectorAll('script[src*="javascripts/mathjax.js"]');
+            script = scripts.length ? scripts[scripts.length - 1] : null;
+        }
         if (script && script.src) {
             // .../javascripts/mathjax.js -> .../javascripts/
             return script.src.replace(/mathjax\.js(\?.*)?$/, '');
+        }
+
+        // 最后兜底：从主题 CSS 的位置推导站点前缀（兼容 /Algorithm-notes/ 这种子路径）。
+        var css = document.querySelector('link[href*="/theme/css/main.css"]');
+        if (css && css.href) {
+            var cut = css.href.indexOf('/theme/css/main.css');
+            if (cut >= 0) return css.href.slice(0, cut + 1) + 'javascripts/';
         }
         return '/javascripts/';
     }
