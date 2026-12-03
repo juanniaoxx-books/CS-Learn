@@ -28,11 +28,12 @@
     }
 
     function typeset() {
-        if (!window.MathJax || !MathJax.typesetPromise) return;
-        MathJax.startup.output.clearCache();
-        MathJax.typesetClear();
-        MathJax.texReset();
-        MathJax.typesetPromise();
+        if (!window.MathJax || typeof MathJax.typesetPromise !== 'function') return;
+        if (typeof MathJax.typesetClear === 'function') MathJax.typesetClear();
+        if (typeof MathJax.texReset === 'function') MathJax.texReset();
+        return MathJax.typesetPromise().catch(function (err) {
+            console.warn('[mathjax] typeset failed', err);
+        });
     }
 
     function loadMathJax() {
@@ -54,6 +55,7 @@
         el.src = basePath() + 'mathjax/tex-mml-svg.js';
         el.async = true;
         el.addEventListener('load', function () {
+            typeset();
             if (typeof document$ !== 'undefined') {
                 document$.subscribe(typeset);
             }
