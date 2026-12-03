@@ -1982,7 +1982,7 @@
   <a href="#schedule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        官方日程（8 周）
+        官方日程（8 周 · 56 天）
       
     </span>
   </a>
@@ -4001,7 +4001,7 @@
   <a href="#schedule" class="md-nav__link">
     <span class="md-ellipsis">
       
-        官方日程（8 周）
+        官方日程（8 周 · 56 天）
       
     </span>
   </a>
@@ -4061,8 +4061,8 @@
 <p>教材：<a href="https://www.db-book.com/"><em>Database System Concepts</em> (7<sup>th</sup> Ed.) 英文原版</a> | <a href="https://juanniaoxx.github.io/CMU15445_Book/">中文AI翻译版本</a></p>
 <p>代码：<a href="https://github.com/cmu-db/bustub">BusTub</a>(C++17)</p>
 </div>
-<h2 id="schedule">官方日程（8 周）<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
-<p>按 <a href="https://15445.courses.cs.cmu.edu/fall2025/schedule.html">Fall 2025 官方 Schedule</a> 整理；已压缩为 <strong>8 周</strong>，跳过 Labor Day / Fall Break / Thanksgiving 等不上课的日子，Day 编号连续。</p>
+<h2 id="schedule">官方日程（8 周 · 56 天）<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
+<p>按 <a href="https://15445.courses.cs.cmu.edu/fall2025/schedule.html">Fall 2025 官方 Schedule</a> 整理；已压缩为 <strong>8 周 × 7 天 = 56 天</strong>，不设空白放假行，Day 编号连续。</p>
 <div class="weeks" data-weeks>
 <div class="weeks__bar">
 <button type="button" class="weeks__nav" data-week-prev aria-label="上一周" title="上一周">←</button>
@@ -4074,7 +4074,7 @@
 </div>
 <div class="weeks__panels">
 
-<div class="weeks__panel is-active" id="weeks-0-0-panel" data-week-panel="0" role="tabpanel" aria-labelledby="weeks-0-0-tab"><div class="weeks__title">WEEK 1</div><p>Day 1-3</p>
+<div class="weeks__panel is-active" id="weeks-0-0-panel" data-week-panel="0" role="tabpanel" aria-labelledby="weeks-0-0-tab"><div class="weeks__title">WEEK 1</div><p>Day 1-7</p>
 <table>
 <thead>
 <tr>
@@ -4093,19 +4093,43 @@
 </tr>
 <tr>
 <td>第2天</td>
+<td>—</td>
+<td>把 10 条 SQL 反写成关系代数；跑通 P0 环境</td>
+<td></td>
+</tr>
+<tr>
+<td>第3天</td>
 <td><span class="schedule-chap">#02</span></td>
 <td><a href="../L2/L2/">Modern SQL</a></td>
 <td>Ch.3-5 · <span class="schedule-lab">HW1 SQL 开</span></td>
 </tr>
 <tr>
-<td>第3天</td>
+<td>第4天</td>
+<td>—</td>
+<td>窗口函数 / CTE 练习；开始 HW1 SQL</td>
+<td></td>
+</tr>
+<tr>
+<td>第5天</td>
 <td><span class="schedule-chap">#03</span></td>
 <td><a href="../L3/L3/">Database Storage I</a>（官方无课堂录像）</td>
 <td>Ch.12.1-12.4, 13.2-13.3</td>
 </tr>
+<tr>
+<td>第6天</td>
+<td>—</td>
+<td>画 slotted page / 记录布局；整理存储层级</td>
+<td></td>
+</tr>
+<tr>
+<td>第7天</td>
+<td><span class="schedule-chap">#04</span></td>
+<td>Memory Management</td>
+<td>Ch.13.2-13.5 · <span class="schedule-lab">P1 开</span></td>
+</tr>
 </tbody>
 </table></div>
-<div class="weeks__panel" id="weeks-0-1-panel" data-week-panel="1" role="tabpanel" aria-labelledby="weeks-0-1-tab"><div class="weeks__title">WEEK 2</div><p>Day 4-6</p>
+<div class="weeks__panel" id="weeks-0-1-panel" data-week-panel="1" role="tabpanel" aria-labelledby="weeks-0-1-tab"><div class="weeks__title">WEEK 2</div><p>Day 8-14</p>
 <table>
 <thead>
 <tr>
@@ -4117,88 +4141,105 @@
 </thead>
 <tbody>
 <tr>
-<td>第4天</td>
-<td><span class="schedule-chap">#04</span></td>
-<td>Memory Management</td>
-<td>Ch.13.2-13.5 · <span class="schedule-lab">P1 开</span></td>
+<td>第8天</td>
+<td>—</td>
+<td>实现 BufferPoolManager 的 pin / unpin；P1 开工</td>
+<td></td>
 </tr>
 <tr>
-<td>第5天</td>
+<td>第9天</td>
 <td><span class="schedule-chap">#05</span></td>
 <td>Database Storage II</td>
 <td>Ch.14.8.1, 24.2 · <span class="schedule-lab">HW2 Storage 开</span></td>
 </tr>
 <tr>
-<td>第6天</td>
+<td>第10天</td>
+<td>—</td>
+<td>完成 HW2 页布局与压缩题</td>
+<td></td>
+</tr>
+<tr>
+<td>第11天</td>
 <td><span class="schedule-chap">#06</span></td>
 <td>Storage Models &amp; Compression</td>
 <td>Ch.11.2, 13.6</td>
 </tr>
-</tbody>
-</table></div>
-<div class="weeks__panel" id="weeks-0-2-panel" data-week-panel="2" role="tabpanel" aria-labelledby="weeks-0-2-tab"><div class="weeks__title">WEEK 3</div><p>Day 7-9</p>
-<table>
-<thead>
 <tr>
-<th>Day</th>
-<th>讲次</th>
-<th>学习内容</th>
-<th>阅读 · 产出</th>
+<td>第12天</td>
+<td>—</td>
+<td>行存 vs 列存 / 压缩算法对比；做 3 道计算题</td>
+<td></td>
 </tr>
-</thead>
-<tbody>
 <tr>
-<td>第7天</td>
+<td>第13天</td>
 <td><span class="schedule-chap">#07</span></td>
 <td>Hash Tables</td>
 <td>Ch.14.5, 24.5</td>
 </tr>
 <tr>
-<td>第8天</td>
+<td>第14天</td>
+<td>—</td>
+<td>可扩展哈希 / Robin Hood 练习</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-2-panel" data-week-panel="2" role="tabpanel" aria-labelledby="weeks-0-2-tab"><div class="weeks__title">WEEK 3</div><p>Day 15-21</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>讲次</th>
+<th>学习内容</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第15天</td>
 <td><span class="schedule-chap">#08</span></td>
 <td>Indexes &amp; Filters I</td>
 <td>Ch.14.1-14.4</td>
 </tr>
 <tr>
-<td>第9天</td>
+<td>第16天</td>
+<td>—</td>
+<td>手推 B+Tree 点查与范围扫描</td>
+<td></td>
+</tr>
+<tr>
+<td>第17天</td>
 <td><span class="schedule-chap">#09</span></td>
 <td>Indexes &amp; Filters II</td>
 <td>Ch.14.1-14.4, 24.1 · <span class="schedule-lab">HW3 Indexes 开</span></td>
 </tr>
-</tbody>
-</table></div>
-<div class="weeks__panel" id="weeks-0-3-panel" data-week-panel="3" role="tabpanel" aria-labelledby="weeks-0-3-tab"><div class="weeks__title">WEEK 4</div><p>Day 10-12</p>
-<table>
-<thead>
 <tr>
-<th>Day</th>
-<th>讲次</th>
-<th>学习内容</th>
-<th>阅读 · 产出</th>
+<td>第18天</td>
+<td>—</td>
+<td>完成 HW3 扇出 / Bloom 误判率题</td>
+<td></td>
 </tr>
-</thead>
-<tbody>
 <tr>
-<td>第10天</td>
+<td>第19天</td>
 <td><span class="schedule-chap">#10</span></td>
 <td>Index Concurrency Control</td>
 <td>Ch.18.10.2 · <span class="schedule-lab">P2 开</span></td>
 </tr>
 <tr>
-<td>第11天</td>
+<td>第20天</td>
+<td>—</td>
+<td>实现 B+Tree 并发 latch crabbing；P2 开工</td>
+<td></td>
+</tr>
+<tr>
+<td>第21天</td>
 <td><span class="schedule-chap">#11</span></td>
 <td>Sorting &amp; Aggregations Algorithms</td>
 <td>Ch.15.4-15.5</td>
 </tr>
-<tr>
-<td>第12天</td>
-<td><span class="schedule-chap">#12</span></td>
-<td>Joins Algorithms</td>
-<td>Ch.15.4-15.6</td>
-</tr>
 </tbody>
 </table></div>
-<div class="weeks__panel" id="weeks-0-4-panel" data-week-panel="4" role="tabpanel" aria-labelledby="weeks-0-4-tab"><div class="weeks__title">WEEK 5</div><p>Day 13-15</p>
+<div class="weeks__panel" id="weeks-0-3-panel" data-week-panel="3" role="tabpanel" aria-labelledby="weeks-0-3-tab"><div class="weeks__title">WEEK 4</div><p>Day 22-28</p>
 <table>
 <thead>
 <tr>
@@ -4210,26 +4251,50 @@
 </thead>
 <tbody>
 <tr>
-<td>第13天</td>
+<td>第22天</td>
+<td>—</td>
+<td>外部归并排序 / 聚合练习</td>
+<td></td>
+</tr>
+<tr>
+<td>第23天</td>
+<td><span class="schedule-chap">#12</span></td>
+<td>Joins Algorithms</td>
+<td>Ch.15.4-15.6</td>
+</tr>
+<tr>
+<td>第24天</td>
+<td>—</td>
+<td>nested loop / sort-merge / hash join 代价对比</td>
+<td></td>
+</tr>
+<tr>
+<td>第25天</td>
 <td><span class="schedule-chap">MID</span></td>
 <td>Midterm Exam</td>
 <td>复习 #01-#12</td>
 </tr>
 <tr>
-<td>第14天</td>
+<td>第26天</td>
 <td><span class="schedule-chap">#13</span></td>
 <td>Query Execution I</td>
 <td>Ch.15.1-15.3, 15.7 · <span class="schedule-lab">P3 开</span></td>
 </tr>
 <tr>
-<td>第15天</td>
+<td>第27天</td>
+<td>—</td>
+<td>实现 Query Execution 算子；P3 开工</td>
+<td></td>
+</tr>
+<tr>
+<td>第28天</td>
 <td><span class="schedule-chap">#14</span></td>
 <td>Query Execution II</td>
 <td>Ch.22 · <span class="schedule-lab">HW4 Execution 开</span></td>
 </tr>
 </tbody>
 </table></div>
-<div class="weeks__panel" id="weeks-0-5-panel" data-week-panel="5" role="tabpanel" aria-labelledby="weeks-0-5-tab"><div class="weeks__title">WEEK 6</div><p>Day 16-18</p>
+<div class="weeks__panel" id="weeks-0-4-panel" data-week-panel="4" role="tabpanel" aria-labelledby="weeks-0-4-tab"><div class="weeks__title">WEEK 5</div><p>Day 29-35</p>
 <table>
 <thead>
 <tr>
@@ -4241,26 +4306,50 @@
 </thead>
 <tbody>
 <tr>
-<td>第16天</td>
+<td>第29天</td>
+<td>—</td>
+<td>完成 HW4 执行与计划题</td>
+<td></td>
+</tr>
+<tr>
+<td>第30天</td>
 <td><span class="schedule-chap">#15</span></td>
 <td>Query Planning &amp; Optimization I</td>
 <td>Ch.16</td>
 </tr>
 <tr>
-<td>第17天</td>
+<td>第31天</td>
+<td>—</td>
+<td>画逻辑 / 物理计划；做优化器练习</td>
+<td></td>
+</tr>
+<tr>
+<td>第32天</td>
 <td><span class="schedule-chap">#16</span></td>
 <td>Query Planning &amp; Optimization II</td>
 <td>Ch.16</td>
 </tr>
 <tr>
-<td>第18天</td>
+<td>第33天</td>
+<td>—</td>
+<td>统计信息 / join 顺序 / 代价模型练习</td>
+<td></td>
+</tr>
+<tr>
+<td>第34天</td>
 <td><span class="schedule-chap">#17</span></td>
 <td>Concurrency Control Theory</td>
 <td>Ch.18</td>
 </tr>
+<tr>
+<td>第35天</td>
+<td>—</td>
+<td>冲突可串行化判定练习</td>
+<td></td>
+</tr>
 </tbody>
 </table></div>
-<div class="weeks__panel" id="weeks-0-6-panel" data-week-panel="6" role="tabpanel" aria-labelledby="weeks-0-6-tab"><div class="weeks__title">WEEK 7</div><p>Day 19-22</p>
+<div class="weeks__panel" id="weeks-0-5-panel" data-week-panel="5" role="tabpanel" aria-labelledby="weeks-0-5-tab"><div class="weeks__title">WEEK 6</div><p>Day 36-42</p>
 <table>
 <thead>
 <tr>
@@ -4272,32 +4361,50 @@
 </thead>
 <tbody>
 <tr>
-<td>第19天</td>
+<td>第36天</td>
 <td><span class="schedule-chap">#18</span></td>
 <td>Two-Phase Locking Concurrency Control</td>
 <td>Ch.18.1-18.3, 18.9 · <span class="schedule-lab">HW5 Transactions 开</span></td>
 </tr>
 <tr>
-<td>第20天</td>
+<td>第37天</td>
+<td>—</td>
+<td>2PL / 死锁 / 锁粒度练习；HW5 开工</td>
+<td></td>
+</tr>
+<tr>
+<td>第38天</td>
 <td><span class="schedule-chap">#19</span></td>
 <td>Timestamp Ordering Concurrency Control</td>
 <td>Ch.18.5-18.6 · <span class="schedule-lab">P4 开</span></td>
 </tr>
 <tr>
-<td>第21天</td>
+<td>第39天</td>
+<td>—</td>
+<td>TSO / OCC 对比；P4 开工</td>
+<td></td>
+</tr>
+<tr>
+<td>第40天</td>
 <td><span class="schedule-chap">#20</span></td>
 <td>Multi-Version Concurrency Control</td>
 <td>Ch.18.7-18.8</td>
 </tr>
 <tr>
-<td>第22天</td>
+<td>第41天</td>
+<td>—</td>
+<td>MVCC 版本链 / 快照隔离练习</td>
+<td></td>
+</tr>
+<tr>
+<td>第42天</td>
 <td><span class="schedule-chap">#21</span></td>
 <td>Database Logging</td>
 <td>Ch.19.1-19.8</td>
 </tr>
 </tbody>
 </table></div>
-<div class="weeks__panel" id="weeks-0-7-panel" data-week-panel="7" role="tabpanel" aria-labelledby="weeks-0-7-tab"><div class="weeks__title">WEEK 8</div><p>Day 23-26</p>
+<div class="weeks__panel" id="weeks-0-6-panel" data-week-panel="6" role="tabpanel" aria-labelledby="weeks-0-6-tab"><div class="weeks__title">WEEK 7</div><p>Day 43-49</p>
 <table>
 <thead>
 <tr>
@@ -4309,28 +4416,101 @@
 </thead>
 <tbody>
 <tr>
-<td>第23天</td>
+<td>第43天</td>
+<td>—</td>
+<td>WAL / checkpoint / 恢复练习</td>
+<td></td>
+</tr>
+<tr>
+<td>第44天</td>
 <td><span class="schedule-chap">#22</span></td>
 <td>Database Recovery</td>
 <td>Ch.19.1-19.9</td>
 </tr>
 <tr>
-<td>第24天</td>
+<td>第45天</td>
+<td>—</td>
+<td>ARIES 三阶段 / 2PC 练习</td>
+<td></td>
+</tr>
+<tr>
+<td>第46天</td>
 <td><span class="schedule-chap">#23</span></td>
 <td>Distributed Database Systems I</td>
 <td>Ch.20.4-20.5, 21, 23.1-23.4 · <span class="schedule-lab">HW6 Recovery 开</span></td>
 </tr>
 <tr>
-<td>第25天</td>
+<td>第47天</td>
+<td>—</td>
+<td>完成 HW6 恢复题；分布式查询练习</td>
+<td></td>
+</tr>
+<tr>
+<td>第48天</td>
 <td><span class="schedule-chap">#24</span></td>
 <td>Distributed Database Systems II</td>
 <td>Ch.20.7, 22.9</td>
 </tr>
 <tr>
-<td>第26天</td>
+<td>第49天</td>
+<td>—</td>
+<td>复制 / 分片 / 分布式事务练习</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="weeks__panel" id="weeks-0-7-panel" data-week-panel="7" role="tabpanel" aria-labelledby="weeks-0-7-tab"><div class="weeks__title">WEEK 8</div><p>Day 50-56</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>讲次</th>
+<th>学习内容</th>
+<th>阅读 · 产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第50天</td>
 <td><span class="schedule-chap">#25</span></td>
 <td>Final Review + Systems Potpourri</td>
 <td>全课复习</td>
+</tr>
+<tr>
+<td>第51天</td>
+<td>—</td>
+<td>全课思维导图 + 模拟卷</td>
+<td></td>
+</tr>
+<tr>
+<td>第52天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>P0-P4 项目验收</td>
+<td>编译 / 单测 / format / clang-tidy</td>
+</tr>
+<tr>
+<td>第53天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>HW1-HW6 错题重做</td>
+<td></td>
+</tr>
+<tr>
+<td>第54天</td>
+<td><span class="schedule-chap">模考</span></td>
+<td>3 小时模拟卷</td>
+<td>限时完成</td>
+</tr>
+<tr>
+<td>第55天</td>
+<td><span class="schedule-chap">复习</span></td>
+<td>薄弱模块 + 口述 10 个核心问题</td>
+<td></td>
+</tr>
+<tr>
+<td>第56天</td>
+<td><span class="schedule-chap">总结</span></td>
+<td>架构总结 / 笔记归档</td>
+<td></td>
 </tr>
 </tbody>
 </table></div>
