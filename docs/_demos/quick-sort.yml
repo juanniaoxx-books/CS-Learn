@@ -1,0 +1,74 @@
+title: 快速排序 · Hoare 分区模板
+meta: 快排模板 · C++ · 平均 O(n log n)
+lang: cpp
+array: [5, 2, 9, 1, 6, 3]
+code: |
+  // 快排模板
+  void quick_sort(int q[], int l, int r)
+  {
+      if (l >= r) return;
+
+      int i = l - 1, j = r + 1, x = q[l + r >> 1];
+      while (i < j)
+      {
+          do i ++ ; while (q[i] < x);
+          do j -- ; while (q[j] > x);
+          if (i < j) swap(q[i], q[j]);
+      }
+      quick_sort(q, l, j), quick_sort(q, j + 1, r);
+  }
+frames:
+  - line: 2
+    duration: 1800
+    caption: 从 [0, 5] 开始。l 指向区间左端，r 指向右端。
+    pointers: {l: 0, r: 5}
+  - line: 6
+    caption: 取中间元素作为基准：mid = (0 + 5) >> 1 = 2，x = q[2] = 9。
+    pointers: {l: 0, r: 5, pivot: 2}
+  - line: 9
+    tone: warn
+    caption: i 从左往右扫描，5 和 2 都小于 9；到 q[2] = 9 时停下。
+    pointers: {l: 0, r: 5, i: 2, pivot: 2}
+  - line: 10
+    caption: j 从右往左扫描，q[5] = 3 不大于 9，所以 j 停在 5。
+    pointers: {l: 0, r: 5, i: 2, j: 5, pivot: 2}
+  - line: 11
+    tone: ok
+    caption: i < j，交换 q[2] 和 q[5]：9 移到右边，3 移到左边。
+    array: [5, 2, 3, 1, 6, 9]
+    pointers: {l: 0, r: 5, i: 2, j: 5, pivot: 5}
+  - line: 9
+    caption: 继续扫描：i 走到 5，j 走到 4，i < j 不再成立，分区结束。
+    pointers: {l: 0, r: 5, i: 5, j: 4}
+  - line: 13
+    tone: ok
+    caption: 以 j = 4 为分界递归：左边 [5, 2, 3, 1, 6]，右边只剩 [9]。
+    pointers: {l: 0, r: 5, j: 4}
+    visited: [5]
+  - line: 6
+    caption: 处理左区间 [0, 4]，取 mid = 2，x = q[2] = 3。
+    pointers: {l: 0, r: 4, pivot: 2}
+  - line: 11
+    tone: ok
+    caption: i 停在 q[0] = 5，j 停在 q[3] = 1；交换后数组变成 [1, 2, 3, 5, 6, 9]。
+    array: [1, 2, 3, 5, 6, 9]
+    pointers: {l: 0, r: 4, i: 0, j: 3, pivot: 2}
+  - line: 13
+    caption: 这一轮分区在 j = 2 结束，3 已经落在最终位置。
+    pointers: {l: 0, r: 4, j: 2}
+    visited: [2, 5]
+  - line: 6
+    caption: 递归处理 [1, 2]：取 x = q[0] = 1，区间本身已经有序，不会发生交换。
+    pointers: {l: 0, r: 1, pivot: 0}
+  - line: 13
+    caption: 左半边的两个元素都已就位；另一侧 [5, 6] 也无需交换。
+    pointers: {l: 0, r: 1, j: 0}
+    visited: [0, 1, 2, 5]
+  - line: 14
+    duration: 2800
+    tone: ok
+    caption: 所有递归返回，数组有序。Hoare 分区的关键：先移动 i/j，再交换，最后按 j 切分。
+    array: [1, 2, 3, 5, 6, 9]
+    pointers: {}
+    visited: [0, 1, 2, 3, 4, 5]
+    result: [0, 1, 2, 3, 4, 5]
