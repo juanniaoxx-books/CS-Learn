@@ -132,7 +132,9 @@ def _related_files(src: str, norm: str, docs: Path, page_group: dict) -> set[str
 
 
 def _build_updates(docs: Path) -> dict:
-    topics_path = docs / "theme" / "js" / "data" / "topics.json"
+    topics_path = Path(_site_dir) / "theme" / "js" / "data" / "topics.json"
+    if not topics_path.is_file():
+        topics_path = docs / "theme" / "js" / "data" / "topics.json"
     if not topics_path.is_file():
         return {}
 

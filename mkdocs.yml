@@ -193,6 +193,7 @@ hooks:
   - hooks/intro.py
   - hooks/weeks.py
   - hooks/code_labels.py
+  - hooks/topics.py
   - hooks/updates.py
   - hooks/nav_bounds.py
   - hooks/backlinks.py
