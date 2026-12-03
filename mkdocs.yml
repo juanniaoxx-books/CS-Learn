@@ -190,6 +190,7 @@ hooks:
   - hooks/checklist.py
   - hooks/columns.py
   - hooks/intro.py
+  - hooks/weeks.py
   - hooks/updates.py
   - hooks/nav_bounds.py
   - hooks/backlinks.py
