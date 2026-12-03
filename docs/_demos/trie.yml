@@ -1,0 +1,31 @@
+view: tree
+title: 字典树 · 插入 cat / car，查询 dog
+meta: Trie · 公共前缀 c-a 共享
+nodes:
+  - {id: root, label: "root"}
+  - {id: c, label: "c", parent: root}
+  - {id: a, label: "a", parent: c}
+  - {id: t, label: "t*", parent: a}
+  - {id: r, label: "r*", parent: a}
+  - {id: d, label: "d", parent: root}
+  - {id: o, label: "o*", parent: d}
+  - {id: g, label: "g*", parent: o}
+frames:
+  - active: [root, c, a, t]
+    visited: [root, c, a]
+    edges: [[root, c], [c, a], [a, t]]
+    caption: 插入 cat：沿 root → c → a 走，t 不存在就新建；t* 表示单词结束。
+  - active: [root, c, a, r]
+    visited: [root, c, a, t]
+    edges: [[root, c], [c, a], [a, r]]
+    caption: 插入 car：公共前缀 c、a 直接复用，只在 a 下面新建 r；所以 cat 和 car 共享前缀。
+  - active: [root, d, o, g]
+    visited: [root, d, o]
+    edges: [[root, d], [d, o], [o, g]]
+    caption: 查询 dog：从 root 逐字符走 d → o → g，节点 g* 存在，说明 dog 是已插入单词。
+  - active: [d, o]
+    visited: [root, d, o]
+    result: [o]
+    edges: [[root, d], [d, o]]
+    tone: ok
+    caption: 查询 do：路径 d → o 存在，且 o* 是单词结尾，所以 do 命中；如果 o 没有 *，只能算前缀。

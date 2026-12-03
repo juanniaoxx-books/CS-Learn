@@ -1,0 +1,31 @@
+view: board
+title: 数组模拟栈 · push / pop
+meta: 用固定数组 st[] 和 top 指针
+canvas: {width: 1000, height: 520}
+elements:
+  - {type: group, id: g_stack, x: 50, y: 90, width: 800, height: 300, dashed: true, label: "数组 st[]：容量 5"}
+  - {type: label, id: ops, x: 100, y: 125, label: "push(A) → push(B) → push(C) → pop()", size: 13}
+  - {type: box, id: s0, x: 100, y: 180, width: 84, height: 58, label: "A"}
+  - {type: box, id: s1, x: 210, y: 180, width: 84, height: 58, label: "B"}
+  - {type: box, id: s2, x: 320, y: 180, width: 84, height: 58, label: "C"}
+  - {type: box, id: s3, x: 430, y: 180, width: 84, height: 58, label: "—"}
+  - {type: box, id: s4, x: 540, y: 180, width: 84, height: 58, label: "—"}
+  - {type: label, id: i0, x: 142, y: 268, label: "0", size: 12}
+  - {type: label, id: i1, x: 252, y: 268, label: "1", size: 12}
+  - {type: label, id: i2, x: 362, y: 268, label: "2", size: 12}
+  - {type: label, id: i3, x: 472, y: 268, label: "3", size: 12}
+  - {type: label, id: i4, x: 582, y: 268, label: "4", size: 12}
+  - {type: label, id: top, x: 660, y: 205, label: "top", size: 14}
+frames:
+  - focus: [g_stack, s0]
+    caption: push(A)：把 A 放到 st[0]，top 从 0 变成 1。
+  - focus: [g_stack, s0, s1]
+    caption: push(B)：放到 st[1]，top 变成 2；数组末尾就是栈顶。
+  - focus: [g_stack, s1, s2]
+    caption: push(C)：放到 st[2]，top 变成 3；没有移动任何旧元素。
+  - focus: [g_stack, s2]
+    tone: warn
+    caption: pop()：返回 st[top-1] = C，再把 top 减到 2；C 的槽位逻辑上释放。
+  - focus: [g_stack, s1]
+    tone: ok
+    caption: peek()：top=2 时栈顶是 B；数组模拟栈的关键就是 top 指针，不需要真的删除元素。

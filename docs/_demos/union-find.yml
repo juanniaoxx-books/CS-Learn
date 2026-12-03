@@ -1,0 +1,35 @@
+view: graph
+title: 并查集 · find / union / 路径压缩
+meta: 6 个节点 · 父指针构成森林
+nodes:
+  - {id: "0", label: "0", x: 200, y: 100}
+  - {id: "1", label: "1", x: 100, y: 260}
+  - {id: "2", label: "2", x: 300, y: 260}
+  - {id: "3", label: "3", x: 700, y: 100}
+  - {id: "4", label: "4", x: 600, y: 260}
+  - {id: "5", label: "5", x: 800, y: 260}
+edges:
+  - {from: "0", to: "1", label: "parent"}
+  - {from: "0", to: "2", label: "parent"}
+  - {from: "3", to: "4", label: "parent"}
+  - {from: "3", to: "5", label: "parent"}
+  - {from: "0", to: "3", label: "union"}
+frames:
+  - active: ["0", "3"]
+    visited: ["0", "1", "2", "3", "4", "5"]
+    edges: [["0", "1"], ["0", "2"], ["3", "4"], ["3", "5"]]
+    caption: 初始森林：0 是 {0,1,2} 的根，3 是 {3,4,5} 的根；find 只需要沿 parent 指针走到根。
+  - active: ["2"]
+    visited: ["2", "1", "0"]
+    edges: [["0", "2"], ["0", "1"]]
+    caption: find(2)：2 → 0，根是 0。若父指针不是直接指向根，就要继续向上走。
+  - active: ["0", "3"]
+    edges: [["0", "3"]]
+    tone: ok
+    caption: union(2,4)：先 find 到两个根 0 和 3，再把一个根挂到另一个根下面。
+  - active: ["0"]
+    visited: ["0", "1", "2", "3", "4", "5"]
+    result: ["0"]
+    edges: [["0", "1"], ["0", "2"], ["0", "3"], ["3", "4"], ["3", "5"]]
+    tone: ok
+    caption: 路径压缩：find 时把路径上的节点直接挂到根 0；树变矮，后续查询更快。

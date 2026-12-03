@@ -1,0 +1,61 @@
+view: board
+title: KMP · 失配后跳 next
+meta: text = ABABABC · pattern = ABABC
+canvas: {width: 1200, height: 650}
+elements:
+  - {type: group, id: g_text, x: 40, y: 70, width: 760, height: 150, dashed: true, label: "text：主串"}
+  - {type: label, id: text_label, x: 60, y: 110, label: "text", size: 13}
+  - {type: box, id: t0, x: 110, y: 115, width: 54, height: 50, label: "A"}
+  - {type: box, id: t1, x: 180, y: 115, width: 54, height: 50, label: "B"}
+  - {type: box, id: t2, x: 250, y: 115, width: 54, height: 50, label: "A"}
+  - {type: box, id: t3, x: 320, y: 115, width: 54, height: 50, label: "B"}
+  - {type: box, id: t4, x: 390, y: 115, width: 54, height: 50, label: "A"}
+  - {type: box, id: t5, x: 460, y: 115, width: 54, height: 50, label: "B"}
+  - {type: box, id: t6, x: 530, y: 115, width: 54, height: 50, label: "C"}
+  - {type: group, id: g_pat, x: 40, y: 290, width: 500, height: 170, dashed: true, label: "pattern：模式串"}
+  - {type: label, id: pat_label, x: 60, y: 330, label: "pattern", size: 13}
+  - {type: box, id: p0, x: 110, y: 345, width: 54, height: 50, label: "A"}
+  - {type: box, id: p1, x: 180, y: 345, width: 54, height: 50, label: "B"}
+  - {type: box, id: p2, x: 250, y: 345, width: 54, height: 50, label: "A"}
+  - {type: box, id: p3, x: 320, y: 345, width: 54, height: 50, label: "B"}
+  - {type: box, id: p4, x: 390, y: 345, width: 54, height: 50, label: "C"}
+  - type: table
+    id: pi
+    x: 650
+    y: 330
+    width: 300
+    columns: [j, "P[j]", pi]
+    rows:
+      - ["0", "A", "0"]
+      - ["1", "B", "0"]
+      - ["2", "A", "1"]
+      - ["3", "B", "2"]
+      - ["4", "C", "0"]
+  - {type: label, id: pi_label, x: 650, y: 310, label: "前缀函数 pi[]", size: 13}
+  - {type: arrow, id: fallback, from: {id: p4, side: bottom}, to: {id: p2, side: bottom}, via: [[390, 430], [250, 430]]}
+  - {type: label, id: fallback_label, x: 260, y: 455, label: "失配：j = pi[j-1] = 2", size: 12}
+frames:
+  - focus: [t0, p0]
+    camera: {x: 20, y: 50, width: 1160, height: 520}
+    caption: text[0] = A 与 pattern[0] = A 匹配，i 和 j 同时前进。
+  - focus: [t1, p1]
+    camera: {x: 20, y: 50, width: 1160, height: 520}
+    caption: text[1] = B 与 pattern[1] = B 匹配。
+  - focus: [t2, p2]
+    camera: {x: 20, y: 50, width: 1160, height: 520}
+    caption: text[2] = A 与 pattern[2] = A 匹配。
+  - focus: [t3, p3]
+    camera: {x: 20, y: 50, width: 1160, height: 520}
+    caption: 已经匹配 ABAB，i=4、j=4，准备比较下一个字符。
+  - focus: [t4, p4, fallback, fallback_label, pi:3]
+    camera: {x: 20, y: 50, width: 1160, height: 520}
+    tone: warn
+    caption: text[4]=A 与 pattern[4]=C 失配；不回退 i，而是令 j = pi[3] = 2，跳过已匹配的公共前后缀。
+  - focus: [t4, p2]
+    camera: {x: 20, y: 50, width: 1160, height: 520}
+    tone: ok
+    caption: 用 pattern[2]=A 与 text[4]=A 继续比较，i 不动，j 前进。
+  - focus: [t2, t3, t4, t5, t6, p0, p1, p2, p3, p4]
+    camera: {x: 20, y: 50, width: 1160, height: 520}
+    tone: ok
+    caption: 最终在 text[2..6] 命中 pattern；KMP 的核心就是失配时用 pi[] 跳 j，而不是回到主串开头。

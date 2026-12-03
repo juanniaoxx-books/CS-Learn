@@ -1,0 +1,39 @@
+view: board
+title: 数组模拟队列 · 循环队列
+meta: 固定数组 st[] + head / tail 下标
+canvas: {width: 1100, height: 620}
+elements:
+  - {type: group, id: g_q, x: 40, y: 120, width: 1000, height: 300, dashed: true, label: "循环队列：容量 6，tail = (head + size) % 6"}
+  - {type: label, id: qops, x: 100, y: 155, label: "enqueue A,B,C → dequeue A → enqueue D,E,F", size: 13}
+  - {type: box, id: q0, x: 100, y: 230, width: 100, height: 58, label: "A"}
+  - {type: box, id: q1, x: 240, y: 230, width: 100, height: 58, label: "B"}
+  - {type: box, id: q2, x: 380, y: 230, width: 100, height: 58, label: "C"}
+  - {type: box, id: q3, x: 520, y: 230, width: 100, height: 58, label: "D"}
+  - {type: box, id: q4, x: 660, y: 230, width: 100, height: 58, label: "E"}
+  - {type: box, id: q5, x: 800, y: 230, width: 100, height: 58, label: "F"}
+  - {type: label, id: qi0, x: 150, y: 318, label: "0", size: 12}
+  - {type: label, id: qi1, x: 290, y: 318, label: "1", size: 12}
+  - {type: label, id: qi2, x: 430, y: 318, label: "2", size: 12}
+  - {type: label, id: qi3, x: 570, y: 318, label: "3", size: 12}
+  - {type: label, id: qi4, x: 710, y: 318, label: "4", size: 12}
+  - {type: label, id: qi5, x: 850, y: 318, label: "5", size: 12}
+  - {type: arrow, id: wrap, from: {id: q5, side: top}, to: {id: q0, side: top}, via: [[850, 175], [150, 175]]}
+frames:
+  - focus: [q0, q1, q2]
+    camera: {x: 20, y: 100, width: 1060, height: 360}
+    caption: 初始连续入队 A、B、C：head=0，tail=3，队头在 q0，队尾下一个空位是 q3。
+  - focus: [q0]
+    camera: {x: 20, y: 100, width: 1060, height: 360}
+    tone: warn
+    caption: dequeue()：取出 q0 的 A，head 后移到 1；数组元素不移动，只移动 head。
+  - focus: [q3, q4, q5]
+    camera: {x: 20, y: 100, width: 1060, height: 360}
+    caption: 继续 enqueue D、E、F：分别写入 q3、q4、q5，tail 从 3 走到 6。
+  - focus: [q5, wrap]
+    camera: {x: 20, y: 100, width: 1060, height: 360}
+    tone: warn
+    caption: tail=6 越界后取模回 0：下一个 enqueue 会写 q0，避免数组整体搬移。
+  - focus: [q1, q2]
+    camera: {x: 20, y: 100, width: 1060, height: 360}
+    tone: ok
+    caption: 再 dequeue B、C：head 依次到 2、3；队列里剩下 D、E、F，循环队列用取模复用空间。
