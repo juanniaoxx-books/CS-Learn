@@ -363,3 +363,13 @@
 .md-nav__container > .md-nav__link {
     margin: 0;
 }
+
+/* ---------- 右侧目录：默认收起子级，只展开当前路径 ---------- */
+.md-nav--secondary .md-nav__item > .md-nav {
+    display: none;
+}
+
+.md-nav--secondary .md-nav__item.is-toc-open > .md-nav {
+    display: block;
+}
+
