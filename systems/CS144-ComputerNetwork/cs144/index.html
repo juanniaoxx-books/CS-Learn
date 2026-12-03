@@ -3417,17 +3417,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#resources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        参考资源
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4019,17 +4008,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#resources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        参考资源
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4055,15 +4033,14 @@
 
 <div class="admonition tip">
 <p class="admonition-title">Stanford CS 144 · Introduction to Computer Networking (Fall 2026)</p>
-<p><em>Keith Winstein · 8 个 Lab Checkpoint · 每周 Quiz + Tutorial · 期中 + 期末</em></p>
-<p>这是一门<strong>写代码写出来的网络课</strong>：8 个 checkpoint 从字节流一路做到 TCP、ARP、IP 路由，最后把自己的 TCP/IP 接到一起。</p>
-<p>官方评分：<strong>考试 40%（期中 20 + 期末 20）· Lab 正确性 20 · Lab 主观 18 · Quiz 16 · Tutorial 3 · 参与 3</strong>。</p>
-<p>课程主页：<a href="https://cs144.github.io/">cs144.github.io</a> ｜ <a href="https://cs144.github.io/logistics.pdf">Syllabus</a> ｜ <a href="https://cs144.github.io/lab_faq.html">Lab FAQ</a>
-讲义：见下方「官方讲义索引」（PDF + Google Docs + 部分 YouTube 回放）</p>
-<p>教材（可选）：<a href="https://ocw.mit.edu/courses/res-6-004-principles-of-computer-system-design-an-introduction-spring-2009/mitres6_033_s09_textbook.pdf">Kaashoek &amp; Saltzer, Ch.7–8</a> ｜ <a href="https://www.amazon.com/Computer-Networking-Global-James-Kurose/dp/1292405465/">Kurose &amp; Ross</a>｜ <a href="https://book.systemsapproach.org/">Peterson &amp; Davie</a></p>
-<p>代码：<a href="https://github.com/cs144/imp">Lab 骨架 <code>imp</code></a>（公开；官方要求不公开自己的解答）</p>
+<p>课程主页：<a href="https://cs144.github.io/">cs144.github.io</a> ｜ <a href="https://cs144.github.io/logistics.pdf">Syllabus</a> ｜ <a href="https://cs144.github.io/lab_faq.html">Lab FAQ</a></p>
+<p>教材（可选）：<a href="https://juanniaoxx.github.io/ComputerNetwork_Top_to_Down_Chinese/">计算机网络自顶向下方法</a></p>
+<p>代码：<a href="https://github.com/cs144/imp">Lab 骨架 <code>imp</code></a></p>
+<p><strong>21fa</strong>：<a href="https://cs144.github.io/exams/21fa-midterm.pdf">Midterm</a> · <a href="https://cs144.github.io/exams/21fa-midterm-ans.pdf">答案</a> ｜ <a href="https://cs144.github.io/exams/21fa-final.pdf">Final</a> · <a href="https://cs144.github.io/exams/21fa-final-ans.pdf">答案</a></p>
+<p><strong>sp23</strong>：<a href="https://cs144.github.io/exams/sp23_midterm.pdf">Midterm</a> · <a href="https://cs144.github.io/exams/sp23_midterm-ans.pdf">答案</a> ｜ <a href="https://cs144.github.io/exams/sp23_final.pdf">Final</a> · <a href="https://cs144.github.io/exams/sp23_final-ans.pdf">答案</a></p>
 </div>
 <h2 id="schedule">8 周日程<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
+<p>按官方 Fall 2026 的 <strong>8 个 Checkpoint + Midterm/Final</strong> 压缩为 <strong>8 周 × 7 天</strong>；每周 7 天，无空白天。</p>
 <div class="weeks" data-weeks>
 <div class="weeks__bar">
 <button type="button" class="weeks__nav" data-week-prev aria-label="上一周" title="上一周">←</button>
@@ -4240,7 +4217,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="weeks__panel" id="weeks-0-3-panel" data-week-panel="3" role="tabpanel" aria-labelledby="weeks-0-3-tab"><div class="weeks__title">WEEK 4 分组交换与拥塞</div><p>Day 22-28 · 验收：画出 cwnd 随时间的锯齿</p>
+<div class="weeks__panel" id="weeks-0-3-panel" data-week-panel="3" role="tabpanel" aria-labelledby="weeks-0-3-tab"><div class="weeks__title">WEEK 4 分组交换与测量</div><p>Day 22-28 · 验收：画出 cwnd 锯齿；C4 能解释一次真实重传</p>
 <table>
 <thead>
 <tr>
@@ -4265,15 +4242,15 @@
 </tr>
 <tr>
 <td>第24天</td>
-<td><span class="schedule-chap">复习</span></td>
-<td>期中复习：TCP 全链路（握手 → 序号 → 窗口 → 挥手）+ 分组交换</td>
-<td>错题 + 一页图</td>
+<td><span class="schedule-chap">C4</span></td>
+<td>Checkpoint 4：测量真实世界——用 tcpdump / tshark 观察真实 TCP</td>
+<td><span class="schedule-lab">C4 开</span></td>
 </tr>
 <tr>
 <td>第25天</td>
-<td><span class="schedule-chap">模考</span></td>
-<td>自测期中：21fa / sp23 真题，限时 3 小时</td>
-<td>订正 <span class="schedule-badge badge-hard">考试</span></td>
+<td><span class="schedule-chap">C4</span></td>
+<td>数据分析与书面报告：把抓包现象对应到讲义里的机制</td>
+<td><span class="schedule-lab">C4 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
 </tr>
 <tr>
 <td>第26天</td>
@@ -4295,7 +4272,7 @@
 </tr>
 </tbody>
 </table></div>
-<div class="weeks__panel" id="weeks-0-4-panel" data-week-panel="4" role="tabpanel" aria-labelledby="weeks-0-4-tab"><div class="weeks__title">WEEK 5 测量与路由</div><p>Day 29-35 · 验收：用 tshark 看懂一次重传</p>
+<div class="weeks__panel" id="weeks-0-4-panel" data-week-panel="4" role="tabpanel" aria-labelledby="weeks-0-4-tab"><div class="weeks__title">WEEK 5 期中与路由</div><p>Day 29-35 · 验收：期中卷完成，C5 通过</p>
 <table>
 <thead>
 <tr>
@@ -4314,15 +4291,15 @@
 </tr>
 <tr>
 <td>第30天</td>
-<td><span class="schedule-chap">C4</span></td>
-<td>Checkpoint 4：测量真实世界——用 tcpdump / tshark 观察真实 TCP</td>
-<td><span class="schedule-lab">C4 开</span></td>
+<td><span class="schedule-chap">复习</span></td>
+<td>期中复习：TCP 全链路（握手 → 序号 → 窗口 → 挥手）+ 分组交换 + 拥塞</td>
+<td>错题 + 一页图</td>
 </tr>
 <tr>
 <td>第31天</td>
-<td><span class="schedule-chap">C4</span></td>
-<td>数据分析与书面报告：把抓包现象对应到讲义里的机制</td>
-<td><span class="schedule-lab">C4 ✓</span> <span class="schedule-badge badge-hard">项目</span></td>
+<td><span class="schedule-chap">模考</span></td>
+<td>自测期中：21fa / sp23 真题，限时 3 小时</td>
+<td>订正 <span class="schedule-badge badge-hard">考试</span></td>
 </tr>
 <tr>
 <td>第32天</td>
@@ -4529,17 +4506,6 @@
 <div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>模块 D · 路由与家庭网络<span class="collapsible-count">(3)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a class="collapsible-item is-planned"><span><span class="item-icon">📖</span>Routing：距离向量、链路状态、最长前缀匹配</span><span class="item-badge item-badge-incomplete">❌</span></a><a class="collapsible-item is-planned"><span><span class="item-icon">📖</span>The eras tour of home networking I：NAT / DHCP / DNS</span><span class="item-badge item-badge-incomplete">❌</span></a><a class="collapsible-item is-planned"><span><span class="item-icon">📖</span>The eras tour of home networking II：Wi-Fi 与缓冲膨胀</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
 
 <div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>模块 E · 弹性缓冲与安全<span class="collapsible-count">(3)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a class="collapsible-item is-planned"><span><span class="item-icon">📖</span>Elastic Buffers：排队时延与 AQM</span><span class="item-badge item-badge-incomplete">❌</span></a><a class="collapsible-item is-planned"><span><span class="item-icon">📖</span>Internet security history（往年讲义）</span><span class="item-badge item-badge-incomplete">❌</span></a><a class="collapsible-item is-planned"><span><span class="item-icon">📖</span>Internet security（往年讲义）</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
-
-<h2 id="resources">参考资源<a class="headerlink" href="#resources" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>往年真题</strong>: 21fa：<a href="https://cs144.github.io/exams/21fa-midterm.pdf">Midterm</a> · <a href="https://cs144.github.io/exams/21fa-midterm-ans.pdf">答案</a> ｜ <a href="https://cs144.github.io/exams/21fa-final.pdf">Final</a> · <a href="https://cs144.github.io/exams/21fa-final-ans.pdf">答案</a></li>
-<li><strong>往年真题</strong>: sp23：<a href="https://cs144.github.io/exams/sp23_midterm.pdf">Midterm</a> · <a href="https://cs144.github.io/exams/sp23_midterm-ans.pdf">答案</a> ｜ <a href="https://cs144.github.io/exams/sp23_final.pdf">Final</a> · <a href="https://cs144.github.io/exams/sp23_final-ans.pdf">答案</a></li>
-<li><strong>参考教材</strong>：Kaashoek &amp; Saltzer《Principles of Computer System Design》</li>
-<li><strong>参考教材</strong>: Kurose &amp; Ross《Computer Networking: A Top-Down Approach》</li>
-<li><strong>参考教材</strong>: Peterson &amp; Davie《Computer Networks: A Systems Approach》。</li>
-<li><strong>协议原文</strong>：RFC 793（TCP）· RFC 5681（拥塞控制）· RFC 6298（RTO）· RFC 826（ARP）· RFC 791（IP）。</li>
-<li><strong>工具</strong>：Wireshark / tshark、tcpdump、<code>iperf3</code>、<code>mtr</code>、<code>ss</code>。</li>
-</ul>
 
 
 
