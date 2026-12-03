@@ -47,6 +47,7 @@
         'components/nav-drill.js',
         'components/sidebar-toggle.js',
         'components/toc-mobile.js',
+        'components/toc-collapse.js',
         'components/scroll-progress.js',
         'components/scroll-memory.js',
         'components/gallery.js',
