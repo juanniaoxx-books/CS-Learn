@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4985,6 +4939,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4993,23 +4948,14 @@
 
 
 <h1 id="homework-1-sql">Homework #1 - SQL<a class="headerlink" href="#homework-1-sql" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>时间 20261130(开始) ～  </p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>时间</strong>：20261130(开始) ～</p>
+</aside>
 <h2 id="_1">作业说明<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>本次作业共包含 6 道题，满分 100 分。对于每道题，你需要构造一条 SQL 查询来获取所需数据。每道题的答案应该只包含一条语句。所有题目都可以自由选择使用 SQLite 或 DuckDB 完成。完成这些题目大约需要 4–6 小时。</p>
 <h3 id="_2">占位文件夹<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>创建用于提交的占位文件夹，以及每道题对应的空 SQL 文件：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>$ mkdir placeholder
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ mkdir placeholder
 $ cd placeholder
 $ touch q1_sample.$DBMS.sql \
         q2_successful_coaches.$DBMS.sql \
@@ -5019,27 +4965,26 @@ $ touch q1_sample.$DBMS.sql \
         q6_big_progress_country_female_teams.$DBMS.sql
 
 $DBMS = duckdb or sqlite depending on which DBMS you answered that question with
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>填写好查询后，可以运行以下命令压缩文件夹：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$ zip -j submission.zip placeholder/*.sql
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ zip -j submission.zip placeholder/*.sql
+</code></pre></div>
 <p><code>-j</code> 标志让你在压缩时去掉路径信息。除非你这样做，否则评分脚本将<strong>无法</strong>正常工作。</p>
 <h2 id="_3">操作说明<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ol>
 <li>
 <p>下载<a href="https://15445.courses.cs.cmu.edu/fall2024/files/olympics-cmudb2024.db.gz">数据库转储文件</a>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$ wget https://15445.courses.cs.cmu.edu/fall2024/files/olympics-cmudb2024.db.gz
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ wget https://15445.courses.cs.cmu.edu/fall2024/files/olympics-cmudb2024.db.gz
+</code></pre></div>
 <p>检查它的 MD5 校验和，确保文件下载正确：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>$ md5sum olympics-cmudb2024.db.gz
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ md5sum olympics-cmudb2024.db.gz
 23836c35e58bd31c34f6b7edb26b5fe2  olympics-cmudb2024.db.gz
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 <li>
 <p>在 shell 中运行以下命令，从提供的数据库转储中解压数据库。注意解压后的数据库文件为 <strong>4.7MB</strong>。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$ gunzip olympics-cmudb2024.db.gz
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ gunzip olympics-cmudb2024.db.gz
+</code></pre></div>
 </li>
 </ol>
 <p>该数据集与<a href="https://www.kaggle.com/datasets/piterfm/paris-2024-olympic-summer-games">原始数据集</a>略有不同，因此请<strong>使用我们的数据集</strong>完成本次作业。</p>
@@ -5056,40 +5001,25 @@ $DBMS = duckdb or sqlite depending on which DBMS you answered that question with
 <li><a href="https://sqlite.org/cli.html#getting_started">按照本教程</a>检查 <code>sqlite3</code> 是否正常工作。</li>
 <li>
 <p>在 SQLite 终端运行 <code>.tables</code> 命令检查数据库内容。你应该看到 <strong>10 张表</strong>，输出如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>$ sqlite3 olympics-cmudb2024.db
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ sqlite3 olympics-cmudb2024.db
 SQLite version 3.40.1 2022-12-28 14:03:47
 Enter ".help" for usage hints.
 sqlite&gt; .tables
 athletes      countries     medal_info    results       tokyo_medals
 coaches       gender        medals        teams         venues
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 <li>
 <p>运行一个简单查询，确保数据集没有损坏：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; select count(*) from athletes;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; select count(*) from athletes;
 11110 
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 </ol>
 <h3 id="duckdb">DuckDB<a class="headerlink" href="#duckdb" title="Permanent link">&para;</a></h3>
 <p>请遵循<a href="https://duckdb.org/docs/installation/?version=stable">安装说明</a>安装命令行环境使用的 DuckDB 1.0.0 版本。</p>
 <p>我们可以在启动 DuckDB 时直接加载数据集：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>$ duckdb olympics-cmudb2024.db
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ duckdb olympics-cmudb2024.db
 v1.0.0 1f98600c2c
 Enter ".help" for usage hints.
 D select count(*) from results;
@@ -5099,119 +5029,98 @@ D select count(*) from results;
 ├──────────────┤
 │        21316 │
 └──────────────┘ 
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ol>
 <li>
 <p>你可以在 DuckDB 终端运行 <code>.tables</code> 命令检查数据库内容。你应该看到 <strong>10 张表</strong>。输出如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>D .tables
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>D .tables
 athletes      countries     medal_info    results       tokyo_medals
 coaches       gender        medals        teams         venues
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 </ol>
 <h3 id="schema">检查 schema<a class="headerlink" href="#schema" title="Permanent link">&para;</a></h3>
 <p>下图展示了这些表的结构：<img alt="schema" src="https://15445.courses.cs.cmu.edu/fall2024/files/schema2024.png" /> <strong>注意</strong>：所有 <code>discipline</code> 与 <code>discipline_name</code> 字段也是相互关联的。为了保持图面清晰，这些关联没有在图中画出。</p>
 <p>熟悉这些表的结构（它们包含哪些属性，主键和外键分别是什么）。在 <code>sqlite3</code> 终端对每张表运行 <code>.schema $TABLE_NAME</code> 命令。每张表的输出应如下面的示例所示。</p>
 <h4 id="athletes">athletes<a class="headerlink" href="#athletes" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema athletes
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema athletes
 CREATE TABLE athletes(code VARCHAR, "name" VARCHAR, gender BIGINT, "function" VARCHAR, country_code VARCHAR, nationality_code VARCHAR, height BIGINT, weight DOUBLE, disciplines VARCHAR, events VARCHAR, birth_date VARCHAR, occupation VARCHAR, lang VARCHAR);
 CREATE INDEX ix_athletes_code ON athletes(code);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含运动员的详细信息。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>1532872|ALEKSANYAN Artur|0|Athlete|ARM|ARM|0|0.0|['Wrestling']|["Men's Greco-Roman 97kg"]|1991-10-21|Athlete|Armenian, English, Russian
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>1532872|ALEKSANYAN Artur|0|Athlete|ARM|ARM|0|0.0|['Wrestling']|["Men's Greco-Roman 97kg"]|1991-10-21|Athlete|Armenian, English, Russian
+</code></pre></div>
 <h4 id="coaches">coaches<a class="headerlink" href="#coaches" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema coaches
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema coaches
 CREATE TABLE coaches(code BIGINT, "name" VARCHAR, gender BIGINT, "function" VARCHAR, country_code VARCHAR, discipline VARCHAR, birth_date VARCHAR);
 CREATE INDEX ix_coaches_code ON coaches(code);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含教练的详细信息。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>1533246|PEDRERO Ofelia|1|Coach|MEX|Artistic Swimming|1988-03-28
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>1533246|PEDRERO Ofelia|1|Coach|MEX|Artistic Swimming|1988-03-28
+</code></pre></div>
 <h4 id="countries">countries<a class="headerlink" href="#countries" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema countries
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema countries
 CREATE TABLE countries(code VARCHAR, country VARCHAR, country_long VARCHAR, Population BIGINT, "GDP ($ per capita)" BIGINT, Latitude DOUBLE, Longitude DOUBLE);
 CREATE INDEX ix_countries_code ON countries(code);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含国家的详细信息。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>BAR|Barbados|Barbados|279912|15700|13.193887|-59.543198
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>BAR|Barbados|Barbados|279912|15700|13.193887|-59.543198
+</code></pre></div>
 <h4 id="gender">gender<a class="headerlink" href="#gender" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema gender
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema gender
 CREATE TABLE gender(id BIGINT PRIMARY KEY, "name" VARCHAR);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含性别信息。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>0|Male
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>0|Male
+</code></pre></div>
 <h4 id="medal_info">medal_info<a class="headerlink" href="#medal_info" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema medal_info
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema medal_info
 CREATE TABLE medal_info(code BIGINT PRIMARY KEY, "name" VARCHAR);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含奖牌信息。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>1|Gold Medal
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>1|Gold Medal
+</code></pre></div>
 <h4 id="medals">medals<a class="headerlink" href="#medals" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema medals
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema medals
 CREATE TABLE medals(medal_code BIGINT, medal_date VARCHAR, discipline VARCHAR, "event" VARCHAR, winner_code VARCHAR);
 CREATE INDEX ix_medals_code ON medals(medal_code);
 CREATE INDEX ix_medals_winner_code ON medals(winner_code);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含巴黎奥运会上一枚奖牌的详细信息，包括获奖者的 code 与奖牌所属的 discipline。<strong>注意</strong> <code>winner_code</code> 可以是运动员的 code，也可以是团队的 code。另外<strong>注意</strong>，每枚奖牌在这张表中只有一条记录——也就是说，对于团队，不会为每个队员各存一条记录，而是整个团队只有一条记录。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>1|2024-07-27|Cycling Road|Men's Individual Time Trial|1903136
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>1|2024-07-27|Cycling Road|Men's Individual Time Trial|1903136
+</code></pre></div>
 <h4 id="results">results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema results
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema results
 CREATE TABLE results(date VARCHAR, event_name VARCHAR, discipline_name VARCHAR, venue VARCHAR, participant_code VARCHAR, participant_type VARCHAR, rank BIGINT, result VARCHAR, result_type VARCHAR);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含巴黎奥运会每场比赛的结果。<strong>注意</strong> <code>participant_code</code> 可以是运动员的 code，也可以是团队的 code。另外<strong>注意</strong>，每个名次结果在这张表中只有一条记录——也就是说，对于团队，不会为每个队员各存一条记录，而是整个团队只有一条记录。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>2024-08-09|Men's 10km|Marathon Swimming|Pont Alexandre III|1909030|Person|1|1:50:52.7|TIME
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>2024-08-09|Men's 10km|Marathon Swimming|Pont Alexandre III|1909030|Person|1|1:50:52.7|TIME
+</code></pre></div>
 <h4 id="teams">teams<a class="headerlink" href="#teams" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema teams
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema teams
 CREATE TABLE teams(code VARCHAR, team VARCHAR, country_code VARCHAR, discipline VARCHAR, events VARCHAR, athletes_code VARCHAR);
 CREATE INDEX ix_teams_athletes_code ON teams(athletes_code);
 CREATE INDEX ix_teams_code ON teams(code);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含巴黎奥运会中团队的详细信息。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ARCMTEAM3---CHN01|People's Republic of China|CHN|Archery|Men's Team|1913366
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ARCMTEAM3---CHN01|People's Republic of China|CHN|Archery|Men's Team|1913366
+</code></pre></div>
 <h4 id="tokyo_medals">tokyo_medals<a class="headerlink" href="#tokyo_medals" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema tokyo_medals
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema tokyo_medals
 CREATE TABLE tokyo_medals(country_code VARCHAR, gold_medal BIGINT, silver_medal BIGINT, bronze_medal BIGINT);
 CREATE INDEX ix_tokyo_medals_country_code ON tokyo_medals(country_code);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含参加过东京奥运会的各个国家的奖牌数。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>USA|39|41|33
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>USA|39|41|33
+</code></pre></div>
 <h4 id="venues">venues<a class="headerlink" href="#venues" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; .schema venues
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; .schema venues
 CREATE TABLE venues(venue VARCHAR, disciplines VARCHAR, date_start VARCHAR, date_end VARCHAR);
 CREATE INDEX ix_venues_code ON venues(venue);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>包含场馆的详细信息。例如，这是表中的一行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Aquatics Centre|['Artistic Swimming', 'Diving', 'Water Polo']|2024-07-27 09:00:00|2024-08-10 20:00:00
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Aquatics Centre|['Artistic Swimming', 'Diving', 'Water Polo']|2024-07-27 09:00:00|2024-08-10 20:00:00
+</code></pre></div>
 <h3 id="_4">重要澄清<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>请特别注意以下细节：（虽然前面已经提到过一些，但这里再次总结，以免你遗漏。）</p>
 <ol>
@@ -5226,67 +5135,64 @@ CREATE INDEX ix_venues_code ON venues(venue);
 <p><strong>文件：</strong> q1_sample</p>
 <p><strong>详情：</strong> 按字母顺序列出所有奖牌类型。</p>
 <p><strong>答案</strong>：下面是正确的 SQL 查询和预期输出：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>sqlite&gt; select distinct(name) from medal_info order by name;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>sqlite&gt; select distinct(name) from medal_info order by name;
 Bronze Medal
 Gold Medal
 Silver Medal
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你应该把这条 SQL 查询放进提交目录（placeholder）中对应的文件（q1_sample.<em>$DBMS</em>.sql）。</p>
 <h4 id="q2-20">Q2 [20 分]<a class="headerlink" href="#q2-20" title="Permanent link">&para;</a></h4>
 <p>找出所有<strong>至少赢得过一枚</strong>奖牌的成功教练。按奖牌数降序排列，奖牌数相同时按姓名字母顺序排列。</p>
 <p><strong>文件：</strong> q2_successful_coaches</p>
 <p><strong>详情：</strong> 如果一枚奖牌与某位教练拥有<strong>相同的国家和 discipline</strong>，则该奖牌计入该教练名下，与性别或具体项目无关。考虑用某枚奖牌的 <code>winner_code</code> 来确定其所属国家。</p>
 <p>你的输出应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>COACH_NAME|MEDAL_NUMBER
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>COACH_NAME|MEDAL_NUMBER
+</code></pre></div>
 <p>你的第一行应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>BRECKENRIDGE Grant|9
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>BRECKENRIDGE Grant|9
+</code></pre></div>
 <h4 id="q3-20">Q3 [20 分]<a class="headerlink" href="#q3-20" title="Permanent link">&para;</a></h4>
 <p>找出 <code>Judo</code> 项目的所有运动员，并列出他们赢得的奖牌数。输出先按奖牌数降序排序，奖牌数相同时按姓名字母顺序排序。</p>
 <p><strong>文件：</strong> q3_Judo_athlete_medals</p>
 <p><strong>详情：</strong> 计入的奖牌不必来自 Judo 项目，并且一定要包含作为团队一员赢得的奖牌。如果某位运动员没有出现在 <code>athletes</code> 表中，请忽略他/她。假设只要一个团队参加了某项比赛，该团队的<strong>所有</strong>成员都参加了比赛。</p>
 <p>你的输出应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ATHLETE_NAME|MEDAL_NUMBER
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ATHLETE_NAME|MEDAL_NUMBER
+</code></pre></div>
 <p>你的第一行应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ABE Hifumi|2
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ABE Hifumi|2
+</code></pre></div>
 <h4 id="q4-20">Q4 [20 分]<a class="headerlink" href="#q4-20" title="Permanent link">&para;</a></h4>
 <p>对于所有举办过 <code>Athletics</code> 项目比赛的场馆，列出在这些场馆参赛过的所有运动员，并按“从其国籍国到其代表国的距离”降序排序，距离相同时按姓名字母顺序排序。</p>
 <p><strong>文件：</strong> q4_Athletics_venue_athletes</p>
 <p><strong>详情：</strong> 运动员可以属于任何 discipline，并且可以在这些场馆以<strong>团队成员或个人</strong>身份参赛。两个国家之间的距离按它们纬度差与经度差的平方和计算。只输出具有<strong>有效</strong>信息的运动员（即运动员出现在 athletes 表中，且两个国家的纬度和经度都非空）。假设只要一个团队参加了某项比赛，该团队的<strong>所有</strong>成员都参加了比赛。</p>
 <p>你的输出应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ATHLETE_NAME|REPRESENTED_COUNTRY_CODE|NATIONALITY_COUNTRY_CODE
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ATHLETE_NAME|REPRESENTED_COUNTRY_CODE|NATIONALITY_COUNTRY_CODE
+</code></pre></div>
 <p>你的第一行应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>GREEN Joseph|GUM|USA
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>GREEN Joseph|GUM|USA
+</code></pre></div>
 <h4 id="q5-20">Q5 [20 分]<a class="headerlink" href="#q5-20" title="Permanent link">&para;</a></h4>
 <p>对每一天，找出当天进入前 5 名（含第 5 名）次数最多的国家。对于这些国家，还要列出它们的人口排名与 GDP 排名。输出按日期升序排序。</p>
 <p><strong>文件：</strong> q5_top5_rank_country_per_day</p>
 <p><strong>提示：</strong> 使用 <code>result</code> 表，并用 <code>participant_code</code> 找到对应的国家。如果无法从 <code>result</code> 表中的某条记录取得国家信息，请忽略该记录。</p>
 <p><strong>详情：</strong> 统计出现次数时，只考虑 <code>results</code> 表中 <code>rank</code> 不为 null 的记录。如果某一天所有 <code>rank</code> 值都为 null，则不要将该天纳入输出。如果出现次数相同，选择字母顺序在前的国家。保留日期的原始格式。另外，统计出现次数时<strong>不要</strong>对 <code>results</code> 表去重。（见「重要澄清」一节。）</p>
 <p>你的输出应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>DATE|COUNTRY_CODE|TOP5_APPEARANCES|GDP_RANK|POPULATION_RANK
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>DATE|COUNTRY_CODE|TOP5_APPEARANCES|GDP_RANK|POPULATION_RANK
+</code></pre></div>
 <p>你的第一行应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>2024-07-25|KOR|7|38|22
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>2024-07-25|KOR|7|38|22
+</code></pre></div>
 <h4 id="q6-20">Q6 [20 分]<a class="headerlink" href="#q6-20" title="Permanent link">&para;</a></h4>
 <p>列出与东京奥运会相比金牌数进步最大的五个国家。对于这五个国家中的每一个，列出其所有<strong>全女子团队</strong>。输出先按金牌增加数降序排序，然后按国家代码字母顺序排序，最后按团队代码字母顺序排序。</p>
 <p><strong>文件：</strong> q6_big_progress_country_female_teams</p>
 <p><strong>详情：</strong> 计算全女子团队时，如果 <code>teams</code> 表中某条记录的 <code>athletes_code</code> 在 <code>athletes</code> 表中找不到，请忽略该记录，就像它不存在一样。</p>
 <p><strong>提示：</strong> 你可能会发现 DuckDB 的 <a href="https://duckdb.org/docs/sql/query_syntax/from.html#lateral-joins">Lateral Joins</a> 很有用：先找出进步最大的 5 个国家，然后用 lateral join 找出它们的全女子团队。</p>
 <p>你的输出应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>COUNTRY_CODE|INCREASED_GOLD_MEDAL_NUMBER|TEAM_CODE
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>COUNTRY_CODE|INCREASED_GOLD_MEDAL_NUMBER|TEAM_CODE
+</code></pre></div>
 <p>你的第一行应如下所示：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>KOR|7|ARCWTEAM3---KOR01
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>KOR|7|ARCWTEAM3---KOR01
+</code></pre></div>
 <h2 id="_5">评分标准<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>每次提交将根据 SQL 查询是否从数据库中取出预期的元组集合来评分。每条 SQL 查询只允许一条语句。注意，你的 SQL 查询将通过将其输出（即元组集合）与正确输出比较来进行自动评分。对于你的查询，<strong>输出列的顺序很重要</strong>；列名不重要。</p>
 <h2 id="_6">迟交政策<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
@@ -5329,6 +5235,8 @@ Silver Medal
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../L2/L2/">L2 · Modern SQL</a></li><li><a href="../../L2/HW1-note/">从作业1中学习到内容</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5347,6 +5255,46 @@ Silver Medal
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../Project/P4/" class="md-footer__link md-footer__link--prev" aria-label="上一页: P4 · Concurrency Control">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                P4 · Concurrency Control
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../HW2/" class="md-footer__link md-footer__link--next" aria-label="下一页: HW2 · Slotted Pages &amp; Compression">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                HW2 · Slotted Pages & Compression
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5385,14 +5333,12 @@ Silver Medal
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

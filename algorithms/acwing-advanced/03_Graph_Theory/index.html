@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -92,11 +95,6 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
-        
-        <a href="#ch3-map" class="md-skip">
-          跳转至
-        </a>
-      
     </div>
     <div data-md-component="announce">
       
@@ -106,6 +104,7 @@
       
 
   
+
 
 
 
@@ -123,8 +122,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,15 +141,19 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
-    
-      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
-      </button>
     
     
       
@@ -209,7 +211,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +256,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1237,8 +1239,6 @@
       
         
       
-        
-      
     
     
     
@@ -1294,34 +1294,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1536,8 +1508,6 @@
       
         
       
-        
-      
     
     
     
@@ -1593,34 +1563,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1704,24 +1646,6 @@
       
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    第 3 章 · 图论
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1738,188 +1662,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch3-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#graph-build" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.1.1 单源最短路的建图方式 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#graph-app" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.1.2 单源最短路的综合应用 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#graph-ext" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.1.3 单源最短路的扩展应用 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#floyd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.2 floyd算法及其变形 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mst-basic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.3.1 最小生成树的典型应用 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mst-ext" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.3.2 最小生成树的扩展应用 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#spfa-negative" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.4 SPFA求负环 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#diff-constraints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.5 差分约束 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#lca" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.6 最近公共祖先 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#scc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.7 有向图的强连通分量 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bcc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.8 无向图的双连通分量 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bipartite" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.9 二分图 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#euler" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.10 欧拉回路和欧拉路径 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#topo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.11 拓扑排序 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -4439,179 +4181,6 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch3-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#graph-build" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.1.1 单源最短路的建图方式 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#graph-app" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.1.2 单源最短路的综合应用 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#graph-ext" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.1.3 单源最短路的扩展应用 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#floyd" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.2 floyd算法及其变形 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mst-basic" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.3.1 最小生成树的典型应用 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#mst-ext" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.3.2 最小生成树的扩展应用 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#spfa-negative" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.4 SPFA求负环 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#diff-constraints" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.5 差分约束 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#lca" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.6 最近公共祖先 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#scc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.7 有向图的强连通分量 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bcc" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.8 无向图的双连通分量 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bipartite" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.9 二分图 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#euler" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.10 欧拉回路和欧拉路径 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#topo" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3.11 拓扑排序 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -4623,6 +4192,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4632,293 +4202,6 @@
 
   <h1>第 3 章 · 图论</h1>
 
-<div class="admonition tip">
-<p class="admonition-title">第 3 章 · 图论</p>
-<p>图论题 80% 的难度在建模：点是什么、边是什么、边权是什么；建完图再选算法。</p>
-<p><strong>W10–W14｜14 个知识点｜验收：第 3 章测试</strong></p>
-</div>
-<h2 id="ch3-map">本章地图<a class="headerlink" href="#ch3-map" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>知识点</th>
-<th>建议</th>
-<th>前置</th>
-<th>识别信号</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>3.1.1 单源最短路的建图方式</td>
-<td>1 天</td>
-<td>基础班 3.3.1</td>
-<td>多源、点权、分层、正反图、求“最多/最少经过几条边”</td>
-</tr>
-<tr>
-<td>3.1.2 单源最短路的综合应用</td>
-<td>2 天</td>
-<td>3.1.1、基础班 3.2</td>
-<td>最短路 + 计数 / 限制 / 二分（新年好、通信线路）</td>
-</tr>
-<tr>
-<td>3.1.3 单源最短路的扩展应用</td>
-<td>2 天</td>
-<td>3.1.2、基础班 5.4</td>
-<td>问方案数 / 第二短 / 删一条边后的最短路</td>
-</tr>
-<tr>
-<td>3.2 floyd算法及其变形</td>
-<td>1.5 天</td>
-<td>基础班 3.3.3</td>
-<td>n ≤ 500 的全源、可达性、最小环、倍增传递</td>
-</tr>
-<tr>
-<td>3.3.1 最小生成树的典型应用</td>
-<td>1.5 天</td>
-<td>基础班 3.4</td>
-<td>铺路 / 网络 / 连通所有点（北极通讯网络）</td>
-</tr>
-<tr>
-<td>3.3.2 最小生成树的扩展应用</td>
-<td>2 天</td>
-<td>3.3.1、3.6 LCA</td>
-<td>最小代价的“第二方案”、路径最大边最小（货车运输）</td>
-</tr>
-<tr>
-<td>3.4 SPFA求负环</td>
-<td>1 天</td>
-<td>基础班 3.3.2</td>
-<td>负环、比值最值（观光奶牛、单词环）</td>
-</tr>
-<tr>
-<td>3.5 差分约束</td>
-<td>1.5 天</td>
-<td>基础班 3.3.2、3.11 拓扑</td>
-<td>一堆不等式、区间约束、求最大/最小解（糖果、区间）</td>
-</tr>
-<tr>
-<td>3.6 最近公共祖先</td>
-<td>1.5 天</td>
-<td>基础班 3.2</td>
-<td>树上路径查询、离线 Tarjan（距离、次小生成树）</td>
-</tr>
-<tr>
-<td>3.7 有向图的强连通分量</td>
-<td>2 天</td>
-<td>基础班 3.11 拓扑</td>
-<td>强连通、缩点、DAG 上最长路 / 计数（受欢迎的牛、最大半连通子图）</td>
-</tr>
-<tr>
-<td>3.8 无向图的双连通分量</td>
-<td>2 天</td>
-<td>3.6 LCA、3.7 SCC</td>
-<td>删点 / 删边后连通块数、必经点（矿场搭建、电力）</td>
-</tr>
-<tr>
-<td>3.9 二分图</td>
-<td>1.5 天</td>
-<td>基础班 3.5</td>
-<td>配对 / 冲突 / 分成两组 / 棋盘覆盖（棋盘覆盖、机器任务）</td>
-</tr>
-<tr>
-<td>3.10 欧拉回路和欧拉路径</td>
-<td>1 天</td>
-<td>基础班 3.2</td>
-<td>一笔画、每条边走一次、骑马修栅栏</td>
-</tr>
-<tr>
-<td>3.11 拓扑排序</td>
-<td>1 天</td>
-<td>基础班 3.2</td>
-<td>依赖 / 先后 / DAG 上 DP / 判环</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>每个知识点先按五步法过一遍：看视频 → 白纸写模板 → 模板题 → 2 道变式 → 1 道综合；笔记只写“识别信号 / 坑 / 复杂度”，不抄题解。</p>
-</blockquote>
-<h2 id="graph-build">3.1.1 单源最短路的建图方式 · S<a class="headerlink" href="#graph-build" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：虚拟源点、拆点、边权转换、反向建图：先把题面翻译成标准单源最短路。</p>
-<p><strong>前置</strong>：基础班 3.3.1</p>
-<p><strong>识别</strong>：多源、点权、分层、正反图、求“最多/最少经过几条边”</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="graph-app">3.1.2 单源最短路的综合应用 · S<a class="headerlink" href="#graph-app" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：最短路作为子问题：先跑最短路，再在 DAG 上 DP / 二分答案 / 拓扑排序。</p>
-<p><strong>前置</strong>：3.1.1、基础班 3.2</p>
-<p><strong>识别</strong>：最短路 + 计数 / 限制 / 二分（新年好、通信线路）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="graph-ext">3.1.3 单源最短路的扩展应用 · A<a class="headerlink" href="#graph-ext" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：最短路计数、次短路、最短路树：在 dist 更新的同时维护方案数或第二维。</p>
-<p><strong>前置</strong>：3.1.2、基础班 5.4</p>
-<p><strong>识别</strong>：问方案数 / 第二短 / 删一条边后的最短路</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="floyd">3.2 floyd算法及其变形 · A<a class="headerlink" href="#floyd" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：全源最短路；传递闭包、最小环、倍增 Floyd（排序 / 传递性）。</p>
-<p><strong>前置</strong>：基础班 3.3.3</p>
-<p><strong>识别</strong>：n ≤ 500 的全源、可达性、最小环、倍增传递</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="mst-basic">3.3.1 最小生成树的典型应用 · S<a class="headerlink" href="#mst-basic" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：Kruskal / Prim；“连通所有点、总代价最小”，边权可正可负。</p>
-<p><strong>前置</strong>：基础班 3.4</p>
-<p><strong>识别</strong>：铺路 / 网络 / 连通所有点（北极通讯网络）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="mst-ext">3.3.2 最小生成树的扩展应用 · A<a class="headerlink" href="#mst-ext" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：次小生成树、瓶颈路、MST + LCA：先建 MST，再回答路径最大边 / 替换一条边。</p>
-<p><strong>前置</strong>：3.3.1、3.6 LCA</p>
-<p><strong>识别</strong>：最小代价的“第二方案”、路径最大边最小（货车运输）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="spfa-negative">3.4 SPFA求负环 · A<a class="headerlink" href="#spfa-negative" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：SPFA 判负环：入队次数 ≥ n 或最短路边数 ≥ n；01 分数规划常和它一起考。</p>
-<p><strong>前置</strong>：基础班 3.3.2</p>
-<p><strong>识别</strong>：负环、比值最值（观光奶牛、单词环）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="diff-constraints">3.5 差分约束 · S<a class="headerlink" href="#diff-constraints" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：把 <code>x_i - x_j ≤ c</code> 的不等式组转成最短路 / 最长路，求可行解或最值。</p>
-<p><strong>前置</strong>：基础班 3.3.2、3.11 拓扑</p>
-<p><strong>识别</strong>：一堆不等式、区间约束、求最大/最小解（糖果、区间）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="lca">3.6 最近公共祖先 · S<a class="headerlink" href="#lca" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：倍增 / Tarjan 求 LCA；树上两点距离 = <code>dist[u] + dist[v] - 2·dist[lca]</code>。</p>
-<p><strong>前置</strong>：基础班 3.2</p>
-<p><strong>识别</strong>：树上路径查询、离线 Tarjan（距离、次小生成树）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="scc">3.7 有向图的强连通分量 · S<a class="headerlink" href="#scc" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：Tarjan / Kosaraju 求 SCC，缩点成 DAG，再拓扑 / DP。</p>
-<p><strong>前置</strong>：基础班 3.11 拓扑</p>
-<p><strong>识别</strong>：强连通、缩点、DAG 上最长路 / 计数（受欢迎的牛、最大半连通子图）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="bcc">3.8 无向图的双连通分量 · A<a class="headerlink" href="#bcc" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：割点 / 桥、点双 / 边双、圆方树（了解）：删点 / 删边后的连通性。</p>
-<p><strong>前置</strong>：3.6 LCA、3.7 SCC</p>
-<p><strong>识别</strong>：删点 / 删边后连通块数、必经点（矿场搭建、电力）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="bipartite">3.9 二分图 · S<a class="headerlink" href="#bipartite" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：匈牙利求最大匹配；König 定理（最大匹配 = 最小点覆盖）、最大独立集、染色判奇环。</p>
-<p><strong>前置</strong>：基础班 3.5</p>
-<p><strong>识别</strong>：配对 / 冲突 / 分成两组 / 棋盘覆盖（棋盘覆盖、机器任务）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="euler">3.10 欧拉回路和欧拉路径 · A<a class="headerlink" href="#euler" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：判定度数条件，Hierholzer 求路径；有向图注意入度 / 出度。</p>
-<p><strong>前置</strong>：基础班 3.2</p>
-<p><strong>识别</strong>：一笔画、每条边走一次、骑马修栅栏</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="topo">3.11 拓扑排序 · A<a class="headerlink" href="#topo" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：DAG 上的顺序、DP、判环；配合 SCC 缩点使用。</p>
-<p><strong>前置</strong>：基础班 3.2</p>
-<p><strong>识别</strong>：依赖 / 先后 / DAG 上 DP / 判环</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
 
 
 
@@ -4926,8 +4209,6 @@
 
 
 
-  
-  
 
 
 
@@ -4935,6 +4216,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Advanced/">导读与二十一周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -4953,6 +4236,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../02_Search/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 2 章 · 搜索">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 2 章 · 搜索
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../04_Advanced_Data_Structures/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 4 章 · 高级数据结构">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 4 章 · 高级数据结构
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4991,14 +4314,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

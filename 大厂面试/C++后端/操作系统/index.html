@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1597,8 +1611,6 @@
       
         
       
-        
-      
     
     
     
@@ -1654,34 +1666,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1894,8 +1878,6 @@
       
         
       
-        
-      
     
     
     
@@ -1951,34 +1933,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4921,6 +4875,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4929,9 +4884,9 @@
 
 
 <h1 id="_1">操作系统<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>本章共 <strong>17 题</strong> ｜ 来源：腾讯 3 · 字节跳动 1 · 阿里巴巴 1 · 美团 1 · 通用高频 11</p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>题量 / 来源</strong>：本章共 <strong>17 题</strong> ｜ 来源：腾讯 3 · 字节跳动 1 · 阿里巴巴 1 · 美团 1 · 通用高频 11</p>
+</aside>
 <p>操作系统题分两半：前半是通用机制（虚拟内存、调度、IO、内存回收），后半是线上归因（RSS 上涨、fd 泄漏、OOM）。公司题往往要求报出命令和数字，这正是它和八股答案的区别。</p>
 <h2 id="_2">各公司问法<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
@@ -4972,16 +4927,20 @@
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：内核数据结构、资源共享范围与切换开销。</p>
-<p><strong>参考回答</strong>：
-1. 进程是资源分配单位：独立的地址空间（<code>mm_struct</code>）、文件描述符表、信号处理、工作目录等；线程是调度单位，同一进程内的线程共享地址空间、fd 表、信号处理，但各有自己的栈、寄存器、TLS、<code>errno</code> 和调度状态。Linux 用 <code>task_struct</code> 统一表示，靠 <code>clone</code> 的 <code>CLONE_VM/CLONE_FILES/CLONE_THREAD</code> 等标志区分。
-2. 线程切换：保存/恢复通用寄存器、栈指针、浮点/SIMD 状态、部分 TLS，切换内核栈；同一进程内不需要换页表，TLB 基本不刷，开销约 1~2μs。
-3. 进程切换：额外要切换 <code>mm_struct</code>、换 CR3、刷 TLB（PCID 可缓解），以及切换文件表等资源，开销更高；如果切换后缓存全冷，实际影响还会放大。
-4. 线程共享地址空间带来通信便利，也带来数据竞争；进程隔离强，但 IPC 成本高。选择：需要隔离/崩溃不影响他人 → 进程；高并发 IO/共享数据多 → 线程；海量并发 IO → 协程（见下一题「腾讯的协程库为什么要 hook 阻塞调用」）。
-5. 常见误区：线程一定比进程快（只在切换和通信上有优势，CPU 密集且无共享时差别不大）；线程数越多吞吐越高（受核数、内存、锁竞争限制）。</p>
-<p><strong>追问方向</strong>：
-- 线程的栈是共享的吗？每个线程的栈多大？
-- 为什么 <code>fork</code> 之后子进程只有调用线程？
-- 协程切换比线程切换省了什么？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>进程是资源分配单位：独立的地址空间（<code>mm_struct</code>）、文件描述符表、信号处理、工作目录等；线程是调度单位，同一进程内的线程共享地址空间、fd 表、信号处理，但各有自己的栈、寄存器、TLS、<code>errno</code> 和调度状态。Linux 用 <code>task_struct</code> 统一表示，靠 <code>clone</code> 的 <code>CLONE_VM/CLONE_FILES/CLONE_THREAD</code> 等标志区分。</li>
+<li>线程切换：保存/恢复通用寄存器、栈指针、浮点/SIMD 状态、部分 TLS，切换内核栈；同一进程内不需要换页表，TLB 基本不刷，开销约 1~2μs。</li>
+<li>进程切换：额外要切换 <code>mm_struct</code>、换 CR3、刷 TLB（PCID 可缓解），以及切换文件表等资源，开销更高；如果切换后缓存全冷，实际影响还会放大。</li>
+<li>线程共享地址空间带来通信便利，也带来数据竞争；进程隔离强，但 IPC 成本高。选择：需要隔离/崩溃不影响他人 → 进程；高并发 IO/共享数据多 → 线程；海量并发 IO → 协程（见下一题「腾讯的协程库为什么要 hook 阻塞调用」）。</li>
+<li>常见误区：线程一定比进程快（只在切换和通信上有优势，CPU 密集且无共享时差别不大）；线程数越多吞吐越高（受核数、内存、锁竞争限制）。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>线程的栈是共享的吗？每个线程的栈多大？</li>
+<li>为什么 <code>fork</code> 之后子进程只有调用线程？</li>
+<li>协程切换比线程切换省了什么？</li>
+</ul>
 <h3 id="hook">进程、线程、协程的区别是什么？腾讯的协程库为什么要 hook 阻塞调用？<a class="headerlink" href="#hook" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
@@ -5006,83 +4965,103 @@
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：公平调度的核心指标与数据结构。</p>
-<p><strong>参考回答</strong>：
-1. CFS 用 <code>vruntime</code>（虚拟运行时间）衡量每个任务「已经占用的 CPU 份额」：任务每运行一段时间，<code>vruntime</code> 按其权重倒数增长；权重由 nice 值决定（nice 0 权重 1024，nice 每降 1 权重约乘 1.25）。
-2. 所有可运行任务按 <code>vruntime</code> 挂在一棵红黑树上，调度器每次取最左（<code>vruntime</code> 最小）的节点运行，保证「谁欠得少谁先跑」。红黑树插入/删除 O(log n)，取最小 O(log n)（缓存了最左节点则 O(1)）。
-3. 时间片不是固定的：目标调度延迟 <code>sched_latency</code>（默认 6ms）按权重分给各任务，任务太多时受 <code>min_granularity</code>（默认 0.75ms）限制，避免切换过频。
-4. 新任务/唤醒任务的 <code>vruntime</code> 会被设置为接近 <code>min_vruntime</code>，防止长期睡眠的任务醒来后长时间霸占 CPU（也防止它被过度惩罚）。
-5. 还有调度类优先级：<code>stop</code> &gt; <code>deadline</code> &gt; <code>realtime</code>（FIFO/RR）&gt; <code>fair</code>（CFS）&gt; <code>idle</code>。实时任务会抢占 CFS，配置不当会导致普通任务饿死。
-6. 观测：<code>/proc/&lt;pid&gt;/sched</code> 看 <code>vruntime</code>、<code>nr_switches</code>；<code>perf sched</code> 看调度延迟；<code>chrt</code> 改调度策略；cgroup 的 <code>cpu.max</code> 做带宽限制。</p>
-<p><strong>追问方向</strong>：
-- nice 值和权重的换算关系？nice 10 的任务拿到多少 CPU？
-- 为什么 CFS 选红黑树而不是最小堆？
-- 实时任务把 CPU 占满，普通任务会怎样？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>CFS 用 <code>vruntime</code>（虚拟运行时间）衡量每个任务「已经占用的 CPU 份额」：任务每运行一段时间，<code>vruntime</code> 按其权重倒数增长；权重由 nice 值决定（nice 0 权重 1024，nice 每降 1 权重约乘 1.25）。</li>
+<li>所有可运行任务按 <code>vruntime</code> 挂在一棵红黑树上，调度器每次取最左（<code>vruntime</code> 最小）的节点运行，保证「谁欠得少谁先跑」。红黑树插入/删除 O(log n)，取最小 O(log n)（缓存了最左节点则 O(1)）。</li>
+<li>时间片不是固定的：目标调度延迟 <code>sched_latency</code>（默认 6ms）按权重分给各任务，任务太多时受 <code>min_granularity</code>（默认 0.75ms）限制，避免切换过频。</li>
+<li>新任务/唤醒任务的 <code>vruntime</code> 会被设置为接近 <code>min_vruntime</code>，防止长期睡眠的任务醒来后长时间霸占 CPU（也防止它被过度惩罚）。</li>
+<li>还有调度类优先级：<code>stop</code> &gt; <code>deadline</code> &gt; <code>realtime</code>（FIFO/RR）&gt; <code>fair</code>（CFS）&gt; <code>idle</code>。实时任务会抢占 CFS，配置不当会导致普通任务饿死。</li>
+<li>观测：<code>/proc/&lt;pid&gt;/sched</code> 看 <code>vruntime</code>、<code>nr_switches</code>；<code>perf sched</code> 看调度延迟；<code>chrt</code> 改调度策略；cgroup 的 <code>cpu.max</code> 做带宽限制。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>nice 值和权重的换算关系？nice 10 的任务拿到多少 CPU？</li>
+<li>为什么 CFS 选红黑树而不是最小堆？</li>
+<li>实时任务把 CPU 占满，普通任务会怎样？</li>
+</ul>
 <h2 id="_6">虚拟内存与缺页<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <h3 id="_7">虚拟内存是怎么实现的？为什么需要多级页表？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：地址翻译、页表层次、TLB 与缺页的关系。</p>
-<p><strong>参考回答</strong>：
-1. 每个进程有独立的虚拟地址空间，CPU 用 MMU 把虚拟地址翻译成物理地址：x86-64 四级页表把 48 位虚拟地址切成 9+9+9+9+12 位，前四段逐级索引 PGD/PUD/PMD/PTE，最后 12 位是页内偏移（4KB 页）。五级页表扩展到 57 位。
-2. 多级页表的意义是<strong>稀疏存储</strong>：进程通常只用很小一部分地址空间，单级页表要为整个空间预留连续页表项（48 位、4KB 页就是 512GB），多级页表只在实际用到的分支上分配下级表。
-3. TLB 缓存最近的虚拟页到物理页映射，命中时不需要走页表；进程切换可能刷 TLB（PCID 可减少刷新），内核修改映射后要 TLB shootdown 通知其他核。
-4. 虚拟内存的收益：进程隔离、按需分配（demand paging）、物理内存不用连续（解决外部碎片）、文件映射（mmap）、共享内存、swap。代价是地址翻译开销和页表内存。
-5. 大页（2MB/1GB）减少页表层级和 TLB miss，但会造成内存内部碎片，THP 的自动合并还可能带来延迟抖动。
-6. 常见观测：<code>/proc/&lt;pid&gt;/maps</code> 看地址空间布局，<code>/proc/&lt;pid&gt;/stat</code> 的 <code>minflt/majflt</code> 看缺页，<code>perf stat -e dTLB-load-misses</code> 看 TLB 压力。</p>
-<p><strong>追问方向</strong>：
-- 多级页表一次地址翻译要访问几次内存？TLB 命中呢？
-- 为什么进程切换比线程切换贵？（CR3、TLB、页表）
-- mmap 的文件页和匿名页有什么区别？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>每个进程有独立的虚拟地址空间，CPU 用 MMU 把虚拟地址翻译成物理地址：x86-64 四级页表把 48 位虚拟地址切成 9+9+9+9+12 位，前四段逐级索引 PGD/PUD/PMD/PTE，最后 12 位是页内偏移（4KB 页）。五级页表扩展到 57 位。</li>
+<li>多级页表的意义是<strong>稀疏存储</strong>：进程通常只用很小一部分地址空间，单级页表要为整个空间预留连续页表项（48 位、4KB 页就是 512GB），多级页表只在实际用到的分支上分配下级表。</li>
+<li>TLB 缓存最近的虚拟页到物理页映射，命中时不需要走页表；进程切换可能刷 TLB（PCID 可减少刷新），内核修改映射后要 TLB shootdown 通知其他核。</li>
+<li>虚拟内存的收益：进程隔离、按需分配（demand paging）、物理内存不用连续（解决外部碎片）、文件映射（mmap）、共享内存、swap。代价是地址翻译开销和页表内存。</li>
+<li>大页（2MB/1GB）减少页表层级和 TLB miss，但会造成内存内部碎片，THP 的自动合并还可能带来延迟抖动。</li>
+<li>常见观测：<code>/proc/&lt;pid&gt;/maps</code> 看地址空间布局，<code>/proc/&lt;pid&gt;/stat</code> 的 <code>minflt/majflt</code> 看缺页，<code>perf stat -e dTLB-load-misses</code> 看 TLB 压力。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>多级页表一次地址翻译要访问几次内存？TLB 命中呢？</li>
+<li>为什么进程切换比线程切换贵？（CR3、TLB、页表）</li>
+<li>mmap 的文件页和匿名页有什么区别？</li>
+</ul>
 <h3 id="_8">缺页中断有哪几种？页面置换算法怎么选？<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：缺页类型、页缓存与回收策略。</p>
-<p><strong>参考回答</strong>：
-1. 缺页分三类：<strong>次要缺页</strong>（页已在页缓存/swap cache，只需建立页表映射）、<strong>主要缺页</strong>（需要读磁盘/swap，开销毫秒级）、<strong>非法访问</strong>（地址不合法或权限不符，内核发 SIGSEGV）。写时复制也会触发一次特殊的缺页。
-2. 按需分页：进程启动时并不加载全部页面，第一次访问才触发缺页；预读（readahead）会提前把相邻页读进来，减少后续 major fault。
-3. 置换算法：OPT（理论最优，无法实现）、FIFO（实现简单，有 Belady 异常）、LRU（近似最优，但需要记录访问时间，成本高）、Clock/二次机会（用访问位近似 LRU）、LFU（适合频率稳定但会「老化」）。
-4. Linux 用<strong>双 LRU 链表</strong>（active/inactive）近似 LRU：新页进 inactive，被再次访问提升到 active；回收时从 inactive 尾部开始，配合 refault distance 判断是否要提升。文件页和匿名页分属不同 LRU。
-5. 选择原则：通用场景用 LRU/Clock 近似；有明确访问模式（顺序扫描）用预读 + FIFO 就够；数据库 buffer pool 常用 LRU-K/分段 LRU 避免全表扫描污染缓存。
-6. 影响：major fault 会让延迟出现毫秒级毛刺，<code>mlock</code> 可以锁住关键页；swap 在内存压力下会把匿名页换出，恢复时更慢。</p>
-<p><strong>追问方向</strong>：
-- 为什么 FIFO 会有 Belady 异常？LRU 为什么没有？
-- 缺页中断是「中断」吗？它和普通中断的处理有什么区别？
-- 数据库的 buffer pool 为什么不用标准 LRU？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>缺页分三类：<strong>次要缺页</strong>（页已在页缓存/swap cache，只需建立页表映射）、<strong>主要缺页</strong>（需要读磁盘/swap，开销毫秒级）、<strong>非法访问</strong>（地址不合法或权限不符，内核发 SIGSEGV）。写时复制也会触发一次特殊的缺页。</li>
+<li>按需分页：进程启动时并不加载全部页面，第一次访问才触发缺页；预读（readahead）会提前把相邻页读进来，减少后续 major fault。</li>
+<li>置换算法：OPT（理论最优，无法实现）、FIFO（实现简单，有 Belady 异常）、LRU（近似最优，但需要记录访问时间，成本高）、Clock/二次机会（用访问位近似 LRU）、LFU（适合频率稳定但会「老化」）。</li>
+<li>Linux 用<strong>双 LRU 链表</strong>（active/inactive）近似 LRU：新页进 inactive，被再次访问提升到 active；回收时从 inactive 尾部开始，配合 refault distance 判断是否要提升。文件页和匿名页分属不同 LRU。</li>
+<li>选择原则：通用场景用 LRU/Clock 近似；有明确访问模式（顺序扫描）用预读 + FIFO 就够；数据库 buffer pool 常用 LRU-K/分段 LRU 避免全表扫描污染缓存。</li>
+<li>影响：major fault 会让延迟出现毫秒级毛刺，<code>mlock</code> 可以锁住关键页；swap 在内存压力下会把匿名页换出，恢复时更慢。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么 FIFO 会有 Belady 异常？LRU 为什么没有？</li>
+<li>缺页中断是「中断」吗？它和普通中断的处理有什么区别？</li>
+<li>数据库的 buffer pool 为什么不用标准 LRU？</li>
+</ul>
 <h2 id="_9">内存分配与回收<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <h3 id="malloc-free">malloc 是怎么向操作系统要内存的？free 之后内存会还给系统吗？<a class="headerlink" href="#malloc-free" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：<code>brk</code>/<code>mmap</code>、分配器 bin 与 tcache、RSS 与虚拟内存的区别。</p>
-<p><strong>参考回答</strong>：
-1. <code>malloc</code> 是 glibc 的用户态分配器，底层用 <code>brk</code>（扩展堆顶）或 <code>mmap</code>（大块匿名映射）向内核要内存。小块通常来自 <code>brk</code> 的堆区，大块（超过 <code>M_MMAP_THRESHOLD</code>，默认 128KB 且会动态调整）直接 <code>mmap</code>，<code>free</code> 时 <code>munmap</code> 真正归还。
-2. 堆内的空闲块按大小挂在 bin 里：fastbin（极小）、smallbin、largebin、unsorted bin。glibc 2.26 起每个线程还有 tcache（64 个 bin，每 bin 最多 7 个块），小对象分配/释放基本无锁，极大提升多线程性能。
-3. <code>free</code> 默认只把块还给分配器（进 bin/tcache），不一定 <code>brk</code> 回缩，所以 RSS 不会立刻下降；只有堆顶有足够大的连续空闲块时 <code>brk</code> 才会收缩。<code>malloc_trim(0)</code> 可以主动触发回收。
-4. 虚拟内存和 RSS 要区分：<code>malloc</code> 成功只代表虚拟地址空间扩大，真正写页面才触发缺页、占用物理内存（RSS）。所以「申请了 10GB 但没写」不会 OOM。
-5. 碎片：频繁分配不同大小、长期不释放会造成外部碎片，<code>malloc_stats</code> 里 <code>in use</code> 小而 arena 大就是典型。对策：对象池/arena、固定 size class、tcmalloc/jemalloc、<code>MALLOC_ARENA_MAX</code> 限制 arena 数。
-6. 常见坑：<code>malloc(0)</code> 返回可 free 的指针或 NULL（实现相关）；越界写破坏 chunk 头；<code>free</code> 后继续使用（UAF）；跨 so 的 new/delete 不匹配。</p>
-<p><strong>追问方向</strong>：
-- 为什么 <code>free</code> 之后 RSS 不降？怎么让它降？
-- tcache 是什么？它带来什么新问题（安全性）？
-- <code>brk</code> 和 <code>mmap</code> 的切换阈值为什么是动态的？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li><code>malloc</code> 是 glibc 的用户态分配器，底层用 <code>brk</code>（扩展堆顶）或 <code>mmap</code>（大块匿名映射）向内核要内存。小块通常来自 <code>brk</code> 的堆区，大块（超过 <code>M_MMAP_THRESHOLD</code>，默认 128KB 且会动态调整）直接 <code>mmap</code>，<code>free</code> 时 <code>munmap</code> 真正归还。</li>
+<li>堆内的空闲块按大小挂在 bin 里：fastbin（极小）、smallbin、largebin、unsorted bin。glibc 2.26 起每个线程还有 tcache（64 个 bin，每 bin 最多 7 个块），小对象分配/释放基本无锁，极大提升多线程性能。</li>
+<li><code>free</code> 默认只把块还给分配器（进 bin/tcache），不一定 <code>brk</code> 回缩，所以 RSS 不会立刻下降；只有堆顶有足够大的连续空闲块时 <code>brk</code> 才会收缩。<code>malloc_trim(0)</code> 可以主动触发回收。</li>
+<li>虚拟内存和 RSS 要区分：<code>malloc</code> 成功只代表虚拟地址空间扩大，真正写页面才触发缺页、占用物理内存（RSS）。所以「申请了 10GB 但没写」不会 OOM。</li>
+<li>碎片：频繁分配不同大小、长期不释放会造成外部碎片，<code>malloc_stats</code> 里 <code>in use</code> 小而 arena 大就是典型。对策：对象池/arena、固定 size class、tcmalloc/jemalloc、<code>MALLOC_ARENA_MAX</code> 限制 arena 数。</li>
+<li>常见坑：<code>malloc(0)</code> 返回可 free 的指针或 NULL（实现相关）；越界写破坏 chunk 头；<code>free</code> 后继续使用（UAF）；跨 so 的 new/delete 不匹配。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么 <code>free</code> 之后 RSS 不降？怎么让它降？</li>
+<li>tcache 是什么？它带来什么新问题（安全性）？</li>
+<li><code>brk</code> 和 <code>mmap</code> 的切换阈值为什么是动态的？</li>
+</ul>
 <h3 id="kswapd-oom-killer">内存回收、kswapd 和 OOM Killer 是怎么工作的？<a class="headerlink" href="#kswapd-oom-killer" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：页回收路径、水位线与容器 OOM 的差异。</p>
-<p><strong>参考回答</strong>：
-1. 物理页分两类：文件页（page cache，可回写/丢弃）和匿名页（堆/栈，必须换出到 swap 或一直占着）。回收优先丢干净的文件页，脏页要先回写。
-2. 每个内存 zone 有三个水位：<code>min</code>、<code>low</code>、<code>high</code>。空闲页低于 <code>low</code> 时唤醒 <code>kswapd</code> 后台回收；低于 <code>min</code> 时分配路径进入<strong>直接回收</strong>（direct reclaim），调用者自己被阻塞去回收，表现为延迟毛刺甚至卡死。
-3. <code>kswapd</code> 按 LRU 从 inactive 链表尾部回收，活跃页需要先降级；回收失败（比如匿名页且没有 swap）就继续加压，最终触发 OOM Killer。
-4. OOM Killer 按 <code>oom_score</code>（综合内存占用、<code>oom_score_adj</code>）选一个进程杀掉，优先杀占内存多、非核心的进程；可以把关键进程的 <code>oom_score_adj</code> 调成负数保护。
-5. 容器（cgroup v2）有自己的 <code>memory.max</code> 和回收：page cache 也计入 cgroup，超过上限先回收，回收不动就触发 cgroup OOM，杀容器内的进程。所以「宿主机内存充足但容器 OOM」通常是 page cache + 容器限额导致。
-6. 观测：<code>/proc/meminfo</code>（<code>MemAvailable</code> 比 <code>MemFree</code> 更有参考价值）、<code>/proc/vmstat</code> 的 <code>pgscan/pgmajfault</code>、<code>/sys/fs/cgroup/memory.events</code>（<code>oom</code>/<code>oom_kill</code> 计数）、<code>dmesg</code> 里的 OOM 日志。</p>
-<p><strong>追问方向</strong>：
-- <code>MemFree</code> 很低但服务正常，为什么？（page cache 可回收）
-- 直接回收为什么会造成延迟毛刺？
-- 容器里怎么保护关键进程不被 OOM？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>物理页分两类：文件页（page cache，可回写/丢弃）和匿名页（堆/栈，必须换出到 swap 或一直占着）。回收优先丢干净的文件页，脏页要先回写。</li>
+<li>每个内存 zone 有三个水位：<code>min</code>、<code>low</code>、<code>high</code>。空闲页低于 <code>low</code> 时唤醒 <code>kswapd</code> 后台回收；低于 <code>min</code> 时分配路径进入<strong>直接回收</strong>（direct reclaim），调用者自己被阻塞去回收，表现为延迟毛刺甚至卡死。</li>
+<li><code>kswapd</code> 按 LRU 从 inactive 链表尾部回收，活跃页需要先降级；回收失败（比如匿名页且没有 swap）就继续加压，最终触发 OOM Killer。</li>
+<li>OOM Killer 按 <code>oom_score</code>（综合内存占用、<code>oom_score_adj</code>）选一个进程杀掉，优先杀占内存多、非核心的进程；可以把关键进程的 <code>oom_score_adj</code> 调成负数保护。</li>
+<li>容器（cgroup v2）有自己的 <code>memory.max</code> 和回收：page cache 也计入 cgroup，超过上限先回收，回收不动就触发 cgroup OOM，杀容器内的进程。所以「宿主机内存充足但容器 OOM」通常是 page cache + 容器限额导致。</li>
+<li>观测：<code>/proc/meminfo</code>（<code>MemAvailable</code> 比 <code>MemFree</code> 更有参考价值）、<code>/proc/vmstat</code> 的 <code>pgscan/pgmajfault</code>、<code>/sys/fs/cgroup/memory.events</code>（<code>oom</code>/<code>oom_kill</code> 计数）、<code>dmesg</code> 里的 OOM 日志。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li><code>MemFree</code> 很低但服务正常，为什么？（page cache 可回收）</li>
+<li>直接回收为什么会造成延迟毛刺？</li>
+<li>容器里怎么保护关键进程不被 OOM？</li>
+</ul>
 <h3 id="rss">线上服务 RSS 持续上涨，怎么判断是泄漏、碎片还是页缓存？<a class="headerlink" href="#rss" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
@@ -5108,101 +5087,125 @@
 <p>同题提示：上一题判断是泄漏 / 碎片 / 页缓存，本题偏「不重启、低开销」的定位手段。</p>
 </blockquote>
 <p><strong>考察点</strong>：内存泄漏/碎片的区分，以及生产环境可用的采样手段。</p>
-<p><strong>参考回答</strong>：
-1. 先分类：<code>VmRSS</code> 涨但堆分配统计稳定 → 页缓存/线程栈/共享库；堆统计也涨 → 泄漏或缓存无上限；<code>malloc_stats</code> 显示 <code>in use</code> 稳定但 arena 大 → 碎片。
-2. 测试环境用 ASan/LSan（编译插桩，能给出分配栈，开销约 2 倍）或 valgrind memcheck（更慢但不需要重编译）；线上不能插桩时用 tcmalloc 的 <code>HEAPPROFILE</code> 定时 dump、jemalloc 的 <code>prof.dump</code>，或者 eBPF uprobe 挂 <code>malloc/free</code> 做采样统计。
-3. 采样对比法：间隔 10 分钟抓两次堆快照，按调用栈做差分，增长最快的栈就是嫌疑；再结合代码审查确认为什么没释放。
-4. 常见根因：容器只增不删、缓存没有淘汰策略、回调/观察者注册后未注销、<code>shared_ptr</code> 循环引用、连接对象未归还、异常分支提前 return 跳过释放、<code>std::string</code>/<code>vector</code> 的 capacity 不收缩。
-5. 不重启的应急手段：<code>gdb -p</code> 抓堆栈看谁在分配（配合 <code>malloc</code> hook）、<code>/proc/&lt;pid&gt;/smaps_rollup</code> 看映射变化、core dump 离线分析；先限流/降级止损，再定位。
-6. 防复发：给缓存加容量上限和淘汰、用 RAII 管理资源、CI 里跑 ASan/LSan、监控 RSS 和分配速率并设告警。</p>
-<p><strong>追问方向</strong>：
-- ASan 和 valgrind 的检测原理、开销、误报差异？
-- 内存碎片和泄漏怎么区分？<code>malloc_trim</code> 能解决哪种？
-- 线上采样如何做到开销低于 1%？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>先分类：<code>VmRSS</code> 涨但堆分配统计稳定 → 页缓存/线程栈/共享库；堆统计也涨 → 泄漏或缓存无上限；<code>malloc_stats</code> 显示 <code>in use</code> 稳定但 arena 大 → 碎片。</li>
+<li>测试环境用 ASan/LSan（编译插桩，能给出分配栈，开销约 2 倍）或 valgrind memcheck（更慢但不需要重编译）；线上不能插桩时用 tcmalloc 的 <code>HEAPPROFILE</code> 定时 dump、jemalloc 的 <code>prof.dump</code>，或者 eBPF uprobe 挂 <code>malloc/free</code> 做采样统计。</li>
+<li>采样对比法：间隔 10 分钟抓两次堆快照，按调用栈做差分，增长最快的栈就是嫌疑；再结合代码审查确认为什么没释放。</li>
+<li>常见根因：容器只增不删、缓存没有淘汰策略、回调/观察者注册后未注销、<code>shared_ptr</code> 循环引用、连接对象未归还、异常分支提前 return 跳过释放、<code>std::string</code>/<code>vector</code> 的 capacity 不收缩。</li>
+<li>不重启的应急手段：<code>gdb -p</code> 抓堆栈看谁在分配（配合 <code>malloc</code> hook）、<code>/proc/&lt;pid&gt;/smaps_rollup</code> 看映射变化、core dump 离线分析；先限流/降级止损，再定位。</li>
+<li>防复发：给缓存加容量上限和淘汰、用 RAII 管理资源、CI 里跑 ASan/LSan、监控 RSS 和分配速率并设告警。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>ASan 和 valgrind 的检测原理、开销、误报差异？</li>
+<li>内存碎片和泄漏怎么区分？<code>malloc_trim</code> 能解决哪种？</li>
+<li>线上采样如何做到开销低于 1%？</li>
+</ul>
 <h2 id="ipc">进程控制与 IPC<a class="headerlink" href="#ipc" title="Permanent link">&para;</a></h2>
 <h3 id="forkexecwait">fork、exec、wait 分别做了什么？写时复制是怎么实现的？<a class="headerlink" href="#forkexecwait" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：进程创建/替换/回收，以及 COW 的页表机制。</p>
-<p><strong>参考回答</strong>：
-1. <code>fork</code> 复制父进程的地址空间（页表）、fd 表、信号处理等，返回两次：父进程得到子进程 PID，子进程得到 0。现代实现不复制物理页，而是把父子页表项都设为只读并标记 COW，物理页引用计数 +1。
-2. 任一方写这些页时触发缺页，内核发现是 COW 页，就复制一份新页、更新页表为可写，引用计数减一。读操作不复制，所以 <code>fork</code> 后立刻 <code>exec</code> 的场景几乎不产生拷贝。
-3. <code>exec</code> 用新程序替换当前进程的地址空间（代码、数据、堆、栈），保留 PID、fd（未设 <code>CLOEXEC</code> 的）、环境变量；成功后不返回，失败返回 -1。
-4. <code>wait/waitpid</code> 回收子进程的退出状态并释放其 <code>task_struct</code>；子进程退出但父进程没 wait 会变成僵尸（占 PID 和少量内核内存）；父进程先退出则子进程被 init/pid 1 收养。
-5. <code>fork</code> 在多线程进程里很危险：子进程只保留调用 <code>fork</code> 的线程，但其他线程可能正持有 malloc 锁/日志锁，子进程再分配内存就可能死锁。所以多线程程序常用 <code>posix_spawn</code>/<code>fork+exec</code> 立即执行，或 <code>vfork</code>（父进程阻塞直到 exec）。
-6. 观测：<code>ps -eo stat,ppid,pid,cmd | grep Z</code> 找僵尸；<code>/proc/&lt;pid&gt;/status</code> 的 <code>VmRSS</code> 看 COW 后的实际占用。</p>
-<p><strong>追问方向</strong>：
-- COW 的引用计数存在哪？什么时候真正复制？
-- 僵尸进程怎么清理？能 kill 吗？
-- 为什么多线程程序 fork 后容易死锁？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li><code>fork</code> 复制父进程的地址空间（页表）、fd 表、信号处理等，返回两次：父进程得到子进程 PID，子进程得到 0。现代实现不复制物理页，而是把父子页表项都设为只读并标记 COW，物理页引用计数 +1。</li>
+<li>任一方写这些页时触发缺页，内核发现是 COW 页，就复制一份新页、更新页表为可写，引用计数减一。读操作不复制，所以 <code>fork</code> 后立刻 <code>exec</code> 的场景几乎不产生拷贝。</li>
+<li><code>exec</code> 用新程序替换当前进程的地址空间（代码、数据、堆、栈），保留 PID、fd（未设 <code>CLOEXEC</code> 的）、环境变量；成功后不返回，失败返回 -1。</li>
+<li><code>wait/waitpid</code> 回收子进程的退出状态并释放其 <code>task_struct</code>；子进程退出但父进程没 wait 会变成僵尸（占 PID 和少量内核内存）；父进程先退出则子进程被 init/pid 1 收养。</li>
+<li><code>fork</code> 在多线程进程里很危险：子进程只保留调用 <code>fork</code> 的线程，但其他线程可能正持有 malloc 锁/日志锁，子进程再分配内存就可能死锁。所以多线程程序常用 <code>posix_spawn</code>/<code>fork+exec</code> 立即执行，或 <code>vfork</code>（父进程阻塞直到 exec）。</li>
+<li>观测：<code>ps -eo stat,ppid,pid,cmd | grep Z</code> 找僵尸；<code>/proc/&lt;pid&gt;/status</code> 的 <code>VmRSS</code> 看 COW 后的实际占用。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>COW 的引用计数存在哪？什么时候真正复制？</li>
+<li>僵尸进程怎么清理？能 kill 吗？</li>
+<li>为什么多线程程序 fork 后容易死锁？</li>
+</ul>
 <h3 id="_10">进程间通信有哪些方式？各自适合什么场景？<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：IPC 的拷贝次数、边界语义与适用范围。</p>
-<p><strong>参考回答</strong>：
-1. 管道/命名管道：内核缓冲区，字节流无边界，容量默认 64KB，写满会阻塞；适合父子进程/简单命令管道。<code>socketpair</code> 可以做全双工。
-2. 消息队列（System V/POSIX）：有消息边界和优先级，内核对象有数量/大小限制；适合结构化消息，但现代工程更多用 socket 或 MQ。
-3. 共享内存：多个进程映射同一物理页，读写不经过内核拷贝，最快；必须自己做同步（进程共享 mutex/信号量/原子），且没有生命周期管理。
-4. 信号：异步通知，携带信息少，适合「通知事件」而不是传数据；信号处理函数里只能调 async-signal-safe 函数。
-5. 信号量：计数器，做同步/互斥；文件锁 <code>flock</code> 做跨进程互斥；<code>eventfd</code> 做事件通知；<code>memfd</code> 做匿名共享内存。
-6. socket：本机 AF_UNIX（可传 fd，<code>SCM_RIGHTS</code>）和跨机 TCP/UDP；通用性最好，但有一次或多次拷贝。选择：大数据量低延迟 → 共享内存；跨机 → socket；简单通知 → 信号/eventfd。</p>
-<p><strong>追问方向</strong>：
-- 共享内存为什么最快？它省了哪几次拷贝？
-- 管道写满/读空时分别会怎样？怎么设置非阻塞？
-- 如何用 Unix socket 在进程间传递文件描述符？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>管道/命名管道：内核缓冲区，字节流无边界，容量默认 64KB，写满会阻塞；适合父子进程/简单命令管道。<code>socketpair</code> 可以做全双工。</li>
+<li>消息队列（System V/POSIX）：有消息边界和优先级，内核对象有数量/大小限制；适合结构化消息，但现代工程更多用 socket 或 MQ。</li>
+<li>共享内存：多个进程映射同一物理页，读写不经过内核拷贝，最快；必须自己做同步（进程共享 mutex/信号量/原子），且没有生命周期管理。</li>
+<li>信号：异步通知，携带信息少，适合「通知事件」而不是传数据；信号处理函数里只能调 async-signal-safe 函数。</li>
+<li>信号量：计数器，做同步/互斥；文件锁 <code>flock</code> 做跨进程互斥；<code>eventfd</code> 做事件通知；<code>memfd</code> 做匿名共享内存。</li>
+<li>socket：本机 AF_UNIX（可传 fd，<code>SCM_RIGHTS</code>）和跨机 TCP/UDP；通用性最好，但有一次或多次拷贝。选择：大数据量低延迟 → 共享内存；跨机 → socket；简单通知 → 信号/eventfd。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>共享内存为什么最快？它省了哪几次拷贝？</li>
+<li>管道写满/读空时分别会怎样？怎么设置非阻塞？</li>
+<li>如何用 Unix socket 在进程间传递文件描述符？</li>
+</ul>
 <h3 id="_11">进程间通信有哪些方式？共享内存怎么保证同步？<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 <p>同题提示：上一题列了 IPC 的各种方式与选型，本题补充共享内存的同步细节。</p>
 </blockquote>
 <p><strong>考察点</strong>：IPC 的取舍，以及跨进程同步的正确实现。</p>
-<p><strong>参考回答</strong>：
-1. 管道/命名管道：字节流、内核缓冲、亲缘进程方便；消息队列：有消息边界，但内核对象有容量限制；信号：异步通知、携带信息少；socket：可跨机，通用但多一次协议栈开销；共享内存：最快，因为数据不经过内核拷贝。
-2. 共享内存的创建：<code>shm_open</code> + <code>ftruncate</code> + <code>mmap</code>，或 <code>memfd_create</code> + <code>mmap</code>（匿名、可传 fd，容器里更干净）。多个进程映射同一物理页，读写直接生效。
-3. 同步不能靠普通 <code>pthread_mutex</code>：必须用 <code>pthread_mutexattr_setpshared(PTHREAD_PROCESS_SHARED)</code> 的进程共享互斥锁，或者直接用共享内存里的 <code>std::atomic</code> + futex。条件变量同样要设 <code>PTHREAD_PROCESS_SHARED</code>。
-4. 崩溃安全是重点：持有锁的进程崩溃会让其他进程永久阻塞，所以要 <code>pthread_mutexattr_setrobust(PTHREAD_MUTEX_ROBUST)</code>，并在 <code>pthread_mutex_lock</code> 返回 <code>EOWNERDEAD</code> 时调用 <code>pthread_mutex_consistent</code> 修复状态。更简单的方案是「原子状态 + 超时 + 版本号」避免共享锁。
-5. 数据结构里<strong>不能放指针</strong>（各进程映射地址可能不同），要用偏移量；环形队列的 head/tail 放不同 cache line；用 release/acquire 保证数据可见性。
-6. 生命周期与安全：共享内存没有引用计数，进程退出不会自动清理，需要额外的管理进程/启动时清理 stale 段；权限用 <code>0600</code>；容器里 <code>/dev/shm</code> 默认 64MB，大块共享内存要重新挂载或改用 memfd。</p>
-<p><strong>追问方向</strong>：
-- 为什么共享内存比管道快？省了哪几次拷贝？
-- 进程崩溃后 robust mutex 怎么恢复？<code>EOWNERDEAD</code> 之后数据可能不一致怎么办？
-- 无亲缘关系的进程怎么共享内存？容器之间呢？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>管道/命名管道：字节流、内核缓冲、亲缘进程方便；消息队列：有消息边界，但内核对象有容量限制；信号：异步通知、携带信息少；socket：可跨机，通用但多一次协议栈开销；共享内存：最快，因为数据不经过内核拷贝。</li>
+<li>共享内存的创建：<code>shm_open</code> + <code>ftruncate</code> + <code>mmap</code>，或 <code>memfd_create</code> + <code>mmap</code>（匿名、可传 fd，容器里更干净）。多个进程映射同一物理页，读写直接生效。</li>
+<li>同步不能靠普通 <code>pthread_mutex</code>：必须用 <code>pthread_mutexattr_setpshared(PTHREAD_PROCESS_SHARED)</code> 的进程共享互斥锁，或者直接用共享内存里的 <code>std::atomic</code> + futex。条件变量同样要设 <code>PTHREAD_PROCESS_SHARED</code>。</li>
+<li>崩溃安全是重点：持有锁的进程崩溃会让其他进程永久阻塞，所以要 <code>pthread_mutexattr_setrobust(PTHREAD_MUTEX_ROBUST)</code>，并在 <code>pthread_mutex_lock</code> 返回 <code>EOWNERDEAD</code> 时调用 <code>pthread_mutex_consistent</code> 修复状态。更简单的方案是「原子状态 + 超时 + 版本号」避免共享锁。</li>
+<li>数据结构里<strong>不能放指针</strong>（各进程映射地址可能不同），要用偏移量；环形队列的 head/tail 放不同 cache line；用 release/acquire 保证数据可见性。</li>
+<li>生命周期与安全：共享内存没有引用计数，进程退出不会自动清理，需要额外的管理进程/启动时清理 stale 段；权限用 <code>0600</code>；容器里 <code>/dev/shm</code> 默认 64MB，大块共享内存要重新挂载或改用 memfd。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么共享内存比管道快？省了哪几次拷贝？</li>
+<li>进程崩溃后 robust mutex 怎么恢复？<code>EOWNERDEAD</code> 之后数据可能不一致怎么办？</li>
+<li>无亲缘关系的进程怎么共享内存？容器之间呢？</li>
+</ul>
 <h2 id="io">系统调用与 IO 模型<a class="headerlink" href="#io" title="Permanent link">&para;</a></h2>
 <h3 id="_12">用户态和内核态是怎么切换的？一次系统调用开销在哪？<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：特权级、系统调用入口与数据拷贝成本。</p>
-<p><strong>参考回答</strong>：
-1. CPU 分特权级（x86 的 ring 0~3），内核态可以执行特权指令、访问全部内存；用户态访问受页表权限限制。切换的触发源有三类：系统调用、异常（缺页、除零）、中断（时钟、网卡）。
-2. 系统调用入口：用户态把调用号放进寄存器，执行 <code>syscall</code> 指令；CPU 根据 <code>MSR_LSTAR</code> 跳到内核入口，切换内核栈、保存用户寄存器、按调用号查 <code>syscall_table</code> 执行，返回时用 <code>sysret</code> 恢复。参数超过寄存器数量时通过用户栈传递。
-3. 开销主要在三块：模式切换本身的流水线/安全检查和 <code>swapgs</code>；内核与用户态之间的数据拷贝（<code>copy_from_user</code>/<code>copy_to_user</code>，受 SMAP/SMEP 保护）；系统调用内部的工作（锁、分配、文件系统）。空系统调用大约百纳秒量级。
-4. 减少开销的手段：批量处理（<code>readv/writev</code>、<code>io_uring</code> 批量提交）、<code>mmap</code> 避免拷贝、vDSO（<code>gettimeofday</code>/<code>clock_gettime</code> 不陷入内核）、减少不必要的 <code>stat</code>/<code>open</code>、用 <code>epoll</code> 替代多次 <code>poll</code>。
-5. 注意区分「模式切换」和「上下文切换」：前者只是特权级变化，后者是换任务；一次阻塞式系统调用可能同时包含两者。
-6. 观测：<code>strace -c</code> 统计系统调用次数与耗时，<code>perf trace</code> 看调用栈，<code>bpftrace</code> 按进程统计。</p>
-<p><strong>追问方向</strong>：
-- vDSO 为什么能不进内核就读到时间？
-- <code>copy_from_user</code> 为什么不能用 <code>memcpy</code>？
-- 系统调用被信号中断返回什么？怎么处理 <code>EINTR</code>？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>CPU 分特权级（x86 的 ring 0~3），内核态可以执行特权指令、访问全部内存；用户态访问受页表权限限制。切换的触发源有三类：系统调用、异常（缺页、除零）、中断（时钟、网卡）。</li>
+<li>系统调用入口：用户态把调用号放进寄存器，执行 <code>syscall</code> 指令；CPU 根据 <code>MSR_LSTAR</code> 跳到内核入口，切换内核栈、保存用户寄存器、按调用号查 <code>syscall_table</code> 执行，返回时用 <code>sysret</code> 恢复。参数超过寄存器数量时通过用户栈传递。</li>
+<li>开销主要在三块：模式切换本身的流水线/安全检查和 <code>swapgs</code>；内核与用户态之间的数据拷贝（<code>copy_from_user</code>/<code>copy_to_user</code>，受 SMAP/SMEP 保护）；系统调用内部的工作（锁、分配、文件系统）。空系统调用大约百纳秒量级。</li>
+<li>减少开销的手段：批量处理（<code>readv/writev</code>、<code>io_uring</code> 批量提交）、<code>mmap</code> 避免拷贝、vDSO（<code>gettimeofday</code>/<code>clock_gettime</code> 不陷入内核）、减少不必要的 <code>stat</code>/<code>open</code>、用 <code>epoll</code> 替代多次 <code>poll</code>。</li>
+<li>注意区分「模式切换」和「上下文切换」：前者只是特权级变化，后者是换任务；一次阻塞式系统调用可能同时包含两者。</li>
+<li>观测：<code>strace -c</code> 统计系统调用次数与耗时，<code>perf trace</code> 看调用栈，<code>bpftrace</code> 按进程统计。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>vDSO 为什么能不进内核就读到时间？</li>
+<li><code>copy_from_user</code> 为什么不能用 <code>memcpy</code>？</li>
+<li>系统调用被信号中断返回什么？怎么处理 <code>EINTR</code>？</li>
+</ul>
 <h3 id="io_1">五种 IO 模型分别是什么？同步/异步、阻塞/非阻塞怎么区分？<a class="headerlink" href="#io_1" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：就绪与完成的语义差异，以及 epoll/io_uring 的定位。</p>
-<p><strong>参考回答</strong>：
-1. 阻塞 IO：<code>read</code> 没数据就睡眠，直到数据就绪并拷贝完成。
-2. 非阻塞 IO：没数据立刻返回 <code>EAGAIN</code>，需要应用轮询；轮询浪费 CPU，通常配合多路复用。
-3. IO 多路复用：<code>select/poll/epoll</code> 同时等待多个 fd 的<strong>就绪</strong>事件，就绪后应用自己 <code>read</code>。它解决的是「等」的问题，不解决「拷贝」。
-4. 信号驱动 IO：注册 <code>SIGIO</code>，内核在数据就绪时发信号，应用再 <code>read</code>；信号处理复杂，实际少用。
-5. 异步 IO：应用发起 <code>aio_read</code>/<code>io_uring</code> 后立刻返回，内核完成「等待 + 拷贝」后再通知，回调/完成队列里直接拿结果。POSIX AIO 在 Linux 上实现不佳，<code>io_uring</code> 是现在的主流。
-6. 区分维度：阻塞/非阻塞看「调用是否立刻返回」；同步/异步看「数据拷贝由谁完成」。所以 <code>epoll</code> 是同步 IO（就绪后还要自己读），<code>io_uring</code> 才是真正的异步。
-7. <code>io_uring</code> 用共享内存的 SQ/CQ 环提交和收割请求，支持批量、<code>SQPOLL</code> 内核轮询、注册缓冲区和固定文件，减少系统调用和数据拷贝；适合高 IOPS 的存储/网络服务。</p>
-<p><strong>追问方向</strong>：
-- epoll 是同步还是异步？为什么？
-- <code>io_uring</code> 相比 epoll 省了哪些开销？
-- 为什么非阻塞 IO 通常要配合多路复用？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>阻塞 IO：<code>read</code> 没数据就睡眠，直到数据就绪并拷贝完成。</li>
+<li>非阻塞 IO：没数据立刻返回 <code>EAGAIN</code>，需要应用轮询；轮询浪费 CPU，通常配合多路复用。</li>
+<li>IO 多路复用：<code>select/poll/epoll</code> 同时等待多个 fd 的<strong>就绪</strong>事件，就绪后应用自己 <code>read</code>。它解决的是「等」的问题，不解决「拷贝」。</li>
+<li>信号驱动 IO：注册 <code>SIGIO</code>，内核在数据就绪时发信号，应用再 <code>read</code>；信号处理复杂，实际少用。</li>
+<li>异步 IO：应用发起 <code>aio_read</code>/<code>io_uring</code> 后立刻返回，内核完成「等待 + 拷贝」后再通知，回调/完成队列里直接拿结果。POSIX AIO 在 Linux 上实现不佳，<code>io_uring</code> 是现在的主流。</li>
+<li>区分维度：阻塞/非阻塞看「调用是否立刻返回」；同步/异步看「数据拷贝由谁完成」。所以 <code>epoll</code> 是同步 IO（就绪后还要自己读），<code>io_uring</code> 才是真正的异步。</li>
+<li><code>io_uring</code> 用共享内存的 SQ/CQ 环提交和收割请求，支持批量、<code>SQPOLL</code> 内核轮询、注册缓冲区和固定文件，减少系统调用和数据拷贝；适合高 IOPS 的存储/网络服务。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>epoll 是同步还是异步？为什么？</li>
+<li><code>io_uring</code> 相比 epoll 省了哪些开销？</li>
+<li>为什么非阻塞 IO 通常要配合多路复用？</li>
+</ul>
 <h3 id="_13">零拷贝的几种实现有什么区别？什么情况下不能用？<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
@@ -5228,33 +5231,41 @@
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：死锁成因、预防/避免/检测，以及代码层面的实践。</p>
-<p><strong>参考回答</strong>：
-1. 四个必要条件：互斥（资源一次只能被一个持有）、持有并等待（拿着一个等另一个）、不可剥夺（不能强行抢）、循环等待（形成等待环）。四者同时成立才可能死锁。
-2. 预防就是破坏其中一个：资源可共享（读锁/无锁）、一次性申请所有资源（破坏持有并等待）、允许抢占（数据库事务回滚）、按全局顺序加锁（破坏循环等待）。工程上最常用的是<strong>固定加锁顺序</strong>和<strong>超时/try_lock</strong>。
-3. 避免：银行家算法在分配前判断是否处于安全状态，理论意义大于工程意义（需要预知最大需求）。
-4. 检测：维护资源分配图/等待图，定期找环；数据库用等待图检测死锁，选一个代价小的事务回滚。分布式锁用租约/超时避免永久持有。
-5. C++ 实践：多把锁用 <code>std::scoped_lock(l1, l2)</code>（内部用 <code>std::lock</code> 的死锁避免算法）；跨模块约定锁层级；持锁期间不调用用户回调/不发起 RPC；用 <code>try_lock</code> + 退避；给锁加超时（<code>timed_mutex</code>）仅作兜底。
-6. 区分死锁、活锁（都在重试但没人前进）、饥饿（某任务长期拿不到资源）。活锁靠随机退避解决。</p>
-<p><strong>追问方向</strong>：
-- 两个线程分别锁 A、B，怎么用 <code>std::lock</code> 避免死锁？
-- 数据库死锁和操作系统死锁的检测方式有什么区别？
-- 持锁调用回调为什么会死锁？怎么改？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>四个必要条件：互斥（资源一次只能被一个持有）、持有并等待（拿着一个等另一个）、不可剥夺（不能强行抢）、循环等待（形成等待环）。四者同时成立才可能死锁。</li>
+<li>预防就是破坏其中一个：资源可共享（读锁/无锁）、一次性申请所有资源（破坏持有并等待）、允许抢占（数据库事务回滚）、按全局顺序加锁（破坏循环等待）。工程上最常用的是<strong>固定加锁顺序</strong>和<strong>超时/try_lock</strong>。</li>
+<li>避免：银行家算法在分配前判断是否处于安全状态，理论意义大于工程意义（需要预知最大需求）。</li>
+<li>检测：维护资源分配图/等待图，定期找环；数据库用等待图检测死锁，选一个代价小的事务回滚。分布式锁用租约/超时避免永久持有。</li>
+<li>C++ 实践：多把锁用 <code>std::scoped_lock(l1, l2)</code>（内部用 <code>std::lock</code> 的死锁避免算法）；跨模块约定锁层级；持锁期间不调用用户回调/不发起 RPC；用 <code>try_lock</code> + 退避；给锁加超时（<code>timed_mutex</code>）仅作兜底。</li>
+<li>区分死锁、活锁（都在重试但没人前进）、饥饿（某任务长期拿不到资源）。活锁靠随机退避解决。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>两个线程分别锁 A、B，怎么用 <code>std::lock</code> 避免死锁？</li>
+<li>数据库死锁和操作系统死锁的检测方式有什么区别？</li>
+<li>持锁调用回调为什么会死锁？怎么改？</li>
+</ul>
 <h3 id="too-many-open-files">线上报 Too many open files，怎么从限制查到泄漏？<a class="headerlink" href="#too-many-open-files" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：美团 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：fd 限制的层级、EMFILE 的处理与泄漏定位。</p>
-<p><strong>参考回答</strong>：
-1. 限制有四层：进程 <code>ulimit -n</code>（soft/hard）、systemd 的 <code>LimitNOFILE</code>、内核 <code>fs.nr_open</code>（单进程上限）、全局 <code>fs.file-max</code>。容器里还要看 runtime 的 nofile 配置，<code>/proc/&lt;pid&gt;/limits</code> 是最终生效值。
-2. 现象：<code>accept</code> 返回 <code>EMFILE</code>，新连接被拒；<code>open</code>/<code>socket</code> 失败；日志里 <code>Too many open files</code>。此时先 <code>ls /proc/&lt;pid&gt;/fd | wc -l</code> 和 <code>lsof -p &lt;pid&gt;</code> 看总量与类型分布，再按 socket/文件/管道分类。
-3. 常见泄漏：连接对象没 <code>close</code>（CLOSE_WAIT 堆积）、<code>accept</code> 后异常分支直接 return、日志文件轮转后没重新打开、<code>socketpair</code>/<code>eventfd</code> 创建后未释放、<code>dlopen</code> 的句柄未关、子进程继承了父进程的 fd 没设 <code>FD_CLOEXEC</code>。
-4. 应急：调高 <code>ulimit</code>（只能缓解）、预留一个空闲 fd（<code>EMFILE</code> 时关掉它腾出位置，<code>accept</code> 后立刻 <code>close</code> 掉新连接并返回 503，避免服务完全不可用）、限流/摘流量。
-5. 预防：所有 fd 用 RAII 包装；<code>socket</code> 时加 <code>SOCK_CLOEXEC</code>，<code>open</code> 加 <code>O_CLOEXEC</code>；连接池设上限；监控 fd 使用率并告警；压测时观察 fd 曲线是否随请求线性增长。
-6. 注意区分「fd 泄漏」和「端口耗尽」：后者是 <code>connect</code> 报 <code>Cannot assign requested address</code>，原因是 TIME_WAIT 占满 ephemeral port，不是 fd 不够。</p>
-<p><strong>追问方向</strong>：
-- 预留一个 fd 的技巧为什么有效？会不会丢连接？
-- <code>FD_CLOEXEC</code> 不设会有什么后果？
-- 容器里 <code>ulimit</code> 改了不生效，可能是什么原因？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>限制有四层：进程 <code>ulimit -n</code>（soft/hard）、systemd 的 <code>LimitNOFILE</code>、内核 <code>fs.nr_open</code>（单进程上限）、全局 <code>fs.file-max</code>。容器里还要看 runtime 的 nofile 配置，<code>/proc/&lt;pid&gt;/limits</code> 是最终生效值。</li>
+<li>现象：<code>accept</code> 返回 <code>EMFILE</code>，新连接被拒；<code>open</code>/<code>socket</code> 失败；日志里 <code>Too many open files</code>。此时先 <code>ls /proc/&lt;pid&gt;/fd | wc -l</code> 和 <code>lsof -p &lt;pid&gt;</code> 看总量与类型分布，再按 socket/文件/管道分类。</li>
+<li>常见泄漏：连接对象没 <code>close</code>（CLOSE_WAIT 堆积）、<code>accept</code> 后异常分支直接 return、日志文件轮转后没重新打开、<code>socketpair</code>/<code>eventfd</code> 创建后未释放、<code>dlopen</code> 的句柄未关、子进程继承了父进程的 fd 没设 <code>FD_CLOEXEC</code>。</li>
+<li>应急：调高 <code>ulimit</code>（只能缓解）、预留一个空闲 fd（<code>EMFILE</code> 时关掉它腾出位置，<code>accept</code> 后立刻 <code>close</code> 掉新连接并返回 503，避免服务完全不可用）、限流/摘流量。</li>
+<li>预防：所有 fd 用 RAII 包装；<code>socket</code> 时加 <code>SOCK_CLOEXEC</code>，<code>open</code> 加 <code>O_CLOEXEC</code>；连接池设上限；监控 fd 使用率并告警；压测时观察 fd 曲线是否随请求线性增长。</li>
+<li>注意区分「fd 泄漏」和「端口耗尽」：后者是 <code>connect</code> 报 <code>Cannot assign requested address</code>，原因是 TIME_WAIT 占满 ephemeral port，不是 fd 不够。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>预留一个 fd 的技巧为什么有效？会不会丢连接？</li>
+<li><code>FD_CLOEXEC</code> 不设会有什么后果？</li>
+<li>容器里 <code>ulimit</code> 改了不生效，可能是什么原因？</li>
+</ul>
 <p>返回 <a href="../">C++ 后端题库总览</a>。</p>
 
 
@@ -5272,6 +5283,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../">总览</a></li></ul></div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../">面试总览</a></li><li><a href="../">总览</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5290,6 +5303,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../cpp%E5%9F%BA%E7%A1%80%E4%B8%8ESTL/" class="md-footer__link md-footer__link--prev" aria-label="上一页: C++ 基础与 STL">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                C++ 基础与 STL
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-footer__link md-footer__link--next" aria-label="下一页: 计算机网络">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                计算机网络
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5328,14 +5381,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

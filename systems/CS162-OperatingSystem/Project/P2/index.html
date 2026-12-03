@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -5855,6 +5809,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -5902,12 +5857,10 @@
 </ul>
 <h2 id="setup">准备（Setup）<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
 <p>你应当已经拥有来自 Project User Programs 的 Pintos 代码，本项目将在它之上继续开发。我们建议为你上一项目的最终代码打一个 tag，因为 Project File Systems 很可能也要基于它开发。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/group
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/group
 git tag proj-userprog-completed
 git push group main --tags
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h2 id="tasks">任务（Tasks）<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h2>
 <!-- 原文页面：docs/tasks/ -->
 
@@ -5923,15 +5876,7 @@ git push group main --tags
 <!-- 原文页面：docs/tasks/efficient-alarm-clock/ -->
 
 <p>在 Pintos 中，线程可以调用下面这个函数让自己休眠：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>/**
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>/**
  * 该函数挂起调用线程的执行，直到时间至少推进 x 个 timer tick。
  * 除非系统本来处于空闲状态，线程不必恰好在 x 个 tick 之后醒来。
  * 只需在等待了正确的 tick 数之后把它放回就绪队列。
@@ -5940,7 +5885,7 @@ git push group main --tags
  * 中定义的常量（剧透：每秒 100 个 tick）。
  */
 void timer_sleep (int64_t ticks);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>timer_sleep</code> 对需要按实时节奏运行的线程很有用（例如让光标每秒闪烁一次）。当前 <code>timer_sleep</code> 的实现是低效的，因为它在循环中反复调用 <code>thread_yield</code>，直到时间过去足够久。线程等待期间会一直消耗 CPU 周期。你的任务是重新实现 <code>timer_sleep</code>，使它高效执行，<strong>不出现任何忙等（busy waiting）</strong>。</p>
 <h3 id="2-strict-priority-scheduler">任务 2 · 严格优先级调度器（Strict Priority Scheduler）<a class="headerlink" href="#2-strict-priority-scheduler" title="Permanent link">&para;</a></h3>
 <!-- 原文页面：docs/tasks/strict-priority-scheduler/ -->
@@ -6057,41 +6002,7 @@ void timer_sleep (int64_t ticks);
 <p>为降低实现难度，我们不要求你为多线程程序实现细粒度的同步系统调用。你被允许按进程串行化操作（但不能全局串行化）。</p>
 <h5 id="implementation-hints">实现提示（Implementation hints）<a class="headerlink" href="#implementation-hints" title="Permanent link">&para;</a></h5>
 <p><code>setup_thread</code> 函数（位于 <code>process.c</code>）应负责创建用户线程的栈（以及其他内容，详见其 docstring）。在 Project User Programs 中，由于每个进程只有一个线程，该线程的栈总是被分配到 [<code>PHYS_BASE - PGSIZE</code>, <code>PHYS_BASE</code>) 范围内的虚拟地址。而在本项目中，一个进程可以有多个线程，每个线程都有自己的栈。因此你需要选择如何为每个线程的栈分配虚拟地址。下图是一个进程存在多个用户栈时的虚拟内存示例。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code> PHYS_BASE +----------------------------------+
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> PHYS_BASE +----------------------------------+
            |            user stack 1          |
            |                |                 |
            |                |                 |
@@ -6126,7 +6037,7 @@ void timer_sleep (int64_t ticks);
            |                                  |
            |                                  |
          0 +----------------------------------+
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h5 id="additional-information">附加信息（Additional information）<a class="headerlink" href="#additional-information" title="Permanent link">&para;</a></h5>
 <ul>
 <li>在用户线程之间切换与在用户进程之间切换，内核需要做不同的事。具体来说，进程之间切换时必须更新页表基址指针，并使任何虚拟缓存（就我们的目的而言即 TLB）失效；而用户线程之间切换时，这两件事都应当避免。这些已经在 <code>process_activate</code> 中为你做好了 —— 每当 <code>load</code> 中创建新线程、以及每当 <code>thread_switch_tail</code> 中调度到新线程时，都会调用它。创建新的用户线程时别忘了激活进程。</li>
@@ -6154,18 +6065,13 @@ void timer_sleep (int64_t ticks);
 <li><code>tid_t sys_pthread_create(stub_fun sfun, pthread_fun tfun, const void* arg)</code>：<code>sys_pthread_create</code> 函数创建一个新线程来运行 <code>stub_fun sfun</code>，并传给它一个 <code>pthread_fun</code> 和一个 <code>void*</code> 指针作为实参，后者意在作为该 <code>pthread_fun</code> 的实参。它把所创建线程的 TID 返回给父线程；若线程创建失败则返回 <code>TID_ERROR</code>。</li>
 </ul>
 <p>什么是 stub 函数？这里我们只关心一个 stub 函数，名为 <code>_pthread_start_stub</code>，定义在 <code>lib/user/pthread.c</code>，其实现抄录如下。该函数没有返回值，但接收两个实参：要运行的函数，以及该函数的实参。这个 stub 函数在该实参上调用该函数，然后调用 <code>pthread_exit()</code>。<code>pthread_exit()</code> 是一个系统调用，作用就是杀死当前用户线程。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>/* 新建线程时，OS 会跳转到这个函数。
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>/* 新建线程时，OS 会跳转到这个函数。
    OS 需要为该函数建立栈，并把 %eip 设为该函数的起始地址 */
 void _pthread_start_stub(pthread_fun fun, void* arg) {
   (*fun)(arg);      // 调用线程函数
   pthread_exit();   // 调用 pthread_exit
 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>为什么要多这一层间接？你可能已经注意到，在 <code>tests/userprog/multithreading/create-simple.c</code> 中从未调用过 <code>pthread_exit()</code>；相反，被创建的线程一旦从 <code>thread_function</code> 返回，就被认为已经被杀死。stub 函数正是实现这一点的方式：新建线程时，OS 实际跳转到 <code>_pthread_start_stub</code>，而不是直接跳转到 <code>thread_function</code>。stub 函数随后调用 <code>thread_function</code>；当 <code>thread_function</code> 返回时，它返回到 <code>_pthread_start_stub</code> 中；然后 <code>_pthread_start_stub</code> 的实现通过调用 <code>pthread_exit()</code> 杀死该线程。</p>
 <ul>
 <li><code>tid_t sys_pthread_join(tid_t tid)</code>：该函数的调用者等待 TID 为 <code>tid</code> 的线程结束执行。该函数返回它所等待的子线程的 TID；若等待该子线程不合法则返回 <code>TID_ERROR</code>。</li>
@@ -6197,22 +6103,7 @@ void _pthread_start_stub(pthread_fun fun, void* arg) {
 <li>当定时器中断处理程序调用 <code>thread_tick</code> 函数时，它运行在哪个栈上？</li>
 <li>假设系统中有两个内核线程：线程 A 运行 <code>functionA</code>，线程 B 运行 <code>functionB</code>。给出一种调度顺序，使下面的代码可能导致死锁。</li>
 </ol>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code>struct lock lockA;  // 全局锁
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct lock lockA;  // 全局锁
 struct lock lockB;  // 全局锁
 
 void functionA() {
@@ -6228,7 +6119,7 @@ void functionB() {
     lock_release(&amp;lockA);
     lock_release(&amp;lockB);
 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ol>
 <li>考虑以下场景：系统中有两个内核线程，线程 A 与线程 B。线程 A 正在内核中运行，这意味着线程 B 必定在就绪队列中，在 <code>threads/switch.S</code> 中耐心等待。目前 Pintos 中线程不能强行杀死彼此。但假设线程 A 决定杀死线程 B：把它从就绪队列中移除并释放它的线程栈。这会阻止线程 B 运行，但这一操作之后可能引发什么问题？</li>
 <li>假设本项目的实现功能完整且正确，只在 <code>sema_up</code> 函数里存在一个 bug。按照项目要求，信号量（以及其他同步变量）必须优先选择高优先级线程，而不是低优先级线程。然而该实现是基于<em>基础优先级</em>（base priority）而不是<em>有效优先级</em>（effective priority）来选择最高优先级线程的。也就是说，信号量决定解除哪个线程的阻塞时，<strong>没有把优先级捐赠考虑在内</strong>。<strong>请设计一个测试用例，证明这个 bug 的存在。</strong> Pintos 测试用例包含普通的内核级代码（变量、函数调用、if 语句等），并且可以打印文本。我们可以把期望输出与实际输出作比较：若两者不匹配，就证明该实现含有 bug。<strong>你应当说明该测试如何工作，并给出期望输出与实际输出。</strong></li>
@@ -6389,18 +6280,7 @@ void functionB() {
 
 <h4 id="q1">Q1 · 我需要写多少代码？<a class="headerlink" href="#q1" title="Permanent link">&para;</a></h4>
 <p>下面是我们参考解答的统计摘要。参考解答只代表一种可能的解法。许多其他解法同样可行，其中不少与参考解答差异很大。一些优秀的解法可能不会修改参考解答修改过的全部文件，也可能修改了参考解答没有修改的文件。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>devices/timer.c | 35 +++
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>devices/timer.c | 35 +++
 threads/interrupt.c | 19 +
 threads/synch.c | 105 ++++++++++-
 threads/synch.h | 9
@@ -6412,7 +6292,7 @@ userprog/process.h | 67 ++++++-
 userprog/syscall.c | 476 ++++++++++++++++++++++++++++++++++++++++++++------
 userprog/syscall.h | 10 +
 11 files changed, 1309 insertions(+), 128 deletions(-)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h4 id="q2-panic">Q2 · 我运行自定义测试用例时，内核总是 panic。<a class="headerlink" href="#q2-panic" title="Permanent link">&para;</a></h4>
 <p>你的文件名是不是太长了？文件系统把文件名限制在 14 个字符以内。文件系统是不是满了？文件系统中是不是已经有 16 个文件了？Pintos 的基础文件系统有 16 个文件的限制。</p>
 <h4 id="q3-is_threadt-panic">Q3 · 内核总是因为断言 <code>is_thread(t)</code> 失败而 panic。<a class="headerlink" href="#q3-is_threadt-panic" title="Permanent link">&para;</a></h4>
@@ -6497,6 +6377,8 @@ userprog/syscall.h | 10 +
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../CS162/">导读与 10 周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -6515,6 +6397,46 @@ userprog/syscall.h | 10 +
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../P1/" class="md-footer__link md-footer__link--prev" aria-label="上一页: P1 · User Programs">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                P1 · User Programs
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../P3/" class="md-footer__link md-footer__link--next" aria-label="下一页: P3 · File Systems">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                P3 · File Systems
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -6553,14 +6475,12 @@ userprog/syscall.h | 10 +
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

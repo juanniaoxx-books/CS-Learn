@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -5209,6 +5163,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -5306,22 +5261,18 @@
 <ol>
 <li>
 <p>用下面的命令复制你的 SSH 公钥：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>ssh-copy-id -p 16222 -i ~/.ssh/id_ed25519.pub workspace@127.0.0.1
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ssh-copy-id -p 16222 -i ~/.ssh/id_ed25519.pub workspace@127.0.0.1
+</code></pre></div>
 <p>把 <code>~/.ssh/id_ed25519.pub</code> 换成你自己的 SSH 公钥路径。</p>
 </li>
 <li>
 <p>更新 SSH 配置：为了给完整的 SSH 命令起个别名，把下面几行加进你的 <code>~/.ssh/config</code> 文件：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>Host docker162
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Host docker162
   HostName 127.0.0.1
   Port 16222
   User workspace
   IdentityFile ~/.ssh/id_ed25519
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 </ol>
 <p>现在你就可以享受免密码 SSH 进入 CS162 工作区了：<code>ssh docker162</code></p>
@@ -5330,10 +5281,9 @@
 <p><strong>这仅供紧急情况使用，即 Docker 无法工作、或你的机器出了问题。</strong></p>
 <p>要使用 EECS 教学计算机，你首先需要从 <a href="http://inst.eecs.berkeley.edu/webacct">EECS Instructional WebAcct</a> 申请一个 UNIX 账号，然后用该账号登录一台合适的 EECS 教学计算机（ashby、derby、cedar）。第一次登录时，你应当运行 CS 162 的 setup 脚本，它会加载开发仓库与相关工具。之后你就可以把教学机器当作开发环境使用，用法与虚拟机类似，不过有些功能可能仍然不可用。</p>
 <p>在尝试 SSH 之前，务必先连上 <a href="https://security.berkeley.edu/services/bsecure/bsecure-remote-access-vpn">Berkeley VPN</a>，并选择 “split tunnel” 网关选项。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>ssh cs162-xxx@ashby.cs.berkeley.edu
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ssh cs162-xxx@ashby.cs.berkeley.edu
 . /home/ff/cs162/public/setup
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你仍然需要按 <a href="https://cs162.org/static/hw/hw-intro/docs/setup/workspace-config/">工作区配置（Workspace Configuration）</a> 里的步骤来设置 Git、SSH 和你的仓库。</p>
 <!-- 原文页面：docs/setup/github/ -->
 <h3 id="github-github-and-the-autograder">GitHub 与自动评分器（GitHub and the autograder）<a class="headerlink" href="#github-github-and-the-autograder" title="Permanent link">&para;</a></h3>
@@ -5344,25 +5294,24 @@
 <p>用 SSH 连接到工作区之后，你应当为你的仓库设置好 Git。</p>
 <h4 id="git-git-name-and-email">Git 姓名与邮箱（Git name and email）<a class="headerlink" href="#git-git-name-and-email" title="Permanent link">&para;</a></h4>
 <p>在工作区的根目录下运行下面这些命令，设置用于你所有 Git 提交的姓名与邮箱。务必把 “Your Name” 和 “your email@berkeley.edu” 换成你在自动评分器上使用的姓名与邮箱。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>git config --global user.name "Your Name"
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>git config --global user.name "Your Name"
 git config --global user.email "your_email@berkeley.edu"
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>另外，把 Git 配置成从 <code>staff</code> 拉取时使用 merge：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git config pull.rebase false
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>git config pull.rebase false
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">注意</p>
 <p>请确保你是在克隆下来的仓库里（在我们这里是 <code>~/code/personal</code>）运行上面这条命令。如果你想在根目录下运行上面这条命令、并让它对机器上所有仓库生效，请使用 <code>git config --global pull.rebase false</code>。</p>
 </div>
 <h4 id="ssh-ssh-keys">SSH 密钥（SSH keys）<a class="headerlink" href="#ssh-ssh-keys" title="Permanent link">&para;</a></h4>
 <p>为了能从工作区向 GitHub 认证，你需要配置好 SSH 密钥。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code> ssh-keygen -t ed25519 -C "your_email@example.com"
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> ssh-keygen -t ed25519 -C "your_email@example.com"
+</code></pre></div>
 <p>这条命令会生成一个 SSH 密钥。务必把 <code>your_email@example.com</code> 换成你自己的邮箱。</p>
 <p>把</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code> cat ~/.ssh/id_ed25519.pub
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> cat ~/.ssh/id_ed25519.pub
+</code></pre></div>
 <p>的输出，按 <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account#adding-a-new-ssh-key-to-your-account">这个页面</a> 上的说明添加到你的 GitHub 账号。</p>
 <h4 id="repositories">仓库（Repositories）<a class="headerlink" href="#repositories" title="Permanent link">&para;</a></h4>
 <p>本课程中你可以访问两个私有仓库：一个用于作业的个人仓库，和一个用于项目的组仓库。我们会在 <a href="https://github.com/Berkeley-CS162/student0/">Berkeley-CS162/student0</a> 发布作业的骨架代码（skeleton code），在 <a href="https://github.com/Berkeley-CS162/group0/">Berkeley-CS162/group0</a> 发布小组项目的骨架代码。这两个骨架代码仓库已经检出（check out）在你工作区的主目录下，分别位于 <code>~/code/personal</code> 和 <code>~/code/group</code>。</p>
@@ -5372,49 +5321,41 @@ git config --global user.email "your_email@berkeley.edu"
 <ol>
 <li>
 <p>首先，切换到你的个人仓库。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal
+</code></pre></div>
 </li>
 <li>
 <p>然后到 GitHub 上访问你的个人仓库，找到 SSH clone URL。它的形式应当是 “git@github.com:Berkeley-CS162/studentX”。</p>
 </li>
 <li>
 <p>现在添加这个远程：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git remote add personal YOUR_GITHUB_CLONE_URL
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>git remote add personal YOUR_GITHUB_CLONE_URL
+</code></pre></div>
 </li>
 <li>
 <p>你可以查看刚添加的远程的信息：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>git remote -v
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>git remote -v
 git remote show personal
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 <li>
 <p>拉取骨架代码、做一次测试提交，然后推送到 <code>personal main</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>git pull staff main
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>git pull staff main
 touch test_file
 git add test_file
 git commit -m "Added a test file."
 git branch -M main
 git push -u personal main
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">注意</p>
 <p>运行 <code>git push</code> 时你可能会遇到报错 <code>Unprotected Private Key File</code>。如果是这样，你需要更新工作区上的文件权限，运行下面这些命令即可。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>chmod 0700 ~
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>chmod 0700 ~
 chmod 0700 ~/.ssh
 chmod 0600 ~/.ssh/authorized_keys
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <p>本课程中，“main” 是你用来向自动评分器推送代码的默认 Git 分支。你可以创建并使用其他分支，但只有 “main” 分支上的代码会被评分。你应当尽快完成这次测试提交——我们想确认每个人都把这个基础环境搭好了。</p>
 <ul>
@@ -5527,14 +5468,11 @@ chmod 0600 ~/.ssh/authorized_keys
 <p><code>ctrl-b + d</code> 会让你从 tmux 会话中“分离”（detach）。你的会话仍在运行，你在里面运行的程序也仍在运行。你可以用 <code>tmux attach -t &lt;session_name&gt;</code> 恢复会话。最棒的是，即使你退出了原来的 ssh 会话、再用一个新的 ssh 连接进来，这一招依然有效。</p>
 <p><a href="http://danielmiessler.com/study/tmux/">这里</a> 有一个不错的 tmux 教程，可以帮你上手。</p>
 <p>如果你用 macOS 和 iTerm2，可以利用 iTerm2 内置的 tmux 集成：当你 SSH 进入虚拟机后，只要你用 iTerm2 常规的标签/分屏命令（<code>Cmd+t</code> 和 <code>Cmd+d</code>）新建标签或分屏，它就会自动为你执行相应的 tmux 命令。要使用它，先按 <a href="https://iterm2.com/documentation-tmux-integration.html">这些说明</a> 启用 iTerm2 的 tmux 集成，然后在 SSH 进入虚拟机后，把下面几行加到 <code>~/.bashrc</code> 的末尾。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>if [ -n "$SSH_TTY" ] &amp;&amp; [ -z "$TMUX" ] &amp;&amp; shopt -q login_shell
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>if [ -n "$SSH_TTY" ] &amp;&amp; [ -z "$TMUX" ] &amp;&amp; shopt -q login_shell
 then
 tmux -CC new -A -s main
 fi
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>下次你 SSH 进入虚拟机时，tmux 集成应当就能生效了。</p>
 <h3 id="vim">vim<a class="headerlink" href="#vim" title="Permanent link">&para;</a></h3>
 <p>vim 是一个很好用的终端文本编辑器，非常值得学习。vimtutor 程序提供了一份出色的、对新手友好的 vim 使用教程。你只需在虚拟机里运行 <code>vimtutor</code> 就能打开它（注意：第一次运行时它可能会显示类似 “The file /usr/share/vim/vim80/tutor/tutor.C… does not exist, creating english version…” 的消息——这没关系，耐心等几秒钟教程就会打开）。也有人更喜欢 emacs。无论你选哪个编辑器，你都需要熟练使用一个适合写代码的编辑器。</p>
@@ -5552,12 +5490,10 @@ fi
 <p>注意 <code>words.o</code> 是 ELF 格式的二进制文件。因此你需要在一个能运行 ELF 可执行文件的环境里测试你的程序（例如 CS 162 虚拟机）。Windows 和 OS X <strong>不</strong>使用 ELF，因此不应用来测试。</p>
 <p>本节你要修改 <code>words/main.c</code> 与 <code>words/word_count.c</code>。编辑完这些文件后，<code>cd</code> 进入 <code>words</code> 目录，在终端里运行 <code>make</code>。这会生成 <code>words</code> 可执行文件。（记得每次改完代码都要重新运行 <code>make</code> 以生成最新的可执行文件。）用这个可执行文件（以及你自己的测试用例）来测试程序的正确性。自动评分器会用一系列测试用例来决定你本节的最终成绩。</p>
 <p>下面的示例假设我们有一个名为 <code>words.txt</code> 的文件，内容如下：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>abc def AaA
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>abc def AaA
 bbb zzz aaa
 a
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">注意 1</p>
 <p>使用 <code>rewind</code> 和 <code>fseek</code> 这类函数会与 <code>stdin</code> 产生一些在本地测试时可能看不出来的问题，所以你的实现中应当避免使用它们。</p>
@@ -5570,43 +5506,31 @@ a
 <p>你的第一个任务是实现单词总数统计。运行时，<code>words</code> 会把统计到的单词总数打印到 stdout。此时你还不需要修改 <code>word_count.c</code>。完整实现 <code>num_words()</code> 函数，配合对 <code>main.c</code> 的适当修改，就够了。</p>
 <p><strong>一个单词被定义为一段连续、长度大于 1 的字母字符。</strong> 所有单词都应转换成小写形式，并按不区分大小写处理。单词的最大长度已经在 <code>main.c</code> 开头定义好了。</p>
 <p>完成这部分后，运行 <code>./words words.txt</code> 应当打印：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 6
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>The total number of words is: 6
+</code></pre></div>
 <p>记得要支持多文件输入和标准输入！运行 <code>./words words.txt words.txt</code> 应当打印：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 12
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>The total number of words is: 12
+</code></pre></div>
 <p>要测试从标准输入读取，确认 <code>./words &lt; words.txt</code> 打印：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 6
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>The total number of words is: 6
+</code></pre></div>
 <p>最后做一次健全性检查，<code>printf hi | ./words</code> 应当打印：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>The total number of words is: 1
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>The total number of words is: 1
+</code></pre></div>
 <h3 id="frequency-count">词频统计（Frequency count）<a class="headerlink" href="#frequency-count" title="Permanent link">&para;</a></h3>
 <p>你的第二个任务是实现词频统计。你的程序应当打印每个不重复的单词以及它出现的次数。输出应按出现频率排序（频率低的在前）。频率相同时用单词的字母序作为并列时的排序依据。<code>wordcount_sort</code> 函数已经在 <code>wc_sort.o</code> 中为你定义好了。不过你需要在 <code>main.c</code> 中实现 <code>wordcount_less</code> 函数。</p>
 <p>为应对往届学期观察到的一个常见问题，请注意 <code>wordcount_sort</code> 可能会使用 <code>init_words</code> 来初始化一个空单词链表。请确保你的 <code>init_words</code> 有足够的抽象程度，能提供预期的功能。</p>
 <p>你需要实现 <code>word_count.c</code> 中的函数，以支持这个链表数据结构（即 <code>WordCount</code>，也就是 <code>struct word_count</code>）。完整实现 <code>word_count.c</code> 会有助于你在 <code>main.c</code> 中实现 <code>count_words()</code>。完成这部分后，运行 <code>./words -f words.txt</code> 应当打印：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>1 abc
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>1 abc
 1 bbb
 1 def
 1 zzz
 2 aaa
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">提示</p>
 <p>你可以运行下面这段代码来验证程序的基本功能（但不要把它当作测试规范）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>cat &lt;filename&gt; \
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cat &lt;filename&gt; \
 | tr " " "\n" \
 | tr -s "\n" \
 | tr "[:upper:]" "[:lower:]" \
@@ -5615,7 +5539,7 @@ a
 | sort \
 | uniq -c \
 | sort -n
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <h3 id="error-handling">错误处理（Error handling）<a class="headerlink" href="#error-handling" title="Permanent link">&para;</a></h3>
 <p>在本课程中，你应当养成防御性编程（defensive programming）的习惯。更具体地说，你应当总是加入错误处理代码，使得你的代码在出错时不会 panic 或段错误。</p>
@@ -5624,41 +5548,24 @@ a
 <p>下面是几个朴素代码的例子，以及它们妥善处理错误的对应版本。</p>
 <h4 id="1example-1">示例 1（Example 1）<a class="headerlink" href="#1example-1" title="Permanent link">&para;</a></h4>
 <p><em>不带错误处理：</em></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>char *new_string(char *str) {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>char *new_string(char *str) {
   return strcpy((char *) malloc(strlen(str) + 1), str);
 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>malloc</code> 有可能返回空指针。如果发生了这种情况，我们就会把一个空指针作为目标参数传给 <code>strcpy</code>，而 <code>strcpy</code> 期望的是一个非空缓冲区。</p>
 <p><em>带错误处理：</em></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>char *new_string(char *str) {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>char *new_string(char *str) {
   char *new_str = (char *) malloc(strlen(str) + 1);
   if (new_str == NULL) {
     return NULL;
   }
   return strcpy(new_str, str);
 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这里我们明确决定了在 <code>malloc</code> 返回空指针时如何处理。由于该函数返回 <code>char *</code>，返回 <code>NULL</code> 是合理的（注意：在本作业中，我们会明确说明出错时你应当返回什么）。还要注意，这个函数的调用方也应当自己做错误处理，即检查 <code>new_string</code> 的返回值是否为 <code>NULL</code>。</p>
 <h4 id="2example-2">示例 2（Example 2）<a class="headerlink" href="#2example-2" title="Permanent link">&para;</a></h4>
 <p><em>不带错误处理：</em></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>int main(int argc, char *argv[]) {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int main(int argc, char *argv[]) {
     FILE *input_file;
 
     ...
@@ -5668,23 +5575,10 @@ a
 
     // Perform some logic using input_file.
 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这里我们执行了一些后续任务，隐含地假设 <code>fopen</code> 调用成功了、<code>input_file</code> 是一个有效的 <code>FILE *</code>。但万一 <code>fopen</code> 失败了呢？例如，名为 <code>file_name</code> 的文件可能不存在。这种情况下 <code>input_file</code> 会是 <code>NULL</code>。如果我们之后试图解引用 <code>input_file</code>，就可能段错误，甚至遇到其他未定义行为（undefined behavior），导致程序不受控制地崩溃。</p>
 <p><em>带错误处理：</em></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>int main(int argc, char *argv[]) {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int main(int argc, char *argv[]) {
     FILE *input_file;
 
     ...
@@ -5698,7 +5592,7 @@ a
 
     // Perform some logic using input_file.
 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这里我们处理了 <code>fopen</code> 失败的情况，打印一条有用的错误消息，然后返回错误码 <code>1</code>，该错误码会传播给 <code>main</code> 的调用方，从而让程序可控地退出。</p>
 <!-- 原文页面：docs/user-limits/ -->
 <h2 id="user-limits">用户资源上限（User limits）<a class="headerlink" href="#user-limits" title="Permanent link">&para;</a></h2>
@@ -5708,12 +5602,10 @@ a
 </div>
 <p>既然你已经把 C 技能重新擦亮、也对 CS 162 的工具熟悉了一些，我们希望你能理解一个运行中的程序内部究竟有什么，以及操作系统需要处理什么。操作系统需要处理动态分配的段的大小：栈（stack）与堆（heap）。它们应当多大？动手翻一翻，弄清在 Linux 上如何获取和设置这些上限。修改 <code>limits.c</code>，让它打印最大栈大小（maximum stack size）、最大进程数（maximum number of processes）与最大文件描述符数（maximum number of file descriptors）。目前，当你编译并运行 <code>limits.c</code> 时，会看到它打印出一堆系统资源上限（栈大小、堆大小等）。不幸的是所有值都是 0。你的任务是让它打印出<strong>真实的</strong>上限（用软上限（soft limit），不要用硬上限（hard limit））。<em>提示：运行 <code>man getrlimit</code></em></p>
 <p>你的输出应当类似这样：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>stack size: 8000000
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>stack size: 8000000
 process limit: 10000
 max file descriptors: 1000
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>上面的数值是用已废弃的 VirtualBox 虚拟机环境得到的。如果你的数值不同，不用担心，尤其是在使用其他环境时。使用虚拟机的人可能会得到 “max file descriptors” 约为 100 万的数值；这没关系。</p>
 <p>你可以运行 <code>make limits</code> 来编译代码。运行程序请使用 <code>i386-exec ./limits</code>。</p>
 <!-- 原文页面：docs/gdb/ -->
@@ -5837,49 +5729,42 @@ max file descriptors: 1000
 <div class="admonition note">
 <p class="admonition-title">译者注：四个阶段的对应关系</p>
 <p>原文按「预处理 → 编译 → 汇编 → 链接」四个阶段展开：<code>-E</code> 只做预处理、<code>-S</code> 只做编译（产出汇编）、<code>-c</code> 做编译加汇编（产出目标文件）、不带这些选项时还会做链接。对应关系如下（<code>→</code> 表示生成）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>map.c      ──(-E 预处理)──→ map.i ──(-S 编译)──→ map.S ──(-c 汇编)──→ map.o ─┐
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>map.c      ──(-E 预处理)──→ map.i ──(-S 编译)──→ map.S ──(-c 汇编)──→ map.o ─┐
                                                                               ├─(链接)─→ map
 recurse.c  ────────────────(-c 汇编，一步到位)──────────────→ recurse.o ─────┘
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <p>现在我们来调用编译器。编译器读取高层 C 代码，产出一类 x86 变体，即 8086 或 i386 汇编。</p>
 <p>编译 <code>map.c</code>，运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -S -o map.S map.c
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>i386-gcc -m32 -S -o map.S map.c
+</code></pre></div>
 <p>这只会对 <code>map.c</code> 调用编译器，并把汇编代码输出到 <code>map.S</code>。</p>
 <p><strong>Q1.</strong> 生成 <code>recurse.S</code>，并找出哪些指令对应 <code>recur(i - 1)</code> 的递归调用。</p>
 <p>现在我们把编译出的代码汇编成可执行文件。要汇编代码，可以运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -c map.S -o map.o
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>i386-gcc -m32 -c map.S -o map.o
+</code></pre></div>
 <p>这把我们的原始 x86 代码（<code>map.S</code>）变成机器码，即目标文件（object file，<code>map.o</code>）。</p>
 <p>我们也可以把这两步合并，直接对 C 文件运行 <code>i386-gcc -m32 -c</code>。可以运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -c recurse.c -o recurse.o
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>i386-gcc -m32 -c recurse.c -o recurse.o
+</code></pre></div>
 <p>汇编器把原始汇编代码转换成目标文件，其中包含代码以及执行所需的其他数据与元数据（metadata）。不同操作系统使用不同类型的目标文件。本课程中我们使用 ELF（Executable and Linkable Format），即 Linux 使用的目标文件格式。我们先来看看 <code>map.o</code> 和 <code>recurse.o</code>。它们是目标文件，所以我们用 <code>objdump</code> 程序来读取它们。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-objdump -D map.o
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>i386-objdump -D map.o
 i386-objdump -D recurse.o
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong>Q2.</strong> <code>.text</code> 与 <code>.data</code> 节（section）里分别放什么？请给出定性描述。</p>
 <p>汇编器会生成符号表（symbol table），它是目标文件的一部分。符号表包含所有可以被另一个目标文件全局引用（即在目标文件外部引用）的符号（即全局/静态变量与函数）。</p>
 <p><strong>Q3.</strong> 我们用什么命令查看 ELF 文件里的符号？（提示：还是用 <code>objdump</code>，看 <code>man objdump</code> 找到正确的选项。）</p>
 <p>下面是 <code>map.o</code> 符号表的一个片段：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>00000000 g O .data 00000004 stuff
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>00000000 g O .data 00000004 stuff
 00000000 g F .text 00000060 main
 ...
 00000000 *UND* 00000000 malloc
 00000000 *UND* 00000000 recur
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong>Q4.</strong> <code>g</code>、<code>O</code>、<code>F</code> 与 <code>*UND*</code> 这几个标记分别是什么意思？</p>
 <p>最后，我们把两个目标文件链接起来，生成可执行文件。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 map.o recurse.o -o map
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>i386-gcc -m32 map.o recurse.o -o map
+</code></pre></div>
 <p>注意我们本来也可以直接对 C 文件调用 <code>i386-gcc -m32 map.c recurse.c -o map</code>，用一条命令完成整个过程。构建系统（build system）常常把这些命令拆开，以加快编译速度（因为只有被改动的文件需要重新编译）。</p>
 <p><strong>Q5.</strong> 现在查看整个 <code>map</code> 程序的符号表。发生了什么变化？请给出总体描述，包括 <code>recur</code> 变成了什么样。</p>
 <p><code>objdump</code> 不只可以查看符号表——它还能向我们展示可执行文件的结构。运行 <code>i386-objdump -x -d map</code>。你会看到你的程序有几个段（segment），程序中函数与变量的名字对应着带地址或值的标签（label）。所有内容的核心就是段里的一块块数据。</p>
@@ -5892,8 +5777,8 @@ i386-objdump -D recurse.o
 <p>你运行 <code>map</code> 时，可能注意到它打印的是 <code>"CS362 is the best!"</code>。但我们想打印的是 <code>"CS162 is the best!"</code>。</p>
 <p>我们来看看发生了什么，办法是调用预处理阶段。编译器读取你的 C 代码，输出新的 C 代码。这到底做了什么？是时候弄清楚了！</p>
 <p>要预处理 <code>map.c</code>，运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>i386-gcc -m32 -E -o map.i map.c
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>i386-gcc -m32 -E -o map.i map.c
+</code></pre></div>
 <p><strong>Q10.</strong> 你可以看到 gcc 生成的 <code>map.i</code> 比原始 <code>map.c</code> 文件大得多。注意 define 指令执行的是字符串替换。</p>
 <p><strong>Q11.</strong> 修改 <code>Makefile</code>，确保打印的是 <code>"CS162 is the best!"</code>。你不得修改或新增任何其他文件。提示：参考 <a href="https://gcc.gnu.org/onlinedocs/gcc/Preprocessor-Options.html">GCC 文档</a> 中的这一页。</p>
 <div class="admonition note">
@@ -5904,16 +5789,12 @@ i386-objdump -D recurse.o
 <h2 id="submission">提交（Submission）<a class="headerlink" href="#submission" title="Permanent link">&para;</a></h2>
 <h3 id="autograder_1">自动评分器（Autograder）<a class="headerlink" href="#autograder_1" title="Permanent link">&para;</a></h3>
 <p>要把代码推送到自动评分器，执行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal/hw-intro
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/hw-intro
 git status
 git add words/main.c words/word_count.c limits.c Makefile
 git commit -m "Finished my first CS 162 assignment"
 git push personal main
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这会保存你的工作，也让授课教师有机会看到你的进展。恭喜你没有拖到最后一分钟！</p>
 <p>到 <a href="https://cs162.org/autograder">cs162.org/autograder</a> 查看关于你提交的更多细节。由于 GitHub pushhook 的一些问题，你可能需要在这个网站上手动触发一次构建。</p>
 <p>注意，提交到 Gradescope 的书面回答不会显示在自动评分器里，也不由它批改。</p>
@@ -5966,6 +5847,8 @@ git push personal main
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../CS162/">导读与 10 周计划</a></li><li><a href="../HW6/">HW6 · KV Service + Raft</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5984,6 +5867,46 @@ git push personal main
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../Project/P3/" class="md-footer__link md-footer__link--prev" aria-label="上一页: P3 · File Systems">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                P3 · File Systems
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../HW1/" class="md-footer__link md-footer__link--next" aria-label="下一页: HW1 · List（链表与多线程词频）">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                HW1 · List（链表与多线程词频）
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -6022,14 +5945,12 @@ git push personal main
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

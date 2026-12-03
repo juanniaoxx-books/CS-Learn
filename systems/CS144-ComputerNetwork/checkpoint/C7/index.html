@@ -18,8 +18,6 @@
         <link rel="prev" href="../C6/">
       
       
-        <link rel="next" href="../../../../languages/cpp/primer/">
-      
       
         
       
@@ -68,11 +66,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +111,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +125,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +144,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +221,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +266,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1247,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1302,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1514,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1569,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4519,6 +4471,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4605,7 +4558,7 @@
 </ul>
 <p>这些 IP 数据报会封装在 Ethernet 帧里，Ethernet 帧再封装在用户数据报里，用户数据报又封装在「物理」IP 数据报里。目前，这些「物理」IP 数据报都留在你的电脑内部，其内部 IP 地址是 <code>127.0.0.1</code>。</p>
 <p>完整的「虚拟」与「物理」地址如下图所示。花点时间研究这张图、理解它——乍一看觉得信息很多也没关系。</p>
-<div class="highlight"><pre><span></span><code>                        “虚拟” 拓扑（Virtual topology）
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>                        “虚拟” 拓扑（Virtual topology）
 
               “stanford” 接口                    “ucla” 接口
                 50.0.0.1                          80.0.0.1
@@ -4632,32 +4585,29 @@
 <ul>
 <li>
 <p><strong>第一个终端</strong>，运行下面的命令，监视飞行中的数据包：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>tshark<span class="w"> </span>-ni<span class="w"> </span>lo<span class="w"> </span>-d<span class="w"> </span>udp.port<span class="o">==</span><span class="m">2080</span>,eth<span class="w"> </span><span class="s1">'port 2080'</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>sudo<span class="w"> </span>tshark<span class="w"> </span>-ni<span class="w"> </span>lo<span class="w"> </span>-d<span class="w"> </span>udp.port<span class="o">==</span><span class="m">2080</span>,eth<span class="w"> </span><span class="s1">'port 2080'</span>
+</code></pre></div>
 <p><code>-d udp.port==2080,eth</code> 告诉 <code>tshark</code> 把用户数据报的载荷解释成 Ethernet（其中可能还套着 IP 和 TCP）。</p>
 </li>
 <li>
 <p><strong>第二个终端</strong>，运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>./build/apps/fun_router<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>./build/apps/fun_router<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>interface:stanford:50.0.0.1:9050:127.0.0.1:2050<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>interface:ucla:80.0.0.1:9080:127.0.0.1:2080<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>route:50.0.0.0:8:stanford<span class="w"> </span>route:80.0.0.0:8:ucla
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这条命令包含上图中路由器所需的全部信息（虚拟的和物理的），包括接口名。你可以单独运行 <code>./build/apps/fun_router</code> 查看帮助信息，其中描述了各参数。</p>
 </li>
 <li>
 <p><strong>第三个终端</strong>，运行 TCP 服务器（在「Stanford」）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./build/apps/tcp_eth_udp<span class="w"> </span>server<span class="w"> </span><span class="m">2050</span><span class="w"> </span><span class="m">50</span>.0.0.1<span class="w"> </span><span class="m">50</span>.9.8.7:80
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>./build/apps/tcp_eth_udp<span class="w"> </span>server<span class="w"> </span><span class="m">2050</span><span class="w"> </span><span class="m">50</span>.0.0.1<span class="w"> </span><span class="m">50</span>.9.8.7:80
+</code></pre></div>
 <p>（你可以单独运行 <code>./build/apps/tcp_eth_udp</code> 查看帮助信息。）</p>
 </li>
 <li>
 <p><strong>第四个终端</strong>，运行 TCP 客户端（从「UCLA」出发）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./build/apps/tcp_eth_udp<span class="w"> </span>client<span class="w"> </span><span class="m">2080</span><span class="w"> </span><span class="m">127</span>.0.0.1:9080<span class="w"> </span><span class="m">80</span>.0.0.1<span class="w"> </span><span class="m">80</span>.6.5.4<span class="w"> </span><span class="m">50</span>.9.8.7:80
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>./build/apps/tcp_eth_udp<span class="w"> </span>client<span class="w"> </span><span class="m">2080</span><span class="w"> </span><span class="m">127</span>.0.0.1:9080<span class="w"> </span><span class="m">80</span>.0.0.1<span class="w"> </span><span class="m">80</span>.6.5.4<span class="w"> </span><span class="m">50</span>.9.8.7:80
+</code></pre></div>
 </li>
 </ul>
 <p>如果一切按预期工作，你的 <code>tshark</code> 终端会显示一次 ARP 交换，然后是一次 TCP 连接建立。你的「路由器」终端会显示大量双向的数据包。你的 TCP 客户端和服务器终端会显示连接已建立（就像你在 Checkpoint 3 中看到的那样）。</p>
@@ -4672,8 +4622,8 @@
 <li>考虑构建 <code>endtoend</code> 程序的「sanitizer」（bug 检查）版本。它能发现你代码中的许多未定义行为和使用无效地址的情况。（配置方法见上文。）</li>
 <li>
 <p>用下面的命令运行<strong>整个</strong>单元测试套件（包括本学季同学贡献的新测试）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span><span class="nb">test</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span><span class="nb">test</span>
+</code></pre></div>
 </li>
 </ul>
 <h2 id="three-people">6 · 三个人的 Internet<a class="headerlink" href="#three-people" title="Permanent link">&para;</a></h2>
@@ -4722,6 +4672,8 @@
 
 
                 
+  
+
               </article>
             </div>
           
@@ -4740,6 +4692,30 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../C6/" class="md-footer__link md-footer__link--prev" aria-label="上一页: C6 · building an IP router">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                C6 · building an IP router
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4778,14 +4754,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

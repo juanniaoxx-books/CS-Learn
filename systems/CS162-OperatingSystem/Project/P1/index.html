@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -6129,6 +6083,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -6167,48 +6122,34 @@
 </ul>
 <h2 id="setup">准备（Setup）<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h2>
 <p>首先，登录你的工作区（Workspace），检查 <code>group</code> 文件夹是否已正确初始化：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/group
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/group
 git remote -v
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>如果你的文件夹设置正确，应当看到如下输出：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>staff https://github.com/Berkeley-CS162/group0.git (fetch)
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>staff https://github.com/Berkeley-CS162/group0.git (fetch)
 staff https://github.com/Berkeley-CS162/group0.git (push)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>如果你的输出与上面不符，请重新初始化 <code>group</code> 文件夹：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>rm -rf ~/code/group
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>rm -rf ~/code/group
 git clone -o staff https://github.com/Berkeley-CS162/group0.git ~/code/group
 cd ~/code/group
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这样你就应该能用 <code>git pull staff main</code> 拉取起始代码了。</p>
 <p>接下来，添加一个预提交钩子（pre-commit hook），它会按我们的 lint 规范格式化你的代码：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>chmod +x ~/code/group/.pre-commit.sh
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>chmod +x ~/code/group/.pre-commit.sh
 ln -s -f ~/code/group/.pre-commit.sh ~/code/group/.git/hooks/pre-commit
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这会确保在你执行提交（commit）之前，代码已被妥善格式化。项目成绩的一部分取决于你的代码质量，因此强烈建议你安装这个格式化器。更多信息见<a href="https://cs162.org/static/proj/proj-userprog/docs/deliverables/code/">代码（Code）</a>。</p>
 <p>最后，前往<a href="https://cs162.org/autograder/dashboard/group/">自动评分器上的小组仪表盘</a>。如果你还没有注册为小组，应先完成注册：由一人创建小组并邀请组内其他成员，然后每位成员访问小组仪表盘接受邀请。</p>
 <p>小组创建好之后，点击小组仪表盘上的 GitHub 图标，会跳转到你小组在 GitHub 上的仓库。如果你无法访问该仓库（例如看到 404 错误），请检查邮箱里的邀请邮件。邀请可能已过期，此时你应在合适的 Ed 帖子下回复，或发一个私密帖，工作人员会重新发送邀请。请务必尽快接受邀请。</p>
 <p>在 GitHub 上找到仓库页面后，复制 SSH URI，它形如：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git@github.com:Berkeley-CS162/groupX
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>git@github.com:Berkeley-CS162/groupX
+</code></pre></div>
 <p>其中 <code>X</code> 是你的组号。回到工作区，把它添加为一个远程仓库（remote），注意替换 <code>X</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>&gt; git remote add group git@github.com:Berkeley-CS162/groupX.git
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>&gt; git remote add group git@github.com:Berkeley-CS162/groupX.git
+</code></pre></div>
 <p>要复核一切是否配置正确，运行以下命令：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>&gt; git remote -v
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>&gt; git remote -v
 group git@github.com:Berkeley-CS162/groupX.git (fetch)
 group git@github.com:Berkeley-CS162/groupX.git (push)
 staff https://github.com/Berkeley-CS162/group0.git (fetch)
@@ -6218,7 +6159,7 @@ staff https://github.com/Berkeley-CS162/group0.git (push)
 Fetch URL: git@github.com:Berkeley-CS162/groupX.git
 Push URL: git@github.com:Berkeley-CS162/groupX.git
 HEAD branch: (unknown)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h2 id="tasks">任务（Tasks）<a class="headerlink" href="#tasks" title="Permanent link">&para;</a></h2>
 <!-- 原文页面：docs/tasks/ -->
 
@@ -6259,20 +6200,20 @@ HEAD branch: (unknown)
 <p><strong>我们建议在实现任何其他系统调用功能之前先测试这部分代码。</strong> 更多信息见 <a href="https://cs162.org/static/proj/pintos-docs/docs/userprog/accessing-user-mem/">Accessing User Memory</a> 与 <a href="https://cs162.org/static/proj/pintos-docs/docs/userprog/syscalls/">Syscalls</a>。</p>
 <h4 id="syscall-signatures">系统调用签名（Syscall signatures）<a class="headerlink" href="#syscall-signatures" title="Permanent link">&para;</a></h4>
 <h5 id="practice">practice<a class="headerlink" href="#practice" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>int practice (int i)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int practice (int i)
+</code></pre></div>
 <p>一个“假”系统调用，设计目的是让你熟悉系统调用接口。该调用把传入的整数参数加 1，并把它返回给用户。</p>
 <h5 id="halt">halt<a class="headerlink" href="#halt" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>void halt (void)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void halt (void)
+</code></pre></div>
 <p>通过调用 <code>devices/shutdown.h</code> 中的 <code>shutdown_power_off</code> 函数来终止 Pintos。此调用应很少使用，因为你会失去一些关于可能死锁情形的信息，等等。</p>
 <h5 id="exit">exit<a class="headerlink" href="#exit" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>void exit (int status)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void exit (int status)
+</code></pre></div>
 <p>终止当前用户程序，把 <code>status</code> 返回给内核。如果该进程的父进程在等待它（见下文），那么被返回的就是这个状态。按惯例，状态 <code>0</code> 表示成功，非零值表示错误。每个正常结束的用户程序都会调用 <code>exit</code>——即使只是从 <code>main</code> 返回的程序，也会间接调用 <code>exit</code>（见 <a href="https://cs162.org/static/proj/pintos-docs/docs/userprog/program-startup/">Program Startup</a>）。为了让测试套件通过，你需要在每个用户程序退出时打印它的退出状态。格式应当为 <code>%s: exit(%d)</code>，<strong>后面跟一个换行符</strong>，其中进程名和退出码分别替换 <code>%s</code> 和 <code>%d</code>。你可能需要修改现有的 <code>exit</code> 实现，以支持其他系统调用。</p>
 <h5 id="exec">exec<a class="headerlink" href="#exec" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>pid_t exec (const char *cmd_line)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>pid_t exec (const char *cmd_line)
+</code></pre></div>
 <p>运行名字由 <code>cmd_line</code> 给出的可执行文件（并传递其中给出的任何参数），返回新进程的程序标识（<code>pid</code>）。如果该程序<strong>因任何原因</strong>无法加载或运行，返回 <code>-1</code>。因此，父进程在得知子进程是否成功加载其可执行文件之前，不能从 <code>exec</code> 调用返回。你必须使用适当的同步来保证这一点。</p>
 <p><strong>请记住，PintOS 中的 <code>exec</code> 与 Unix 中的 <code>exec</code> 不同。</strong> 可以把它看作 Unix <code>fork</code> 与 <code>exec</code> 的结合。一方面，它创建新进程（像 Unix 的 <code>fork()</code>），但<strong>不会</strong>复制父进程的地址空间。另一方面，它加载另一个程序来运行（像 Unix 的 <code>exec()</code>），但父进程在调用 <code>exec()</code> 之后仍会继续运行。</p>
 <div class="admonition note">
@@ -6280,8 +6221,8 @@ HEAD branch: (unknown)
 <p>原文此处把 Pintos 写作 “PintOS”，指的是同一个系统，译文保留原拼写。</p>
 </div>
 <h5 id="wait">wait<a class="headerlink" href="#wait" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>int wait (pid_t pid)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int wait (pid_t pid)
+</code></pre></div>
 <p>等待子进程 <code>pid</code>，并取回该子进程的退出状态。如果 <code>pid</code> 仍然存活，就等待它终止；然后返回 <code>pid</code> 传给 <code>exit</code> 的状态。如果 <code>pid</code> 没有调用 <code>exit</code>，而是被内核终止（例如因异常而被杀死），那么 <code>wait</code> 必须返回 <code>-1</code>。父进程去等待那些在它调用 <code>wait</code> 时已经终止的子进程是完全合法的，但内核仍然必须允许父进程取回子进程的退出状态，或者得知该子进程是被内核终止的。</p>
 <p>只要下列任一条件成立，<code>wait</code> 就必须失败并立即返回 <code>-1</code>：</p>
 <ul>
@@ -6295,8 +6236,8 @@ HEAD branch: (unknown)
 <p><strong>实现 <code>wait</code> 要比实现其他系统调用多费相当多的工夫。</strong></p>
 </div>
 <h5 id="fork">fork<a class="headerlink" href="#fork" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>pid_t fork (void)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>pid_t fork (void)
+</code></pre></div>
 <p>创建调用进程的一份副本，包括它的文件描述符和地址空间。我们把调用进程称为<em>父进程（parent process）</em>，把新进程称为<em>子进程（child process）</em>。以下是预期行为列表：</p>
 <ul>
 <li>在父进程中，返回新进程的程序标识（<code>pid</code>）。新进程的 PID 必须唯一。如果该程序<strong>因任何原因</strong>无法加载或运行，返回 <code>-1</code>。</li>
@@ -6328,46 +6269,46 @@ HEAD branch: (unknown)
 <p>你为 Project User Programs 写的最终代码会被用作 Project File Systems 的起点。Project File Systems 的测试依赖于你在本项目实现的部分系统调用，而且你可能得修改其中某些系统调用的实现，以支持 Project File Systems 所需的额外特性。虽然你显然无法为 Project File Systems 提前规划得太远，但我们建议你写出易于修改的好代码，并保持良好的文档。</p>
 <h4 id="syscall-signatures_1">系统调用签名（Syscall signatures）<a class="headerlink" href="#syscall-signatures_1" title="Permanent link">&para;</a></h4>
 <h5 id="create">create<a class="headerlink" href="#create" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>bool create (const char *file, unsigned initial_size)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bool create (const char *file, unsigned initial_size)
+</code></pre></div>
 <p>创建一个名为 <code>file</code> 的新文件，初始大小为 <code>initial_size</code> 字节。成功返回 true，否则返回 false。创建新文件并不会打开它：打开新文件是一个单独的操作，需要 <code>open</code> 系统调用。</p>
 <h5 id="remove">remove<a class="headerlink" href="#remove" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>bool remove (const char *file)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bool remove (const char *file)
+</code></pre></div>
 <p>删除名为 <code>file</code> 的文件。成功返回 true，否则返回 false。文件无论处于打开还是关闭状态都可以被删除，而删除一个已打开的文件不会关闭它。更多细节见 FAQ 的<a href="https://cs162.org/static/proj/proj-userprog/docs/faq/syscalls/#what-happens-when-an-open-file-is-removed">这一节</a>。</p>
 <h5 id="open">open<a class="headerlink" href="#open" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>int open (const char *file)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int open (const char *file)
+</code></pre></div>
 <p>打开名为 <code>file</code> 的文件。返回一个称为“文件描述符（file descriptor，fd）”的非负整数句柄；如果文件无法打开则返回 <code>-1</code>。</p>
 <p>编号为 0 和 1 的文件描述符保留给控制台：0（<code>STDIN_FILENO</code>）是标准输入，1（<code>STDOUT_FILENO</code>）是标准输出。<code>open</code> 绝不应返回这两个文件描述符；它们只有在如下文明确描述的情况下才可作为系统调用参数使用。</p>
 <p>每个进程都有一组独立的文件描述符。Pintos 中的文件描述符不会被 <code>exec</code> 创建出来的子进程继承。</p>
 <p>同一个文件被多次打开时，无论由同一个进程还是不同进程打开，每次 open 都会返回一个新的文件描述符。同一个文件的多个不同文件描述符在各自独立的 <code>close</code> 调用中分别关闭，并且它们<strong>不</strong>共享文件位置。</p>
 <h5 id="filesize">filesize<a class="headerlink" href="#filesize" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>int filesize (int fd)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int filesize (int fd)
+</code></pre></div>
 <p>返回文件描述符为 <code>fd</code> 的已打开文件的大小（以字节为单位）。如果 <code>fd</code> 在文件描述符表中没有对应条目，返回 <code>-1</code>。</p>
 <h5 id="read">read<a class="headerlink" href="#read" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>int read (int fd, void *buffer, unsigned size)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int read (int fd, void *buffer, unsigned size)
+</code></pre></div>
 <p>从以 <code>fd</code> 打开的文件中读取 <code>size</code> 字节到 <code>buffer</code>。返回实际读到的字节数（文件末尾返回 0）；如果文件无法读取（原因是文件末尾之外的其他情况，例如 <code>fd</code> 在文件描述符表中没有对应条目），返回 <code>-1</code>。<code>STDIN_FILENO</code> 使用 <code>devices/input.c</code> 中的 <code>input_getc</code> 函数从键盘读取。</p>
 <h5 id="write">write<a class="headerlink" href="#write" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>int write (int fd, const void *buffer, unsigned size)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int write (int fd, const void *buffer, unsigned size)
+</code></pre></div>
 <p>把 <code>buffer</code> 中的 <code>size</code> 字节写入文件描述符为 <code>fd</code> 的已打开文件。返回实际写入的字节数；如果有字节无法写入，返回值可能小于 <code>size</code>。如果 <code>fd</code> 在文件描述符表中没有对应条目，返回 <code>-1</code>。</p>
 <p>越过文件末尾（end-of-file）写入通常会扩展文件，但基本文件系统并未实现文件增长。预期行为是：尽可能多地写到文件末尾为止，返回实际写入的字节数；如果一个字节都写不进去，则返回 0。</p>
 <p>文件描述符 1 向控制台写入。你向控制台写入的代码应当在一次调用中把整个 <code>buffer</code> 交给 <code>lib/kernel/console.c</code> 的 <code>putbuf</code> 函数——至少在 size 不超过几百字节时如此。把更大的缓冲区拆开处理是合理的。否则，不同进程输出的文本行可能会在控制台上交错，让人类读者和我们的自动评分器都感到困惑。</p>
 <h5 id="seek">seek<a class="headerlink" href="#seek" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>void seek (int fd, unsigned position)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void seek (int fd, unsigned position)
+</code></pre></div>
 <p>把已打开文件 <code>fd</code> 中下一次要读或写的字节改为 <code>position</code>，该位置以从文件开头算起的字节数表示。因此位置 0 就是文件开头。如果 <code>fd</code> 在文件描述符表中没有对应条目，本函数应什么都不做。</p>
 <p>越过当前文件末尾执行 <code>seek</code> 不是错误。之后的读操作会得到 0 字节，表示文件末尾。之后的写操作会扩展文件，并用零填充任何未写入的空隙。不过，在 Project File Systems 完成之前，Pintos 中的文件长度是固定的，所以越界写入会返回错误。这些语义在文件系统中已经实现，系统调用的实现中不需要为此做任何特别处理。</p>
 <h5 id="tell">tell<a class="headerlink" href="#tell" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>int tell(int fd)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>int tell(int fd)
+</code></pre></div>
 <p>返回已打开文件 <code>fd</code> 中下一次要读或写的字节位置，以从文件开头算起的字节数表示。如果操作不成功，它可以以 <code>-1</code> 调用 <code>exit</code>，也可以直接静默失败。</p>
 <h5 id="close">close<a class="headerlink" href="#close" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>void close (int fd)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>void close (int fd)
+</code></pre></div>
 <p>关闭文件描述符 <code>fd</code>。退出或终止一个进程时必须隐式关闭它所有已打开的文件描述符，就像对每一个描述符调用本函数一样。如果操作不成功，它可以以 <code>-1</code> 调用 <code>exit</code>，也可以直接静默失败。</p>
 <h3 id="concept-check">概念检查（Concept Check）<a class="headerlink" href="#concept-check" title="Permanent link">&para;</a></h3>
 <!-- 原文页面：docs/tasks/concept-check/ -->
@@ -6552,15 +6493,7 @@ HEAD branch: (unknown)
 </ol>
 <h4 id="q1">Q1：我需要写多少代码？<a class="headerlink" href="#q1" title="Permanent link">&para;</a></h4>
 <p>下面是我们的参考答案（reference solution）的统计摘要。参考答案只代表一种可能的解法。还有许多其他解法同样可行，其中很多与参考答案差别很大。一些优秀的解法可能不会修改参考答案修改过的所有文件，也可能修改参考答案没有修改的文件。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>filesys/file.c | 8
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>filesys/file.c | 8
 threads/thread.c | 4
 threads/thread.h | 1
 userprog/exception.c | 7
@@ -6569,7 +6502,7 @@ userprog/process.h | 37 ++++
 userprog/syscall.c | 392 +++++++++++++++++++++++++++++++++++++++++++++++++--
 userprog/syscall.h | 20 ++
 7 files changed, 697 insertions(+), 66 deletions(-)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h4 id="q2-panic">Q2：运行自定义测试用例时内核总是 panic。<a class="headerlink" href="#q2-panic" title="Permanent link">&para;</a></h4>
 <p>你的文件名是不是太长了？文件系统把文件名限制在 14 个字符以内。文件系统是不是满了？文件系统里是不是已经有 16 个文件了？基础 Pintos 文件系统有 16 个文件的上限。</p>
 <h4 id="q3-is_threadt-panic">Q3：内核总是因断言 <code>is_thread(t)</code> 失败而 panic。<a class="headerlink" href="#q3-is_threadt-panic" title="Permanent link">&para;</a></h4>
@@ -6675,6 +6608,8 @@ userprog/syscall.h | 20 ++
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../CS162/">导读与 10 周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -6693,6 +6628,46 @@ userprog/syscall.h | 20 ++
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../P0/" class="md-footer__link md-footer__link--prev" aria-label="上一页: P0 · Pregame">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                P0 · Pregame
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../P2/" class="md-footer__link md-footer__link--next" aria-label="下一页: P2 · Threads">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                P2 · Threads
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -6731,14 +6706,12 @@ userprog/syscall.h | 20 ++
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

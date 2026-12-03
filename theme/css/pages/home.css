@@ -301,6 +301,53 @@
     color: #fff;
 }
 
+/* ---------- 视图切换（已整理 / 全部） ---------- */
+.view-tabs {
+    display: inline-flex;
+    gap: .15rem;
+    padding: .2rem;
+    margin-top: 1rem;
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+}
+
+.view-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-family: inherit;
+    font-size: .74rem;
+    color: var(--text-2);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-full);
+    padding: .28rem .8rem;
+    cursor: pointer;
+    transition: color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.view-tab:hover {
+    color: var(--text);
+}
+
+.view-tab.is-active {
+    background: #fff;
+    color: var(--text);
+    font-weight: 500;
+    box-shadow: var(--shadow-xs);
+}
+
+.view-tab__count {
+    font-size: .68rem;
+    color: var(--text-3);
+    font-variant-numeric: tabular-nums;
+}
+
+.view-tab.is-active .view-tab__count {
+    color: var(--accent);
+}
+
 /* ---------- 排序 ---------- */
 .sorts {
     display: flex;
@@ -352,6 +399,37 @@
 
 .home-footer a:hover {
     color: var(--accent);
+}
+
+/* ---------- 分页 / 空状态链接 ---------- */
+.topic-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 1.6rem;
+}
+
+.btn--more {
+    justify-content: center;
+    min-width: 13rem;
+    color: var(--text-2);
+}
+
+.link-btn {
+    font: inherit;
+    color: var(--accent);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* hidden 属性会被上面的 display 规则覆盖，这里显式兜底 */
+.sorts[hidden],
+.view-tabs[hidden],
+#loadMore[hidden] {
+    display: none;
 }
 
 /* ---------- 回到顶部 ---------- */

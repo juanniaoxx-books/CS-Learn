@@ -18,8 +18,6 @@
         <link rel="prev" href="../../../blog/vscode/">
       
       
-        <link rel="next" href="../../../%E5%A4%87%E6%B3%A8/">
-      
       
         
       
@@ -68,11 +66,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +111,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +125,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +144,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +221,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +266,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1247,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1302,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1514,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1569,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4385,6 +4337,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4409,23 +4362,13 @@
 <div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="二分查找 · 折半 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"二分查找 · 折半","lang":"cpp","meta":"LC 704 · C++ · O(log n)","array":[1,3,5,7,9,11],"frames":[{"line":2,"caption":"在有序数组里找 9。先把整个区间 [0, 5] 圈起来。","duration":2000,"pointers":{"lo":0,"hi":5}},{"line":4,"caption":"mid = 0 + (5 − 0) / 2 = 2，看 a[2] = 5。","pointers":{"lo":0,"hi":5,"mid":2}},{"line":6,"caption":"5 \u003c 9，答案只可能在右半边，lo 移到 mid + 1。","tone":"warn","pointers":{"lo":3,"hi":5},"visited":[0,1,2]},{"line":4,"caption":"新区间 [3, 5]，mid = 3 + (5 − 3) / 2 = 4，a[4] = 9。","pointers":{"lo":3,"hi":5,"mid":4}},{"line":5,"caption":"a[mid] == target，命中，返回下标 4。三步就砍完了 6 个数。","duration":2600,"tone":"ok","pointers":{"lo":3,"hi":5,"mid":4},"visited":[0,1,2,3],"result":[4]}],"target":9}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">二分查找 · 折半</span><span class="algo-player__meta">LC 704 · C++ · O(log n)</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">int search(vector&lt;int&gt;&amp; a, int target) {</span><span class="algo-line" data-line="2">    int lo = 0, hi = (int)a.size() - 1;</span><span class="algo-line" data-line="3">    while (lo &lt;= hi) {</span><span class="algo-line" data-line="4">        int mid = lo + (hi - lo) / 2;</span><span class="algo-line" data-line="5">        if (a[mid] == target) return mid;</span><span class="algo-line" data-line="6">        if (a[mid] &lt; target) lo = mid + 1;</span><span class="algo-line" data-line="7">        else hi = mid - 1;</span><span class="algo-line" data-line="8">    }</span><span class="algo-line" data-line="9">    return -1;</span><span class="algo-line" data-line="10">}</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 5</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div>
 
 <h2 id="_4">在笔记里怎么用<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>在任意 <code>.md</code> 里顶格写一个 <code>algo-player</code> 围栏（三个反引号 + 语言名），里面是 YAML：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">两数之和 · 一次遍历哈希表</span>
+<p>优先<strong>引用现成演示</strong>——演示文件集中在 <code>docs/_demos/</code>，一处维护、多处复用：</p>
+<div class="highlight"><span class="filename">YAML</span><pre><span></span><code><span class="c1"># 写在 algo-player 围栏里，就这一行</span>
+<span class="nt">demo</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">two-sum</span>
+</code></pre></div>
+<p><code>demo</code> 后面是 <code>_demos/</code> 里的文件名（不含 <code>.yml</code>）。块里可以再写 <code>title</code> / <code>autoplay</code> / <code>loop</code> 覆盖演示里的同名字段；改一次 YAML，所有引用它的页面一起更新。</p>
+<p>需要在页内当场写一份，再用内联 YAML（字段和演示文件完全一样）：</p>
+<div class="highlight"><span class="filename">YAML</span><pre><span></span><code><span class="nt">title</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">两数之和 · 一次遍历哈希表</span>
 <span class="nt">lang</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cpp</span>
 <span class="nt">array</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">7</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">11</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">15</span><span class="p p-Indicator">]</span>
 <span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">13</span>
@@ -4441,7 +4384,7 @@
 <span class="w">    </span><span class="nt">caption</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">还差 11。</span>
 <span class="w">    </span><span class="nt">need</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">11</span>
 <span class="w">    </span><span class="nt">pointers</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">i</span><span class="p">:</span><span class="w"> </span><span class="nv">0</span><span class="p p-Indicator">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <table>
 <thead>
 <tr>
@@ -4450,6 +4393,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>demo</code></td>
+<td>引用 <code>docs/_demos/&lt;名字&gt;.yml</code>，可与其它字段同时写（覆盖）</td>
+</tr>
 <tr>
 <td><code>title</code></td>
 <td>卡片标题</td>
@@ -4591,6 +4538,8 @@
 
 
                 
+  
+
               </article>
             </div>
           
@@ -4609,6 +4558,30 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../../blog/vscode/" class="md-footer__link md-footer__link--prev" aria-label="上一页: VSCode 配置">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                VSCode 配置
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4647,14 +4620,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1365,8 +1379,6 @@
       
         
       
-        
-      
     
     
     
@@ -1422,34 +1434,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1662,8 +1646,6 @@
       
         
       
-        
-      
     
     
     
@@ -1719,34 +1701,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4455,6 +4409,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4533,90 +4488,104 @@
 <li>不做缓冲、不做协议、不做连接管理。</li>
 </ul>
 <p><strong>验证方式</strong></p>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>./scripts/build.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./build/kvcore-server<span class="w"> </span>--port<span class="w"> </span><span class="m">6380</span><span class="w"> </span><span class="p">&amp;</span>
+<p><div class="highlight"><span class="filename">Bash</span><pre><span></span><code>./scripts/build.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./build/kvcore-server<span class="w"> </span>--port<span class="w"> </span><span class="m">6380</span><span class="w"> </span><span class="p">&amp;</span>
 <span class="nb">printf</span><span class="w"> </span><span class="s1">'a'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>nc<span class="w"> </span><span class="m">127</span>.0.0.1<span class="w"> </span><span class="m">6380</span><span class="w">          </span><span class="c1"># 应回显 a</span>
 ss<span class="w"> </span>-ltnp<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">6380</span><span class="w">                    </span><span class="c1"># 确认监听与 backlog</span>
 strace<span class="w"> </span>-c<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>pgrep<span class="w"> </span>kvcore-server<span class="k">)</span><span class="s2">"</span><span class="w">   </span><span class="c1"># 系统调用只该有 accept4/read/write/epoll_wait</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 客户端 Ctrl-C 后服务端不崩、fd 不泄漏（<code>ls /proc/&lt;pid&gt;/fd | wc -l</code> 前后一致）。</p>
 <p><strong>可选深化</strong>：处理 <code>EPOLLRDHUP</code> 半边关闭；忽略 <code>SIGPIPE</code>。</p>
 <hr />
 <h2 id="p1-35">P1 · 协议与单表（3–5 天）<a class="headerlink" href="#p1-35" title="Permanent link">&para;</a></h2>
 <p><strong>产物</strong>：<code>redis-cli -p 6380 ping / set / get / del</code> 全部可用。</p>
-<p><strong>学习目标（提示，不给结论）</strong>
-- RESP 的 bulk string 是长度前缀：缓冲区里只到了半行长度时，解析器应该返回什么、游标停在哪？
-- 一次 <code>read</code> 进来 3 条完整命令 + 半条命令，怎么切才不丢状态？
-- 为什么解析时尽量用 <code>string_view</code> 指向缓冲区，而不是先 <code>substr</code> 成 <code>std::string</code>？悬垂风险在哪？</p>
-<p><strong>最小实现</strong>
-- <code>InputBuffer</code> + <code>RespDecoder</code>（增量、无跨次状态）；
-- <code>Dict</code>：链地址 + 渐进式 rehash，写路径每次搬 <code>kRehashStep</code> 个桶；
-- <code>OutputBuffer</code> 处理 <code>EAGAIN</code>；<code>Server::dispatch</code> 用表驱动分发。</p>
+<p><strong>学习目标（提示，不给结论）</strong></p>
+<ul>
+<li>RESP 的 bulk string 是长度前缀：缓冲区里只到了半行长度时，解析器应该返回什么、游标停在哪？</li>
+<li>一次 <code>read</code> 进来 3 条完整命令 + 半条命令，怎么切才不丢状态？</li>
+<li>为什么解析时尽量用 <code>string_view</code> 指向缓冲区，而不是先 <code>substr</code> 成 <code>std::string</code>？悬垂风险在哪？</li>
+</ul>
+<p><strong>最小实现</strong></p>
+<ul>
+<li><code>InputBuffer</code> + <code>RespDecoder</code>（增量、无跨次状态）；</li>
+<li><code>Dict</code>：链地址 + 渐进式 rehash，写路径每次搬 <code>kRehashStep</code> 个桶；</li>
+<li><code>OutputBuffer</code> 处理 <code>EAGAIN</code>；<code>Server::dispatch</code> 用表驱动分发。</li>
+</ul>
 <p><strong>验证方式</strong>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>redis-cli<span class="w"> </span>-p<span class="w"> </span><span class="m">6380</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>k<span class="w"> </span>v<span class="p">;</span><span class="w"> </span>redis-cli<span class="w"> </span>-p<span class="w"> </span><span class="m">6380</span><span class="w"> </span>get<span class="w"> </span>k
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>redis-cli<span class="w"> </span>-p<span class="w"> </span><span class="m">6380</span><span class="w"> </span><span class="nb">set</span><span class="w"> </span>k<span class="w"> </span>v<span class="p">;</span><span class="w"> </span>redis-cli<span class="w"> </span>-p<span class="w"> </span><span class="m">6380</span><span class="w"> </span>get<span class="w"> </span>k
+</code></pre></div>
 单测：逐字节喂一条命令、一次喂 3 条、超长 bulk、非法前缀，见 <code>tests/unit/test_decoder.cpp</code>。</p>
 <p><strong>可选深化</strong>：实现 <code>SCAN</code> 游标，专门测"rehash 中途扫描不重不漏"。</p>
 <hr />
 <h2 id="p2-3">P2 · 过期、淘汰与观测（3 天）<a class="headerlink" href="#p2-3" title="Permanent link">&para;</a></h2>
 <p><strong>产物</strong>：<code>EXPIRE</code> / <code>TTL</code> 生效；<code>maxmemory</code> 触顶后 RSS 收敛；<code>INFO</code> 有数。</p>
-<p><strong>学习目标（提示，不给结论）</strong>
-- 抽样过期的期望复杂度是多少？为什么采样比例超过 25% 要"继续下一轮"？
-- 每 key 一个 <code>timerfd</code> 在 1000 万 key 时多花多少内存和多少个 fd？
-- 采样 5 个做 LRU，命中率会掉多少？怎么用实验估这个损失？</p>
-<p><strong>最小实现</strong>
-- <code>Expirer</code>：惰性删除 + 每 100ms 一轮主动抽样；
-- <code>LruEvictor</code>：<code>maxmemory</code> 超限时采样 5 个淘汰最久未访问；
-- <code>Metrics</code> + <code>INFO</code>；cron 定时器挂在 <code>EventLoop::run_after</code>。</p>
-<p><strong>验证方式</strong>
-- 设 1000 个 key 的 TTL，观察 <code>TTL</code> 倒计时与 <code>DBSIZE</code> 回落；
-- 灌 100w key 并把 <code>maxmemory</code> 调到一半，观察 RSS 与 <code>evicted_keys</code>；
-- 让 80% 的 key 集中过期，用 <code>perf top</code> 看 <code>active_expire_cycle</code> 的占比。</p>
+<p><strong>学习目标（提示，不给结论）</strong></p>
+<ul>
+<li>抽样过期的期望复杂度是多少？为什么采样比例超过 25% 要"继续下一轮"？</li>
+<li>每 key 一个 <code>timerfd</code> 在 1000 万 key 时多花多少内存和多少个 fd？</li>
+<li>采样 5 个做 LRU，命中率会掉多少？怎么用实验估这个损失？</li>
+</ul>
+<p><strong>最小实现</strong></p>
+<ul>
+<li><code>Expirer</code>：惰性删除 + 每 100ms 一轮主动抽样；</li>
+<li><code>LruEvictor</code>：<code>maxmemory</code> 超限时采样 5 个淘汰最久未访问；</li>
+<li><code>Metrics</code> + <code>INFO</code>；cron 定时器挂在 <code>EventLoop::run_after</code>。</li>
+</ul>
+<p><strong>验证方式</strong></p>
+<ul>
+<li>设 1000 个 key 的 TTL，观察 <code>TTL</code> 倒计时与 <code>DBSIZE</code> 回落；</li>
+<li>灌 100w key 并把 <code>maxmemory</code> 调到一半，观察 RSS 与 <code>evicted_keys</code>；</li>
+<li>让 80% 的 key 集中过期，用 <code>perf top</code> 看 <code>active_expire_cycle</code> 的占比。</li>
+</ul>
 <p><strong>可选深化</strong>：把采样数做成配置，跑 5/10/20 的命中率曲线。</p>
 <hr />
 <h2 id="p3-57">P3 · 持久化与恢复（5–7 天）<a class="headerlink" href="#p3-57" title="Permanent link">&para;</a></h2>
 <p><strong>产物</strong>：<code>kill -9</code> 后重启，group commit 窗口外的数据一条不少。</p>
-<p><strong>学习目标（提示，不给结论）</strong>
-- <code>fdatasync</code> 返回成功，目录项一定安全吗？新建段文件什么时候需要 <code>fsync</code> 目录？
-- 段文件尾部被截断一半，恢复时该信任长度字段还是 CRC32？
-- group commit 的批越大吞吐越高、丢数据窗口越大：你的 SLA 允许多大窗口？</p>
-<p><strong>最小实现</strong>
-- 记录格式：<code>magic | len | crc32 | payload</code>；
-- 主线程 <code>write</code> 进 <code>pending_</code>，提交线程按 64 条或 2ms <code>fdatasync</code>；
-- 段滚动（64MB）+ <code>replay_tail</code>：找到最新 checkpoint 只重放其后段。</p>
+<p><strong>学习目标（提示，不给结论）</strong></p>
+<ul>
+<li><code>fdatasync</code> 返回成功，目录项一定安全吗？新建段文件什么时候需要 <code>fsync</code> 目录？</li>
+<li>段文件尾部被截断一半，恢复时该信任长度字段还是 CRC32？</li>
+<li>group commit 的批越大吞吐越高、丢数据窗口越大：你的 SLA 允许多大窗口？</li>
+</ul>
+<p><strong>最小实现</strong></p>
+<ul>
+<li>记录格式：<code>magic | len | crc32 | payload</code>；</li>
+<li>主线程 <code>write</code> 进 <code>pending_</code>，提交线程按 64 条或 2ms <code>fdatasync</code>；</li>
+<li>段滚动（64MB）+ <code>replay_tail</code>：找到最新 checkpoint 只重放其后段。</li>
+</ul>
 <p><strong>验证方式</strong>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># 写 10w 条 → kill -9 → 重启 → 用 redis-cli 对账</span>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code><span class="c1"># 写 10w 条 → kill -9 → 重启 → 用 redis-cli 对账</span>
 ./scripts/recover_drill.sh
 <span class="c1"># 人为截断最后一个段文件，确认能恢复到上一条完整记录</span>
 truncate<span class="w"> </span>-s<span class="w"> </span>-7<span class="w"> </span>&lt;segment&gt;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 记录 <code>fsync</code> 延迟直方图（P4 用）。</p>
 <p><strong>可选深化</strong>：只读段的后台合并（compaction），并测写放大。</p>
 <hr />
 <h2 id="p4-3">P4 · 压测、剖析与结论（3 天）<a class="headerlink" href="#p4-3" title="Permanent link">&para;</a></h2>
 <p><strong>产物</strong>：一份可复现的 bench 报告 + 火焰图 + ADR "重估记录"回填。</p>
-<p><strong>学习目标（提示，不给结论）</strong>
-- p99 与 pipeline 深度是什么关系？为什么 pipeline 越深，p99 越"好看"？
-- coordinated omission 是怎么让压测结果偏乐观的？open-loop 怎么修？
-- 怎么证明瓶颈在 syscall 而不是哈希表？<code>perf stat</code> 的哪个计数能说话？</p>
-<p><strong>最小实现</strong>
-- <code>tests/bench/loadgen</code>：open-loop 定速发射，记录 <code>intended_at</code>；
-- 跑 <code>tests/bench/bench_plan.md</code> 的 E1–E5；
-- <code>scripts/perf_flamegraph.sh</code> 采火焰图。</p>
+<p><strong>学习目标（提示，不给结论）</strong></p>
+<ul>
+<li>p99 与 pipeline 深度是什么关系？为什么 pipeline 越深，p99 越"好看"？</li>
+<li>coordinated omission 是怎么让压测结果偏乐观的？open-loop 怎么修？</li>
+<li>怎么证明瓶颈在 syscall 而不是哈希表？<code>perf stat</code> 的哪个计数能说话？</li>
+</ul>
+<p><strong>最小实现</strong></p>
+<ul>
+<li><code>tests/bench/loadgen</code>：open-loop 定速发射，记录 <code>intended_at</code>；</li>
+<li>跑 <code>tests/bench/bench_plan.md</code> 的 E1–E5；</li>
+<li><code>scripts/perf_flamegraph.sh</code> 采火焰图。</li>
+</ul>
 <p><strong>验证方式</strong>：同一实验重复 3 次，QPS 波动 &lt; 5%；火焰图热点与假设一致。</p>
 <p><strong>可选深化</strong>：与 <code>redis-benchmark</code> 同参数对比，写清楚差异来源。</p>
 <hr />
 <h2 id="p5">P5 · 分片实验分支（可选，不合并）<a class="headerlink" href="#p5" title="Permanent link">&para;</a></h2>
 <p><strong>产物</strong>：<code>experiment/sharded</code> 分支上的对照数据，结论进 ADR，主线保持单线程。</p>
-<p><strong>学习目标（提示，不给结论）</strong>
-- 多分片下，哪些字段会落在同一 cache line 上产生伪共享？
-- 跨分片 <code>MGET</code> 怎么保证语义？两阶段提交的代价是多少？
-- MPSC 队列的 backpressure 怎么反压到网络线程？</p>
+<p><strong>学习目标（提示，不给结论）</strong></p>
+<ul>
+<li>多分片下，哪些字段会落在同一 cache line 上产生伪共享？</li>
+<li>跨分片 <code>MGET</code> 怎么保证语义？两阶段提交的代价是多少？</li>
+<li>MPSC 队列的 backpressure 怎么反压到网络线程？</li>
+</ul>
 <p><strong>最小实现</strong>：<code>SO_REUSEPORT</code> 多 Reactor + 每分片独立 <code>Dict</code> + MPSC 投递。</p>
 <p><strong>验证方式</strong>：2/4/8 核扩展比；热点 key 下的 p99 抖动；与单线程版本的对照表。</p>
 <p><strong>出口</strong>：数据写进 <code>ARCHITECTURE.md</code> 的 D2 重估条件，分支归档不合并。</p>
@@ -4633,6 +4602,8 @@ truncate<span class="w"> </span>-s<span class="w"> </span>-7<span class="w"> </s
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../">文档总览</a></li><li><a href="../Note/P0/">阶段0 · P0 任务书</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -4651,6 +4622,46 @@ truncate<span class="w"> </span>-s<span class="w"> </span>-7<span class="w"> </s
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../ARCHITECTURE/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 架构决策（ADR）">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                架构决策（ADR）
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../CODE_STYLE/" class="md-footer__link md-footer__link--next" aria-label="下一页: 代码规范（CODE_STYLE）">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                代码规范（CODE_STYLE）
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4689,14 +4700,12 @@ truncate<span class="w"> </span>-s<span class="w"> </span>-7<span class="w"> </s
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4693,6 +4647,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4709,23 +4664,7 @@
 <li>成员函数必须<code>声明</code>在类的内部,但可以<code>定义</code>在类的内部或者外部</li>
 <li>在类内部定义的函数，隐式地是内联函数(inline function)</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// struct可以认为是一个默认public的类</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// struct可以认为是一个默认public的类</span>
 <span class="k">struct</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// 成员函数 member functions</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">isbn</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">bookNo</span><span class="p">;}</span><span class="w"> </span><span class="c1">// return this-&gt;bookNo</span>
@@ -4742,7 +4681,7 @@
 <span class="n">Sales_data</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="nf">print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="w"> </span><span class="o">&amp;</span><span class="nf">read</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ul>
 <li>成员函数内部直接写成员名（如 bookNo），编译器会自动理解为通过隐含的 this 指针访问当前对象的成员，等价于写 this-&gt;bookNo；this 不用手写，./-&gt; 也不用写</li>
 <li><code>isbn() const</code> 这个<code>const</code> 是修改隐式的 this 指针的类型<ul>
@@ -4751,10 +4690,9 @@
 </ul>
 </li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 假设可以定义this 那么下面的函数与上面的函数实际等价</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 假设可以定义this 那么下面的函数与上面的函数实际等价</span>
 <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">Sales_data::isbn</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="k">this</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">isbn</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition tips">
 <p class="admonition-title">Tips</p>
 <p>Objects that are const, and references or pointers to const objects, may call only const member functions. (const 对象，以及指向 const 对象的引用或指针，只能调用 const 成员函数)</p>
@@ -4772,18 +4710,13 @@
 </ul>
 </li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 构造函数</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 构造函数</span>
 <span class="n">Sales_data</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span><span class="w"> </span><span class="c1">// 希望编译器保留默认初始化的操作</span>
 <span class="n">Sales_data</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bookNo</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span>
 <span class="n">Sales_data</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span>
 <span class="w">            </span><span class="o">:</span><span class="w"> </span><span class="n">bookNo</span><span class="p">(</span><span class="n">s</span><span class="p">),</span><span class="w"> </span><span class="n">units_sold</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">revenue</span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
 <span class="n">Sales_data</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="n">is</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">)};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Best Practices</p>
 <p>构造函数不应覆盖类内初始值，除非是为了使用一个不同的初始值。如果你无法使用类内初始值，那么每个构造函数都应该显式初始化每一个内置类型的成员(Constructors should not override in-class initializers except to use a different initial value. If you can’t use in-class initializers, each constructor should explicitly initialize every member of built-in type)</p>
@@ -4794,21 +4727,7 @@
 <p><code>private</code> 可以被该类的成员函数访问，
 但不能被使用该类的代码访问。private 部分封装（即隐藏）了实现</p>
 </blockquote>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="o">:</span>
 <span class="w">        </span><span class="n">Sales_data</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
 <span class="w">        </span><span class="n">Sales_data</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bookNo</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
@@ -4823,27 +4742,14 @@
 <span class="w">        </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">units_sold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">revenue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>在cpp中<code>struct</code>和<code>class</code>关键字都可以用来定义<code>类</code>区别在于前者默认所有成员都是<code>public</code>而后者可以
 手动选择哪些是<code>public</code>那些事<code>private</code></p>
 <h3 id="friends">友元(Friends)<a class="headerlink" href="#friends" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>一个类可以通过将另一个类或函数声明为友元，来允许那个类或函数访问它的"非公有成员"</p>
 </blockquote>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// friend declarations for nonmember Sales_data operations added</span>
 <span class="w">    </span><span class="c1">// friend declarations for nonmember Sales_data operations added</span>
 <span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="n">Sales_data</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">);</span>
@@ -4857,7 +4763,7 @@
 <span class="n">Sales_data</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="w"> </span><span class="o">&amp;</span><span class="nf">read</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istream</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="w"> </span><span class="o">&amp;</span><span class="nf">print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Sales_data</span><span class="o">&amp;</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">友元函数的声明</p>
 <p>尽管大多数编译器并不强制执行"友元函数必须先在该类之外声明才能使用",但是为友元提供单独的声明
@@ -4866,27 +4772,7 @@
 </div>
 <p><code>friend class(友元类)</code> 友元类让另一个类的所有成员函数获得对本类全部成员的访问权；
 <strong>友元关系不传递</strong>、单向、由授予方自己控制</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Screen</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Screen</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Window_mgr 的成员可以访问 Screen 类的私有部分</span>
 <span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Window_mgr</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// . . . Screen 类的其余部分</span>
@@ -4907,16 +4793,13 @@
 <span class="w">    </span><span class="c1">// 将该 Screen 的内容重置为全空白</span>
 <span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">contents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">string</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="sc">' '</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>也可以指明让哪一个类的哪一个成员函数成为友元
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Screen</span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Screen</span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// Window_mar::clear must have been declared before class Screen</span>
 <span class="w">    </span><span class="k">friend</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Window_mgr::clear</span><span class="p">(</span><span class="n">ScreenIndex</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div></p>
+</code></pre></div></p>
 <p>使用这种方法要十分注意代码的顺序</p>
 <ol>
 <li>定义 Window_mgr 类，它在其中声明 clear，但<strong>不能定义 clear</strong></li>
@@ -4924,33 +4807,7 @@
 <li>定义 clear，此时它已经可以引用 Screen 中的成员了</li>
 </ol>
 <h2 id="73">7.3 类的其他特性<a class="headerlink" href="#73" title="Permanent link">&para;</a></h2>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Screen</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Screen</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="o">:</span>
 <span class="w">        </span><span class="k">typedef</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">::</span><span class="n">size_type</span><span class="w"> </span><span class="n">pos</span><span class="p">;</span><span class="w"> </span><span class="c1">// using pos = std::string::size_type;</span>
 <span class="w">        </span><span class="n">Screen</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
@@ -4977,7 +4834,7 @@
 <span class="w">    </span><span class="n">pos</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">width</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">contents</span><span class="p">[</span><span class="n">row</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">];</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ul>
 <li>使用<code>typdef</code>为类型引入类作用域内的别名，使接口不暴露底层类型的具体实现，从而便于修改</li>
 <li>与普通成员不同，定义类型的成员必须在使用之前出现</li>
@@ -4988,19 +4845,7 @@
 <p>mutable 用于修饰类的非静态数据成员，作用是：允许在 const 成员函数中修改这个成员</p>
 <p>实现"逻辑上不改变对象状态、但物理上需要更新"的成员</p>
 </blockquote>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Query</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Query</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="c1">// const 成员函数，但可以修改 times_called</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span>
@@ -5013,41 +4858,22 @@
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
 <span class="w">    </span><span class="k">mutable</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">times_called</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 可变成员</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h2 id="74">7.4 类的作用域<a class="headerlink" href="#74" title="Permanent link">&para;</a></h2>
 <p><strong>类是一个作用域</strong> </p>
 <ul>
 <li>在类外定义的成员函数必须同时给出类名与函数名</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Window_mgr::clear</span><span class="p">(</span><span class="n">ScreenIndex</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">Window_mgr::clear</span><span class="p">(</span><span class="n">ScreenIndex</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">Screen</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">screens</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="w">    </span><span class="n">s</span><span class="p">.</span><span class="n">contents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">string</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">height</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="sc">' '</span><span class="p">);</span>
 <span class="w">    </span><span class="c1">// .... </span>
 <span class="w">    </span><span class="c1">// 上述内容均可以使用 Window_mgr类的内容</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>形参<code>i</code>的类型为类<code>Window_mgr</code> 这里可以不用写成 <code>Window_mgr::ScreenIndex i</code>,但另一方面函数的返回值出现在函数名之前,所有必须指出其所属的类.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Window_mgr</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Window_mgr</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="c1">// 往窗口中添加一个 Screen，并返回其下标</span>
 <span class="w">    </span><span class="n">ScreenIndex</span><span class="w"> </span><span class="n">addScreen</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Screen</span><span class="o">&amp;</span><span class="p">);</span>
@@ -5061,7 +4887,7 @@
 <span class="w">    </span><span class="n">screens</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">screens</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>类的成员函数的定义与普通函数的名字查找有些许不同, 成员函数的定义，是在编译器处理完类中的所有声明之后才被处理的, 所以可以现在 <code>public</code> 里面定义各种成员函数,而后在 <code>private</code>中声明的变量. </p>
 <div class="admonition tip">
 <p class="admonition-title">还没理解</p>
@@ -5069,22 +4895,7 @@
 </div>
 <h2 id="constructor">7.5 构造函数再探<a class="headerlink" href="#constructor" title="Permanent link">&para;</a></h2>
 <p><strong>成员是被初始化还是被赋值</strong> 大多数情况下,可以忽略二者的区别但在如下特殊情况下必须初始化而不能赋值.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ConstRef</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ConstRef</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="o">:</span>
 <span class="w">        </span><span class="n">ConstRef</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i1</span><span class="p">);</span>
 <span class="w">    </span><span class="k">private</span><span class="o">:</span>
@@ -5100,36 +4911,21 @@
 <span class="p">}</span>
 <span class="c1">// ⚠️ 初始化 const 或引用数据成员的唯一机会，就在构造函数初始值里</span>
 <span class="n">ConstRef</span><span class="o">::</span><span class="n">ConstRef</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i1</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">i</span><span class="p">(</span><span class="n">i1</span><span class="p">),</span><span class="w"> </span><span class="n">ci</span><span class="p">(</span><span class="n">i1</span><span class="p">),</span><span class="w"> </span><span class="n">ri</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>除上面这种情况外,还有一种情况 <strong>所属类没有默认构造函数的成员</strong></p>
 <p>核心原因在于<code>C++成员的生命周期</code></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>分配对象内存
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>分配对象内存
     ↓
 按声明顺序初始化成员 --&gt; const和引用成员发生在初始化成员的阶段
     ↓
 执行构造函数体 ---&gt; 进入函数体内部后 const成员不能修改 引用成员不能重新绑定
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ul>
 <li>🌟 构造函数的成员按它们在类定义中出现的顺序初始化,而不是按构造函数列表的顺序初始化. </li>
 </ul>
 <h3 id="c11">委托构造函数(C++11)<a class="headerlink" href="#c11" title="Permanent link">&para;</a></h3>
 <p><strong>委托构造函数(delegating constructor)</strong> 使用本类的另一个构造函数来完成自己的某些/全部初始化工作.</p>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="c1">// 非委托构造函数：用对应的实参初始化成员</span>
 <span class="w">    </span><span class="n">Sales_data</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">cnt</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">price</span><span class="p">)</span><span class="o">:</span>
@@ -5141,28 +4937,12 @@
 <span class="w">                                        </span><span class="p">{</span><span class="w"> </span><span class="n">read</span><span class="p">(</span><span class="n">is</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="c1">// 其他成员同前</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 可以嵌套委托, 比如说<code>Sales_data(std::istream &amp;is)</code>将任务委托给默认构造函数<code>Sales_data()</code>,而默认构造函数又将任务委托给<code>Sales_data(std::string s, unsigned cnt, double price)</code> 从而完成类的初始化. </p>
 <p>⚠️ 委托构造的执行过程, 会先执行被委托的函数的全部内容,在执行本函数体的内容.</p>
 <h3 id="_1">默认构造函数<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>对于没有默认构造函数的类类型的成员,必是注意如下的一种潜在的Bug </p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">NoDefault</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">NoDefault</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="c1">// NoDefault() = default;  注释掉这行就不会有bug, 假设这个类的成员均可默认初始化</span>
 <span class="w">    </span><span class="n">NoDefault</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="p">);</span>
@@ -5179,32 +4959,19 @@
 <span class="w">    </span><span class="n">B</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span><span class="w">  </span><span class="c1">// 错误：b_member 没有初始值</span>
 <span class="w">    </span><span class="n">NoDefault</span><span class="w"> </span><span class="n">b_member</span><span class="p">;</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="explicit">转换构造函数 与 <code>explicit</code> 关键字<a class="headerlink" href="#explicit" title="Permanent link">&para;</a></h3>
 <p><strong>转换构造函数</strong> 具有单参数的构造函数, 允许一种 从形参类型到该类类型的 <code>隐式类型转换</code>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Slaes_data</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Slaes_data</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">public</span><span class="o">:</span>
 <span class="w">        </span><span class="n">Sales_data</span><span class="p">(</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">bookNo</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
 <span class="p">};</span>
 
 <span class="n">string</span><span class="w"> </span><span class="n">null_book</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"9-999-99999-9"</span><span class="p">;</span><span class="w"> </span><span class="c1">// const char[14] --&gt; string</span>
 <span class="n">item</span><span class="p">.</span><span class="n">combine</span><span class="p">(</span><span class="n">null_book</span><span class="p">);</span><span class="w"> </span><span class="c1">// null_book 会调用Sales_data(string &amp;s) 构造函数进而构造一个临时的 Sales_data对象</span>
-</code></pre></div></td></tr></table></div></p>
+</code></pre></div></p>
 <p>⚠️ 类型转换仅允许<code>一次</code> </p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 错误：需要两次用户定义的转换：</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 错误：需要两次用户定义的转换：</span>
 <span class="c1">//       (1) 把 "9-999-99999-9" 转成 string</span>
 <span class="c1">//       (2) 再把那个（临时）string 转成 Sales_data</span>
 <span class="n">item</span><span class="p">.</span><span class="n">combine</span><span class="p">(</span><span class="s">"9-999-99999-9"</span><span class="p">);</span>
@@ -5212,26 +4979,9 @@
 <span class="c1">// 正确: 需要显示转换一次</span>
 <span class="n">item</span><span class="p">.</span><span class="n">combine</span><span class="p">(</span><span class="n">string</span><span class="p">(</span><span class="s">"9-999-99999-9"</span><span class="p">));</span><span class="w"> </span><span class="c1">// const char[14] --&gt; string(显式), string --&gt; Sales_data (隐式)</span>
 <span class="n">item</span><span class="p">.</span><span class="n">combine</span><span class="p">(</span><span class="n">Sales_data</span><span class="p">(</span><span class="s">"9-999-99999-9"</span><span class="p">));</span><span class="w"> </span><span class="c1">// const char[14] --&gt; string(隐式), string --&gt; Sales_data (显式)</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>有的时候我们并不想要发生上述的那种类型转换,就需要 <code>exlicit</code> 关键字来禁止它
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Sales_data</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">Sales_data</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
 <span class="w">    </span><span class="n">Sales_data</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">unsigned</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="o">:</span>
@@ -5249,7 +4999,7 @@
 <span class="n">Sales_data</span><span class="w"> </span><span class="nf">item1</span><span class="p">(</span><span class="n">null_book</span><span class="p">);</span><span class="w">  </span><span class="c1">// 正确：直接初始化</span>
 <span class="c1">// 错误：explicit 构造函数不能用于拷贝形式的初始化</span>
 <span class="n">Sales_data</span><span class="w"> </span><span class="n">item2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">null_book</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div></p>
+</code></pre></div></p>
 <h3 id="_2">聚合类与字面值常量类<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>不太好总结,建议直接翻原书: <strong>聚合类</strong>、<strong>字面值常量类</strong></p>
 <h2 id="76">7.6 类的静态成员<a class="headerlink" href="#76" title="Permanent link">&para;</a></h2>
@@ -5257,18 +5007,7 @@
 <div class="tabbed-set tabbed-alternate" data-tabs="1:5"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><input id="__tabbed_1_5" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">声明静态成员</label><label for="__tabbed_1_2">使用类的静态成员</label><label for="__tabbed_1_3">定义静态成员函数</label><label for="__tabbed_1_4">静态数据成员的类内初始化</label><label for="__tabbed_1_5">为什么用静态成员</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 声明静态成员 使用关键字 static, 可以使 public 也可以是 private</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 声明静态成员 使用关键字 static, 可以使 public 也可以是 private</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">calculate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">interestRate</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -5280,25 +5019,10 @@
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">interestRate</span><span class="p">;</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">initRate</span><span class="p">();</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">double</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
 <span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Account</span><span class="o">::</span><span class="n">rate</span><span class="p">();</span><span class="w"> </span><span class="c1">// 使用 :: 访问静态成员</span>
 <span class="c1">// 可以使用类的对象引用或者指针来访问静态成员</span>
 <span class="n">Account</span><span class="w"> </span><span class="n">ac1</span><span class="p">;</span>
@@ -5314,39 +5038,20 @@
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">interestRate</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// 其余成员同前</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 在类外定义静态成员函数</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 在类外定义静态成员函数</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">Account::rate</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">newRate</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">interestRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">newRate</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="c1">// 定义并初始化一个静态数据成员</span>
 <span class="kt">double</span><span class="w"> </span><span class="n">Account</span><span class="o">::</span><span class="n">interestRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">initRate</span><span class="p">();</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// const 整型的静态成员 "可以" 在类内初始化</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// const 整型的静态成员 "可以" 在类内初始化</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">A</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="c1">// 合法（可选）</span>
 <span class="p">};</span>
@@ -5360,16 +5065,9 @@
 <span class="k">class</span><span class="w"> </span><span class="nc">A</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span><span class="w"> </span><span class="c1">// 必须初始化；不能只声明</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>static constexpr</code>如果只把它当编译期常量用，编译器直接替换，不需要类外定义；如果把它绑定到引用、取地址等，使它必须作为真实对象存在, 此时必须在类外提供定义, 且定义处不应该重复初始化.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">daily_tbl</span><span class="p">[</span><span class="n">period</span><span class="p">];</span><span class="w">   </span><span class="c1">// 只把 period 当数组维度 此时不需要在类外定义</span>
@@ -5377,27 +5075,10 @@
 <span class="kt">void</span><span class="w"> </span><span class="nf">f</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>
 <span class="c1">// constexpr int Account::period; </span>
 <span class="n">f</span><span class="p">(</span><span class="n">Account</span><span class="o">::</span><span class="n">period</span><span class="p">);</span><span class="w">   </span><span class="c1">// 这里需要 Account::period 的真实存储 则必须加上类外定义</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 静态数据成员可以是 "不完全类型", 即静态数据成员的类型可以是类本身,而非静态类型成员只能是类类型的引用或者指针(完整类型)</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 静态数据成员可以是 "不完全类型", 即静态数据成员的类型可以是类本身,而非静态类型成员只能是类类型的引用或者指针(完整类型)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bar</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="c1">// ……</span>
@@ -5415,7 +5096,7 @@
 <span class="k">private</span><span class="o">:</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="n">bkground</span><span class="p">;</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 </div>
 </div>
@@ -5449,6 +5130,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../../../systems/CMU15-445-DataSystem/L0/P0-note-Count-Min/">P0 CMS</a></li><li><a href="../">导读与 8 周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5467,6 +5150,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="上一页: 导读与 8 周计划">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                导读与 8 周计划
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../08_IO_Library/" class="md-footer__link md-footer__link--next" aria-label="下一页: IO库">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                IO库
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5505,14 +5228,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

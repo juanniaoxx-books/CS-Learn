@@ -18,11 +18,91 @@
 .md-typeset .highlight {
     position: relative;
     margin: 1.2em 0;
+    padding-top: 2rem;          /* 顶部外栏：语言 + 复制 */
     background: var(--bg-inset);
     border: 1px solid var(--border);
     border-radius: var(--radius);
     box-shadow: none;
     overflow: hidden;
+}
+
+/* 外栏底部的分隔线 */
+.md-typeset .highlight::before {
+    content: "";
+    position: absolute;
+    top: 1.95rem;
+    right: 0;
+    left: 0;
+    height: 1px;
+    background: var(--border);
+}
+
+/* 语言名：占外栏左侧 */
+.md-typeset .highlight > .filename {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    margin: 0;
+    padding: .58rem .95rem;
+    font-family: var(--font-mono);
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .03em;
+    color: var(--text-2);
+    background: transparent;
+    border: 0;
+}
+
+/* 复制按钮：从代码区提到外栏右侧 */
+.md-typeset .md-code__nav {
+    position: absolute;
+    top: .32rem;
+    right: .5rem;
+    z-index: 2;
+}
+
+.md-typeset .md-code__button {
+    color: var(--text-3);
+    background: transparent;
+    border-radius: var(--radius-xs);
+    transition: color var(--transition), background-color var(--transition);
+}
+
+.md-typeset .md-code__button:hover {
+    color: var(--accent);
+    background: var(--bg-muted);
+}
+
+/* 代码本体：不要再套一层 pre 的边框 */
+.md-typeset .highlight > pre {
+    position: static;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    overflow-x: auto;
+}
+
+.md-typeset .highlight > pre > code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    box-sizing: border-box;
+    padding: .7rem 1rem .85rem;
+    font-size: .74rem;
+    line-height: 1.65;
+    color: #24292f;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    tab-size: 4;
+}
+
+/* 代码在 pre 里横向滚动；外栏和复制按钮不跟着滚 */
+.md-typeset .highlight > pre {
+    scrollbar-width: thin;
 }
 
 /* 表格化后不再重复画边框 */
@@ -36,15 +116,15 @@
 
 /* ---------- 标题行（只有显式 title= 才出现） ---------- */
 .md-typeset .highlighttable th.filename {
-    padding: .3rem .95rem;
+    padding: .38rem .95rem .1rem;
     font-family: var(--font-mono);
-    font-size: .68rem;
-    font-weight: 500;
-    letter-spacing: .01em;
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .03em;
     text-align: left;
-    color: var(--text-3);
+    color: var(--text-2);
     background: transparent;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 0;
 }
 
 /* 内层 span 不再撑出第二层“白条” */
@@ -62,7 +142,7 @@
 /* ---------- 行号栏 ---------- */
 .md-typeset .highlighttable td.linenos {
     width: auto;
-    min-width: 2.6rem;
+    min-width: 2.4rem;
     white-space: nowrap;
     padding: 0;
     vertical-align: top;
@@ -79,13 +159,13 @@
 
 .md-typeset .highlighttable .linenodiv pre {
     margin: 0;
-    padding: 0;
+    padding: .55rem .7rem .85rem .9rem;
     border: 0;
     background: none;
     color: var(--text-3);
     font-family: var(--font-mono);
-    font-size: .78rem;
-    line-height: 1.7;
+    font-size: .74rem;
+    line-height: 1.65;
     text-align: right;
 }
 
@@ -107,9 +187,9 @@
 
 .md-typeset .highlighttable td.code pre > code {
     display: block;
-    padding: .85rem 1rem;
-    font-size: .78rem;
-    line-height: 1.7;
+    padding: .55rem 1rem .85rem;
+    font-size: .74rem;
+    line-height: 1.65;
     color: #24292f;
     background: transparent;
     border: none;
@@ -128,9 +208,9 @@
 
 .md-typeset pre > code {
     display: block;
-    padding: .85rem 1rem;
-    font-size: .78rem;
-    line-height: 1.7;
+    padding: .8rem 1rem;
+    font-size: .74rem;
+    line-height: 1.65;
     color: #24292f;
     background: transparent;
     border: none;
@@ -177,4 +257,50 @@
 .md-typeset .highlight .cm {
     color: #8a919e;
     font-style: italic;
+}
+/* ---------- 手机端：代码块贴边、行号收窄 ---------- */
+@media screen and (max-width: 44.9375em) {
+    .md-typeset > .highlight {
+        margin-left: -.9rem;
+        margin-right: -.9rem;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+    }
+
+    .md-typeset .highlighttable td.linenos {
+        width: 1%;
+    }
+
+    .md-typeset .highlighttable td.code {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .md-typeset .highlighttable td.code::-webkit-scrollbar {
+        display: none;
+    }
+
+    .md-typeset .highlighttable td.code pre > code,
+    .md-typeset .highlighttable .linenodiv pre,
+    .md-typeset pre > code {
+        font-size: .72rem;
+    }
+}
+
+/* 很窄的屏幕上，行号让位给代码 */
+@media screen and (max-width: 26em) {
+    .md-typeset .highlighttable td.linenos {
+        display: none;
+    }
+}
+/* 手机端隐藏代码区滚动条，直接滑动查看 */
+@media screen and (max-width: 44.9375em) {
+    .md-typeset .highlight > pre {
+        scrollbar-width: none;
+    }
+
+    .md-typeset .highlight > pre::-webkit-scrollbar {
+        display: none;
+    }
 }

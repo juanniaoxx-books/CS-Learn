@@ -18,7 +18,7 @@
         <link rel="prev" href="../acwing-basic/06_Greedy_and_Complexity/">
       
       
-        <link rel="next" href="../acwing-advanced/00_Study_Plan/">
+        <link rel="next" href="../acwing-advanced/01_Dynamic_Programming/">
       
       
         
@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -93,7 +96,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#overview" class="md-skip">
+        <a href="#chapters" class="md-skip">
           跳转至
         </a>
       
@@ -106,6 +109,7 @@
       
 
   
+
 
 
 
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1237,8 +1251,6 @@
       
         
       
-        
-      
     
     
     
@@ -1294,34 +1306,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1536,8 +1520,6 @@
       
         
       
-        
-      
     
     
     
@@ -1641,28 +1623,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        21 周总览
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#schedule" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        周计划
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#chapters" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1677,34 +1637,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -4314,28 +4246,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#overview" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        21 周总览
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#schedule" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        周计划
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#chapters" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4359,6 +4269,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4368,521 +4279,17 @@
 
   <h1>导读与二十一周计划</h1>
 
-<div class="admonition tip">
-<p class="admonition-title">AcWing 算法进阶课</p>
-<p><em>64 个知识点 · 21 周 · 每天 3–4h · 5 次章测 + 总测</em></p>
-<p>课程：<a href="https://www.acwing.com/activity/content/introduction/16/">AcWing 算法进阶课</a> ｜ 方法、五步法与验收见 <a href="../acwing-advanced/00_Study_Plan/">进阶班 · 学习法</a>。</p>
-<p>题号前缀：<strong>AcW</strong> = AcWing，<strong>LC</strong> = LeetCode，<strong>P</strong> = 洛谷，<strong>BM</strong> = 牛客。
-每个知识点右侧的 <strong>❌ 可以直接点</strong>，标记完成；进度存在本机浏览器，刷新不丢。</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">开始之前</p>
-<p>进阶班默认 <a href="../Acwing-Basic/">基础班</a> 已经过关：快排 / 归并 / 二分 / 前缀和 / 并查集 / 堆 / 最短路 / MST / 背包 / 线性 DP 都能白纸写。
-没过的先回去补，否则进阶班只会变成“抄代码”。
-本表按 <strong>2027-02-16 开始</strong> 排（基础班 2/15 结束），可以整体前后平移。</p>
-</div>
-<h2 id="overview">21 周总览<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>阶段</th>
-<th>周</th>
-<th>内容</th>
-<th>验收</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>一 · DP</td>
-<td>W1‑W6</td>
-<td>数字三角形 / LIS / 背包 / 状态机 / 状压 / 区间 / 树形 / 数位 / 单调队列 / 斜率</td>
-<td>章测 1</td>
-</tr>
-<tr>
-<td>二 · 搜索</td>
-<td>W7‑W9</td>
-<td>BFS 七个模型 + DFS 六个模型</td>
-<td>章测 2</td>
-</tr>
-<tr>
-<td>三 · 图论</td>
-<td>W10‑W14</td>
-<td>最短路 / Floyd / MST / 负环 / 差分约束 / LCA / SCC / 双连通 / 二分图 / 欧拉 / 拓扑</td>
-<td>章测 3</td>
-</tr>
-<tr>
-<td>四 · 数据结构</td>
-<td>W15‑W17</td>
-<td>并查集 / 树状数组 / 线段树 / 可持久化 / Treap / AC 自动机</td>
-<td>章测 4</td>
-</tr>
-<tr>
-<td>五 · 数学</td>
-<td>W18‑W20</td>
-<td>数论 / 同余 / 矩阵 / 组合 / 高斯 / 容斥 / 概率期望 / 博弈</td>
-<td>章测 5</td>
-</tr>
-<tr>
-<td>六 · 基础</td>
-<td>W20‑W21</td>
-<td>位运算 / 递归 / 前缀和差分 / 二分 / 排序 / RMQ</td>
-<td>总测</td>
-</tr>
-</tbody>
-</table>
-<h2 id="schedule">周计划<a class="headerlink" href="#schedule" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>周次</th>
-<th>日期</th>
-<th>本周内容</th>
-<th>验收</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>W1</td>
-<td>2/16‑21</td>
-<td>第1章 · 1.1 数字三角形、1.2 LIS</td>
-<td>各 2 题 + 笔记</td>
-</tr>
-<tr>
-<td>W2</td>
-<td>2/22‑28</td>
-<td>第1章 · 1.3 背包（上）：01 / 完全 / 多重</td>
-<td>3 个模板</td>
-</tr>
-<tr>
-<td>W3</td>
-<td>3/1‑7</td>
-<td>第1章 · 1.3 背包（下）：分组 / 二维费用 / 方案数；1.4 状态机</td>
-<td>各 2 题</td>
-</tr>
-<tr>
-<td>W4</td>
-<td>&#8540;‑14</td>
-<td>第1章 · 1.5 状压 DP、1.6 区间 DP</td>
-<td>各 2 题</td>
-</tr>
-<tr>
-<td>W5</td>
-<td>3/15‑21</td>
-<td>第1章 · 1.7 树形 DP、1.8 数位 DP</td>
-<td>各 2 题</td>
-</tr>
-<tr>
-<td>W6</td>
-<td>3/22‑28</td>
-<td>第1章 · 1.9 单调队列优化、1.10 斜率优化</td>
-<td>章测 1</td>
-</tr>
-<tr>
-<td>W7</td>
-<td>3/29‑4/4</td>
-<td>第2章 · 2.1 BFS、2.1.1–2.1.4</td>
-<td>4 个模型</td>
-</tr>
-<tr>
-<td>W8</td>
-<td>&#8536;‑11</td>
-<td>第2章 · 2.1.5–2.1.7、2.2 DFS、2.2.1–2.2.2</td>
-<td>6 个模型</td>
-</tr>
-<tr>
-<td>W9</td>
-<td>4/12‑18</td>
-<td>第2章 · 2.2.3–2.2.6 剪枝 / 迭代加深 / 双向 DFS / IDA*</td>
-<td>章测 2</td>
-</tr>
-<tr>
-<td>W10</td>
-<td>4/19‑25</td>
-<td>第3章 · 3.1.1–3.1.3 建图 / 综合 / 扩展、3.2 Floyd</td>
-<td>建图 3 题</td>
-</tr>
-<tr>
-<td>W11</td>
-<td>4/26‑5/2</td>
-<td>第3章 · 3.3.1–3.3.2 MST、3.4 SPFA 负环</td>
-<td>MST + 负环</td>
-</tr>
-<tr>
-<td>W12</td>
-<td>5/3‑9</td>
-<td>第3章 · 3.5 差分约束、3.6 LCA、3.7 SCC</td>
-<td>各 2 题</td>
-</tr>
-<tr>
-<td>W13</td>
-<td>5/10‑16</td>
-<td>第3章 · 3.8 双连通、3.9 二分图、3.10 欧拉</td>
-<td>各 2 题</td>
-</tr>
-<tr>
-<td>W14</td>
-<td>5/17‑23</td>
-<td>第3章 · 3.11 拓扑排序</td>
-<td>章测 3</td>
-</tr>
-<tr>
-<td>W15</td>
-<td>5/24‑30</td>
-<td>第4章 · 4.1 并查集、4.2 树状数组、4.3.1 线段树（一）</td>
-<td>3 个模板</td>
-</tr>
-<tr>
-<td>W16</td>
-<td>5/31‑6/6</td>
-<td>第4章 · 4.3.2 线段树（二）、4.4 可持久化</td>
-<td>扫描线 + 主席树</td>
-</tr>
-<tr>
-<td>W17</td>
-<td>6/7‑13</td>
-<td>第4章 · 4.5 Treap、4.6 AC 自动机</td>
-<td>章测 4</td>
-</tr>
-<tr>
-<td>W18</td>
-<td>6/14‑20</td>
-<td>第5章 · 5.1–5.6 筛质数 / 分解 / 快速幂 / 约数 / phi / 同余</td>
-<td>数论复习</td>
-</tr>
-<tr>
-<td>W19</td>
-<td>6/21‑27</td>
-<td>第5章 · 5.7 矩阵、5.8 组合计数、5.9 高斯、5.10 容斥</td>
-<td>各 2 题</td>
-</tr>
-<tr>
-<td>W20</td>
-<td>6/28‑7/4</td>
-<td>第5章 · 5.11 概率期望、5.12 博弈；6.1 位运算、6.2 递归</td>
-<td>章测 5</td>
-</tr>
-<tr>
-<td>W21</td>
-<td>7/5‑11</td>
-<td>第6章 · 6.3 前缀和差分、6.4 二分、6.5 排序、6.6 RMQ</td>
-<td>总测</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>节奏：周二–周五 3.5h、周六周日 4h、周一 2.5h 回炉（错题 + 2 个模板）。
-章测当天不排新课；落后先吃周一的缓冲，不要砍 <code>L0/L1</code>。</p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>课程</strong>：<a href="https://www.acwing.com/activity/content/introduction/16/">AcWing 算法进阶课</a></p>
+<p><strong>题号前缀</strong>：<strong>AcW</strong> = AcWing，<strong>LC</strong> = LeetCode，<strong>P</strong> = 洛谷，<strong>BM</strong> = 牛客。</p>
+</aside>
 <h2 id="chapters">章节导航<a class="headerlink" href="#chapters" title="Permanent link">&para;</a></h2>
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 1 章 · 动态规划<span class="collapsible-count">(10)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-triangle" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.1 数字三角形模型 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-lis" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.2 最长上升子序列模型 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-knapsack" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.3 背包模型 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-state-machine" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.4 状态机模型 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-bitmask" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.5 状态压缩DP · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-interval" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.6 区间DP · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-tree" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.7 树形DP · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-digit" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.8 数位DP · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-monotone-queue" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.9 单调队列优化的DP问题 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/01_Dynamic_Programming/#dp-slope" class="collapsible-item">
-            <span><span class="item-icon">📖</span>1.10 斜率优化的DP问题 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 2 章 · 搜索<span class="collapsible-count">(15)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a href="../acwing-advanced/02_Search/#bfs" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1 BFS · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#bfs-flood-fill" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1.1 Flood Fill · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#bfs-shortest" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1.2 最短路模型 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#bfs-multi-source" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1.3 多源BFS · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#bfs-min-steps" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1.4 最小步数模型 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#bfs-0-1" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1.5 双端队列广搜 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#bfs-bidirectional" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1.6 双向广搜 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#bfs-a-star" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.1.7 A* · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#dfs" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.2 DFS · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#dfs-connectivity" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.2.1 连通性模型 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#dfs-order" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.2.2 搜索顺序 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#dfs-pruning" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.2.3 剪枝与优化 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#dfs-iddfs" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.2.4 迭代加深 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#dfs-bidirectional" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.2.5 双向DFS · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/02_Search/#dfs-ida-star" class="collapsible-item">
-            <span><span class="item-icon">📖</span>2.2.6 IDA* · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 3 章 · 图论<span class="collapsible-count">(14)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a href="../acwing-advanced/03_Graph_Theory/#graph-build" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.1.1 单源最短路的建图方式 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#graph-app" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.1.2 单源最短路的综合应用 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#graph-ext" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.1.3 单源最短路的扩展应用 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#floyd" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.2 floyd算法及其变形 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#mst-basic" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.3.1 最小生成树的典型应用 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#mst-ext" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.3.2 最小生成树的扩展应用 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#spfa-negative" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.4 SPFA求负环 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#diff-constraints" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.5 差分约束 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#lca" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.6 最近公共祖先 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#scc" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.7 有向图的强连通分量 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#bcc" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.8 无向图的双连通分量 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#bipartite" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.9 二分图 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#euler" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.10 欧拉回路和欧拉路径 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/03_Graph_Theory/#topo" class="collapsible-item">
-            <span><span class="item-icon">📖</span>3.11 拓扑排序 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 4 章 · 高级数据结构<span class="collapsible-count">(7)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a href="../acwing-advanced/04_Advanced_Data_Structures/#dsu" class="collapsible-item">
-            <span><span class="item-icon">📖</span>4.1 并查集 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/04_Advanced_Data_Structures/#fenwick" class="collapsible-item">
-            <span><span class="item-icon">📖</span>4.2 树状数组 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/04_Advanced_Data_Structures/#segtree-1" class="collapsible-item">
-            <span><span class="item-icon">📖</span>4.3.1 线段树（一） · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/04_Advanced_Data_Structures/#segtree-2" class="collapsible-item">
-            <span><span class="item-icon">📖</span>4.3.2 线段树（二） · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/04_Advanced_Data_Structures/#persistent" class="collapsible-item">
-            <span><span class="item-icon">📖</span>4.4 可持久化数据结构 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/04_Advanced_Data_Structures/#treap" class="collapsible-item">
-            <span><span class="item-icon">📖</span>4.5 平衡树——Treap · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/04_Advanced_Data_Structures/#ac-automaton" class="collapsible-item">
-            <span><span class="item-icon">📖</span>4.6 AC自动机 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 5 章 · 数学知识<span class="collapsible-count">(12)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a href="../acwing-advanced/05_Mathematics/#primes" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.1 筛质数 · B</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#factorize" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.2 分解质因数 · B</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#fast-pow" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.3 快速幂 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#divisors" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.4 约数个数 · B</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#euler-phi" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.5 欧拉函数 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#congruence" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.6 同余 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#matrix" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.7 矩阵乘法 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#combinatorics" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.8 组合计数 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#gauss" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.9 高斯消元 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#inclusion-exclusion" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.10 容斥原理 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#probability" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.11 概率与数学期望 · S</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/05_Mathematics/#game-theory" class="collapsible-item">
-            <span><span class="item-icon">📖</span>5.12 博弈论 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
-
-<div class="collapsible">
-    <div class="collapsible-header">
-        <strong><span class="collapsible-icon">📚</span>第 6 章 · 基础算法<span class="collapsible-count">(6)</span></strong>
-        <span class="collapsible-toggle"><span>收起</span><span class="toggle-icon">▼</span></span>
-    </div>
-    <div class="collapsible-content">
-        <a href="../acwing-advanced/06_Basic_Algorithms/#bitwise" class="collapsible-item">
-            <span><span class="item-icon">📖</span>6.1 位运算 · B</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/06_Basic_Algorithms/#recursion" class="collapsible-item">
-            <span><span class="item-icon">📖</span>6.2 递归 · B</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/06_Basic_Algorithms/#prefix-diff" class="collapsible-item">
-            <span><span class="item-icon">📖</span>6.3 前缀和与差分 · B</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/06_Basic_Algorithms/#binary-search" class="collapsible-item">
-            <span><span class="item-icon">📖</span>6.4 二分 · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/06_Basic_Algorithms/#sorting" class="collapsible-item">
-            <span><span class="item-icon">📖</span>6.5 排序 · B</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-        <a href="../acwing-advanced/06_Basic_Algorithms/#rmq" class="collapsible-item">
-            <span><span class="item-icon">📖</span>6.6 RMQ · A</span>
-            <span class="item-badge item-badge-incomplete">❌</span>
-        </a>
-    </div>
-</div>
+<div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>第 1 章 · 动态规划<span class="collapsible-count">(10)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a href="../acwing-advanced/01_Dynamic_Programming/#dp-triangle" class="collapsible-item"><span><span class="item-icon">📖</span>1.1 数字三角形模型 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-lis" class="collapsible-item"><span><span class="item-icon">📖</span>1.2 最长上升子序列模型 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-knapsack" class="collapsible-item"><span><span class="item-icon">📖</span>1.3 背包模型 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-state-machine" class="collapsible-item"><span><span class="item-icon">📖</span>1.4 状态机模型 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-bitmask" class="collapsible-item"><span><span class="item-icon">📖</span>1.5 状态压缩DP · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-interval" class="collapsible-item"><span><span class="item-icon">📖</span>1.6 区间DP · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-tree" class="collapsible-item"><span><span class="item-icon">📖</span>1.7 树形DP · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-digit" class="collapsible-item"><span><span class="item-icon">📖</span>1.8 数位DP · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-monotone-queue" class="collapsible-item"><span><span class="item-icon">📖</span>1.9 单调队列优化的DP问题 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/01_Dynamic_Programming/#dp-slope" class="collapsible-item"><span><span class="item-icon">📖</span>1.10 斜率优化的DP问题 · A</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
+<div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>第 2 章 · 搜索<span class="collapsible-count">(15)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a href="../acwing-advanced/02_Search/#bfs" class="collapsible-item"><span><span class="item-icon">📖</span>2.1 BFS · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#bfs-flood-fill" class="collapsible-item"><span><span class="item-icon">📖</span>2.1.1 Flood Fill · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#bfs-shortest" class="collapsible-item"><span><span class="item-icon">📖</span>2.1.2 最短路模型 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#bfs-multi-source" class="collapsible-item"><span><span class="item-icon">📖</span>2.1.3 多源BFS · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#bfs-min-steps" class="collapsible-item"><span><span class="item-icon">📖</span>2.1.4 最小步数模型 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#bfs-0-1" class="collapsible-item"><span><span class="item-icon">📖</span>2.1.5 双端队列广搜 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#bfs-bidirectional" class="collapsible-item"><span><span class="item-icon">📖</span>2.1.6 双向广搜 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#bfs-a-star" class="collapsible-item"><span><span class="item-icon">📖</span>2.1.7 A* · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#dfs" class="collapsible-item"><span><span class="item-icon">📖</span>2.2 DFS · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#dfs-connectivity" class="collapsible-item"><span><span class="item-icon">📖</span>2.2.1 连通性模型 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#dfs-order" class="collapsible-item"><span><span class="item-icon">📖</span>2.2.2 搜索顺序 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#dfs-pruning" class="collapsible-item"><span><span class="item-icon">📖</span>2.2.3 剪枝与优化 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#dfs-iddfs" class="collapsible-item"><span><span class="item-icon">📖</span>2.2.4 迭代加深 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#dfs-bidirectional" class="collapsible-item"><span><span class="item-icon">📖</span>2.2.5 双向DFS · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/02_Search/#dfs-ida-star" class="collapsible-item"><span><span class="item-icon">📖</span>2.2.6 IDA* · A</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
+<div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>第 3 章 · 图论<span class="collapsible-count">(14)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a href="../acwing-advanced/03_Graph_Theory/#graph-build" class="collapsible-item"><span><span class="item-icon">📖</span>3.1.1 单源最短路的建图方式 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#graph-app" class="collapsible-item"><span><span class="item-icon">📖</span>3.1.2 单源最短路的综合应用 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#graph-ext" class="collapsible-item"><span><span class="item-icon">📖</span>3.1.3 单源最短路的扩展应用 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#floyd" class="collapsible-item"><span><span class="item-icon">📖</span>3.2 floyd算法及其变形 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#mst-basic" class="collapsible-item"><span><span class="item-icon">📖</span>3.3.1 最小生成树的典型应用 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#mst-ext" class="collapsible-item"><span><span class="item-icon">📖</span>3.3.2 最小生成树的扩展应用 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#spfa-negative" class="collapsible-item"><span><span class="item-icon">📖</span>3.4 SPFA求负环 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#diff-constraints" class="collapsible-item"><span><span class="item-icon">📖</span>3.5 差分约束 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#lca" class="collapsible-item"><span><span class="item-icon">📖</span>3.6 最近公共祖先 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#scc" class="collapsible-item"><span><span class="item-icon">📖</span>3.7 有向图的强连通分量 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#bcc" class="collapsible-item"><span><span class="item-icon">📖</span>3.8 无向图的双连通分量 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#bipartite" class="collapsible-item"><span><span class="item-icon">📖</span>3.9 二分图 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#euler" class="collapsible-item"><span><span class="item-icon">📖</span>3.10 欧拉回路和欧拉路径 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/03_Graph_Theory/#topo" class="collapsible-item"><span><span class="item-icon">📖</span>3.11 拓扑排序 · A</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
+<div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>第 4 章 · 高级数据结构<span class="collapsible-count">(7)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a href="../acwing-advanced/04_Advanced_Data_Structures/#dsu" class="collapsible-item"><span><span class="item-icon">📖</span>4.1 并查集 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/04_Advanced_Data_Structures/#fenwick" class="collapsible-item"><span><span class="item-icon">📖</span>4.2 树状数组 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/04_Advanced_Data_Structures/#segtree-1" class="collapsible-item"><span><span class="item-icon">📖</span>4.3.1 线段树（一） · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/04_Advanced_Data_Structures/#segtree-2" class="collapsible-item"><span><span class="item-icon">📖</span>4.3.2 线段树（二） · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/04_Advanced_Data_Structures/#persistent" class="collapsible-item"><span><span class="item-icon">📖</span>4.4 可持久化数据结构 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/04_Advanced_Data_Structures/#treap" class="collapsible-item"><span><span class="item-icon">📖</span>4.5 平衡树——Treap · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/04_Advanced_Data_Structures/#ac-automaton" class="collapsible-item"><span><span class="item-icon">📖</span>4.6 AC自动机 · A</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
+<div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>第 5 章 · 数学知识<span class="collapsible-count">(12)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a href="../acwing-advanced/05_Mathematics/#primes" class="collapsible-item"><span><span class="item-icon">📖</span>5.1 筛质数 · B</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#factorize" class="collapsible-item"><span><span class="item-icon">📖</span>5.2 分解质因数 · B</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#fast-pow" class="collapsible-item"><span><span class="item-icon">📖</span>5.3 快速幂 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#divisors" class="collapsible-item"><span><span class="item-icon">📖</span>5.4 约数个数 · B</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#euler-phi" class="collapsible-item"><span><span class="item-icon">📖</span>5.5 欧拉函数 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#congruence" class="collapsible-item"><span><span class="item-icon">📖</span>5.6 同余 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#matrix" class="collapsible-item"><span><span class="item-icon">📖</span>5.7 矩阵乘法 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#combinatorics" class="collapsible-item"><span><span class="item-icon">📖</span>5.8 组合计数 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#gauss" class="collapsible-item"><span><span class="item-icon">📖</span>5.9 高斯消元 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#inclusion-exclusion" class="collapsible-item"><span><span class="item-icon">📖</span>5.10 容斥原理 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#probability" class="collapsible-item"><span><span class="item-icon">📖</span>5.11 概率与数学期望 · S</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/05_Mathematics/#game-theory" class="collapsible-item"><span><span class="item-icon">📖</span>5.12 博弈论 · A</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
+<div class="collapsible" data-checklist><div class="collapsible-header"><strong><span class="collapsible-icon">📚</span>第 6 章 · 基础算法<span class="collapsible-count">(6)</span></strong><span class="collapsible-toggle"><span>展开</span><span class="toggle-icon">▼</span></span></div><div class="collapsible-content"><a href="../acwing-advanced/06_Basic_Algorithms/#bitwise" class="collapsible-item"><span><span class="item-icon">📖</span>6.1 位运算 · B</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/06_Basic_Algorithms/#recursion" class="collapsible-item"><span><span class="item-icon">📖</span>6.2 递归 · B</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/06_Basic_Algorithms/#prefix-diff" class="collapsible-item"><span><span class="item-icon">📖</span>6.3 前缀和与差分 · B</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/06_Basic_Algorithms/#binary-search" class="collapsible-item"><span><span class="item-icon">📖</span>6.4 二分 · A</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/06_Basic_Algorithms/#sorting" class="collapsible-item"><span><span class="item-icon">📖</span>6.5 排序 · B</span><span class="item-badge item-badge-incomplete">❌</span></a><a href="../acwing-advanced/06_Basic_Algorithms/#rmq" class="collapsible-item"><span><span class="item-icon">📖</span>6.6 RMQ · A</span><span class="item-badge item-badge-incomplete">❌</span></a></div></div>
 
 
 
@@ -4899,6 +4306,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../acwing-advanced/01_Dynamic_Programming/">第 1 章 · 动态规划</a></li><li><a href="../acwing-advanced/02_Search/">第 2 章 · 搜索</a></li><li><a href="../acwing-advanced/03_Graph_Theory/">第 3 章 · 图论</a></li><li><a href="../acwing-advanced/04_Advanced_Data_Structures/">第 4 章 · 高级数据结构</a></li><li><a href="../acwing-advanced/05_Mathematics/">第 5 章 · 数学知识</a></li><li><a href="../acwing-advanced/06_Basic_Algorithms/">第 6 章 · 基础算法</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -4917,6 +4326,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../acwing-basic/06_Greedy_and_Complexity/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 6 章 · 贪心与时空复杂度">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 6 章 · 贪心与时空复杂度
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../acwing-advanced/01_Dynamic_Programming/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 1 章 · 动态规划">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 1 章 · 动态规划
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4955,14 +4404,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../javascripts/mathjax.js"></script>
-      
-        <script src="../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../theme/js/main.js"></script>
       

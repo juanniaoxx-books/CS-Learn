@@ -12,13 +12,9 @@
         <meta name="author" content="Weary Bird">
       
       
-        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/algorithms/acwing-basic/00_Method_and_Review/">
+        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/algorithms/LC-Hot100/Hash/">
       
       
-        <link rel="prev" href="../../Acwing-Basic/">
-      
-      
-        <link rel="next" href="../01_Basic_Algorithms/">
       
       
         
@@ -29,7 +25,7 @@
     
     
       
-        <title>学习法与验收 - Weary Bird</title>
+        <title>Hash - Weary Bird</title>
       
     
     
@@ -68,11 +64,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -92,11 +91,6 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
-        
-        <a href="#time-budget" class="md-skip">
-          跳转至
-        </a>
-      
     </div>
     <div data-md-component="announce">
       
@@ -106,6 +100,7 @@
       
 
   
+
 
 
 
@@ -123,8 +118,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -137,21 +131,25 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              学习法与验收
+              Hash
             
           </span>
         </div>
       </div>
+    </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
     </div>
     
       
     
     
     
-    
-      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
-      </button>
     
     
       
@@ -209,7 +207,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +252,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1163,10 +1161,8 @@
       
   
   
-    
   
   
-  
     
     
       
@@ -1178,11 +1174,11 @@
     
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
           <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
@@ -1203,7 +1199,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1218,14 +1214,10 @@
                 
   
   
-    
   
   
-  
     
     
-      
-        
       
         
       
@@ -1245,11 +1237,11 @@
     
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
         
           
           <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
@@ -1270,7 +1262,7 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_3_1">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1313,402 +1305,10 @@
                 
   
   
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#time-budget" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        时间账：每天 2h 从哪来
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#daily-rhythm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        每天 2 小时怎么切
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#problem-tiers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        题单的四层梯度
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dedupe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        一道题只出现一次：去重与二刷
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="一道题只出现一次：去重与二刷">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ↻ 二刷清单
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        跨章前置（先学别的，再回来做）
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-counts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        什么算「学会」
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#three-passes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        三遍法与错题本
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="三遍法与错题本">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        三遍法（每道题都走）
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        错题本
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stuck-rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        卡题规则
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#monday-review" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        每周一固定回炉（2h）
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#note-template" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        笔记模板
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="笔记模板">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        为什么要改
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        三种体量
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        骨架（复制这段开始写）
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        每一块写什么
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        五条写作规则
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        自检清单
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        八次章测试
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ai-rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AI 使用规则
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fallback" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        降级与调整
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="降级与调整">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        落后了怎么办
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        什么不能砍 / 可以砍
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        如果 12 月要考研
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interview-20" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        面试前 20 题
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#progress" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        进度表
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
   
   
     <li class="md-nav__item">
-      <a href="../01_Basic_Algorithms/" class="md-nav__link">
+      <a href="../../acwing-basic/01_Basic_Algorithms/" class="md-nav__link">
         
   
   
@@ -1736,7 +1336,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../02_Data_Structures/" class="md-nav__link">
+      <a href="../../acwing-basic/02_Data_Structures/" class="md-nav__link">
         
   
   
@@ -1764,7 +1364,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../03_Search_and_Graph/" class="md-nav__link">
+      <a href="../../acwing-basic/03_Search_and_Graph/" class="md-nav__link">
         
   
   
@@ -1792,7 +1392,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../04_Number_Theory/" class="md-nav__link">
+      <a href="../../acwing-basic/04_Number_Theory/" class="md-nav__link">
         
   
   
@@ -1820,7 +1420,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../05_Dynamic_Programming/" class="md-nav__link">
+      <a href="../../acwing-basic/05_Dynamic_Programming/" class="md-nav__link">
         
   
   
@@ -1848,7 +1448,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../06_Greedy_and_Complexity/" class="md-nav__link">
+      <a href="../../acwing-basic/06_Greedy_and_Complexity/" class="md-nav__link">
         
   
   
@@ -1885,8 +1485,6 @@
   
     
     
-      
-        
       
         
       
@@ -1957,34 +1555,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4595,335 +4165,6 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#time-budget" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        时间账：每天 2h 从哪来
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#daily-rhythm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        每天 2 小时怎么切
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#problem-tiers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        题单的四层梯度
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dedupe" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        一道题只出现一次：去重与二刷
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="一道题只出现一次：去重与二刷">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ↻ 二刷清单
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        跨章前置（先学别的，再回来做）
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-counts" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        什么算「学会」
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#three-passes" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        三遍法与错题本
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="三遍法与错题本">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        三遍法（每道题都走）
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        错题本
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stuck-rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        卡题规则
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#monday-review" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        每周一固定回炉（2h）
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#note-template" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        笔记模板
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="笔记模板">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        为什么要改
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        三种体量
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_7" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        骨架（复制这段开始写）
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_8" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        每一块写什么
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_9" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        五条写作规则
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_10" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        自检清单
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tests" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        八次章测试
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ai-rules" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AI 使用规则
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fallback" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        降级与调整
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="降级与调整">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#_11" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        落后了怎么办
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#_12" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        什么不能砍 / 可以砍
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#12" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        如果 12 月要考研
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interview-20" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        面试前 20 题
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#progress" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        进度表
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -4935,6 +4176,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4942,944 +4184,7 @@
   
 
 
-  <h1>学习法与验收</h1>
-
-<div class="admonition tip">
-<p class="admonition-title">怎么学</p>
-<p>每道题先自己写 25 分钟；看题解的时间不算学习。
-<strong>看视频不算学习；独立写出来才算。</strong></p>
-</div>
-<h2 id="time-budget">时间账：每天 2h 从哪来<a class="headerlink" href="#time-budget" title="Permanent link">&para;</a></h2>
-<blockquote>
-<p>原计划是 8h/天。按 A 方案，算法平均每天 2h，意味着 <strong>10h/天</strong>。这不是"挤一挤"，是硬成本。
-三种接法，选一个，不要混：</p>
-</blockquote>
-<table>
-<thead>
-<tr>
-<th>方案</th>
-<th>每天总时长</th>
-<th>算法块</th>
-<th>代价</th>
-<th>适合</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>A 并行（默认）</strong></td>
-<td>10h</td>
-<td>2h</td>
-<td>主计划 8h 不动；最累</td>
-<td>全职备考、作息稳</td>
-</tr>
-<tr>
-<td>B 替换</td>
-<td>8.5h</td>
-<td>2h</td>
-<td>主计划压到 6.5h：砍晚上 1.5h 刷题，保留 0.5h 八股</td>
-<td>有课/兼职、易疲劳</td>
-</tr>
-<tr>
-<td>C 保底</td>
-<td>8h</td>
-<td>1.5h</td>
-<td>主计划压到 6.5h；算法只做核心题</td>
-<td>项目冲刺周（12 月下–1 月中）</td>
-</tr>
-</tbody>
-</table>
-<p><strong>只有 A 不压缩主计划</strong>；B/C 都是拿主计划的时间换算法，选之前想清楚。</p>
-<blockquote>
-<p>最常见的做法：选 A，但把主计划晚上那 2 道题<strong>换成算法题单里的题</strong>——这样一天不会做 5 道题，实际总时长是 8.5h（等于 B），只是没有改原计划。</p>
-</blockquote>
-<div class="admonition warning">
-<p class="admonition-title">切换规则</p>
-<ul>
-<li>连续 3 天睡不到 7h，或白天写代码开始发呆 → 从 A 切 B。</li>
-<li>项目验收周自动切 C，验收完切回原来的档。</li>
-</ul>
-</div>
-<h2 id="daily-rhythm">每天 2 小时怎么切<a class="headerlink" href="#daily-rhythm" title="Permanent link">&para;</a></h2>
-<p>2h = 20–30min 视频/模板 + 80–90min 做题（2–4 道）+ 20min 记笔记。</p>
-<table>
-<thead>
-<tr>
-<th>时段</th>
-<th>分钟</th>
-<th>做什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>看视频/模板</td>
-<td>20–30</td>
-<td>1.5x，只看当天要用的那一节；看完关掉，不边看边敲</td>
-</tr>
-<tr>
-<td>读题 + 想</td>
-<td>10</td>
-<td>写 3–5 行伪代码 + 复杂度，不碰键盘</td>
-</tr>
-<tr>
-<td>写</td>
-<td>25</td>
-<td>自己写，卡住也不看题解</td>
-</tr>
-<tr>
-<td>调</td>
-<td>10</td>
-<td>样例 + 边界 + 小数据对拍</td>
-</tr>
-<tr>
-<td>看思路</td>
-<td>15</td>
-<td>只看文字思路，关掉重写</td>
-</tr>
-<tr>
-<td>记</td>
-<td>15</td>
-<td>按<a href="#note-template">笔记模板</a>补"坑"和"过关"，不抄题解</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>题单已经按 <code>L0 → L1 → L2</code> 排好，<strong>按顺序做，不要跳</strong>。L0 是 10 分钟的模板题，做它是在给后面的题铺路，不是浪费时间。
-前 25 分钟是"考试"，后 35 分钟才是"学习"。顺序反了，就变成抄代码。
-伪代码只写 3–5 行，<strong>不要写成完整题解</strong>——用"写伪代码"逃避上机调试，是这轮最要防的老毛病。</p>
-</blockquote>
-<h2 id="problem-tiers">题单的四层梯度<a class="headerlink" href="#problem-tiers" title="Permanent link">&para;</a></h2>
-<p>每个知识点下面都有一份题单，格式固定：</p>
-<div class="highlight"><table class="highlighttable"><tr><th colspan="2" class="filename"><span class="filename">题单格式</span></th></tr><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>**题单** · 必做 4 题 / 约 95 min · 选做 1 题 / 约 15 min
-
-- [ ] `L0` **AcW 785** 快速排序 · 模板默写 · `10min`
-- [ ] `L1` **AcW 786** 第 k 个数 · quickselect，k-l+1 边界 · `25min`
-- [ ] `L2` **LC 75** 颜色分类 · 三路划分，一趟扫描 · `30min`
-- [ ] `L2` **LC 215** 数组中的第 K 个最大元素 · 第 n-k+1 小 · `30min`
-
-**选做**（不排进日程，做完必做再挑）
-
-- [ ] `L3` **LC 912** 排序数组 · 同 785，限时闭卷重写 · `15min`
-</code></pre></div></td></tr></table></div>
-<p>四层不是"难度星级"，是<strong>你和这道题的关系</strong>：</p>
-<table>
-<thead>
-<tr>
-<th>层</th>
-<th>是什么</th>
-<th>时间预算</th>
-<th>数量占比</th>
-<th>过关标准</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>L0</code> 模板</td>
-<td>题面就是模板，改都不用改</td>
-<td>≤ 15min</td>
-<td>~30%</td>
-<td>白纸默写，一次编译通过</td>
-</tr>
-<tr>
-<td><code>L1</code> 应用</td>
-<td>模板 + 一个直接变形（换输入、差一个条件）</td>
-<td>20–30min</td>
-<td>~40%</td>
-<td>独立 AC，说得出改了哪一行</td>
-</tr>
-<tr>
-<td><code>L2</code> 变形</td>
-<td>要识别、要改造，或要结合本章另一个工具</td>
-<td>35–45min</td>
-<td>~25%</td>
-<td>先写伪代码，再上机；能讲清为什么</td>
-</tr>
-<tr>
-<td><code>L3</code> 拔高</td>
-<td>面试真题 / 多知识点组合</td>
-<td>50–70min</td>
-<td>~5%</td>
-<td>选做，不排进日程；40 分钟没思路就看思路</td>
-</tr>
-</tbody>
-</table>
-<p>几条硬规则：</p>
-<ul>
-<li><strong>L0 不过夜</strong>：当天必须白纸默写一遍，不写完不往下走。</li>
-<li><strong>L2 才值得写"题解"</strong>：L0 / L1 只记卡点，不抄代码。</li>
-<li><strong>L3 是能力储备，不是进度</strong>：12 周做不完是正常的，别用它挤掉回炉。</li>
-<li><strong>同一层内按依赖排序</strong>：先无环后有环，先无权后有带权，先静态后动态，先一维后二维。</li>
-<li>每道题的时间预算写在题号后面。<strong>超预算 1.5 倍就停</strong>，记错题，按<a href="#stuck-rules">卡题规则</a>处理。</li>
-</ul>
-<p>一个知识点一般 3–6 道必做（链表、栈队列这种"模板题多、单题短"的到 8–10 道；B 级可以只留 2–4 道），全书 <strong>47 个知识点 / 必做 189 题 / 选做 87 题</strong>。
-按平均 28min 一题算，必做约 89h，正好是 12 周 × 每天 2h 里"做题"那部分。</p>
-<h2 id="dedupe">一道题只出现一次：去重与二刷<a class="headerlink" href="#dedupe" title="Permanent link">&para;</a></h2>
-<p>旧题单最大的问题不是"难"，是<strong>同一道题被当成新题排了好几遍</strong>：</p>
-<table>
-<thead>
-<tr>
-<th>病</th>
-<th>旧题单里的例子</th>
-<th>后果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>同题异站</td>
-<td><code>AcW 788</code> ≡ <code>P1908</code> ≡ <code>BM20</code> ≡ <code>P1116</code>（都是逆序对）；<code>AcW 843</code> ≡ <code>P1219</code>；<code>AcW 845</code> ≡ <code>P1379</code></td>
-<td>以为做了 4 道，其实 1 道</td>
-</tr>
-<tr>
-<td>跨章重复</td>
-<td><code>LC 146</code> 同时出现在 2.1 / 2.7 / 2.8；<code>LC 435</code> / <code>452</code> 在 1.9 和 6.1 各一遍</td>
-<td>计划虚高，回炉时又重做</td>
-</tr>
-<tr>
-<td>同构重复</td>
-<td><code>LC 875</code> ≈ <code>LC 1011</code> ≈ <code>P1182</code>（都是二分答案，只换 check）；<code>AcW 897</code> ≡ <code>LC 72</code></td>
-<td>三题只练了一个套路</td>
-</tr>
-<tr>
-<td>断层</td>
-<td>学完 <code>AcW 785</code> 直接排 <code>LC 493</code>、<code>LC 315</code>；链表第一天就排 <code>LC 146</code></td>
-<td>卡死，误以为自己不行</td>
-</tr>
-</tbody>
-</table>
-<p>现在只有四条规则：</p>
-<ol>
-<li><strong>一个题只有一个"首学位置"</strong>。别处再出现，一律标 <code>↻</code>，并且必须<strong>换解法</strong>才算二刷，不重复计数。</li>
-<li><strong><code>≡</code> 同题异站只做一次</strong>。每个知识点末尾都有一行 <code>≡</code>，写清哪几道是同一题；换 OJ 不算新题。</li>
-<li>
-<p><strong><code>≈</code> 同构题只做一题</strong>。其余只写那个"变的一步"（比如只写 <code>check()</code> 函数），不重新排版、不重新 debug。</p>
-</li>
-<li>
-<p><strong>模板系列不算重复</strong>。<code>AcW 791–794</code>（高精四则）、<code>795–798</code>（前缀和 / 差分四件套）、<code>885–888</code>（组合数四种求法）、<code>849 / 850</code>（Dijkstra 朴素 / 堆优化）是<strong>同一个任务的多个模板</strong>：练的是不同实现，必须逐个写。判断标准是"换的是不是同一个代码"，不是"题目名字像不像"。</p>
-</li>
-</ol>
-<h3 id="_1"><code>↻</code> 二刷清单<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>二刷题</th>
-<th>首学</th>
-<th>二刷换什么</th>
-<th>放在</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>LC 215</code> 第 K 大</td>
-<td>1.1 快速选择</td>
-<td>小顶堆</td>
-<td>2.6</td>
-</tr>
-<tr>
-<td><code>LC 42</code> 接雨水</td>
-<td>1.6 双指针</td>
-<td>单调栈</td>
-<td>2.2</td>
-</tr>
-<tr>
-<td><code>LC 146</code> LRU</td>
-<td>2.1 双链表</td>
-<td>"哈希 + 双链表"的接口视角</td>
-<td>2.7</td>
-</tr>
-<tr>
-<td><code>LC 62</code> 不同路径</td>
-<td>5.4 计数 DP</td>
-<td>组合数 <code>C(n+m-2, n-1)</code></td>
-<td>4.8</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>二刷题在题单里单独一块，<strong>不计入必做</strong>；日程里用 <code>↻</code> 标出来。</p>
-</blockquote>
-<h3 id="_2">跨章前置（先学别的，再回来做）<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>题</th>
-<th>为什么不能现在做</th>
-<th>什么时候做</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>P1955</code> 程序自动分析</td>
-<td>要先会并查集</td>
-<td>2.5</td>
-</tr>
-<tr>
-<td><code>P1450</code> 硬币购物</td>
-<td>要先会完全背包</td>
-<td>5.1.2 之后（4.9 只标"选做"）</td>
-</tr>
-<tr>
-<td><code>LC 1143</code> 最长公共子序列</td>
-<td>和 <code>AcW 896</code> 是同一题</td>
-<td>5.2 见过 <code>896</code> 之后，只当重写</td>
-</tr>
-<tr>
-<td><code>P4551</code> 树上异或路径</td>
-<td>要先会 01-Trie + 树 DFS</td>
-<td>2.4 之后，选做</td>
-</tr>
-</tbody>
-</table>
-<h2 id="what-counts">什么算「学会」<a class="headerlink" href="#what-counts" title="Permanent link">&para;</a></h2>
-<p>不是"看懂"，是下面三条<strong>同时</strong>成立：</p>
-<ol>
-<li><strong>白纸</strong>能写出核心代码（不看模板）；</li>
-<li>能说出<strong>为什么</strong>是这个复杂度、这个边界；</li>
-<li>24h 后重新 AC 一次。</li>
-</ol>
-<p>三条缺一条，这道题记为"没会"，进错题本。</p>
-<h2 id="three-passes">三遍法与错题本<a class="headerlink" href="#three-passes" title="Permanent link">&para;</a></h2>
-<h3 id="_3">三遍法（每道题都走）<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
-<ol>
-<li><strong>第一遍（25min）</strong>：自己写，不 AC 也不看题解。</li>
-<li><strong>第二遍（15min）</strong>：看<strong>文字思路</strong>（不看代码）→ 关掉重写；还不行才看代码，抄一遍并标 <code>[抄]</code>。</li>
-<li><strong>第三遍（10min，24h 后）</strong>：白纸默写核心代码，或重新 AC 一次。</li>
-</ol>
-<blockquote>
-<p>"看懂了"是假的；24h 后能默写才是真的。</p>
-</blockquote>
-<h3 id="_4">错题本<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>日期</th>
-<th>题号</th>
-<th>卡在哪（思路 / 边界 / 实现 / 复杂度）</th>
-<th>正确做法一句话</th>
-<th>24h 重做</th>
-<th>7d 重做</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>只有"没独立 AC"的题才记；独立 AC 的题不记。</li>
-<li>只记<strong>卡点</strong>，不抄代码。卡点类型固定成四类，方便周末归类：<code>思路</code> / <code>边界</code> / <code>实现</code> / <code>复杂度</code>。</li>
-<li>24h 后重做；7d 后再做一次；连续两次独立 AC 才移出。</li>
-<li>每周一翻一遍，按"卡点类型"归类（比如"边界总错""不会证明单调性"）。</li>
-</ul>
-<h2 id="stuck-rules">卡题规则<a class="headerlink" href="#stuck-rules" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>20min 无思路</strong> → 看文字思路（不看代码）。</li>
-<li><strong>40min 写不出</strong> → 看代码。</li>
-<li>看代码后必须<strong>关掉重写</strong>；抄的题标 <code>[抄]</code>，24h 后重做。</li>
-<li>一道题最多花 60min；超过就记错题、跳过，周末回炉。</li>
-</ul>
-<h2 id="monday-review">每周一固定回炉（2h）<a class="headerlink" href="#monday-review" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>分钟</th>
-<th>做什么</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>40</td>
-<td>重做本周错题（只做错题，不做新题）</td>
-</tr>
-<tr>
-<td>30</td>
-<td>默写本周 2 个模板</td>
-</tr>
-<tr>
-<td>30</td>
-<td>补 1–2 道加练 / 没做完的题</td>
-</tr>
-<tr>
-<td>20</td>
-<td>统计：新题 / 独立 AC / 错题数 / 下周重点</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>周一不补新课。没做完的顺延到周二，但<strong>不许用"赶进度"跳过回炉</strong>。</p>
-</blockquote>
-<h2 id="note-template">笔记模板<a class="headerlink" href="#note-template" title="Permanent link">&para;</a></h2>
-<h3 id="_5">为什么要改<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
-<p>原来的 1.1 写法是"<strong>结论 + 链接 + 模板</strong>"：</p>
-<blockquote>
-<p>关于快速排序其实需要了解的东西并不是很多，只需要知道其是 <strong>不稳定</strong> 排序算法
-默认情况下认为其复杂度为 O(nlogn)，在比较极端的构造下可以使其退化为 O(n^2)</p>
-</blockquote>
-<p>这段话没有错，但复习时救不了你：<strong>不稳定</strong>记住了，<code>l + r &gt;&gt; 1</code> 为什么取中点、为什么用 <code>j</code> 切、全相同数组为什么不死循环，还是要重新推一遍。
-笔记的作用不是"存知识"，是<strong>三个月后 30 秒内把当时的判断恢复出来</strong>。所以每一节只回答五个问题：</p>
-<ol>
-<li>什么题面信号会让我想到它？（<strong>识别</strong>）</li>
-<li>它在脑内是怎么跑的？哪条不变量保证它是对的？（<strong>心智模型</strong>）</li>
-<li>怎么写最短？（<strong>模板</strong>）</li>
-<li>我会在哪写错？（<strong>坑</strong>）</li>
-<li>什么时候不该用它？（<strong>选型</strong>）</li>
-</ol>
-<h3 id="_6">三种体量<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>体量</th>
-<th>什么时候用</th>
-<th>长度</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>完整版</strong></td>
-<td>第一次学这个知识点</td>
-<td>100–220 行</td>
-<td>九块全写，配图 + 证明口径 + 变体标签页</td>
-</tr>
-<tr>
-<td><strong>紧凑版</strong></td>
-<td>复习 / 大多数知识点</td>
-<td>≤ 50 行</td>
-<td>只留 30 秒版、坑表、题单、过关</td>
-</tr>
-<tr>
-<td><strong>速查卡</strong></td>
-<td>面试前一周</td>
-<td>一屏</td>
-<td>只留模板 + 选型表，打印出来</td>
-</tr>
-</tbody>
-</table>
-<p>完整版见 <a href="../01_Basic_Algorithms/#quick-sort">1.1 快速排序</a>；第 2–6 章全部用紧凑版。
-<strong>同一个知识点只写一次完整版</strong>，之后只往里补坑和变体，不重写。</p>
-<h3 id="_7">骨架（复制这段开始写）<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span>
-<span class="normal">62</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="gu">## 3.1 DFS 与 BFS · S {#dfs-bfs}</span>
-
-!!! abstract "30 秒版"
-<span class="w">    </span><span class="k">-</span><span class="w"> </span><span class="gs">**一句话**</span>：……
-<span class="w">    </span><span class="k">-</span><span class="w"> </span><span class="gs">**识别**</span>：题面出现 …… 时想到它
-<span class="w">    </span><span class="k">-</span><span class="w"> </span><span class="gs">**别用**</span>：…… 的情况
-<span class="w">    </span><span class="k">-</span><span class="w"> </span><span class="gs">**代价**</span>：时间 / 空间 / 稳定 / 递归深度
-<span class="w">    </span><span class="k">-</span><span class="w"> </span><span class="gs">**口诀**</span>：一句能背下来的话
-
-<span class="gu">### ① 心智模型（不变量）</span>
-
-![<span class="nt">一张图讲清算法在做什么</span>](<span class="na">images/xxx.svg</span>)
-
-<span class="ge">*图注：这张图在讲哪条不变量，别写"如图所示"。*</span>
-
-三行以内说清：每一步维持什么、什么时候停、为什么答案对。
-
-<span class="gu">### ② 模板（默写版）</span>
-
-<span class="sb">```cpp</span>
-<span class="c1">// ≤ 25 行，只留考场上真正要敲的</span>
-<span class="sb">```</span>
-
-三个"魔数"各一行注释：为什么是它，改成别的会怎样。
-
-<span class="gu">### ③ 坑</span>
-
-| 写法 | 症状 | 修法 |
-|---|---|---|
-|  |  |  |
-
-<span class="gu">### ④ 复杂度与正确性（面试 60 秒口径）</span>
-
-<span class="k">-</span><span class="w"> </span>递推 / 为什么：
-<span class="k">-</span><span class="w"> </span>期望 / 最坏 / 空间：
-<span class="k">-</span><span class="w"> </span>可以直接背的一段话：
-
-<span class="gu">### ⑤ 选型：什么时候不用它</span>
-
-| 需求 | 选 |
-|---|---|
-
-<span class="gu">### ⑥ 变体（用到再展开）</span>
-
-=== "变体 A"
-    一句话 + 关键代码 / 图
-
-<span class="gu">### ⑦ 题单</span>
-
-（按 L0–L3 写，带时间预算）
-
-<span class="gu">### ⑧ 过关（限时、可验证）</span>
-
-<span class="k">- [ ]</span> 8 分钟白纸默写，编译通过
-<span class="k">- [ ]</span> 口述：为什么是这个边界
-<span class="k">- [ ]</span> 手推一个小样例
-<span class="k">- [ ]</span> 15 分钟 AC 首题
-
-<span class="gu">### ⑨ 复盘</span>
-
-| 日期 | 卡点 | 一句话 |
-|---|---|---|
-</code></pre></div></td></tr></table></div>
-<h3 id="_8">每一块写什么<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>块</th>
-<th>写什么</th>
-<th>不写什么</th>
-<th>上限</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>30 秒版</td>
-<td>识别信号、反信号、复杂度、一句口诀</td>
-<td>定义、历史、教程腔</td>
-<td>5 行</td>
-</tr>
-<tr>
-<td>心智模型</td>
-<td>一张图 + 不变量 + 终止条件</td>
-<td>逐行念代码</td>
-<td>1 张图 + 3 行</td>
-</tr>
-<tr>
-<td>模板</td>
-<td>能默写的最小版本</td>
-<td>完整工程代码、<code>main</code>、<code>#include</code></td>
-<td>25 行</td>
-</tr>
-<tr>
-<td>坑</td>
-<td><strong>自己踩过的</strong>：现象 → 原因 → 修法</td>
-<td>教科书式"注意边界"</td>
-<td>6 行</td>
-</tr>
-<tr>
-<td>复杂度</td>
-<td>递推式 + 期望/最坏 + 60 秒口述</td>
-<td>严格数学证明</td>
-<td>5 行</td>
-</tr>
-<tr>
-<td>选型</td>
-<td>同类算法对照表（输入特征 → 选谁）</td>
-<td>大段科普</td>
-<td>1 张表</td>
-</tr>
-<tr>
-<td>变体</td>
-<td>只放"和主模板差在哪"</td>
-<td>重复贴一遍模板</td>
-<td>每个 ≤ 15 行</td>
-</tr>
-<tr>
-<td>题单</td>
-<td>L0–L3 + 时间预算 + <code>≡</code> / <code>↻</code></td>
-<td>十几道"延伸"堆在一起</td>
-<td>3–6 + 选做</td>
-</tr>
-<tr>
-<td>过关</td>
-<td>限时、可验证、能勾选</td>
-<td>"理解""熟悉""掌握"</td>
-<td>4–5 条</td>
-</tr>
-</tbody>
-</table>
-<h3 id="_9">五条写作规则<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
-<ol>
-<li><strong>先写识别信号，再写定义</strong>。定义查得到，识别信号查不到。</li>
-<li><strong>代码只留一个版本</strong>。其他变体写"和主模板差哪一行"，不要整段复制。</li>
-<li><strong>图必须有图注</strong>，图注写"这张图在讲什么不变量"，不写"如图所示"。</li>
-<li><strong>题解不进笔记</strong>。完整代码放 <code>Code/</code>，笔记里只写"卡点 + 一句话思路"。</li>
-<li><strong>过关项必须可验证</strong>。"理解快速排序"没法验证；"8 分钟白纸默写，编译通过"可以。</li>
-</ol>
-<h3 id="_10">自检清单<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 30 秒版里写了一条"什么时候<strong>不</strong>用它"</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 有一张图标出不变量，而不是只有代码</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 模板 ≤ 25 行，且每个魔数都有注释</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 坑表至少 2 行，且是<strong>我自己</strong>踩过的</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 复杂度能用 60 秒口述，不看笔记</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 选型表至少有一个对比对象</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 题单按 L0–L3 排序，带时间预算</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 过关项全部可验证、有限时</li>
-</ul>
-<h2 id="tests">八次章测试<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>时间</th>
-<th>内容</th>
-<th>限时</th>
-<th>通过标准</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>W2 D14（12/07）</td>
-<td>快排 / 归并 / 二分模板 + P2678</td>
-<td>60min</td>
-<td>3 个模板白纸无错；P2678 独立 AC</td>
-</tr>
-<tr>
-<td>2</td>
-<td>W5 D33（12/26）</td>
-<td>并查集 / 堆 / KMP next + LC 84</td>
-<td>60min</td>
-<td>3 个模板无错；LC 84 能讲清</td>
-</tr>
-<tr>
-<td>3</td>
-<td>W7 D48（01/10）</td>
-<td>最短路 / MST / 二分图各一道</td>
-<td>90min</td>
-<td>3 道独立 AC，或讲清思路</td>
-</tr>
-<tr>
-<td>4</td>
-<td>W8 D56（01/18）</td>
-<td>质数 / 约数 / phi / 快速幂 / exgcd</td>
-<td>40min</td>
-<td>5 个模板，允许 1 个边界错</td>
-</tr>
-<tr>
-<td>5</td>
-<td>W9 D61（01/24）</td>
-<td>组合数选型 + Nim + 01 背包</td>
-<td>40min</td>
-<td>能选对组合数求法；背包方向讲清</td>
-</tr>
-<tr>
-<td>6</td>
-<td>W10 D70（02/01）</td>
-<td>01 背包 / 完全背包 / LIS O(nlogn) / 区间 DP</td>
-<td>60min</td>
-<td>4 个模板无错</td>
-</tr>
-<tr>
-<td>7</td>
-<td>W11 D77（02/08）</td>
-<td>树形 DP / 状压 DP / 数位 DP</td>
-<td>60min</td>
-<td>3 个框架能独立写</td>
-</tr>
-<tr>
-<td>8</td>
-<td>W12 D82（02/13）</td>
-<td>2 道没见过的中等题</td>
-<td>90min</td>
-<td>独立 AC，或讲清完整思路</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>测试题优先从题单的<strong>选做</strong>里挑没做过的，不要用刚做过的题自欺欺人。
-测试当天不排新课；回炉照做。</p>
-</blockquote>
-<h2 id="ai-rules">AI 使用规则<a class="headerlink" href="#ai-rules" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>可以</th>
-<th>不可以</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>让 AI 给一个提示，不给代码</td>
-<td>直接要完整代码</td>
-</tr>
-<tr>
-<td>让 AI 检查你的代码错在哪</td>
-<td>把题解贴给 AI 让它"讲一遍"然后复制</td>
-</tr>
-<tr>
-<td>让 AI 解释模板为什么这么写</td>
-<td>用 AI 生成题解来"刷题数"</td>
-</tr>
-<tr>
-<td>让 AI 出 2 道变式题</td>
-<td>让 AI 替你写章测试</td>
-</tr>
-</tbody>
-</table>
-<p>判断标准：<strong>关掉 AI 后，能不能白纸写出来。</strong></p>
-<h2 id="fallback">降级与调整<a class="headerlink" href="#fallback" title="Permanent link">&para;</a></h2>
-<h3 id="_11">落后了怎么办<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>落后</th>
-<th>处理</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>≤ 3 天</td>
-<td>周末补，不砍内容</td>
-</tr>
-<tr>
-<td>1 周</td>
-<td>砍 B 级知识点的选做：高精度、欧拉、扩欧、CRT、高斯、容斥、博弈、数位 DP 只做必做</td>
-</tr>
-<tr>
-<td>2 周</td>
-<td>停新课 3 天，只回炉错题；然后从当前周继续，B 级标记"以后补"</td>
-</tr>
-<tr>
-<td>&gt; 2 周</td>
-<td>放弃"刷完"执念，保住：手撕 20 题 + 10 个最核心模板 + 项目</td>
-</tr>
-</tbody>
-</table>
-<h3 id="_12">什么不能砍 / 可以砍<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>不能砍</th>
-<th>可以砍（只做必做，不碰选做）</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>快排、归并、二分、前缀和/差分、双指针</td>
-<td>高精度、欧拉函数</td>
-</tr>
-<tr>
-<td>链表、栈队列/单调栈队列、并查集、堆、Hash</td>
-<td>扩欧、CRT、高斯消元</td>
-</tr>
-<tr>
-<td>DFS/BFS、拓扑、最短路、MST、二分图</td>
-<td>容斥、博弈、数位 DP、计数 DP</td>
-</tr>
-<tr>
-<td>背包、线性 DP、区间 DP、树形 DP、贪心</td>
-<td>多重背包的单调队列优化</td>
-</tr>
-</tbody>
-</table>
-<h3 id="12">如果 12 月要考研<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
-<ul>
-<li>11/24–12/21 <strong>不按本计划全速跑</strong>：每天 1h，只看模板 + 做 1 题，保持手感；不要用算法挤掉政治/专业课。</li>
-<li>考完（12/22）从 W3 开始，整体后移 3 周，结束延到 3 月初。</li>
-<li>直接砍上表"可以砍"的 B 级内容，只保 S 级 + 背包 / 线性 DP / 区间 DP。</li>
-</ul>
-<h2 id="interview-20">面试前 20 题<a class="headerlink" href="#interview-20" title="Permanent link">&para;</a></h2>
-<p>2 月每天手撕 1–2 道：</p>
-<p>206 反转链表 · 92 反转链表 II · 25 K 个一组翻转 · 146 LRU · 215 第 K 大 · 3 无重复最长子串 · 42 接雨水 · 200 岛屿数量 · 207 课程表 · 84 柱状图最大矩形 · 239 滑动窗口最大值 · 34 查找区间 · 56 合并区间 · 300 LIS · 72 编辑距离 · 322 零钱兑换 · 5 最长回文子串 · 124 二叉树最大路径和 · 55 跳跃游戏 · 1 两数之和</p>
-<blockquote>
-<p>这 20 题必须做到"看完题 5 分钟内开口讲思路，25 分钟内 AC"。</p>
-</blockquote>
-<p>另加 <strong>8 个手撕模板</strong>（白纸，不查）：快排 · 归并 + 逆序对 · 两种二分 · 并查集 · 堆 up/down · 拓扑排序 · Dijkstra 堆优化 · 01 背包一维。</p>
-<h2 id="progress">进度表<a class="headerlink" href="#progress" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>周</th>
-<th>章节</th>
-<th>必做</th>
-<th>独立 AC</th>
-<th>错题重做</th>
-<th>模板默写</th>
-<th>测试</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>W1</td>
-<td>1.1–1.6 上</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>—</td>
-</tr>
-<tr>
-<td>W2</td>
-<td>1.6–1.9</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>第 1 章</td>
-</tr>
-<tr>
-<td>W3</td>
-<td>2.1–2.2</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>—</td>
-</tr>
-<tr>
-<td>W4</td>
-<td>2.3–2.5</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>—</td>
-</tr>
-<tr>
-<td>W5</td>
-<td>2.6–2.8</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>第 2 章</td>
-</tr>
-<tr>
-<td>W6</td>
-<td>3.1–3.2</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>—</td>
-</tr>
-<tr>
-<td>W7</td>
-<td>3.3–3.5</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>第 3 章</td>
-</tr>
-<tr>
-<td>W8</td>
-<td>4.1–4.7</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>第 4 章（上）</td>
-</tr>
-<tr>
-<td>W9</td>
-<td>4.8–4.10 + 5.1.1</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>第 4 章（下）</td>
-</tr>
-<tr>
-<td>W10</td>
-<td>5.1.2–5.4</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>第 5 章（上）</td>
-</tr>
-<tr>
-<td>W11</td>
-<td>5.5–5.8</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>第 5 章（下）</td>
-</tr>
-<tr>
-<td>W12</td>
-<td>6.1–6.2 + 总测</td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td>总测试</td>
-</tr>
-</tbody>
-</table>
-<p><strong>只看两个数</strong>：</p>
-<ul>
-<li><strong>独立 AC 率</strong> = 独立 AC ÷ 新题。低于 50% → 刷太快了，回去补基础。</li>
-<li><strong>错题重做率</strong> = 已重做错题 ÷ 总错题。低于 80% → 在用新题逃避旧题。</li>
-</ul>
+  <h1>Hash</h1>
 
 
 
@@ -5887,8 +4192,7 @@
 
 
 
-  
-  
+
 
 
 
@@ -5896,6 +4200,8 @@
 
 
                 
+  
+
               </article>
             </div>
           
@@ -5914,6 +4220,8 @@
       </main>
       
         <footer class="md-footer">
+  
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5952,14 +4260,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

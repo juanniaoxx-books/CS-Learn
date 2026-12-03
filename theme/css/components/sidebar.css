@@ -6,6 +6,24 @@
     padding-top: .8rem;
 }
 
+/* 桌面端顶栏已经有站名和 logo，侧栏顶部的「Weary Bird」是重复信息 */
+@media screen and (min-width: 76.25em) {
+    .md-nav--primary > .md-nav__title {
+        display: none;
+    }
+}
+
+/*
+  侧栏宽度跟随视口（242–300px）：1440 屏从默认 242 涨到约 274，
+  长章节名少折行；同时给正文留够 860px，不会因为加宽侧栏变窄。
+*/
+@media screen and (min-width: 76.25em) {
+    .md-sidebar--primary,
+    .md-sidebar--secondary {
+        width: clamp(242px, 19vw, 300px);
+    }
+}
+
 /* ---------- 导航标题 ---------- */
 .md-nav__title {
     color: var(--text-3);
@@ -125,23 +143,209 @@
     }
 
     /*
-      侧栏折叠后，Material 的相邻选择器仍会给正文留下 1.2rem 的单边
-      margin，导致正文不居中；这里恢复 auto 居中。
+      折叠状态下允许正文稍微宽一点，但必须有上限：
+      之前用 84vw（1440px 屏幕约 1210px）会让一行超过 70 个汉字，
+      眼睛很难换行。这里收敛到 --maxw-content-wide。
+      只改正文容器，不动 .md-grid，避免首页网格也被限制。
     */
-    html.nav-collapsed .md-content > .md-content__inner,
-    html.toc-collapsed .md-content > .md-content__inner {
-        margin-left: auto !important;
-        margin-right: auto !important;
-    }
-
-    /* 折叠状态下放宽到 84vw，扣掉内边距后正文文字区约占浏览器宽度的 80% */
-    html.nav-collapsed.toc-collapsed .md-grid {
+    html.nav-collapsed .md-content__inner,
+    html.toc-collapsed .md-content__inner {
         max-width: var(--maxw-content-wide);
     }
+}
 
-    html.nav-collapsed.toc-collapsed .md-content__inner {
-        max-width: var(--maxw-content-wide);
+/* ========================================
+   侧栏分层导航（桌面端）
+   ========================================
+   桌面端不把整棵树缩进着铺开，而是一次只显示一层：
+   当前笔记所在文件夹的内容 + 面包屑。多层项目（如
+   kvcore）不会再出现「缩进把标题挤成三行」的问题。
+
+   原始 nav 树保留给移动端抽屉（Material 原生逐层进入），
+   桌面端隐藏。渲染逻辑见 components/nav-drill.js。
+   ======================================== */
+@media screen and (min-width: 76.25em) {
+    html.nav-scoped .md-nav--primary > .md-nav__list {
+        display: none;
     }
+}
+
+.nav-drill {
+    display: none;
+    padding: .1rem .55rem 1rem;
+}
+
+@media screen and (min-width: 76.25em) {
+    .nav-drill {
+        display: block;
+    }
+}
+
+/* ---------- 回到根目录 ---------- */
+.nav-drill__all {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    width: 100%;
+    margin-bottom: .5rem;
+    padding: .3rem .5rem;
+    font-family: inherit;
+    font-size: .7rem;
+    color: var(--text-3);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+    transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+.nav-drill__all:hover {
+    color: var(--text);
+    background: var(--bg-muted);
+    border-color: var(--border-strong);
+}
+
+.nav-drill__all-icon {
+    font-size: .95rem;
+    line-height: 1;
+}
+
+.nav-drill__root {
+    padding: .15rem .5rem .45rem;
+    font-size: .62rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-3);
+}
+
+/* ---------- 面包屑 ---------- */
+.nav-drill__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .18rem;
+    margin: 0 0 .55rem;
+    padding: 0 .1rem;
+    font-size: .68rem;
+    line-height: 1.5;
+    color: var(--text-3);
+}
+
+.nav-drill__crumb {
+    max-width: 9.5rem;
+    padding: 0;
+    overflow: hidden;
+    font-family: inherit;
+    font-size: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-2);
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.nav-drill__crumb:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.nav-drill__crumb.is-current {
+    color: var(--text-3);
+    cursor: default;
+}
+
+.nav-drill__sep {
+    color: var(--border-strong);
+}
+
+/* ---------- 当前层列表 ---------- */
+.nav-drill__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.nav-drill__row {
+    display: flex;
+    align-items: stretch;
+    border-radius: var(--radius-xs);
+}
+
+.nav-drill__row:hover {
+    background: var(--bg-muted);
+}
+
+.nav-drill__row.is-active {
+    background: var(--accent-soft);
+}
+
+.nav-drill__link {
+    flex: 1;
+    min-width: 0;
+    display: block;
+    padding: .38rem .5rem;
+    font-family: inherit;
+    font-size: .77rem;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--text-2);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+}
+
+.nav-drill__row:hover .nav-drill__link {
+    color: var(--text);
+}
+
+.nav-drill__row.is-active .nav-drill__link {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.nav-drill__link.is-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .4rem;
+}
+
+.nav-drill__link.is-group::after {
+    content: "›";
+    flex: none;
+    font-size: .95rem;
+    line-height: 1;
+    color: var(--text-3);
+}
+
+/* 有索引页的分组：文字去首页，右侧箭头进入下一层 */
+.nav-drill__more {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.9rem;
+    padding: 0;
+    color: var(--text-3);
+    background: none;
+    border: 0;
+    border-radius: var(--radius-xs);
+    cursor: pointer;
+}
+
+.nav-drill__more:hover {
+    color: var(--accent);
+    background: rgba(47, 109, 246, .10);
+}
+
+.nav-drill__more svg {
+    width: 14px;
+    height: 14px;
 }
 
 /* ========================================

@@ -1,7 +1,10 @@
 /**
  * ========================================
- * 首页逻辑：知识库卡片 · 筛选 · 排序 · 搜索
+ * 首页逻辑：知识库卡片 · 视图 · 筛选 · 排序 · 搜索
  * ========================================
+ *
+ * 默认只展示「已整理」的成稿笔记，避免一进站就是几百张
+ * 「规划中」的灰色卡片；想看书单时再切到「全部书目」。
  */
 
 (function () {
@@ -10,10 +13,14 @@
     if (window.__homeBooted) return;
     window.__homeBooted = true;
 
+    var PAGE_SIZE = 24;
+
     var topics = [];
+    var currentView = 'ready';      // ready | all
     var currentCate = 'all';
-    var currentSort = 'default';
+    var currentSort = 'updated-desc';
     var currentSearch = '';
+    var shown = PAGE_SIZE;
 
     var LEVEL = {
         beginner: { label: '入门', cls: 'beginner' },
@@ -58,6 +65,11 @@
             ? '<span class="topic-badge is-ready">已整理</span>'
             : '<span class="topic-badge is-planned">规划中</span>';
 
+        // 还没读的书打星没有意义，只在成稿卡片上显示评分
+        var stars = ready && t.stars
+            ? '<span class="topic-stars" aria-label="' + (t.stars || 0) + ' 星">' + starsHTML(t.stars) + '</span>'
+            : '';
+
         var inner =
             '<div class="topic-card__head">' +
                 thumb +
@@ -70,34 +82,90 @@
             '<p class="topic-intro">' + esc(t.intro) + '</p>' +
             '<div class="topic-meta">' +
                 '<span class="topic-level ' + level.cls + '">' + esc(level.label) + '</span>' +
-                '<span class="topic-stars" aria-label="' + (t.stars || 0) + ' 星">' + starsHTML(t.stars) + '</span>' +
+                stars +
             '</div>';
 
         var attrs = ' data-cate="' + esc(t.cate) + '" data-title="' + esc(t.title) + '"';
 
-        return ready
-            ? '<article class="topic-card"' + attrs + '>' +
-                  '<a class="topic-card__link" href="' + esc(base() + t.link) + '">' + inner + '</a>' +
-              '</article>'
-            : '<article class="topic-card is-planned"' + attrs + '>' +
+        if (!ready) {
+            return '<article class="topic-card is-planned"' + attrs + '>' +
                   '<div class="topic-card__link">' + inner + '</div>' +
+              '</article>';
+        }
+
+        var updated = t.updated
+            ? '<span class="topic-updated" title="' + esc(t.latestTitle || '') + '">更新于 ' + esc(t.updated) + '</span>'
+            : '<span class="topic-updated"></span>';
+        var latestHref = t.latestUrl ? base() + t.latestUrl : base() + t.link;
+        var latestButton = t.latestTitle && t.latestTitle !== t.title
+            ? '<a class="topic-latest" href="' + esc(latestHref) + '" title="' +
+                esc(t.latestTitle) + '">' +
+                '<svg class="topic-latest__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">' +
+                    '<circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.3"></circle>' +
+                    '<path d="M8 4.9V8l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path>' +
+                '</svg>' +
+                '<span class="topic-latest__text">最近：' + esc(t.latestTitle) + '</span>' +
+              '</a>'
+            : '';
+        var footer = '<div class="topic-card__footer">' + updated + '</div>';
+
+        return '<article class="topic-card"' + attrs + '>' +
+                  '<a class="topic-card__link" href="' + esc(base() + t.link) + '">' + inner + '</a>' +
+                  latestButton +
+                  footer +
               '</article>';
     }
 
-    function render(list) {
+    function emptyHTML() {
+        if (currentView === 'ready' && !currentSearch && currentCate === 'all') {
+            return '<div class="topic-empty">还没有成稿的笔记。切换到「全部书目」看看正在计划的课程。</div>';
+        }
+        if (currentView === 'ready') {
+            return '<div class="topic-empty">这个范围内还没有成稿的笔记。' +
+                '<button type="button" class="link-btn" data-switch-view="all">看看全部书目</button></div>';
+        }
+        return '<div class="topic-empty">没有找到匹配的条目，换个关键词试试。</div>';
+    }
+
+    function render(list, total) {
         var container = document.getElementById('topicContainer');
         if (!container) return;
 
-        if (!list.length) {
-            container.innerHTML =
-                '<div class="topic-empty">没有找到匹配的条目，换个关键词试试。</div>';
-            return;
+        if (!total) {
+            container.innerHTML = emptyHTML();
+        } else {
+            container.innerHTML = list.map(cardHTML).join('');
         }
 
-        container.innerHTML = list.map(cardHTML).join('');
+        // 空状态里的「看看全部书目」按钮
+        var switcher = container.querySelector('[data-switch-view]');
+        if (switcher) {
+            switcher.addEventListener('click', function () {
+                setView(switcher.getAttribute('data-switch-view'));
+            });
+        }
+
+        updateLoadMore(total);
     }
 
-    /* ---------- 统计 ---------- */
+    function updateLoadMore(total) {
+        var btn = document.getElementById('loadMore');
+        if (!btn) return;
+
+        var remaining = total - shown;
+        if (remaining > 0) {
+            btn.hidden = false;
+            btn.textContent = '显示更多（还有 ' + remaining + ' 本）';
+        } else {
+            btn.hidden = true;
+        }
+    }
+
+    /* ---------- 统计 / 文案 ---------- */
+    function readyCount() {
+        return topics.filter(function (t) { return t.ready === true; }).length;
+    }
+
     function updateStats() {
         var totalEl = document.getElementById('topicCount');
         var cateEl = document.getElementById('categoryCount');
@@ -111,9 +179,34 @@
             cateEl.textContent = Object.keys(set).length;
         }
 
-        if (readyEl) {
-            readyEl.textContent = topics.filter(function (t) { return t.ready === true; }).length;
+        if (readyEl) readyEl.textContent = readyCount();
+
+        var readyTab = document.getElementById('readyTabCount');
+        var allTab = document.getElementById('allTabCount');
+        if (readyTab) readyTab.textContent = readyCount();
+        if (allTab) allTab.textContent = topics.length;
+    }
+
+    function categoryLabel() {
+        var chip = document.querySelector('.chip[data-category].active');
+        return chip ? chip.textContent.trim() : '全部';
+    }
+
+    function updateSummary(total, readyNum) {
+        var el = document.getElementById('librarySummary');
+        if (!el) return;
+
+        if (currentSearch) {
+            el.textContent = '找到 ' + total + ' 条匹配的' +
+                (currentView === 'ready' ? '笔记' : '书目') + '。';
+            return;
         }
+
+        var prefix = currentCate !== 'all' ? categoryLabel() + ' · ' : '';
+        var orderText = currentSort === 'updated-desc' ? '按最近更新时间排序。' : '按当前排序。';
+        el.textContent = prefix + (currentView === 'ready'
+            ? '共 ' + total + ' 篇成稿笔记，' + orderText
+            : '共 ' + total + ' 本，其中 ' + readyNum + ' 本已成稿；虚线为计划中的书。');
     }
 
     /* ---------- 排序 ---------- */
@@ -131,8 +224,17 @@
                     return (DIFF_ORDER[b.difficulty] ?? -1) - (DIFF_ORDER[a.difficulty] ?? -1);
                 });
                 break;
+            case 'updated-desc':
+                out.sort(function (a, b) {
+                    var diff = (b.updatedTs || 0) - (a.updatedTs || 0);
+                    if (diff) return diff;
+                    return (b.ready === true ? 1 : 0) - (a.ready === true ? 1 : 0);
+                });
+                break;
             case 'stars-desc':
-                out.sort(function (a, b) { return (b.stars || 0) - (a.stars || 0); });
+                out.sort(function (a, b) {
+                    return (b.stars || 0) - (a.stars || 0);
+                });
                 break;
             case 'name-asc':
                 out.sort(function (a, b) { return a.title.localeCompare(b.title, 'zh-Hans-CN'); });
@@ -147,8 +249,13 @@
         return out;
     }
 
-    function apply() {
+    /* 按当前视图 / 分类 / 关键词过滤，返回排好序的列表 */
+    function filtered() {
         var list = topics;
+
+        if (currentView === 'ready') {
+            list = list.filter(function (t) { return t.ready === true; });
+        }
 
         if (currentCate !== 'all') {
             list = list.filter(function (t) { return t.cate === currentCate; });
@@ -161,7 +268,58 @@
             });
         }
 
-        render(sortList(list));
+        return sortList(list);
+    }
+
+    /* 条件变化：回到第一页 */
+    function apply() {
+        var sorted = filtered();
+        shown = PAGE_SIZE;
+
+        var readyNum = sorted.filter(function (t) { return t.ready === true; }).length;
+
+        render(sorted.slice(0, shown), sorted.length);
+        updateSummary(sorted.length, readyNum);
+
+        var sortBar = document.getElementById('sortBar');
+        if (sortBar) {
+            // 「已整理」只有几篇，排序没有意义，隐藏以免分散注意力
+            sortBar.hidden = currentView === 'ready';
+        }
+    }
+
+    /* 点「显示更多」：保留当前分页，多渲染一页 */
+    function loadMore() {
+        var sorted = filtered();
+        shown += PAGE_SIZE;
+        render(sorted.slice(0, shown), sorted.length);
+    }
+
+    /* ---------- 视图切换 ---------- */
+    function setView(view) {
+        if (view !== 'ready' && view !== 'all') return;
+        currentView = view;
+
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+            var active = btn.getAttribute('data-view') === view;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        apply();
+    }
+
+    function bindViewTabs() {
+        document.querySelectorAll('.view-tab').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setView(btn.getAttribute('data-view'));
+            });
+        });
+
+        var more = document.getElementById('loadMore');
+        if (more) {
+            more.addEventListener('click', loadMore);
+        }
     }
 
     /* ---------- 交互绑定 ---------- */
@@ -214,29 +372,49 @@
     }
 
     /* ---------- 数据加载 ---------- */
-    function loadData() {
-        var url = base() + '/theme/js/data/topics.json';
+    function fetchJSON(url, fallback) {
         return fetch(url, { cache: 'no-cache' })
             .then(function (r) {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
                 return r.json();
             })
             .catch(function (err) {
-                console.warn('[home] 知识库数据加载失败：', err);
-                return [];
+                console.warn('[home] 数据加载失败：', url, err);
+                return fallback;
             });
     }
 
+    function loadData() {
+        return Promise.all([
+            fetchJSON(base() + '/theme/js/data/topics.json', []),
+            fetchJSON(base() + '/theme/js/data/updates.json', { items: {} })
+        ]);
+    }
+
     function init() {
+        bindViewTabs();
         bindChips();
         bindSorts();
         bindSearch();
         bindBackToTop();
 
-        loadData().then(function (data) {
-            topics = Array.isArray(data) ? data : [];
+        loadData().then(function (result) {
+            var listData = result[0];
+            var updateData = result[1] || {};
+            var items = updateData.items || {};
+
+            topics = Array.isArray(listData) ? listData : [];
+            topics.forEach(function (topic) {
+                var update = items[topic.link];
+                if (!update) return;
+                topic.updated = update.updated;
+                topic.updatedTs = update.ts;
+                topic.latestUrl = update.latestUrl;
+                topic.latestTitle = update.latestTitle;
+            });
+
             updateStats();
-            apply();
+            setView('ready');
         });
     }
 

@@ -51,12 +51,19 @@
     --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
                  "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
                  "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono",
-                 Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* 正文用楷体：长时间阅读比黑体松弛。优先用本机安装的霞鹜文楷，
+       没有则退回宋体系（macOS / iOS 自带 Songti SC，Windows 落到 serif）。 */
+    --font-reading: "LXGW WenKai", "LXGW WenKai Screen",
+                    "Songti SC", "Noto Serif SC", "Source Han Serif SC",
+                    "SimSun", Georgia, serif;
+
+    --font-mono: "Fira Code", "JetBrains Mono", ui-monospace, SFMono-Regular,
+                 "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
     /* ---------- 布局 ---------- */
     --maxw-content:    860px;
-    --maxw-content-wide: 84vw;   /* 左右栏折叠后：容器 84vw，扣掉内边距后文字区约 80% */
+    --maxw-content-wide: 820px;  /* 左右栏都收起时也不放宽到不可读的行长（约 50 汉字） */
     --header-h:        60px;
     --transition:      .18s cubic-bezier(.4, 0, .2, 1);
 }

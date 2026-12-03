@@ -95,7 +95,7 @@
 /* ---------- 内页：手机 ---------- */
 @media screen and (max-width: 44.9375em) {
     .md-typeset {
-        font-size: .8rem;
+        font-size: .85rem;
     }
 
     .md-typeset h1 {

@@ -123,6 +123,15 @@
     transition: background-color var(--transition);
 }
 
+/* 0 star / 0 fork 对读者没有信息量，只留仓库入口 */
+.md-source__facts {
+    display: none;
+}
+
+.md-source__repository {
+    max-width: 11rem;
+}
+
 .md-source:hover {
     background: var(--bg-muted);
     opacity: 1;
@@ -163,14 +172,59 @@
     }
 }
 
-/* 侧栏展开时按钮高亮，折叠时保持普通图标色 */
-html:not(.nav-collapsed) .md-header__button[data-sidebar-toggle="nav"],
-html:not(.toc-collapsed) .md-header__button[data-sidebar-toggle="toc"] {
-    color: var(--accent);
-    background: var(--accent-soft);
+/*
+  侧栏开关平时保持中性色：默认展开后如果常亮强调色，顶栏会有两个
+  「按下去」的蓝色方块，反而看不出当前状态。状态交给 aria-pressed
+  与 title 提示，鼠标悬停时再给强调色。
+*/
+
+/* ---------- 顶栏：上一页 / 首页 ---------- */
+.md-page-nav {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 1px;
+    margin-right: .15rem;
 }
 
-html:not(.nav-collapsed) .md-header__button[data-sidebar-toggle="nav"]:hover,
-html:not(.toc-collapsed) .md-header__button[data-sidebar-toggle="toc"]:hover {
-    color: var(--accent-hover);
+.md-page-nav__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    padding: 0;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-xs);
+    opacity: .72;
+    transition: opacity var(--transition), background var(--transition);
+}
+
+.md-page-nav__btn:hover,
+.md-page-nav__btn:focus-visible {
+    opacity: 1;
+    background: var(--md-default-fg-color--lightest);
+    border-bottom: 0;
+}
+
+.md-page-nav__btn svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+}
+
+@media screen and (max-width: 30em) {
+    .md-page-nav__btn {
+        width: 1.55rem;
+        height: 1.55rem;
+    }
+
+    .md-page-nav__btn svg {
+        width: 15px;
+        height: 15px;
+    }
 }

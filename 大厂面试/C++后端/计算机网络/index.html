@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1647,8 +1661,6 @@
       
         
       
-        
-      
     
     
     
@@ -1704,34 +1716,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1944,8 +1928,6 @@
       
         
       
-        
-      
     
     
     
@@ -2001,34 +1983,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -5021,6 +4975,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -5029,9 +4984,9 @@
 
 
 <h1 id="_1">计算机网络<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>本章共 <strong>20 题</strong> ｜ 来源：腾讯 4 · 字节跳动 2 · 阿里巴巴 1 · 美团 1 · 通用高频 12</p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>题量 / 来源</strong>：本章共 <strong>20 题</strong> ｜ 来源：腾讯 4 · 字节跳动 2 · 阿里巴巴 1 · 美团 1 · 通用高频 12</p>
+</aside>
 <p>网络题的主线只有一条：一个连接从建立、收包、到被应用层处理。四家公司的差别在追问的层次——从 TCP 状态机，到 epoll 的内核数据结构，再到 RPC 框架里的线程分工。</p>
 <h2 id="_2">各公司问法<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
@@ -5072,50 +5027,62 @@
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：分层职责与常见协议的边界。</p>
-<p><strong>参考回答</strong>：
-1. TCP/IP 四层：链路层（以太网、ARP）、网络层（IP、ICMP）、传输层（TCP/UDP）、应用层（HTTP/DNS）。分层让每层只关心自己的职责，封装/解封装逐层加/去头。
-2. ARP：把 IP 解析成 MAC。同一网段内广播 <code>ARP request</code>，目标回 <code>ARP reply</code>，结果缓存（<code>ip neigh</code>）；跨网段时 ARP 解析的是网关 MAC。
-3. ICMP：传递控制/错误信息。<code>ping</code> 用 Echo Request/Reply；<code>traceroute</code> 利用 TTL 递减，逐跳收到 <code>Time Exceeded</code>；<code>ICMP unreachable</code> 用于路径 MTU 发现。
-4. NAT：修改 IP/端口实现内网地址复用。SNAT 让内网访问外网（conntrack 记录映射），DNAT 做端口映射/负载均衡；NAT 破坏了端到端语义，影响 P2P、IPsec、部分应用层协议。
-5. MTU/MSS：链路 MTU 1500，IP 分片或 TCP MSS 协商避免分片；PMTUD 依赖 ICMP，ICMP 被墙会导致「小包能通、大包不通」。
-6. 排查：<code>ip route</code>/<code>ip neigh</code> 看路由和 ARP，<code>ping</code>/<code>traceroute</code>/<code>mtr</code> 看连通性，<code>tcpdump</code> 抓包看封装，<code>conntrack -L</code> 看 NAT 表。</p>
-<p><strong>追问方向</strong>：
-- 同一网段和跨网段的 ARP 行为有什么区别？
-- NAT 环境下为什么 P2P 打洞需要 STUN？
-- 为什么 ICMP 被禁用会导致大包不通？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>TCP/IP 四层：链路层（以太网、ARP）、网络层（IP、ICMP）、传输层（TCP/UDP）、应用层（HTTP/DNS）。分层让每层只关心自己的职责，封装/解封装逐层加/去头。</li>
+<li>ARP：把 IP 解析成 MAC。同一网段内广播 <code>ARP request</code>，目标回 <code>ARP reply</code>，结果缓存（<code>ip neigh</code>）；跨网段时 ARP 解析的是网关 MAC。</li>
+<li>ICMP：传递控制/错误信息。<code>ping</code> 用 Echo Request/Reply；<code>traceroute</code> 利用 TTL 递减，逐跳收到 <code>Time Exceeded</code>；<code>ICMP unreachable</code> 用于路径 MTU 发现。</li>
+<li>NAT：修改 IP/端口实现内网地址复用。SNAT 让内网访问外网（conntrack 记录映射），DNAT 做端口映射/负载均衡；NAT 破坏了端到端语义，影响 P2P、IPsec、部分应用层协议。</li>
+<li>MTU/MSS：链路 MTU 1500，IP 分片或 TCP MSS 协商避免分片；PMTUD 依赖 ICMP，ICMP 被墙会导致「小包能通、大包不通」。</li>
+<li>排查：<code>ip route</code>/<code>ip neigh</code> 看路由和 ARP，<code>ping</code>/<code>traceroute</code>/<code>mtr</code> 看连通性，<code>tcpdump</code> 抓包看封装，<code>conntrack -L</code> 看 NAT 表。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>同一网段和跨网段的 ARP 行为有什么区别？</li>
+<li>NAT 环境下为什么 P2P 打洞需要 STUN？</li>
+<li>为什么 ICMP 被禁用会导致大包不通？</li>
+</ul>
 <h2 id="tcp">TCP 连接与状态<a class="headerlink" href="#tcp" title="Permanent link">&para;</a></h2>
 <h3 id="tcp_1">TCP 为什么是三次握手、四次挥手？<a class="headerlink" href="#tcp_1" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：序号同步、双向确认与半关闭语义。</p>
-<p><strong>参考回答</strong>：
-1. 三次握手：客户端发 <code>SYN(seq=x)</code>；服务端回 <code>SYN+ACK(seq=y, ack=x+1)</code>；客户端回 <code>ACK(ack=y+1)</code>。前两次确立了双方各自的初始序号（ISN），第三次让服务端确认「客户端收到了我的 SYN」。
-2. 两次不够：服务端无法确认客户端收到了自己的 SYN，也无法确认客户端的接收能力；更关键的是，网络中滞留的旧 SYN 可能让服务端建立一个客户端并不想要的连接。三次是最小可用的双向确认次数。
-3. 四次挥手：主动关闭方发 <code>FIN</code>，对方 <code>ACK</code>，此时进入半关闭（还能收数据）；对方数据发完后发 <code>FIN</code>，主动方 <code>ACK</code>，连接彻底关闭。因为 TCP 是全双工，两个方向要分别关闭，所以是四次。
-4. 主动关闭方最后进入 <code>TIME_WAIT</code>，等 2MSL（Linux 固定 60 秒）：保证最后的 ACK 能重传，并让旧连接的报文在网络中消亡，避免污染复用同一四元组的新连接。
-5. 握手队列：服务端有 SYN 队列（半连接）和 accept 队列（全连接），<code>tcp_max_syn_backlog</code> 和 <code>somaxconn</code> 分别影响两者；队列满时新 SYN 可能被丢弃，表现为连接超时。
-6. SYN Flood 攻击利用大量半连接占满 SYN 队列，防御手段是 SYN cookies（不保存半连接状态，把信息编码进 ISN）、限速、代理。</p>
-<p><strong>追问方向</strong>：
-- 第三次握手可以携带数据吗？前两次呢？
-- 为什么 TIME_WAIT 在主动关闭方，而不是被动方？
-- <code>accept</code> 队列满了，客户端会看到什么现象？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>三次握手：客户端发 <code>SYN(seq=x)</code>；服务端回 <code>SYN+ACK(seq=y, ack=x+1)</code>；客户端回 <code>ACK(ack=y+1)</code>。前两次确立了双方各自的初始序号（ISN），第三次让服务端确认「客户端收到了我的 SYN」。</li>
+<li>两次不够：服务端无法确认客户端收到了自己的 SYN，也无法确认客户端的接收能力；更关键的是，网络中滞留的旧 SYN 可能让服务端建立一个客户端并不想要的连接。三次是最小可用的双向确认次数。</li>
+<li>四次挥手：主动关闭方发 <code>FIN</code>，对方 <code>ACK</code>，此时进入半关闭（还能收数据）；对方数据发完后发 <code>FIN</code>，主动方 <code>ACK</code>，连接彻底关闭。因为 TCP 是全双工，两个方向要分别关闭，所以是四次。</li>
+<li>主动关闭方最后进入 <code>TIME_WAIT</code>，等 2MSL（Linux 固定 60 秒）：保证最后的 ACK 能重传，并让旧连接的报文在网络中消亡，避免污染复用同一四元组的新连接。</li>
+<li>握手队列：服务端有 SYN 队列（半连接）和 accept 队列（全连接），<code>tcp_max_syn_backlog</code> 和 <code>somaxconn</code> 分别影响两者；队列满时新 SYN 可能被丢弃，表现为连接超时。</li>
+<li>SYN Flood 攻击利用大量半连接占满 SYN 队列，防御手段是 SYN cookies（不保存半连接状态，把信息编码进 ISN）、限速、代理。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>第三次握手可以携带数据吗？前两次呢？</li>
+<li>为什么 TIME_WAIT 在主动关闭方，而不是被动方？</li>
+<li><code>accept</code> 队列满了，客户端会看到什么现象？</li>
+</ul>
 <h3 id="tcp_2">TCP 的可靠传输是怎么保证的？<a class="headerlink" href="#tcp_2" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：序号/确认、重传、滑动窗口与流量控制。</p>
-<p><strong>参考回答</strong>：
-1. 每个字节都有序号，接收方用累积确认（<code>ack=n</code> 表示 n 之前全部收到）告诉发送方进度；乱序到达的段先缓存，等缺口补齐再交付。
-2. 重传有两种触发：RTO 超时（基于 RTT 估计，Karn 算法排除重传样本）和快速重传（收到 3 个重复 ACK，说明后面有段到了、中间丢了）。SACK 让接收方告诉发送方「我收到了哪些区间」，减少不必要的重传。
-3. 滑动窗口：发送方维护发送窗口，窗口内未确认的段可以在途；接收方通过 <code>rwnd</code> 通告剩余缓冲，实现流量控制。<code>rwnd=0</code> 时发送方停发，靠零窗口探测包避免死锁。
-4. 拥塞控制另有一层 <code>cwnd</code>，实际发送窗口取 <code>min(rwnd, cwnd)</code>；丢包时 <code>cwnd</code> 收缩，避免把网络压垮。
-5. 校验和只能发现差错不能纠正；校验失败的段被丢弃，靠重传恢复。TCP 不保证「不重复」，应用层要自己做幂等。
-6. 经典坑：Nagle 算法（攒小包）和延迟 ACK（等 40ms 再确认）叠加会造成最多 40ms 的延迟，交互式业务要开 <code>TCP_NODELAY</code>。</p>
-<p><strong>追问方向</strong>：
-- RTO 是怎么计算的？为什么重传样本不能用于 RTT 估计？
-- 快速重传为什么是 3 个重复 ACK？
-- Nagle 和延迟 ACK 为什么会互相伤害？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>每个字节都有序号，接收方用累积确认（<code>ack=n</code> 表示 n 之前全部收到）告诉发送方进度；乱序到达的段先缓存，等缺口补齐再交付。</li>
+<li>重传有两种触发：RTO 超时（基于 RTT 估计，Karn 算法排除重传样本）和快速重传（收到 3 个重复 ACK，说明后面有段到了、中间丢了）。SACK 让接收方告诉发送方「我收到了哪些区间」，减少不必要的重传。</li>
+<li>滑动窗口：发送方维护发送窗口，窗口内未确认的段可以在途；接收方通过 <code>rwnd</code> 通告剩余缓冲，实现流量控制。<code>rwnd=0</code> 时发送方停发，靠零窗口探测包避免死锁。</li>
+<li>拥塞控制另有一层 <code>cwnd</code>，实际发送窗口取 <code>min(rwnd, cwnd)</code>；丢包时 <code>cwnd</code> 收缩，避免把网络压垮。</li>
+<li>校验和只能发现差错不能纠正；校验失败的段被丢弃，靠重传恢复。TCP 不保证「不重复」，应用层要自己做幂等。</li>
+<li>经典坑：Nagle 算法（攒小包）和延迟 ACK（等 40ms 再确认）叠加会造成最多 40ms 的延迟，交互式业务要开 <code>TCP_NODELAY</code>。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>RTO 是怎么计算的？为什么重传样本不能用于 RTT 估计？</li>
+<li>快速重传为什么是 3 个重复 ACK？</li>
+<li>Nagle 和延迟 ACK 为什么会互相伤害？</li>
+</ul>
 <h3 id="time_wait-close_wait">线上大量 TIME_WAIT 和 CLOSE_WAIT，分别怎么查、怎么处理？<a class="headerlink" href="#time_wait-close_wait" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
@@ -5171,164 +5138,204 @@
 <p>同题提示：上一题（腾讯）偏协议设计，本题是通用解法，重点是 HTTP / UDP 的边界差异。</p>
 </blockquote>
 <p><strong>考察点</strong>：字节流语义与常见帧格式。</p>
-<p><strong>参考回答</strong>：
-1. TCP 是字节流，不保留应用消息边界。发送方连续 <code>write</code> 可能被合并，大消息会被 MSS 切分；接收方一次 <code>read</code> 可能拿到多条消息，也可能只有半条。
-2. 解决方式：固定长度（简单、浪费）、长度字段（最常用，先读头再读体）、分隔符（如换行，需要转义）、自描述协议（Protobuf 仍需外层长度）。
-3. 实现要点：每个连接维护读缓冲；先保证 header 完整，解析出 body 长度，再判断缓冲是否够一个完整包；不够就继续读，够了切包，剩余字节留给下一轮。限制最大包长防 DoS。
-4. 常见错误：每次 <code>read</code> 当完整包解析；缓冲区只增不减；粘包时丢掉多余字节；长度字段没做字节序转换。
-5. HTTP 用 <code>Content-Length</code> 或 <code>Transfer-Encoding: chunked</code> 划边界；RPC 框架用「定长头 + 序列化体」。
-6. UDP 有消息边界，不存在粘包，但会丢包/乱序，可靠性要自己做。</p>
-<p><strong>追问方向</strong>：
-- 长度字段被伪造得很大，怎么防？
-- 分隔符方案怎么处理消息体里的分隔符？
-- 为什么 UDP 没有粘包？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>TCP 是字节流，不保留应用消息边界。发送方连续 <code>write</code> 可能被合并，大消息会被 MSS 切分；接收方一次 <code>read</code> 可能拿到多条消息，也可能只有半条。</li>
+<li>解决方式：固定长度（简单、浪费）、长度字段（最常用，先读头再读体）、分隔符（如换行，需要转义）、自描述协议（Protobuf 仍需外层长度）。</li>
+<li>实现要点：每个连接维护读缓冲；先保证 header 完整，解析出 body 长度，再判断缓冲是否够一个完整包；不够就继续读，够了切包，剩余字节留给下一轮。限制最大包长防 DoS。</li>
+<li>常见错误：每次 <code>read</code> 当完整包解析；缓冲区只增不减；粘包时丢掉多余字节；长度字段没做字节序转换。</li>
+<li>HTTP 用 <code>Content-Length</code> 或 <code>Transfer-Encoding: chunked</code> 划边界；RPC 框架用「定长头 + 序列化体」。</li>
+<li>UDP 有消息边界，不存在粘包，但会丢包/乱序，可靠性要自己做。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>长度字段被伪造得很大，怎么防？</li>
+<li>分隔符方案怎么处理消息体里的分隔符？</li>
+<li>为什么 UDP 没有粘包？</li>
+</ul>
 <h2 id="_6">拥塞控制与传输优化<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <h3 id="tcp_5">TCP 拥塞控制的四个阶段是什么？<a class="headerlink" href="#tcp_5" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：慢启动、拥塞避免、快重传、快恢复的切换条件。</p>
-<p><strong>参考回答</strong>：
-1. 慢启动：连接初期 <code>cwnd</code> 从 1 个 MSS 开始，每收到一个 ACK 就加一个 MSS，效果是每个 RTT 翻倍（指数增长），直到达到 <code>ssthresh</code>。
-2. 拥塞避免：超过 <code>ssthresh</code> 后改为每个 RTT 线性加 1 个 MSS（加性增），缓慢探测可用带宽。
-3. 超时重传：认为网络严重拥塞，<code>ssthresh = cwnd/2</code>，<code>cwnd</code> 重置为 1，重新慢启动。
-4. 快重传 + 快恢复：收到 3 个重复 ACK 时立即重传丢失段，<code>ssthresh = cwnd/2</code>，<code>cwnd = ssthresh</code>（或 <code>ssthresh+3</code>），进入拥塞避免而不是回到慢启动，避免吞吐骤降。
-5. 现代实现（CUBIC）用三次函数替代线性增长，更适合高带宽长时延；BBR 则改为基于带宽和 RTT 建模，不再把丢包当唯一信号。ECN 让路由器提前标记拥塞而不是靠丢包。
-6. 观测：<code>ss -i</code> 看 <code>cwnd</code>、<code>ssthresh</code>、<code>rtt</code>、<code>retrans</code>；<code>netstat -s</code> 看重传/超时计数。</p>
-<p><strong>追问方向</strong>：
-- 慢启动什么时候结束？<code>ssthresh</code> 初值是多少？
-- 快恢复为什么能把 <code>cwnd</code> 设为 <code>ssthresh</code> 而不是 1？
-- 为什么高带宽长时延链路更适合 CUBIC/BBR？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>慢启动：连接初期 <code>cwnd</code> 从 1 个 MSS 开始，每收到一个 ACK 就加一个 MSS，效果是每个 RTT 翻倍（指数增长），直到达到 <code>ssthresh</code>。</li>
+<li>拥塞避免：超过 <code>ssthresh</code> 后改为每个 RTT 线性加 1 个 MSS（加性增），缓慢探测可用带宽。</li>
+<li>超时重传：认为网络严重拥塞，<code>ssthresh = cwnd/2</code>，<code>cwnd</code> 重置为 1，重新慢启动。</li>
+<li>快重传 + 快恢复：收到 3 个重复 ACK 时立即重传丢失段，<code>ssthresh = cwnd/2</code>，<code>cwnd = ssthresh</code>（或 <code>ssthresh+3</code>），进入拥塞避免而不是回到慢启动，避免吞吐骤降。</li>
+<li>现代实现（CUBIC）用三次函数替代线性增长，更适合高带宽长时延；BBR 则改为基于带宽和 RTT 建模，不再把丢包当唯一信号。ECN 让路由器提前标记拥塞而不是靠丢包。</li>
+<li>观测：<code>ss -i</code> 看 <code>cwnd</code>、<code>ssthresh</code>、<code>rtt</code>、<code>retrans</code>；<code>netstat -s</code> 看重传/超时计数。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>慢启动什么时候结束？<code>ssthresh</code> 初值是多少？</li>
+<li>快恢复为什么能把 <code>cwnd</code> 设为 <code>ssthresh</code> 而不是 1？</li>
+<li>为什么高带宽长时延链路更适合 CUBIC/BBR？</li>
+</ul>
 <h3 id="tcp-bbr-cubic">TCP 拥塞控制是怎么工作的？BBR 和 CUBIC 的本质区别是什么？<a class="headerlink" href="#tcp-bbr-cubic" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：拥塞窗口的动态调整，以及基于丢包与基于模型的两种思路。</p>
-<p><strong>参考回答</strong>：
-1. 发送方维护拥塞窗口 <code>cwnd</code>，实际可发送量是 <code>min(cwnd, rwnd)</code>。慢启动阶段 <code>cwnd</code> 每个 RTT 翻倍（指数增长），到达 <code>ssthresh</code> 后进入拥塞避免，每个 RTT 线性加一。
-2. 丢包检测有两套：RTO 超时（严重，<code>ssthresh</code> 减半、<code>cwnd</code> 回到 1）；收到 3 个重复 ACK（快重传），立刻重传丢失段并进入快恢复，<code>ssthresh</code> 和 <code>cwnd</code> 减半。
-3. CUBIC 用三次函数控制窗口增长，比 Reno 更适合高带宽长时延链路，但本质仍是<strong>丢包即降窗</strong>：它把丢包当作拥塞信号，在随机丢包（无线、跨地域噪声）链路上会误判，吞吐上不去。
-4. BBR 不把丢包当信号，而是周期性测量两个量：瓶颈带宽 <code>BtlBw</code>（发送速率的上界）和最小 RTT <code>RTprop</code>，用 <code>pacing_rate = BtlBw × gain</code> 控制发送节奏，让 inflight 维持在 BDP 附近。它经历 Startup（指数探测）、Drain（排空队列）、ProbeBW（周期性探测更多带宽）、ProbeRTT（探测最小 RTT）四个阶段。
-5. BBR 的问题：与基于丢包的流共存时可能抢占带宽（公平性差）；在浅缓冲设备上表现好，但在深缓冲队列里 ProbeBW 会推高排队延迟（bufferbloat）；BBRv2 引入丢包/ECN 作为约束来缓解。
-6. 观测：<code>ss -i</code> 看 <code>cwnd</code>、<code>rtt</code>、<code>retrans</code>、<code>bbr</code> 状态；<code>sysctl net.ipv4.tcp_congestion_control</code> 看当前算法；<code>tc qdisc</code> 配 <code>fq</code> 让 pacing 生效。跨地域长肥管道（BDP 大）是 BBR 收益最明显的场景。</p>
-<p><strong>追问方向</strong>：
-- 为什么高丢包链路上 CUBIC 吞吐差？BBR 怎么绕开这个假设？
-- BBR 的公平性问题具体怎么表现？BBRv2 怎么改？
-- 服务端怎么验证换拥塞控制算法真的有效？（对比 P99 和重传率，而不是只看吞吐）</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>发送方维护拥塞窗口 <code>cwnd</code>，实际可发送量是 <code>min(cwnd, rwnd)</code>。慢启动阶段 <code>cwnd</code> 每个 RTT 翻倍（指数增长），到达 <code>ssthresh</code> 后进入拥塞避免，每个 RTT 线性加一。</li>
+<li>丢包检测有两套：RTO 超时（严重，<code>ssthresh</code> 减半、<code>cwnd</code> 回到 1）；收到 3 个重复 ACK（快重传），立刻重传丢失段并进入快恢复，<code>ssthresh</code> 和 <code>cwnd</code> 减半。</li>
+<li>CUBIC 用三次函数控制窗口增长，比 Reno 更适合高带宽长时延链路，但本质仍是<strong>丢包即降窗</strong>：它把丢包当作拥塞信号，在随机丢包（无线、跨地域噪声）链路上会误判，吞吐上不去。</li>
+<li>BBR 不把丢包当信号，而是周期性测量两个量：瓶颈带宽 <code>BtlBw</code>（发送速率的上界）和最小 RTT <code>RTprop</code>，用 <code>pacing_rate = BtlBw × gain</code> 控制发送节奏，让 inflight 维持在 BDP 附近。它经历 Startup（指数探测）、Drain（排空队列）、ProbeBW（周期性探测更多带宽）、ProbeRTT（探测最小 RTT）四个阶段。</li>
+<li>BBR 的问题：与基于丢包的流共存时可能抢占带宽（公平性差）；在浅缓冲设备上表现好，但在深缓冲队列里 ProbeBW 会推高排队延迟（bufferbloat）；BBRv2 引入丢包/ECN 作为约束来缓解。</li>
+<li>观测：<code>ss -i</code> 看 <code>cwnd</code>、<code>rtt</code>、<code>retrans</code>、<code>bbr</code> 状态；<code>sysctl net.ipv4.tcp_congestion_control</code> 看当前算法；<code>tc qdisc</code> 配 <code>fq</code> 让 pacing 生效。跨地域长肥管道（BDP 大）是 BBR 收益最明显的场景。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么高丢包链路上 CUBIC 吞吐差？BBR 怎么绕开这个假设？</li>
+<li>BBR 的公平性问题具体怎么表现？BBRv2 怎么改？</li>
+<li>服务端怎么验证换拥塞控制算法真的有效？（对比 P99 和重传率，而不是只看吞吐）</li>
+</ul>
 <h3 id="tcp-udp-quic-udp">TCP 和 UDP 的区别是什么？QUIC 为什么基于 UDP？<a class="headerlink" href="#tcp-udp-quic-udp" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：传输层语义差异，以及 QUIC 的设计动机。</p>
-<p><strong>参考回答</strong>：
-1. TCP 面向连接、可靠、有序、字节流、有流量/拥塞控制，代价是握手延迟、队头阻塞、内核协议栈处理开销；UDP 无连接、不可靠、有消息边界、开销小，适合实时音视频、游戏、DNS。
-2. QUIC 基于 UDP 实现，把可靠性、加密、多路复用都搬到用户态：建连只需 1-RTT（首次）或 0-RTT（会话恢复），TLS 1.3 内置，避免 TCP 三次握手 + TLS 握手的串行开销。
-3. QUIC 的流（stream）之间独立，一个流丢包不会阻塞其他流，解决了 TCP 的传输层队头阻塞；每个流有自己的流量控制。
-4. 连接迁移：QUIC 用 Connection ID 标识连接，而不是四元组，手机从 Wi-Fi 切到 4G 时连接不断。
-5. 用户态实现让拥塞控制、重传策略可以快速迭代，不受内核升级周期限制；代价是 CPU 开销（用户态加解密、分包）和部分网络设备对 UDP 的限制。
-6. HTTP/3 就是 HTTP over QUIC。选型：对延迟敏感、移动端、多流并发 → QUIC；需要兼容性/中间设备友好、简单可靠传输 → TCP。</p>
-<p><strong>追问方向</strong>：
-- QUIC 怎么做到 0-RTT？0-RTT 有什么重放风险？
-- QUIC 在用户态做可靠性，怎么处理 NAT 超时？
-- 为什么说 TCP 的队头阻塞在 HTTP/2 下更明显？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>TCP 面向连接、可靠、有序、字节流、有流量/拥塞控制，代价是握手延迟、队头阻塞、内核协议栈处理开销；UDP 无连接、不可靠、有消息边界、开销小，适合实时音视频、游戏、DNS。</li>
+<li>QUIC 基于 UDP 实现，把可靠性、加密、多路复用都搬到用户态：建连只需 1-RTT（首次）或 0-RTT（会话恢复），TLS 1.3 内置，避免 TCP 三次握手 + TLS 握手的串行开销。</li>
+<li>QUIC 的流（stream）之间独立，一个流丢包不会阻塞其他流，解决了 TCP 的传输层队头阻塞；每个流有自己的流量控制。</li>
+<li>连接迁移：QUIC 用 Connection ID 标识连接，而不是四元组，手机从 Wi-Fi 切到 4G 时连接不断。</li>
+<li>用户态实现让拥塞控制、重传策略可以快速迭代，不受内核升级周期限制；代价是 CPU 开销（用户态加解密、分包）和部分网络设备对 UDP 的限制。</li>
+<li>HTTP/3 就是 HTTP over QUIC。选型：对延迟敏感、移动端、多流并发 → QUIC；需要兼容性/中间设备友好、简单可靠传输 → TCP。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>QUIC 怎么做到 0-RTT？0-RTT 有什么重放风险？</li>
+<li>QUIC 在用户态做可靠性，怎么处理 NAT 超时？</li>
+<li>为什么说 TCP 的队头阻塞在 HTTP/2 下更明显？</li>
+</ul>
 <h3 id="dpdk">DPDK 为什么快？什么场景不该用它？<a class="headerlink" href="#dpdk" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：内核协议栈开销与用户态轮询的权衡。</p>
-<p><strong>参考回答</strong>：
-1. 内核收包路径的固定开销：硬中断/软中断、<code>sk_buff</code> 分配与拷贝、系统调用、socket 锁、协议栈分层。包越小、QPS 越高，这些固定成本占比越大。
-2. DPDK 的做法：PMD 驱动在用户态直接轮询网卡队列（无中断）、大页内存减少 TLB miss、CPU 绑核避免调度抖动、无锁 ring 在核间传递报文、零拷贝直接操作 DMA 描述符。
-3. 代价也很硬：轮询会<strong>独占 CPU 核</strong>（空闲时也 100%），需要自己实现或集成用户态 TCP/IP 栈（mTCP、F-Stack、VPP），失去内核的 socket API、netfilter、拥塞控制等成熟能力，运维和排障成本高。
-4. 适用：四层负载均衡、网关、NFV、DDoS 清洗这类「包转发为主、逻辑简单、追求 PPS」的场景。普通业务服务用 epoll + 批量读写 + 多队列通常已经够，盲目上 DPDK 会把开发成本翻几倍。
-5. 中间选项：AF_XDP 在内核驱动上做零拷贝但保留部分内核能力；XDP 在驱动层做快速丢弃/转发；<code>io_uring</code> 优化系统调用开销；这些都比全量 DPDK 温和。
-6. 选型要看瓶颈到底在不在协议栈：先用 <code>perf</code>/<code>/proc/softirqs</code> 确认是软中断打满还是业务逻辑慢，再决定是否绕过内核。</p>
-<p><strong>追问方向</strong>：
-- DPDK 的 ring 为什么能做到无锁？多生产者时怎么保证顺序？
-- 用户态协议栈怎么处理 TCP 重传和拥塞控制？
-- 100G 网卡下，内核协议栈的瓶颈通常出现在哪一层？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>内核收包路径的固定开销：硬中断/软中断、<code>sk_buff</code> 分配与拷贝、系统调用、socket 锁、协议栈分层。包越小、QPS 越高，这些固定成本占比越大。</li>
+<li>DPDK 的做法：PMD 驱动在用户态直接轮询网卡队列（无中断）、大页内存减少 TLB miss、CPU 绑核避免调度抖动、无锁 ring 在核间传递报文、零拷贝直接操作 DMA 描述符。</li>
+<li>代价也很硬：轮询会<strong>独占 CPU 核</strong>（空闲时也 100%），需要自己实现或集成用户态 TCP/IP 栈（mTCP、F-Stack、VPP），失去内核的 socket API、netfilter、拥塞控制等成熟能力，运维和排障成本高。</li>
+<li>适用：四层负载均衡、网关、NFV、DDoS 清洗这类「包转发为主、逻辑简单、追求 PPS」的场景。普通业务服务用 epoll + 批量读写 + 多队列通常已经够，盲目上 DPDK 会把开发成本翻几倍。</li>
+<li>中间选项：AF_XDP 在内核驱动上做零拷贝但保留部分内核能力；XDP 在驱动层做快速丢弃/转发；<code>io_uring</code> 优化系统调用开销；这些都比全量 DPDK 温和。</li>
+<li>选型要看瓶颈到底在不在协议栈：先用 <code>perf</code>/<code>/proc/softirqs</code> 确认是软中断打满还是业务逻辑慢，再决定是否绕过内核。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>DPDK 的 ring 为什么能做到无锁？多生产者时怎么保证顺序？</li>
+<li>用户态协议栈怎么处理 TCP 重传和拥塞控制？</li>
+<li>100G 网卡下，内核协议栈的瓶颈通常出现在哪一层？</li>
+</ul>
 <h2 id="_7">应用层协议<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <h3 id="http11http2http3">HTTP/1.1、HTTP/2、HTTP/3 分别解决了什么问题？<a class="headerlink" href="#http11http2http3" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：协议演进的主线：连接复用、多路复用、传输层改造。</p>
-<p><strong>参考回答</strong>：
-1. HTTP/1.0 默认短连接，每个请求一次 TCP 握手；HTTP/1.1 引入持久连接（keep-alive）、管道化（pipelining，实际因队头阻塞很少用）、分块传输（chunked）、<code>Host</code> 头支持虚拟主机。
-2. HTTP/1.1 的瓶颈是应用层队头阻塞：同一连接上前一个响应没回来，后面的请求只能等；浏览器用 6 个并发连接缓解，但带来额外握手和资源竞争。
-3. HTTP/2 用二进制分帧，把请求/响应拆成帧，在一条连接上多路复用；HPACK 压缩头部；支持流优先级。它解决了 HTTP 层的队头阻塞，但<strong>TCP 层</strong>的丢包仍会阻塞所有流。
-4. HTTP/3 把传输层换成 QUIC，流之间独立，彻底消除传输层队头阻塞；0-RTT/1-RTT 建连，连接迁移；头部压缩用 QPACK。
-5. 服务端取舍：HTTP/2 需要 TLS（浏览器强制）、连接数少但单连接压力大；HTTP/3 对 UDP 友好度、CPU、可观测性有要求，CDN/网关要单独支持。
-6. 排查时注意：HTTP/2 的 <code>RST_STREAM</code>、流控窗口、GOAWAY；HTTP/3 的 QUIC 丢包和 0-RTT 拒绝。</p>
-<p><strong>追问方向</strong>：
-- HTTP/2 的多路复用为什么还会队头阻塞？
-- HTTP/1.1 的管道化为什么没流行？
-- HTTP/3 的 0-RTT 重放怎么防？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>HTTP/1.0 默认短连接，每个请求一次 TCP 握手；HTTP/1.1 引入持久连接（keep-alive）、管道化（pipelining，实际因队头阻塞很少用）、分块传输（chunked）、<code>Host</code> 头支持虚拟主机。</li>
+<li>HTTP/1.1 的瓶颈是应用层队头阻塞：同一连接上前一个响应没回来，后面的请求只能等；浏览器用 6 个并发连接缓解，但带来额外握手和资源竞争。</li>
+<li>HTTP/2 用二进制分帧，把请求/响应拆成帧，在一条连接上多路复用；HPACK 压缩头部；支持流优先级。它解决了 HTTP 层的队头阻塞，但<strong>TCP 层</strong>的丢包仍会阻塞所有流。</li>
+<li>HTTP/3 把传输层换成 QUIC，流之间独立，彻底消除传输层队头阻塞；0-RTT/1-RTT 建连，连接迁移；头部压缩用 QPACK。</li>
+<li>服务端取舍：HTTP/2 需要 TLS（浏览器强制）、连接数少但单连接压力大；HTTP/3 对 UDP 友好度、CPU、可观测性有要求，CDN/网关要单独支持。</li>
+<li>排查时注意：HTTP/2 的 <code>RST_STREAM</code>、流控窗口、GOAWAY；HTTP/3 的 QUIC 丢包和 0-RTT 拒绝。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>HTTP/2 的多路复用为什么还会队头阻塞？</li>
+<li>HTTP/1.1 的管道化为什么没流行？</li>
+<li>HTTP/3 的 0-RTT 重放怎么防？</li>
+</ul>
 <h3 id="https-tls-13">HTTPS 的握手过程是怎样的？TLS 1.3 优化了什么？<a class="headerlink" href="#https-tls-13" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：证书验证、密钥交换与前向安全。</p>
-<p><strong>参考回答</strong>：
-1. TLS 1.2 完整握手（ECDHE）：客户端 <code>ClientHello</code>（支持的套件、随机数、SNI）→ 服务端 <code>ServerHello</code>（选套件、随机数）+ <code>Certificate</code> + <code>ServerKeyExchange</code>（ECDHE 参数 + 签名）→ 客户端验证证书链、生成预主密钥并用服务端公钥加密/或直接 ECDHE 协商 → <code>ChangeCipherSpec</code> + <code>Finished</code> → 服务端 <code>Finished</code>。共 2-RTT。
-2. 证书验证：客户端用内置 CA 公钥验证证书链签名，检查域名（SAN）、有效期、吊销状态（OCSP/CRL）；证书链必须能追到受信根。
-3. TLS 1.3 把密钥交换统一成 (EC)DHE，删掉 RSA 密钥传输和一堆弱套件，握手压缩到 1-RTT；支持 0-RTT（会话恢复时用预共享密钥直接发数据，但有重放风险）。
-4. 前向安全：每次连接用临时 ECDHE 密钥，服务端私钥泄露也无法解密历史流量；TLS 1.2 的 RSA 密钥传输没有这个性质。
-5. 其他要点：SNI 让一个 IP 托管多个域名（明文，ECH 可加密）；ALPN 协商 HTTP/2；会话恢复用 session ticket/PSK；mTLS 双向证书认证。
-6. 性能：TLS 握手有 CPU 开销（尤其 RSA），ECDHE 较快；会话复用、OCSP stapling、TLS 1.3、硬件加速都能降低延迟。</p>
-<p><strong>追问方向</strong>：
-- TLS 1.3 为什么删掉了 RSA 密钥交换？
-- 0-RTT 的重放攻击怎么防？
-- 证书链中中间证书缺失会怎样？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>TLS 1.2 完整握手（ECDHE）：客户端 <code>ClientHello</code>（支持的套件、随机数、SNI）→ 服务端 <code>ServerHello</code>（选套件、随机数）+ <code>Certificate</code> + <code>ServerKeyExchange</code>（ECDHE 参数 + 签名）→ 客户端验证证书链、生成预主密钥并用服务端公钥加密/或直接 ECDHE 协商 → <code>ChangeCipherSpec</code> + <code>Finished</code> → 服务端 <code>Finished</code>。共 2-RTT。</li>
+<li>证书验证：客户端用内置 CA 公钥验证证书链签名，检查域名（SAN）、有效期、吊销状态（OCSP/CRL）；证书链必须能追到受信根。</li>
+<li>TLS 1.3 把密钥交换统一成 (EC)DHE，删掉 RSA 密钥传输和一堆弱套件，握手压缩到 1-RTT；支持 0-RTT（会话恢复时用预共享密钥直接发数据，但有重放风险）。</li>
+<li>前向安全：每次连接用临时 ECDHE 密钥，服务端私钥泄露也无法解密历史流量；TLS 1.2 的 RSA 密钥传输没有这个性质。</li>
+<li>其他要点：SNI 让一个 IP 托管多个域名（明文，ECH 可加密）；ALPN 协商 HTTP/2；会话恢复用 session ticket/PSK；mTLS 双向证书认证。</li>
+<li>性能：TLS 握手有 CPU 开销（尤其 RSA），ECDHE 较快；会话复用、OCSP stapling、TLS 1.3、硬件加速都能降低延迟。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>TLS 1.3 为什么删掉了 RSA 密钥交换？</li>
+<li>0-RTT 的重放攻击怎么防？</li>
+<li>证书链中中间证书缺失会怎样？</li>
+</ul>
 <h3 id="dns-cdn">DNS 解析的过程是怎样的？CDN 怎么把用户调度到最近节点？<a class="headerlink" href="#dns-cdn" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：递归/迭代查询、缓存层次，以及 CDN 的调度与回源。</p>
-<p><strong>参考回答</strong>：
-1. 浏览器先查自身 DNS 缓存、系统缓存、hosts 文件，未命中才向本地 DNS 服务器（递归解析器）发起查询；递归解析器再依次问根服务器、顶级域（.com）、权威 DNS，拿到 A/AAAA 记录后逐级缓存，TTL 到期失效。
-2. 递归查询是「你帮我查到底」，迭代查询是「你告诉我下一步问谁」；客户端到本地 DNS 通常是递归，本地 DNS 到根/TLD 是迭代。
-3. DNS 主要走 UDP 53；响应超过 512 字节或做区域传送时用 TCP；<code>TC</code> 标志表示截断，客户端会重试 TCP。DoH/DoT 用 HTTPS/TLS 加密查询，防劫持。
-4. CDN 调度：业务域名 CNAME 到 CDN 的调度域名，CDN 的权威 DNS/GSLB 根据用户 IP（可带 EDNS Client Subnet 拿到更精确的网段）、运营商、节点负载、健康状态返回最优节点 IP；大型 CDN 还用 anycast 让同一 IP 在不同地区落到不同机房。
-5. 回源：节点未命中时按缓存键（URL + 可变参数）回源站，回源可走专线/长连接；缓存策略由 <code>Cache-Control</code>/<code>Expires</code> 决定，刷新用 purge/预热。
-6. 常见问题：DNS 劫持（用 DoH/HTTPDNS）、TTL 太长导致调度不灵、CNAME 链路过长增加解析延迟、跨运营商访问慢（调度不准）。</p>
-<p><strong>追问方向</strong>：
-- 递归查询和迭代查询的区别？分别由谁发起？
-- CDN 的缓存键怎么设计？带签名的 URL 怎么缓存？
-- HTTPDNS 解决了什么问题？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>浏览器先查自身 DNS 缓存、系统缓存、hosts 文件，未命中才向本地 DNS 服务器（递归解析器）发起查询；递归解析器再依次问根服务器、顶级域（.com）、权威 DNS，拿到 A/AAAA 记录后逐级缓存，TTL 到期失效。</li>
+<li>递归查询是「你帮我查到底」，迭代查询是「你告诉我下一步问谁」；客户端到本地 DNS 通常是递归，本地 DNS 到根/TLD 是迭代。</li>
+<li>DNS 主要走 UDP 53；响应超过 512 字节或做区域传送时用 TCP；<code>TC</code> 标志表示截断，客户端会重试 TCP。DoH/DoT 用 HTTPS/TLS 加密查询，防劫持。</li>
+<li>CDN 调度：业务域名 CNAME 到 CDN 的调度域名，CDN 的权威 DNS/GSLB 根据用户 IP（可带 EDNS Client Subnet 拿到更精确的网段）、运营商、节点负载、健康状态返回最优节点 IP；大型 CDN 还用 anycast 让同一 IP 在不同地区落到不同机房。</li>
+<li>回源：节点未命中时按缓存键（URL + 可变参数）回源站，回源可走专线/长连接；缓存策略由 <code>Cache-Control</code>/<code>Expires</code> 决定，刷新用 purge/预热。</li>
+<li>常见问题：DNS 劫持（用 DoH/HTTPDNS）、TTL 太长导致调度不灵、CNAME 链路过长增加解析延迟、跨运营商访问慢（调度不准）。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>递归查询和迭代查询的区别？分别由谁发起？</li>
+<li>CDN 的缓存键怎么设计？带签名的 URL 怎么缓存？</li>
+<li>HTTPDNS 解决了什么问题？</li>
+</ul>
 <h3 id="url">从输入 URL 到页面展示，网络层面发生了什么？<a class="headerlink" href="#url" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：DNS、连接建立、HTTP 交互与浏览器缓存。</p>
-<p><strong>参考回答</strong>：
-1. 解析 URL，查浏览器缓存/Service Worker；命中强缓存直接返回，否则进入网络请求。
-2. DNS 解析：浏览器缓存 → 系统缓存 → hosts → 本地 DNS 服务器递归查询（根 → 顶级域 → 权威 DNS），拿到 IP；CDN 场景下权威 DNS 返回 CNAME，由 GSLB 按地域/运营商/负载返回最近节点。
-3. 建立连接：TCP 三次握手；HTTPS 再做 TLS 握手（TLS 1.3 约 1-RTT）；HTTP/2 走 ALPN 协商；如果命中连接池则复用。
-4. 发送 HTTP 请求（方法、路径、头、Cookie），服务端处理（负载均衡 → 应用 → 缓存/DB），返回响应；浏览器根据 <code>Cache-Control</code>/<code>ETag</code> 决定缓存。
-5. 浏览器解析 HTML，遇到静态资源再发起请求，可能复用同一连接（HTTP/2 多路复用）；渲染、JS 执行、布局绘制。
-6. 优化点：DNS 预解析、连接复用、CDN、HTTP/&#8532;、压缩、缓存、减少重定向、TLS 会话复用。</p>
-<p><strong>追问方向</strong>：
-- DNS 解析用了 UDP 还是 TCP？什么时候用 TCP？
-- CDN 是怎么把用户调度到最近节点的？
-- HTTP 缓存里 <code>Cache-Control</code> 和 <code>ETag</code> 怎么配合？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>解析 URL，查浏览器缓存/Service Worker；命中强缓存直接返回，否则进入网络请求。</li>
+<li>DNS 解析：浏览器缓存 → 系统缓存 → hosts → 本地 DNS 服务器递归查询（根 → 顶级域 → 权威 DNS），拿到 IP；CDN 场景下权威 DNS 返回 CNAME，由 GSLB 按地域/运营商/负载返回最近节点。</li>
+<li>建立连接：TCP 三次握手；HTTPS 再做 TLS 握手（TLS 1.3 约 1-RTT）；HTTP/2 走 ALPN 协商；如果命中连接池则复用。</li>
+<li>发送 HTTP 请求（方法、路径、头、Cookie），服务端处理（负载均衡 → 应用 → 缓存/DB），返回响应；浏览器根据 <code>Cache-Control</code>/<code>ETag</code> 决定缓存。</li>
+<li>浏览器解析 HTML，遇到静态资源再发起请求，可能复用同一连接（HTTP/2 多路复用）；渲染、JS 执行、布局绘制。</li>
+<li>优化点：DNS 预解析、连接复用、CDN、HTTP/&#8532;、压缩、缓存、减少重定向、TLS 会话复用。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>DNS 解析用了 UDP 还是 TCP？什么时候用 TCP？</li>
+<li>CDN 是怎么把用户调度到最近节点的？</li>
+<li>HTTP 缓存里 <code>Cache-Control</code> 和 <code>ETag</code> 怎么配合？</li>
+</ul>
 <h2 id="io">IO 多路复用与收包路径<a class="headerlink" href="#io" title="Permanent link">&para;</a></h2>
 <h3 id="selectpollepoll">select、poll、epoll 的区别是什么？<a class="headerlink" href="#selectpollepoll" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：fd 集合管理方式、就绪通知机制与复杂度。</p>
-<p><strong>参考回答</strong>：
-1. <code>select</code> 用位图 <code>fd_set</code> 传 fd，上限 <code>FD_SETSIZE</code>（通常 1024）；每次调用要把集合从用户态拷到内核，返回后还要遍历所有 fd 找就绪的，复杂度 O(n)。
-2. <code>poll</code> 用 <code>pollfd</code> 数组，没有 1024 上限，但同样是每次全量拷贝 + O(n) 遍历；<code>revents</code> 由内核填写。
-3. <code>epoll</code> 用 <code>epoll_ctl</code> 把 fd 注册进内核的红黑树，<code>epoll_wait</code> 只返回就绪链表里的 fd，复杂度 O(就绪数)；fd 只需注册一次，不需要每次拷贝整个集合。
-4. 触发模式：LT（水平触发）只要可读就一直通知，编程简单；ET（边缘触发）只在状态变化时通知一次，必须非阻塞 + 循环读到 <code>EAGAIN</code>，否则会漏事件。
-5. 其他：<code>EPOLLONESHOT</code> 让 fd 只通知一次，处理完要重新注册，适合多线程避免同一连接被并发处理；<code>EPOLLEXCLUSIVE</code> 缓解多进程 accept 惊群；epoll 不能监听普通文件。
-6. 选择：连接数少、跨平台 → <code>poll</code>；Linux 高并发 → <code>epoll</code>；FreeBSD → <code>kqueue</code>。<code>select</code> 基本只用于兼容老代码。</p>
-<p><strong>追问方向</strong>：
-- epoll 为什么不需要每次拷贝 fd 集合？
-- LT 和 ET 分别适合什么场景？
-- <code>epoll_wait</code> 返回的事件数小于注册数，是为什么？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li><code>select</code> 用位图 <code>fd_set</code> 传 fd，上限 <code>FD_SETSIZE</code>（通常 1024）；每次调用要把集合从用户态拷到内核，返回后还要遍历所有 fd 找就绪的，复杂度 O(n)。</li>
+<li><code>poll</code> 用 <code>pollfd</code> 数组，没有 1024 上限，但同样是每次全量拷贝 + O(n) 遍历；<code>revents</code> 由内核填写。</li>
+<li><code>epoll</code> 用 <code>epoll_ctl</code> 把 fd 注册进内核的红黑树，<code>epoll_wait</code> 只返回就绪链表里的 fd，复杂度 O(就绪数)；fd 只需注册一次，不需要每次拷贝整个集合。</li>
+<li>触发模式：LT（水平触发）只要可读就一直通知，编程简单；ET（边缘触发）只在状态变化时通知一次，必须非阻塞 + 循环读到 <code>EAGAIN</code>，否则会漏事件。</li>
+<li>其他：<code>EPOLLONESHOT</code> 让 fd 只通知一次，处理完要重新注册，适合多线程避免同一连接被并发处理；<code>EPOLLEXCLUSIVE</code> 缓解多进程 accept 惊群；epoll 不能监听普通文件。</li>
+<li>选择：连接数少、跨平台 → <code>poll</code>；Linux 高并发 → <code>epoll</code>；FreeBSD → <code>kqueue</code>。<code>select</code> 基本只用于兼容老代码。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>epoll 为什么不需要每次拷贝 fd 集合？</li>
+<li>LT 和 ET 分别适合什么场景？</li>
+<li><code>epoll_wait</code> 返回的事件数小于注册数，是为什么？</li>
+</ul>
 <h3 id="epoll-et">epoll 的内核实现是怎样的？ET 模式为什么会漏事件？<a class="headerlink" href="#epoll-et" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
@@ -5375,49 +5382,61 @@
 <p>来源：阿里巴巴 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：连接生命周期管理、心跳语义与重连退避。</p>
-<p><strong>参考回答</strong>：
-1. 连接池的核心参数：最大连接数、最小空闲、最大空闲、获取超时、空闲检测周期、最大存活时间。借出时做健康检查（<code>getsockopt(SO_ERROR)</code> 或轻量 ping），归还时清理残留数据，避免把半包连接放回池里。
-2. 长连接保活有两层：TCP keepalive（默认 2 小时，<code>tcp_keepalive_time/intvl/probes</code> 可调）只能探测链路死活，粒度太粗；应用层心跳（如 30 秒一次 ping/pong）能更快发现半开连接，还能携带负载信息。
-3. 心跳设计要避免「心跳把连接打满」：空闲连接才发心跳，有业务流量时抑制；心跳超时判定要留出网络抖动余量（连续 3 次失败再断开）；心跳包要小，避免 Nagle 延迟（<code>TCP_NODELAY</code>）。
-4. 断线重连：指数退避 + 随机抖动（如 1s、2s、4s…上限 30s，抖动 ±20%），避免大量客户端在同一时刻重连把服务端打垮；重连成功后要重新注册/鉴权，并做一次全量状态同步。
-5. 服务端侧：优雅关闭时先摘流量、发关闭帧、等在途请求完成；连接数要有上限和降级策略，避免被重连风暴打满 fd。
-6. 连接池与多路复用：RPC 场景常用「一个连接上多路复用多个请求」（序列号匹配响应），减少连接数；但要注意队头阻塞和单连接带宽上限，按需开多个连接。</p>
-<p><strong>追问方向</strong>：
-- TCP keepalive 和应用层心跳各自的适用场景？
-- 重连风暴除了退避还能怎么防？（令牌桶限流、服务端 admission control、DNS 缓存）
-- 连接池里的连接被对端 RST 了，池怎么感知？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>连接池的核心参数：最大连接数、最小空闲、最大空闲、获取超时、空闲检测周期、最大存活时间。借出时做健康检查（<code>getsockopt(SO_ERROR)</code> 或轻量 ping），归还时清理残留数据，避免把半包连接放回池里。</li>
+<li>长连接保活有两层：TCP keepalive（默认 2 小时，<code>tcp_keepalive_time/intvl/probes</code> 可调）只能探测链路死活，粒度太粗；应用层心跳（如 30 秒一次 ping/pong）能更快发现半开连接，还能携带负载信息。</li>
+<li>心跳设计要避免「心跳把连接打满」：空闲连接才发心跳，有业务流量时抑制；心跳超时判定要留出网络抖动余量（连续 3 次失败再断开）；心跳包要小，避免 Nagle 延迟（<code>TCP_NODELAY</code>）。</li>
+<li>断线重连：指数退避 + 随机抖动（如 1s、2s、4s…上限 30s，抖动 ±20%），避免大量客户端在同一时刻重连把服务端打垮；重连成功后要重新注册/鉴权，并做一次全量状态同步。</li>
+<li>服务端侧：优雅关闭时先摘流量、发关闭帧、等在途请求完成；连接数要有上限和降级策略，避免被重连风暴打满 fd。</li>
+<li>连接池与多路复用：RPC 场景常用「一个连接上多路复用多个请求」（序列号匹配响应），减少连接数；但要注意队头阻塞和单连接带宽上限，按需开多个连接。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>TCP keepalive 和应用层心跳各自的适用场景？</li>
+<li>重连风暴除了退避还能怎么防？（令牌桶限流、服务端 admission control、DNS 缓存）</li>
+<li>连接池里的连接被对端 RST 了，池怎么感知？</li>
+</ul>
 <h3 id="tcp-keepalive">长连接怎么保活？心跳和 TCP keepalive 怎么选？<a class="headerlink" href="#tcp-keepalive" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：连接存活检测、半开连接与重连策略。</p>
-<p><strong>参考回答</strong>：
-1. 长连接的目的是省掉反复握手和 TLS 协商；代价是要检测「假死」连接（对端进程崩溃、NAT 表项过期、网络中断但没发 RST）。
-2. TCP keepalive 由内核发探测包，默认空闲 2 小时才开始，<code>tcp_keepalive_time/intvl/probes</code> 可调；它只能探测链路，不能反映应用是否健康，且粒度粗。
-3. 应用层心跳更可控：空闲时每 30 秒发 ping，连续 3 次没 pong 就断开；心跳可以携带负载、版本、鉴权信息，也便于服务端统计。
-4. 设计要点：有业务流量时抑制心跳；心跳包要小并设 <code>TCP_NODELAY</code>；超时阈值要大于网络抖动；服务端要能主动踢掉空闲连接（时间轮）。
-5. 断线重连：指数退避 + 随机抖动，避免重连风暴；重连后重新注册/鉴权/同步状态；客户端要区分「可重试」和「不可重试」错误。
-6. 协议层支持：HTTP/2 有 PING 帧和 GOAWAY，WebSocket 有 ping/pong 控制帧，MQTT 有 keepalive；用现成协议的优先用协议自带机制。</p>
-<p><strong>追问方向</strong>：
-- NAT 表项一般多久过期？和心跳间隔怎么配合？
-- 为什么 TCP keepalive 默认 2 小时？
-- 服务端重启时怎么让客户端平滑重连？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>长连接的目的是省掉反复握手和 TLS 协商；代价是要检测「假死」连接（对端进程崩溃、NAT 表项过期、网络中断但没发 RST）。</li>
+<li>TCP keepalive 由内核发探测包，默认空闲 2 小时才开始，<code>tcp_keepalive_time/intvl/probes</code> 可调；它只能探测链路，不能反映应用是否健康，且粒度粗。</li>
+<li>应用层心跳更可控：空闲时每 30 秒发 ping，连续 3 次没 pong 就断开；心跳可以携带负载、版本、鉴权信息，也便于服务端统计。</li>
+<li>设计要点：有业务流量时抑制心跳；心跳包要小并设 <code>TCP_NODELAY</code>；超时阈值要大于网络抖动；服务端要能主动踢掉空闲连接（时间轮）。</li>
+<li>断线重连：指数退避 + 随机抖动，避免重连风暴；重连后重新注册/鉴权/同步状态；客户端要区分「可重试」和「不可重试」错误。</li>
+<li>协议层支持：HTTP/2 有 PING 帧和 GOAWAY，WebSocket 有 ping/pong 控制帧，MQTT 有 keepalive；用现成协议的优先用协议自带机制。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>NAT 表项一般多久过期？和心跳间隔怎么配合？</li>
+<li>为什么 TCP keepalive 默认 2 小时？</li>
+<li>服务端重启时怎么让客户端平滑重连？</li>
+</ul>
 <h3 id="so_reuseport-accept">SO_REUSEPORT 为什么能缓解 accept 惊群？它有什么副作用？<a class="headerlink" href="#so_reuseport-accept" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：美团 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：多进程监听的分流机制与连接归属。</p>
-<p><strong>参考回答</strong>：
-1. 传统多进程共享同一个 listen fd 时，新连接到达会唤醒所有阻塞在 <code>accept</code> 的进程，只有一个能拿到连接，其余白跑一趟，这就是 accept 惊群。内核后来加了等待队列互斥唤醒，但仍可能有无效唤醒。
-2. <code>SO_REUSEPORT</code> 让每个进程<strong>各自 bind 同一个端口</strong>（需同 UID、都在 bind 前设置），内核维护一组监听 socket，按四元组哈希把新连接分给其中一个，天然没有惊群，还顺带做了负载均衡。
-3. 副作用一：哈希可能不均，短连接/少量源 IP 时某些进程分到的连接明显更多；可以用 <code>SO_ATTACH_REUSEPORT_EBPF</code> 自定义分流，或让客户端使用更多源端口。
-4. 副作用二：进程退出时，内核会把它负责的监听 socket 上的新连接转给其他进程，但已经排队的连接可能被重置；做热升级时旧进程停止 accept 后，新连接会分到新进程，旧连接还能继续服务，这是它比共享 fd 更好的地方。
-5. 副作用三：不是所有内核/容器环境都支持 eBPF 分流；<code>SO_REUSEPORT</code> 与 <code>SO_REUSEADDR</code> 语义不同，后者只解决 TIME_WAIT 端口复用，不做负载均衡。
-6. 单进程多线程也可以用 <code>EPOLLEXCLUSIVE</code>：同一个 epoll 上的多个等待者只唤醒一个，缓解惊群但不如 <code>SO_REUSEPORT</code> 分得均匀。</p>
-<p><strong>追问方向</strong>：
-- <code>SO_REUSEPORT</code> 和 <code>SO_REUSEADDR</code> 的区别？
-- 为什么热升级时旧进程停止 accept 后，老连接不会断？
-- 用 <code>SO_REUSEPORT</code> 做扩缩容，怎么避免连接被重置？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>传统多进程共享同一个 listen fd 时，新连接到达会唤醒所有阻塞在 <code>accept</code> 的进程，只有一个能拿到连接，其余白跑一趟，这就是 accept 惊群。内核后来加了等待队列互斥唤醒，但仍可能有无效唤醒。</li>
+<li><code>SO_REUSEPORT</code> 让每个进程<strong>各自 bind 同一个端口</strong>（需同 UID、都在 bind 前设置），内核维护一组监听 socket，按四元组哈希把新连接分给其中一个，天然没有惊群，还顺带做了负载均衡。</li>
+<li>副作用一：哈希可能不均，短连接/少量源 IP 时某些进程分到的连接明显更多；可以用 <code>SO_ATTACH_REUSEPORT_EBPF</code> 自定义分流，或让客户端使用更多源端口。</li>
+<li>副作用二：进程退出时，内核会把它负责的监听 socket 上的新连接转给其他进程，但已经排队的连接可能被重置；做热升级时旧进程停止 accept 后，新连接会分到新进程，旧连接还能继续服务，这是它比共享 fd 更好的地方。</li>
+<li>副作用三：不是所有内核/容器环境都支持 eBPF 分流；<code>SO_REUSEPORT</code> 与 <code>SO_REUSEADDR</code> 语义不同，后者只解决 TIME_WAIT 端口复用，不做负载均衡。</li>
+<li>单进程多线程也可以用 <code>EPOLLEXCLUSIVE</code>：同一个 epoll 上的多个等待者只唤醒一个，缓解惊群但不如 <code>SO_REUSEPORT</code> 分得均匀。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li><code>SO_REUSEPORT</code> 和 <code>SO_REUSEADDR</code> 的区别？</li>
+<li>为什么热升级时旧进程停止 accept 后，老连接不会断？</li>
+<li>用 <code>SO_REUSEPORT</code> 做扩缩容，怎么避免连接被重置？</li>
+</ul>
 <p>返回 <a href="../">C++ 后端题库总览</a>。</p>
 
 
@@ -5435,6 +5454,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../">总览</a></li></ul></div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../">面试总览</a></li><li><a href="../">总览</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5453,6 +5474,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 操作系统">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                操作系统
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-footer__link md-footer__link--next" aria-label="下一页: 数据库与 Redis">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                数据库与 Redis
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5491,14 +5552,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

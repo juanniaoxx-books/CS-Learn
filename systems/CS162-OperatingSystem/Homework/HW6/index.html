@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -5703,6 +5657,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -5755,28 +5710,17 @@ Part 1: Key-Value Server / Part 2: Distributed Lock / Part 3: Raft / Part 4: Fau
 </ol>
 <h3 id="getting-started">准备（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>拉取起始代码（starter code），构建并确认项目能编译通过。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal
 git pull staff main
 cd kvsrv-c-starter
 
 make
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你会看到关于未使用变量（unused variables）与未使用参数（unused parameters）的编译警告。别担心，只要没有出现错误（error），这些警告是预期的。</p>
 <p>构建会产出五个二进制：<code>kv_server</code>、<code>raft_server</code>，以及下面三个测试二进制。</p>
 <h4 id="testing">测试（Testing）<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h4>
 <p>每个测试二进制都会 fork 子进程以做隔离，所以请一次只跑一个：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code># Parts 1-2: Single-server KV and Distributed Lock
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code># Parts 1-2: Single-server KV and Distributed Lock
 ./test_kvsrv
 
 # Part 3: Raft
@@ -5784,7 +5728,7 @@ make
 
 # Part 4: Fault-tolerant KV
 ./test_kvraft
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>在每个二进制内部，测试会按固定顺序串行执行。要只跑其中一部分，请修改对应 <code>tests/*.c</code> 文件里的 <code>main()</code>（或者直接翻看输出）。</p>
 <h3 id="resources">资源（Resources）<a class="headerlink" href="#resources" title="Permanent link">&para;</a></h3>
 <ul>
@@ -5795,33 +5739,7 @@ make
 <!-- 原文页面：background/ -->
 <h2 id="background">背景（Background）<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
 <h3 id="code">代码（Code）<a class="headerlink" href="#code" title="Permanent link">&para;</a></h3>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code>.
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>.
 ├── Makefile
 ├── lib/                           # Infrastructure library (provided)
 │   ├── rpc.c / rpc.h              # RPC framework
@@ -5848,7 +5766,7 @@ make
     ├── kvraft_test.c              # Part 4 tests
     ├── network_proxy.c/.h         # Test network proxy
     └── test_common.c/.h           # Test harness
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">目录树里的英文注释</p>
 <p>上面的目录树保留了原文的英文注释，逐条含义如下：<code>Infrastructure library (provided)</code> 为基础设施库（已提供）；<code>Crash-safe file persistence</code> 为崩溃安全的文件持久化；<code>Pintos hash table (for your server state)</code> 为 Pintos 哈希表（用于你的服务器状态）；<code>Pintos intrusive list (used by hash)</code> 为 Pintos 侵入式链表（哈希表使用）；<code>JSON parser (for RPC bodies)</code> 为 JSON 解析器（用于 RPC 报文主体）；<code>entrypoint (provided)</code> 为入口（已提供）；<code>Distributed lock</code> 为分布式锁；<code>KV server</code> / <code>KV client</code> 为 KV 服务器 / KV 客户端；<code>Raft consensus</code> 为 Raft 共识；<code>Replicated state machine</code> 为复制状态机；<code>Cluster client</code> 为集群客户端；<code>Test network proxy</code> 为测试用网络代理；<code>Test harness</code> 为测试框架。</p>
@@ -5926,40 +5844,24 @@ make
 <p>你的服务器与客户端通过 HTTP 通信，使用 <code>lib/rpc.h</code> 中定义的一套简单 RPC 框架。</p>
 <h4 id="server-dispatch">服务端分发（Server dispatch）<a class="headerlink" href="#server-dispatch" title="Permanent link">&para;</a></h4>
 <p>每个服务器都暴露一个如下类型的分发（dispatch）函数：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef char *(*rpc_dispatch_fn)(void *ctx, const char *method,
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef char *(*rpc_dispatch_fn)(void *ctx, const char *method,
                                  const char *body, int client_id);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>框架把 <code>POST /:method</code> 的 HTTP 请求路由到 <code>dispatch(ctx, method, body, client_id)</code>。你的 dispatch 负责解析 JSON 报文体、处理请求，并返回一个用 <code>malloc</code> 分配的 JSON 回复字符串（框架负责 <code>free</code> 它）。</p>
 <p>用下面的方式启动一个 RPC 服务器：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>uint16_t port = rpc_server_start(ctx, dispatch);
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>uint16_t port = rpc_server_start(ctx, dispatch);
+</code></pre></div>
 <h4 id="rpcclient">RpcClient<a class="headerlink" href="#rpcclient" title="Permanent link">&para;</a></h4>
 <p>客户端用 <code>rpc_client_t</code> 发送 RPC：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>rpc_client_t *rpc_client_new(const char *url, int client_id);
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>rpc_client_t *rpc_client_new(const char *url, int client_id);
 char *rpc_call(rpc_client_t *c, const char *method, const char *body);
 char *rpc_call_timeout(rpc_client_t *c, const char *method,
                        const char *body, int timeout_sec);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>当网络丢弃了请求或回复时，<code>rpc_call</code> 返回 <code>NULL</code>。你的客户端必须处理这种情况。</p>
 <h4 id="rpcdefining-rpcs">定义 RPC（Defining RPCs）<a class="headerlink" href="#rpcdefining-rpcs" title="Permanent link">&para;</a></h4>
 <p>这里没有 <code>.proto</code> 文件，也没有代码生成。你自己定义 RPC 的类型，并用 <code>cJSON</code> 把它们序列化成 JSON：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code>// Typed form on the stack (optional, for readability)
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>// Typed form on the stack (optional, for readability)
 typedef struct {
     char *key;
 } get_args_t;
@@ -5972,18 +5874,9 @@ cJSON_Delete(j);
 
 // Send it
 char *reply = rpc_call(endpoint, "get", body);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你的 dispatch 函数对方法名做模式匹配，再把报文体解析回来：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>char *kv_server_dispatch(void *ctx, const char *method,
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>char *kv_server_dispatch(void *ctx, const char *method,
                          const char *body, int client_id) {
     if (strcmp(method, "get") == 0) {
         cJSON *args = cJSON_Parse(body);
@@ -5993,61 +5886,45 @@ char *reply = rpc_call(endpoint, "get", body);
     }
     // ...
 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="kv-kv-types">KV 类型（KV types）<a class="headerlink" href="#kv-kv-types" title="Permanent link">&para;</a></h3>
 <p><code>lib/kv_types.h</code> 提供 KV 服务共用的类型：</p>
 <h4 id="version_t">version_t<a class="headerlink" href="#version_t" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef uint64_t version_t;
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef uint64_t version_t;
+</code></pre></div>
 <p>每个键都有一个版本号。版本 <code>0</code> 表示该键不存在。第一次成功的 <code>put</code> 把它设为 <code>1</code>，之后每次成功的 <code>put</code> 都把它加一。</p>
 <h4 id="kv_err_t">kv_err_t<a class="headerlink" href="#kv_err_t" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef enum {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef enum {
     KV_OK = 0,       // Operation succeeded
     KV_NO_KEY,       // Key does not exist
     KV_VERSION,      // Put's version didn't match server's version
     KV_MAYBE,        // Client retried; the put may or may not have applied
     KV_WRONG_LEADER  // Not the Raft leader; try another server
 } kv_err_t;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>辅助函数 <code>kv_err_to_str</code> 与 <code>kv_err_from_str</code> 负责与线上字符串（wire strings）<code>"OK"</code>、<code>"NoKey"</code>、<code>"Version"</code>、<code>"Maybe"</code>、<code>"WrongLeader"</code> 互转。</p>
 <div class="admonition note">
 <p class="admonition-title">枚举取值的含义</p>
 <p><code>KV_OK</code>：操作成功；<code>KV_NO_KEY</code>：键不存在；<code>KV_VERSION</code>：put 的版本号与服务器上的版本号不匹配；<code>KV_MAYBE</code>：客户端重试过，该 put 可能已生效、也可能没有；<code>KV_WRONG_LEADER</code>：本机不是 Raft 领导者，换一台服务器试试。</p>
 </div>
 <h4 id="kv_client_t-kv_client_t-vtable">kv_client_t 虚表（kv_client_t vtable）<a class="headerlink" href="#kv_client_t-kv_client_t-vtable" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef struct kv_client {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef struct kv_client {
     void *ctx;
     void (*get)(void *ctx, const char *key,
                 char **out_value, version_t *out_version, kv_err_t *out_err);
     kv_err_t (*put)(void *ctx, const char *key,
                     const char *value, version_t ver);
 } kv_client_t;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>单机客户端（第 1 部分）与 Raft 客户端（第 4 部分）都通过一个 <code>..._as_kv_client</code> 辅助函数暴露这张虚表。<code>lock_t</code>（第 2、4 部分）接收一个 <code>kv_client_t *</code>，所以同一份锁代码可以在两种后端（backend）上都工作。</p>
 <h3 id="persister">Persister<a class="headerlink" href="#persister" title="Permanent link">&para;</a></h3>
 <p><code>lib/persister.h</code> 为 Raft 状态提供崩溃安全的文件持久化：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef struct { char path[512]; } persister_t;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef struct { char path[512]; } persister_t;
 
 void persister_init(persister_t *p, const char *path);
 void persister_save(persister_t *p, const char *data);  // write-tmp + rename
 char *persister_read(persister_t *p);                   // NULL if file missing; caller frees
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你会在第 3 部分用它持久化 Raft 状态（任期、投票、日志），使服务器能在崩溃后恢复。</p>
 <h3 id="network-simulation">网络模拟（Network simulation）<a class="headerlink" href="#network-simulation" title="Permanent link">&para;</a></h3>
 <p>测试框架会在客户端与服务器之间插入一个网络代理（network proxy）。该代理可以：</p>
@@ -6087,8 +5964,8 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 <p>你应当用 <code>rpc_call(c-&gt;endpoint, "get", body)</code> 发送 RPC。在可靠网络上，<code>rpc_call</code> 总是返回非 NULL 的回复。记得在完成后 <code>free()</code> 回复字符串。</p>
 <h4 id="testing_1">测试（Testing）<a class="headerlink" href="#testing_1" title="Permanent link">&para;</a></h4>
 <p>运行可靠网络下的测试：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_kvsrv test_reliable
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_reliable
+</code></pre></div>
 <p>你应当通过所有名字以 <code>test_reliable</code> 开头的测试。</p>
 <h3 id="reliability">可靠性（Reliability）<a class="headerlink" href="#reliability" title="Permanent link">&para;</a></h3>
 <p>现在让你的客户端能应对不可靠网络。当 <code>rpc_call</code> 返回 <code>NULL</code> 时，说明这个 RPC 丢了，也就是请求可能从未到达服务器，或者回复被丢弃了。我们必须区分这两种情况。</p>
@@ -6107,12 +5984,10 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 </div>
 <h4 id="testing_2">测试（Testing）<a class="headerlink" href="#testing_2" title="Permanent link">&para;</a></h4>
 <p>运行全部单机 KV 测试：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_kvsrv test_reliable
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_reliable
 ./test_kvsrv test_concurrent
 ./test_kvsrv test_unreliable
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <!-- 原文页面：lock/ -->
 <h2 id="2-part-2-distributed-lock">第 2 部分：分布式锁（Part 2: Distributed Lock）<a class="headerlink" href="#2-part-2-distributed-lock" title="Permanent link">&para;</a></h2>
 <p>本部分你要用自己写的 KV 服务器作为协调后端（coordination backend）来实现一把分布式锁。锁定义在 <code>src/lock.c</code> 中。</p>
@@ -6134,18 +6009,13 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 </ul>
 <h4 id="testing_3">测试（Testing）<a class="headerlink" href="#testing_3" title="Permanent link">&para;</a></h4>
 <p>运行可靠网络下的锁测试：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_kvsrv test_lock_basic
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_lock_basic
 ./test_kvsrv test_lock_reacquire
 ./test_kvsrv test_lock_nested
 ./test_kvsrv test_lock_1_client_reliable
 ./test_kvsrv test_lock_2_clients_reliable
 ./test_kvsrv test_lock_5_clients_reliable
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="reliability_1">可靠性（Reliability）<a class="headerlink" href="#reliability_1" title="Permanent link">&para;</a></h3>
 <p>当客户端在不可靠网络上运行时，你的锁也必须能正常工作。</p>
 <div class="admonition question">
@@ -6155,8 +6025,8 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 <p>你的锁应当重新读取该键，检查自己现在是否已经持有锁。</p>
 <h4 id="testing_4">测试（Testing）<a class="headerlink" href="#testing_4" title="Permanent link">&para;</a></h4>
 <p>运行全部锁测试：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_kvsrv test_lock
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvsrv test_lock
+</code></pre></div>
 <!-- 原文页面：raft/ -->
 <h2 id="3-raftpart-3-raft">第 3 部分：Raft（Part 3: Raft）<a class="headerlink" href="#3-raftpart-3-raft" title="Permanent link">&para;</a></h2>
 <p>本部分你要实现 <a href="https://raft.github.io/raft.pdf">Raft</a> 共识算法。Raft 在一组服务器之间维护一份复制日志（replicated log），保证即使有服务器崩溃或被分区，所有服务器也对同一串命令顺序达成一致。</p>
@@ -6167,17 +6037,7 @@ char *persister_read(persister_t *p);                   // NULL if file missing;
 <p>你的实现放在 <code>src/kv_raft/raft.c</code> 中。</p>
 <h3 id="raft-raft-interface">Raft 接口（Raft interface）<a class="headerlink" href="#raft-raft-interface" title="Permanent link">&para;</a></h3>
 <p>起始代码定义了三个公开函数。请不要改动这些签名，因为测试需要它们。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code>/* Return (current_term, is_leader). */
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>/* Return (current_term, is_leader). */
 void raft_get_state(raft_t *r, uint64_t *term, bool *is_leader);
 
 /* Submit a command to the leader's log. Returns a 1-based index, or 0
@@ -6188,7 +6048,7 @@ int raft_submit(raft_t *r, const char *cmd,
 /* Return the command at 1-based `index` if committed, else NULL.
    Caller frees. */
 char *raft_get_committed(raft_t *r, int index);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">三个接口的语义（原文注释）</p>
 <p><code>raft_get_state</code>：返回 <code>(current_term, is_leader)</code>。<code>raft_submit</code>：把一条命令提交到领导者的日志，返回<strong>从 1 开始</strong>的索引；如果本 peer 不是领导者则返回 <code>0</code>；它总会被设置 <code>*term</code> 与 <code>*is_leader</code>。<code>raft_get_committed</code>：如果从 1 开始的索引 <code>index</code> 处的命令已提交，就返回该命令，否则返回 <code>NULL</code>；由调用者负责释放。</p>
@@ -6269,12 +6129,10 @@ char *raft_get_committed(raft_t *r, int index);
 </table>
 </div>
 <h4 id="testing_5">测试（Testing）<a class="headerlink" href="#testing_5" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_raft test_initial_election
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft test_initial_election
 ./test_raft test_re_election
 ./test_raft test_many_elections
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="log-replication">日志复制（Log replication）<a class="headerlink" href="#log-replication" title="Permanent link">&para;</a></h3>
 <p>实现日志条目的追加与提交（commitment）。</p>
 <h4 id="tasks_1">任务（Tasks）<a class="headerlink" href="#tasks_1" title="Permanent link">&para;</a></h4>
@@ -6310,15 +6168,7 @@ char *raft_get_committed(raft_t *r, int index);
 </ul>
 <h4 id="testing_6">测试（Testing）<a class="headerlink" href="#testing_6" title="Permanent link">&para;</a></h4>
 <p>除了领导者选举的测试之外，你现在还应通过：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_raft test_basic_agree
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft test_basic_agree
 ./test_raft test_follower_failure
 ./test_raft test_leader_failure
 ./test_raft test_fail_no_agree
@@ -6327,7 +6177,7 @@ char *raft_get_committed(raft_t *r, int index);
 ./test_raft test_rejoin
 ./test_raft test_backup
 ./test_raft test_partition
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="extra-credit-persistence">额外加分：持久化（Extra Credit: Persistence）<a class="headerlink" href="#extra-credit-persistence" title="Permanent link">&para;</a></h3>
 <p>实现状态持久化，使 Raft 服务器能在崩溃之后恢复。</p>
 <h4 id="tasks_2">任务（Tasks）<a class="headerlink" href="#tasks_2" title="Permanent link">&para;</a></h4>
@@ -6350,17 +6200,14 @@ char *raft_get_committed(raft_t *r, int index);
 </ul>
 <h4 id="testing_7">测试（Testing）<a class="headerlink" href="#testing_7" title="Permanent link">&para;</a></h4>
 <p>你现在应当通过 <code>./test_raft</code> 的每一个测试，包括：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_raft test_persist
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft test_persist
 ./test_raft test_figure8
 ./test_raft test_reliable_churn
 ./test_raft test_unreliable_churn
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>运行全部 Raft 测试：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_raft
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_raft
+</code></pre></div>
 <p>完整的 Raft 测试套件应当在 120 秒内跑完。</p>
 <div class="admonition note">
 <p class="admonition-title">译者注</p>
@@ -6371,20 +6218,14 @@ char *raft_get_committed(raft_t *r, int index);
 <p>在最后这部分，你要把自己的 Raft 实现与复制状态机（replicated state machine, RSM）组合起来，构建一个<strong>容错</strong>的键值服务。该服务在多台服务器上维护完全相同的 KV 数据库，并且只要多数派（majority）服务器存活，它就能继续对外服务。</p>
 <h3 id="architecture">架构（Architecture）<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h3>
 <p>系统分为三层：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>┌───────────┐
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>┌───────────┐
 │   Client  │  Sends get/put RPCs to servers; retries on failure
 ├───────────┤
 │    RSM    │  Submits operations to Raft, applies committed ops to KV state
 ├───────────┤
 │   Raft    │  Replicates operations across the cluster
 └───────────┘
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>每台服务器运行一个 <code>rsm_t</code>，它内部持有一个 <code>raft_t</code> peer。RSM 接收来自客户端的 KV RPC，把它们作为命令提交给 Raft，并把已提交的命令应用（apply）到本地 KV 状态。由于所有服务器以相同顺序应用相同的命令，它们的 KV 状态保持一致。</p>
 <div class="admonition note">
 <p class="admonition-title">分层图里三行的含义</p>
@@ -6443,16 +6284,7 @@ char *raft_get_committed(raft_t *r, int index);
 </ol>
 </div>
 <h4 id="testing_8">测试（Testing）<a class="headerlink" href="#testing_8" title="Permanent link">&para;</a></h4>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>./test_kvraft test_basic_kvraft
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./test_kvraft test_basic_kvraft
 ./test_kvraft test_concurrent_kvraft
 ./test_kvraft test_leader_failure_kvraft
 ./test_kvraft test_persist_kvraft
@@ -6462,7 +6294,7 @@ char *raft_get_committed(raft_t *r, int index);
 ./test_kvraft test_persist_concurrent
 ./test_kvraft test_persist_partition
 ./test_kvraft test_lock
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">译者注：关于提交（Submission）</p>
 <p>本作业的 6 个页面里<strong>没有</strong>单独的「提交」页面，原文也没有给出 Gradescope 之类的书面提交要求；验收口径就是把上面四个部分列出的测试全部跑通（<code>./test_kvsrv</code>、<code>./test_raft</code>、<code>./test_kvraft</code>）。按 CS 162 的通行做法，代码提交是通过把你个人仓库的 <code>main</code> 分支推送到 GitHub 后由自动评分器（autograder）评分的，具体流程与迟交政策见 <a href="../HW0/">HW 0</a> 与课程政策页面；这部分不是本页原文内容，故只作提示。</p>
@@ -6492,6 +6324,8 @@ char *raft_get_committed(raft_t *r, int index);
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../HW0/">HW0 · Introduction（环境与工具）</a></li></ul></div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../CS162/">导读与 10 周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -6510,6 +6344,46 @@ char *raft_get_committed(raft_t *r, int index);
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../HW5/" class="md-footer__link md-footer__link--prev" aria-label="上一页: HW5 · MapReduce（容错调度）">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                HW5 · MapReduce（容错调度）
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../RPCLab/" class="md-footer__link md-footer__link--next" aria-label="下一页: RPC Lab（RPC 与 KV Store）">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                RPC Lab（RPC 与 KV Store）
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -6548,14 +6422,12 @@ char *raft_get_committed(raft_t *r, int index);
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4719,6 +4673,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4806,10 +4761,9 @@
 <p>无论你选择哪种方式，请记得<strong>始终优雅地关闭虚拟机</strong>：要么在它的命令行里运行 <code>shutdown -h now</code>，要么在 VirtualBox 或 UTM 里请求执行优雅关机。</p>
 <h2 id="install-packages">3 · 安装必需的软件包<a class="headerlink" href="#install-packages" title="Permanent link">&para;</a></h2>
 <p>下面这些命令会安装运行本课程软件所需的 Ubuntu（Debian）软件包：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>cmake<span class="w"> </span>gdb<span class="w"> </span>build-essential<span class="w"> </span>clang<span class="w"> </span><span class="se">\</span>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>git<span class="w"> </span>cmake<span class="w"> </span>gdb<span class="w"> </span>build-essential<span class="w"> </span>clang<span class="w"> </span><span class="se">\</span>
 <span class="w">        </span>clang-tidy<span class="w"> </span>clang-format<span class="w"> </span>gcc-doc<span class="w"> </span>pkg-config<span class="w"> </span>glibc-doc<span class="w"> </span>tcpdump<span class="w"> </span>tshark
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h2 id="by-hand">4 · 手工体验网络<a class="headerlink" href="#by-hand" title="Permanent link">&para;</a></h2>
 <p>我们从「直接使用网络」开始。你要手工完成两件事：<strong>取回一个网页</strong>（就像网页浏览器那样），以及<strong>发送一封电子邮件</strong>（就像邮件客户端那样）。</p>
 <p>这两件事都依赖一个网络抽象，叫做<strong>可靠的双向字节流</strong>（reliable bidirectional byte stream）：你在终端里输入一串字节，同一串字节最终会按相同顺序被投递给另一台电脑（服务器）上运行的程序；服务器再回以自己的字节序列，送回你的终端。</p>
@@ -4820,7 +4774,7 @@
 <p>现在，你要亲手做浏览器刚才做的事。</p>
 <p><strong>（a）</strong> 在你的虚拟机上（或者你自己的电脑上，比如 macOS 的「终端」程序），运行 <code>telnet cs144.keithw.org http</code>。这条命令告诉 <code>telnet</code> 程序：在你的电脑与另一台电脑（名为 <code>cs144.keithw.org</code>）之间打开一条可靠的字节流，并连接那台电脑上运行的某个特定服务——即 <code>http</code> 服务，也就是万维网所用的<strong>超文本传输协议</strong>（Hyper-Text Transfer Protocol）<sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>。</p>
 <p>如果你的电脑配置得当并且接入了 Internet，你会看到：</p>
-<div class="highlight"><pre><span></span><code>user@computer:~$ telnet cs144.keithw.org http
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>user@computer:~$ telnet cs144.keithw.org http
 Trying 171.64.65.14...
 Connected to cs144.keithw.org.
 Escape character is '^]'.
@@ -4838,7 +4792,7 @@ Escape character is '^]'.
 <ol>
 <li>
 <p>SSH 登录 <code>sunetid@cardinal.stanford.edu</code>（以确保你在 Stanford 的网络内）<sup id="fnref:2"><a class="footnote-ref" href="#fn:2">2</a></sup>，然后运行 <code>telnet 67.231.149.169 smtp</code>。<code>smtp</code> 服务指的是<strong>简单邮件传输协议</strong>（Simple Mail Transfer Protocol），用来发送电子邮件。如果一切顺利，你会看到：</p>
-<div class="highlight"><pre><span></span><code>user@computer:~$ telnet 67.231.149.169 smtp
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>user@computer:~$ telnet 67.231.149.169 smtp
 Trying 67.231.149.169...
 Connected to 67.231.149.169.
 Escape character is '^]'.
@@ -4859,7 +4813,7 @@ Escape character is '^]'.
 </li>
 <li>
 <p>现在你在给自己写一封邮件。首先输入你在邮件客户端里会看到的那些<strong>首部</strong>，并在首部末尾留一个空行：</p>
-<div class="highlight"><pre><span></span><code>354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>354 End data with &lt;CR&gt;&lt;LF&gt;.&lt;CR&gt;&lt;LF&gt;
 From: sunetid@cs144.net
 To: sunetid@stanford.edu
 Subject: Hello from CS144 Lab 0!
@@ -4877,7 +4831,7 @@ Subject: Hello from CS144 Lab 0!
 <ol>
 <li>
 <p>在一个终端窗口里，在你的虚拟机上运行 <code>netcat -v -l -p 9090</code>。你会看到：</p>
-<div class="highlight"><pre><span></span><code>user@computer:~$ netcat -v -l -p 9090
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>user@computer:~$ netcat -v -l -p 9090
 Listening on [0.0.0.0] (family 0, port 9090)
 </code></pre></div>
 </li>
@@ -4917,8 +4871,8 @@ Listening on [0.0.0.0] (family 0, port 9090)
 </li>
 <li>
 <p>回到你的虚拟机，运行以下命令，把 GitHub 仓库注册为一个远端目标：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>github<span class="w"> </span>https://github.com/username/imp
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>github<span class="w"> </span>https://github.com/username/imp
+</code></pre></div>
 <p>把 <code>username</code> 换成你实际的 GitHub 用户名。这会在你本地（虚拟机上）的作业副本与 GitHub 上的副本之间建立关联（GitHub 上的副本用于备份本地副本并接受评分）。</p>
 </li>
 <li>
@@ -4981,7 +4935,7 @@ Listening on [0.0.0.0] (family 0, port 9090)
 <li>运行 <code>./apps/webget cs144.keithw.org /hello</code> 测试你的程序。这和你在浏览器里访问 <a href="http://cs144.keithw.org/hello">http://cs144.keithw.org/hello</a> 看到的结果相比如何？和 4.1 节的结果相比又如何？随便实验——用它去访问任何你喜欢的 http URL！</li>
 <li>
 <p>当你觉得它能正常工作时，运行 <code>cmake --build build --target check_webget</code> 执行自动测试。在实现 <code>get_URL</code> 函数之前，你应该会看到下面这样的输出：</p>
-<div class="highlight"><pre><span></span><code>$ cmake --build build --target check_webget
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cmake --build build --target check_webget
 Test project /home/cs144/imp/build
      Start 1: compile with bug-checkers
 1/2 Test #1: compile with bug-checkers ........        Passed     1.02 sec
@@ -4992,7 +4946,7 @@ DEBUG: get_URL() function not yet implemented
 ERROR: webget returned output that did not match the test's expectations
 </code></pre></div>
 <p>完成作业后，你会看到：</p>
-<div class="highlight"><pre><span></span><code>$ cmake --build build --target check_webget
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cmake --build build --target check_webget
 Test project /home/cs144/imp/build
      Start 1: compile with bug-checkers
 1/2 Test #1: compile with bug-checkers ........        Passed     1.09 sec
@@ -5018,29 +4972,20 @@ Test project /home/cs144/imp/build
 <p>你的字节流还要做<strong>流量控制</strong>，以限制它在任意时刻的内存占用。该对象在初始化时会给定一个<strong>容量</strong>（capacity）：它在任意时刻愿意存放在自己内存里的最大字节数。字节流会限制写者在任意时刻能写多少，以确保流不会超出它的存储容量。随着读者读出字节、把它们从流中排空，写者才被允许写入更多。你的字节流是<strong>单线程</strong>使用的——你不必担心并发的写者/读者、加锁或竞态条件。</p>
 <p>需要说清楚的是：字节流是有限的，但在写者结束输入、完成这个流之前，它可以<strong>几乎任意长</strong><sup id="fnref:4"><a class="footnote-ref" href="#fn:4">4</a></sup>。你的实现必须能处理比容量长得多的流。容量只限制任意时刻<strong>保存在内存中</strong>的字节数（已写入但尚未读出），并不限制流的长度。一个容量只有 1 字节的对象，仍然可以承载一条数 TB 乃至更大的流——只要写者一次写一个字节，并且读者在写者被允许写下个字节之前就把每个字节读走。</p>
 <p>下面是<strong>写者</strong>一侧的接口：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="p">);</span><span class="w"> </span><span class="c1">// 把数据推入流，但只推入可用容量允许的部分。</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="p">);</span><span class="w"> </span><span class="c1">// 把数据推入流，但只推入可用容量允许的部分。</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">close</span><span class="p">();</span><span class="w">      </span><span class="c1">// 表示流已到达结尾，不会再有数据写入。</span>
 <span class="kt">bool</span><span class="w"> </span><span class="nf">is_closed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">              </span><span class="c1">// 流是否已被关闭？</span>
 <span class="kt">uint64_t</span><span class="w"> </span><span class="nf">available_capacity</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="c1">// 当前还能向流中推入多少字节？</span>
 <span class="kt">uint64_t</span><span class="w"> </span><span class="nf">bytes_pushed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">       </span><span class="c1">// 累计推入流的字节总数</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>下面是<strong>读者</strong>一侧的接口：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">peek</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="c1">// 窥视缓冲区中接下来的一段字节</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="nf">peek</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="c1">// 窥视缓冲区中接下来的一段字节</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="p">);</span><span class="w">      </span><span class="c1">// 从缓冲区中移除 `len` 个字节</span>
 <span class="kt">bool</span><span class="w"> </span><span class="nf">is_finished</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">      </span><span class="c1">// 流是否已结束（已关闭且已全部 pop）？</span>
 <span class="kt">bool</span><span class="w"> </span><span class="nf">has_error</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">        </span><span class="c1">// 流是否出过错？</span>
 <span class="kt">uint64_t</span><span class="w"> </span><span class="nf">bytes_buffered</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="c1">// 当前缓冲的字节数（已 push 但尚未 pop）</span>
 <span class="kt">uint64_t</span><span class="w"> </span><span class="nf">bytes_popped</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">   </span><span class="c1">// 累计从流中 pop 的字节总数</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>请打开 <code>src/byte_stream.hh</code> 和 <code>src/byte_stream.cc</code>，实现提供这些接口的对象。在开发字节流实现的过程中，你可以用 <code>cmake --build build --target check0</code> 运行自动测试。</p>
 <p>如果所有测试都通过，<code>check0</code> 接着会对你的实现跑一遍<strong>速度基准</strong>。对本课程而言，测试的三种 <code>pop</code> 长度下，任何快于 <strong>0.1 Gbit/s</strong>（也就是每秒 1 亿比特）的实现都是可接受的。（实现有可能跑到 10 Gbit/s 以上，但这取决于你电脑的速度，并非必需。）</p>
 <p>如果有任何最新出现的问题，请查看课程网站上的 lab FAQ，或者在实验课上问同学、问教学团队（也可以在 EdStem 上问）。</p>
@@ -5116,6 +5061,8 @@ Test project /home/cs144/imp/build
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../C4/">C4 · measuring the real world</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5134,6 +5081,46 @@ Test project /home/cs144/imp/build
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../cs144/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 导读与 8 周计划">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                导读与 8 周计划
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../C1/" class="md-footer__link md-footer__link--next" aria-label="下一页: C1 · stitching substrings">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                C1 · stitching substrings
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5172,14 +5159,12 @@ Test project /home/cs144/imp/build
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

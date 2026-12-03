@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -92,11 +95,6 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
-        
-        <a href="#ch4-map" class="md-skip">
-          跳转至
-        </a>
-      
     </div>
     <div data-md-component="announce">
       
@@ -106,6 +104,7 @@
       
 
   
+
 
 
 
@@ -123,8 +122,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,15 +141,19 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
-    
-      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
-      </button>
     
     
       
@@ -209,7 +211,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +256,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1237,8 +1239,6 @@
       
         
       
-        
-      
     
     
     
@@ -1294,34 +1294,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1536,8 +1508,6 @@
       
         
       
-        
-      
     
     
     
@@ -1593,34 +1563,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1732,24 +1674,6 @@
       
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    第 4 章 · 高级数据结构
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1766,111 +1690,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch4-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dsu" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.1 并查集 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fenwick" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.2 树状数组 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#segtree-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.3.1 线段树（一） · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#segtree-2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.3.2 线段树（二） · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#persistent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.4 可持久化数据结构 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#treap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.5 平衡树——Treap · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ac-automaton" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.6 AC自动机 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -4362,102 +4181,6 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch4-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dsu" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.1 并查集 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#fenwick" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.2 树状数组 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#segtree-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.3.1 线段树（一） · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#segtree-2" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.3.2 线段树（二） · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#persistent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.4 可持久化数据结构 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#treap" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.5 平衡树——Treap · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#ac-automaton" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4.6 AC自动机 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -4469,6 +4192,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4478,160 +4202,6 @@
 
   <h1>第 4 章 · 高级数据结构</h1>
 
-<div class="admonition tip">
-<p class="admonition-title">第 4 章 · 高级数据结构</p>
-<p>用结构把 O(n) 降到 O(log n)：并查集、树状数组、线段树、可持久化、平衡树、AC 自动机。</p>
-<p><strong>W15–W17｜7 个知识点｜验收：第 4 章测试</strong></p>
-</div>
-<h2 id="ch4-map">本章地图<a class="headerlink" href="#ch4-map" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>知识点</th>
-<th>建议</th>
-<th>前置</th>
-<th>识别信号</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>4.1 并查集</td>
-<td>1 天</td>
-<td>基础班 2.5</td>
-<td>带权 / 种类并查集、可撤销（了解）、奇偶游戏、银河英雄传说</td>
-</tr>
-<tr>
-<td>4.2 树状数组</td>
-<td>1.5 天</td>
-<td>基础班 1.5、1.8 离散化</td>
-<td>动态前缀和、区间计数、逆序对、二维（楼兰图腾、一个简单的整数问题）</td>
-</tr>
-<tr>
-<td>4.3.1 线段树（一）</td>
-<td>2 天</td>
-<td>基础班 1.5、4.2 树状数组</td>
-<td>区间修改 + 区间查询（区间加、区间乘、最大子段和）</td>
-</tr>
-<tr>
-<td>4.3.2 线段树（二）</td>
-<td>2.5 天</td>
-<td>4.3.1</td>
-<td>扫描线、值域大、合并子树信息（亚特兰蒂斯、酒店）</td>
-</tr>
-<tr>
-<td>4.4 可持久化数据结构</td>
-<td>2.5 天</td>
-<td>4.3.2、2.4 Trie</td>
-<td>历史版本、区间第 k 小、可持久化数组（第 k 小数、最大异或和）</td>
-</tr>
-<tr>
-<td>4.5 平衡树——Treap</td>
-<td>2 天</td>
-<td>基础班 2.6 堆、4.2</td>
-<td>动态有序集合、第 k 大、前驱后继、区间翻转（营业额统计、文艺平衡树）</td>
-</tr>
-<tr>
-<td>4.6 AC自动机</td>
-<td>2 天</td>
-<td>2.4 Trie、2.3 KMP</td>
-<td>多模式匹配、禁止串计数、单词出现次数（搜索关键词、修复 DNA）</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>每个知识点先按五步法过一遍：看视频 → 白纸写模板 → 模板题 → 2 道变式 → 1 道综合；笔记只写“识别信号 / 坑 / 复杂度”，不抄题解。</p>
-</blockquote>
-<h2 id="dsu">4.1 并查集 · S<a class="headerlink" href="#dsu" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：路径压缩 + 按秩；带权并查集用“到根的距离”表示关系，扩展域处理多种关系。</p>
-<p><strong>前置</strong>：基础班 2.5</p>
-<p><strong>识别</strong>：带权 / 种类并查集、可撤销（了解）、奇偶游戏、银河英雄传说</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="fenwick">4.2 树状数组 · S<a class="headerlink" href="#fenwick" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：单点修改 + 前缀和；差分做区间改单点查，二维树状数组，逆序对。</p>
-<p><strong>前置</strong>：基础班 1.5、1.8 离散化</p>
-<p><strong>识别</strong>：动态前缀和、区间计数、逆序对、二维（楼兰图腾、一个简单的整数问题）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="segtree-1">4.3.1 线段树（一） · S<a class="headerlink" href="#segtree-1" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：区间查询 + 懒标记：区间加 / 乘、区间和 / 最值；<code>pushup</code> 与 <code>pushdown</code>。</p>
-<p><strong>前置</strong>：基础班 1.5、4.2 树状数组</p>
-<p><strong>识别</strong>：区间修改 + 区间查询（区间加、区间乘、最大子段和）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="segtree-2">4.3.2 线段树（二） · S<a class="headerlink" href="#segtree-2" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：扫描线求面积并 / 周长并、权值线段树、动态开点、线段树合并 / 分裂。</p>
-<p><strong>前置</strong>：4.3.1</p>
-<p><strong>识别</strong>：扫描线、值域大、合并子树信息（亚特兰蒂斯、酒店）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="persistent">4.4 可持久化数据结构 · A<a class="headerlink" href="#persistent" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：主席树（区间第 k 小）、可持久化 Trie / 并查集：每次只新建 O(log n) 个点。</p>
-<p><strong>前置</strong>：4.3.2、2.4 Trie</p>
-<p><strong>识别</strong>：历史版本、区间第 k 小、可持久化数组（第 k 小数、最大异或和）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="treap">4.5 平衡树——Treap · A<a class="headerlink" href="#treap" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：旋转 / 无旋 Treap：按排名 / 值分裂合并，维护有序集合的第 k 大、前驱后继。</p>
-<p><strong>前置</strong>：基础班 2.6 堆、4.2</p>
-<p><strong>识别</strong>：动态有序集合、第 k 大、前驱后继、区间翻转（营业额统计、文艺平衡树）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="ac-automaton">4.6 AC自动机 · A<a class="headerlink" href="#ac-automaton" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：Trie + fail 指针：多模式串匹配；fail 树 + DP 处理“禁止出现某串”的计数。</p>
-<p><strong>前置</strong>：2.4 Trie、2.3 KMP</p>
-<p><strong>识别</strong>：多模式匹配、禁止串计数、单词出现次数（搜索关键词、修复 DNA）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
 
 
 
@@ -4639,8 +4209,6 @@
 
 
 
-  
-  
 
 
 
@@ -4648,6 +4216,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Advanced/">导读与二十一周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -4666,6 +4236,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../03_Graph_Theory/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 3 章 · 图论">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 3 章 · 图论
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05_Mathematics/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 5 章 · 数学知识">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 5 章 · 数学知识
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4704,14 +4314,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

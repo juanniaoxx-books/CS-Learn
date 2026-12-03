@@ -1,0 +1,104 @@
+/* ========================================
+   移动端本页目录 Mobile TOC
+   ========================================
+   Material 在 <76.25em 直接隐藏右侧目录；这里用一个底部弹层
+   补上，入口是顶栏的列表按钮（scripts/components/toc-mobile.js）。
+   ======================================== */
+
+.md-header__button.md-toc-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 76.1875em) {
+    .md-header__button.md-toc-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+html.toc-sheet-open {
+    overflow: hidden;
+}
+
+.toc-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+}
+
+.toc-sheet[hidden] {
+    display: none;
+}
+
+.toc-sheet__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(16, 24, 40, .45);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+.toc-sheet__panel {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: 72vh;
+    background: var(--bg);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: 0 -12px 40px rgba(16, 24, 40, .18);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.toc-sheet__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.toc-sheet__close {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--text-3);
+    background: transparent;
+    border: 0;
+    border-radius: var(--radius-full);
+    cursor: pointer;
+}
+
+.toc-sheet__close:hover {
+    color: var(--text);
+    background: var(--bg-muted);
+}
+
+.toc-sheet__body {
+    overflow-y: auto;
+    padding: .4rem .8rem 1rem;
+    -webkit-overflow-scrolling: touch;
+}
+
+.toc-sheet__link {
+    display: block;
+    padding: .5rem .6rem .5rem calc(.6rem + var(--toc-depth, 0) * .9rem);
+    font-size: .82rem;
+    line-height: 1.5;
+    color: var(--text-2);
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+}
+
+.toc-sheet__link:hover,
+.toc-sheet__link:focus-visible {
+    color: var(--text);
+    background: var(--bg-muted);
+}

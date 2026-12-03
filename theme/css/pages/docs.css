@@ -51,12 +51,38 @@
 }
 
 /* ---------- 外链图标 ---------- */
+.md-typeset a.external-link {
+    transition: color var(--transition), border-color var(--transition);
+}
+
 .md-typeset a.external-link .external-icon {
     display: inline-block;
-    margin-left: .15em;
+    width: 14px;
+    height: 14px;
+    margin-left: .3em;
+    vertical-align: -.16em;
+    border-radius: 3px;
+    opacity: .8;
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.md-typeset a.external-link:hover .external-icon {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.08);
+}
+
+.md-typeset a.external-link .external-icon--fallback {
+    width: auto;
+    height: auto;
     font-size: .85em;
+    line-height: 1;
     color: var(--text-3);
-    transform: translateY(-.05em);
+    vertical-align: -.05em;
+    transform: none;
+}
+
+.md-typeset a.external-link:hover .external-icon--fallback {
+    transform: translateY(-1px);
 }
 
 /* ---------- 视频时间戳 [MM:SS] ---------- */

@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1525,8 +1539,6 @@
       
         
       
-        
-      
     
     
     
@@ -1582,34 +1594,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1822,8 +1806,6 @@
       
         
       
-        
-      
     
     
     
@@ -1879,34 +1861,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4777,6 +4731,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4785,9 +4740,9 @@
 
 
 <h1 id="redis">数据库与 Redis<a class="headerlink" href="#redis" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>本章共 <strong>13 题</strong> ｜ 来源：通用高频 12</p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>题量 / 来源</strong>：本章共 <strong>13 题</strong> ｜ 来源：通用高频 12</p>
+</aside>
 <p>数据库是 408 不考、面试必问的模块，也是你唯一需要从零搭框架的部分。本章覆盖 MySQL 的索引、事务、锁与日志，Redis 的编码、持久化与集群，最后用缓存一致性问题收口。</p>
 <h2 id="_1">刷这一章<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -4801,213 +4756,265 @@
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：磁盘 IO 特性、B+ 树结构与索引覆盖。</p>
-<p><strong>参考回答</strong>：
-1. InnoDB 以 16KB 页为单位读写磁盘，B+ 树是非叶子节点只存键、叶子节点存数据并相互链接，扇出大（一个 16KB 页可放上千个键），几百万行数据树高通常 3~4 层，一次查询最多几次 IO。
-2. 相比 B 树：B+ 树非叶子不存数据，同样页能放更多键，树更矮；叶子有链表，范围查询和排序只需顺序扫描；所有查询都走到叶子，性能稳定。
-3. 聚簇索引：主键索引的叶子节点直接存整行数据，所以「按主键查」一次 B+ 树就到行；二级索引的叶子存的是主键值，查非索引列时要拿主键再回聚簇索引查一次，这就是<strong>回表</strong>。
-4. 覆盖索引：查询的列都在二级索引里（比如 <code>SELECT id FROM t WHERE name=?</code>，<code>name</code> 索引叶子有 <code>id</code>），不需要回表；<code>EXPLAIN</code> 的 <code>Extra</code> 显示 <code>Using index</code>。
-5. 主键选择：自增主键插入是顺序追加，避免页分裂和随机 IO；UUID 主键会导致插入随机、页分裂、索引膨胀。没有主键时 InnoDB 用隐藏的 6 字节 row id。
-6. 联合索引遵循最左前缀，把选择性高、等值查询的列放前面；范围查询之后的列无法用于索引定位。</p>
-<p><strong>追问方向</strong>：
-- 为什么二级索引不直接存行地址？（行会移动，主键更稳定；也方便 MVCC）
-- 一棵 B+ 树大概能存多少行？怎么估算树高？
-- 自增主键用完了怎么办？分库分表后主键怎么设计？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>InnoDB 以 16KB 页为单位读写磁盘，B+ 树是非叶子节点只存键、叶子节点存数据并相互链接，扇出大（一个 16KB 页可放上千个键），几百万行数据树高通常 3~4 层，一次查询最多几次 IO。</li>
+<li>相比 B 树：B+ 树非叶子不存数据，同样页能放更多键，树更矮；叶子有链表，范围查询和排序只需顺序扫描；所有查询都走到叶子，性能稳定。</li>
+<li>聚簇索引：主键索引的叶子节点直接存整行数据，所以「按主键查」一次 B+ 树就到行；二级索引的叶子存的是主键值，查非索引列时要拿主键再回聚簇索引查一次，这就是<strong>回表</strong>。</li>
+<li>覆盖索引：查询的列都在二级索引里（比如 <code>SELECT id FROM t WHERE name=?</code>，<code>name</code> 索引叶子有 <code>id</code>），不需要回表；<code>EXPLAIN</code> 的 <code>Extra</code> 显示 <code>Using index</code>。</li>
+<li>主键选择：自增主键插入是顺序追加，避免页分裂和随机 IO；UUID 主键会导致插入随机、页分裂、索引膨胀。没有主键时 InnoDB 用隐藏的 6 字节 row id。</li>
+<li>联合索引遵循最左前缀，把选择性高、等值查询的列放前面；范围查询之后的列无法用于索引定位。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么二级索引不直接存行地址？（行会移动，主键更稳定；也方便 MVCC）</li>
+<li>一棵 B+ 树大概能存多少行？怎么估算树高？</li>
+<li>自增主键用完了怎么办？分库分表后主键怎么设计？</li>
+</ul>
 <h3 id="_3">哪些情况会导致索引失效？最左前缀具体怎么用？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：优化器使用索引的条件与联合索引的匹配规则。</p>
-<p><strong>参考回答</strong>：
-1. 联合索引 <code>(a, b, c)</code> 的最左前缀：<code>a</code>、<code>a,b</code>、<code>a,b,c</code> 能用到索引；<code>b</code>、<code>c</code>、<code>b,c</code> 不能；<code>a</code> 用了范围查询（<code>&gt;</code>、<code>&lt;</code>、<code>between</code>、<code>like 'x%'</code>）后，<code>b</code>、<code>c</code> 无法继续用于定位，但可能用于索引条件下推（ICP）。
-2. 对索引列做函数/运算：<code>WHERE YEAR(create_time)=2024</code>、<code>WHERE id+1=10</code>，索引失效；改成范围查询 <code>create_time &gt;= '2024-01-01' AND &lt; '2025-01-01'</code>。
-3. 隐式类型转换：<code>phone</code> 是 varchar，写成 <code>WHERE phone = 13800000000</code>，MySQL 会把列转成数字，索引失效；字符串要加引号。
-4. <code>LIKE '%xx'</code> 前导模糊失效；<code>LIKE 'xx%'</code> 可以。<code>OR</code> 两边不都有索引时可能全表扫描。<code>!=</code>/<code>NOT IN</code> 通常低效但不绝对，取决于选择性。
-5. 排序/分组：<code>ORDER BY</code> 的列顺序与索引不一致、混用 ASC/DESC（8.0 支持降序索引）会 <code>Using filesort</code>；<code>GROUP BY</code> 同理。
-6. 优化器可能因为回表成本高而放弃索引（比如范围太大），这时 <code>FORCE INDEX</code> 要谨慎；先用 <code>EXPLAIN</code> 看 <code>type</code>、<code>key</code>、<code>rows</code>、<code>Extra</code>，再决定加索引还是改 SQL。</p>
-<p><strong>追问方向</strong>：
-- 为什么范围查询后面的列不能用于定位，但能做 ICP？
-- <code>IS NULL</code> 能用索引吗？
-- 联合索引 <code>(a,b)</code> 和 <code>(b,a)</code> 有什么区别？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>联合索引 <code>(a, b, c)</code> 的最左前缀：<code>a</code>、<code>a,b</code>、<code>a,b,c</code> 能用到索引；<code>b</code>、<code>c</code>、<code>b,c</code> 不能；<code>a</code> 用了范围查询（<code>&gt;</code>、<code>&lt;</code>、<code>between</code>、<code>like 'x%'</code>）后，<code>b</code>、<code>c</code> 无法继续用于定位，但可能用于索引条件下推（ICP）。</li>
+<li>对索引列做函数/运算：<code>WHERE YEAR(create_time)=2024</code>、<code>WHERE id+1=10</code>，索引失效；改成范围查询 <code>create_time &gt;= '2024-01-01' AND &lt; '2025-01-01'</code>。</li>
+<li>隐式类型转换：<code>phone</code> 是 varchar，写成 <code>WHERE phone = 13800000000</code>，MySQL 会把列转成数字，索引失效；字符串要加引号。</li>
+<li><code>LIKE '%xx'</code> 前导模糊失效；<code>LIKE 'xx%'</code> 可以。<code>OR</code> 两边不都有索引时可能全表扫描。<code>!=</code>/<code>NOT IN</code> 通常低效但不绝对，取决于选择性。</li>
+<li>排序/分组：<code>ORDER BY</code> 的列顺序与索引不一致、混用 ASC/DESC（8.0 支持降序索引）会 <code>Using filesort</code>；<code>GROUP BY</code> 同理。</li>
+<li>优化器可能因为回表成本高而放弃索引（比如范围太大），这时 <code>FORCE INDEX</code> 要谨慎；先用 <code>EXPLAIN</code> 看 <code>type</code>、<code>key</code>、<code>rows</code>、<code>Extra</code>，再决定加索引还是改 SQL。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么范围查询后面的列不能用于定位，但能做 ICP？</li>
+<li><code>IS NULL</code> 能用索引吗？</li>
+<li>联合索引 <code>(a,b)</code> 和 <code>(b,a)</code> 有什么区别？</li>
+</ul>
 <h3 id="sql">一条 SQL 很慢，怎么排查和优化？<a class="headerlink" href="#sql" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：慢查询定位、执行计划解读与优化手段。</p>
-<p><strong>参考回答</strong>：
-1. 先确认是不是偶发：<code>slow_query_log</code> + <code>long_query_time</code> 抓慢 SQL，<code>performance_schema</code>/<code>SHOW PROCESSLIST</code> 看是否锁等待、是否在刷脏页。
-2. <code>EXPLAIN</code> 看：<code>type</code>（<code>ALL</code> 全表、<code>index</code> 全索引、<code>range</code>、<code>ref</code>、<code>eq_ref</code>、<code>const</code>）、<code>key</code>（实际用的索引）、<code>rows</code>（预估扫描行数）、<code>filtered</code>、<code>Extra</code>（<code>Using filesort</code>、<code>Using temporary</code>、<code>Using index condition</code>）。
-3. 常见问题：没索引/索引失效 → 加合适索引或改写 SQL；回表太多 → 覆盖索引；排序无法用索引 → 调整索引顺序或减少排序数据；<code>SELECT *</code> 拉取无用列；大 <code>OFFSET</code> 分页 → 用游标/延迟关联；子查询/<code>OR</code> 导致无法用索引。
-4. 数据量太大时，索引也救不了：考虑分区、归档冷数据、分库分表、读写分离、缓存。
-5. 锁与并发：<code>innodb_row_lock_waits</code>、<code>data_lock_waits</code> 看锁等待；长事务持有锁会让其他 SQL 排队。
-6. 优化后要用 <code>EXPLAIN ANALYZE</code>（8.0.18+）或对比实际耗时验证，不能只看 <code>rows</code> 预估；注意统计信息过期导致优化器选错索引，必要时 <code>ANALYZE TABLE</code>。</p>
-<p><strong>追问方向</strong>：
-- <code>type=index</code> 和 <code>type=ALL</code> 都是全扫，区别是什么？
-- 深分页 <code>LIMIT 100000, 20</code> 为什么慢？怎么优化？
-- 为什么加了索引还是不走？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>先确认是不是偶发：<code>slow_query_log</code> + <code>long_query_time</code> 抓慢 SQL，<code>performance_schema</code>/<code>SHOW PROCESSLIST</code> 看是否锁等待、是否在刷脏页。</li>
+<li><code>EXPLAIN</code> 看：<code>type</code>（<code>ALL</code> 全表、<code>index</code> 全索引、<code>range</code>、<code>ref</code>、<code>eq_ref</code>、<code>const</code>）、<code>key</code>（实际用的索引）、<code>rows</code>（预估扫描行数）、<code>filtered</code>、<code>Extra</code>（<code>Using filesort</code>、<code>Using temporary</code>、<code>Using index condition</code>）。</li>
+<li>常见问题：没索引/索引失效 → 加合适索引或改写 SQL；回表太多 → 覆盖索引；排序无法用索引 → 调整索引顺序或减少排序数据；<code>SELECT *</code> 拉取无用列；大 <code>OFFSET</code> 分页 → 用游标/延迟关联；子查询/<code>OR</code> 导致无法用索引。</li>
+<li>数据量太大时，索引也救不了：考虑分区、归档冷数据、分库分表、读写分离、缓存。</li>
+<li>锁与并发：<code>innodb_row_lock_waits</code>、<code>data_lock_waits</code> 看锁等待；长事务持有锁会让其他 SQL 排队。</li>
+<li>优化后要用 <code>EXPLAIN ANALYZE</code>（8.0.18+）或对比实际耗时验证，不能只看 <code>rows</code> 预估；注意统计信息过期导致优化器选错索引，必要时 <code>ANALYZE TABLE</code>。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li><code>type=index</code> 和 <code>type=ALL</code> 都是全扫，区别是什么？</li>
+<li>深分页 <code>LIMIT 100000, 20</code> 为什么慢？怎么优化？</li>
+<li>为什么加了索引还是不走？</li>
+</ul>
 <h2 id="mvcc">事务、MVCC 与锁<a class="headerlink" href="#mvcc" title="Permanent link">&para;</a></h2>
 <h3 id="mvcc-rc-rr-readview">MVCC 是怎么实现的？RC 和 RR 的 ReadView 有什么区别？<a class="headerlink" href="#mvcc-rc-rr-readview" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：隐藏列、undo 版本链与一致性读。</p>
-<p><strong>参考回答</strong>：
-1. InnoDB 每行有隐藏列：<code>DB_TRX_ID</code>（最后修改它的事务 ID）、<code>DB_ROLL_PTR</code>（指向 undo log 里的旧版本）。每次更新都把旧值写进 undo，形成版本链。
-2. 快照读（普通 <code>SELECT</code>）用 ReadView 判断某个版本是否可见。ReadView 记录：当前活跃事务 ID 列表 <code>m_ids</code>、最小活跃事务 <code>min_trx_id</code>、下一个将分配的事务 ID <code>max_trx_id</code>、创建者事务 <code>creator_trx_id</code>。
-3. 判断规则：版本的事务 ID 小于 <code>min_trx_id</code> → 可见；大于等于 <code>max_trx_id</code> → 不可见；在 <code>m_ids</code> 里 → 不可见；否则可见。不可见就沿 <code>DB_ROLL_PTR</code> 找上一个版本，直到找到可见版本或链尾。
-4. RC（读已提交）<strong>每条语句</strong>新建 ReadView，所以同一事务内两次查询能看到别人新提交的数据，产生不可重复读；RR（可重复读）<strong>整个事务</strong>复用第一次快照读的 ReadView，保证可重复读（InnoDB 默认 RR）。
-5. RR 下的幻读：快照读靠 MVCC 避免，当前读（<code>SELECT ... FOR UPDATE</code>、<code>UPDATE</code>、<code>DELETE</code>）靠 next-key lock（记录锁 + 间隙锁）阻止其他事务在范围内插入。
-6. 长事务会让 undo 链越来越长、历史版本无法 purge，导致表空间膨胀和查询变慢；监控 <code>information_schema.innodb_trx</code> 的长事务。</p>
-<p><strong>追问方向</strong>：
-- 为什么 RC 不能用间隙锁解决幻读？
-- 快照读和当前读分别在什么时候发生？
-- undo log 什么时候能删？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>InnoDB 每行有隐藏列：<code>DB_TRX_ID</code>（最后修改它的事务 ID）、<code>DB_ROLL_PTR</code>（指向 undo log 里的旧版本）。每次更新都把旧值写进 undo，形成版本链。</li>
+<li>快照读（普通 <code>SELECT</code>）用 ReadView 判断某个版本是否可见。ReadView 记录：当前活跃事务 ID 列表 <code>m_ids</code>、最小活跃事务 <code>min_trx_id</code>、下一个将分配的事务 ID <code>max_trx_id</code>、创建者事务 <code>creator_trx_id</code>。</li>
+<li>判断规则：版本的事务 ID 小于 <code>min_trx_id</code> → 可见；大于等于 <code>max_trx_id</code> → 不可见；在 <code>m_ids</code> 里 → 不可见；否则可见。不可见就沿 <code>DB_ROLL_PTR</code> 找上一个版本，直到找到可见版本或链尾。</li>
+<li>RC（读已提交）<strong>每条语句</strong>新建 ReadView，所以同一事务内两次查询能看到别人新提交的数据，产生不可重复读；RR（可重复读）<strong>整个事务</strong>复用第一次快照读的 ReadView，保证可重复读（InnoDB 默认 RR）。</li>
+<li>RR 下的幻读：快照读靠 MVCC 避免，当前读（<code>SELECT ... FOR UPDATE</code>、<code>UPDATE</code>、<code>DELETE</code>）靠 next-key lock（记录锁 + 间隙锁）阻止其他事务在范围内插入。</li>
+<li>长事务会让 undo 链越来越长、历史版本无法 purge，导致表空间膨胀和查询变慢；监控 <code>information_schema.innodb_trx</code> 的长事务。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么 RC 不能用间隙锁解决幻读？</li>
+<li>快照读和当前读分别在什么时候发生？</li>
+<li>undo log 什么时候能删？</li>
+</ul>
 <h3 id="innodb">InnoDB 的行锁、间隙锁、临键锁分别锁什么？死锁怎么排查？<a class="headerlink" href="#innodb" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：锁的粒度、加锁规则与死锁检测。</p>
-<p><strong>参考回答</strong>：
-1. 记录锁（record lock）锁住索引记录本身；间隙锁（gap lock）锁住两条记录之间的间隙，阻止插入；临键锁（next-key lock）是「记录 + 前面的间隙」，RR 下默认加的就是它。
-2. 加锁规则（简化）：等值查询命中唯一索引 → 记录锁；等值未命中 → 间隙锁；范围查询 → 临键锁，直到不满足条件的第一条记录；非唯一索引等值 → 临键锁 + 向后扫描到第一个不同值。
-3. 插入意向锁是特殊的间隙锁，表示「想在某个间隙插入」，多个插入意向锁不互斥，但会和间隙锁冲突；<code>INSERT</code> 遇到唯一键冲突还会加共享锁。
-4. 死锁成因：两个事务以不同顺序持有/等待锁，形成等待环。InnoDB 默认开启 <code>innodb_deadlock_detect</code>，检测到环就回滚代价小的事务；也可以关掉检测用 <code>innodb_lock_wait_timeout</code> 超时。
-5. 排查：<code>SHOW ENGINE INNODB STATUS</code> 的 <code>LATEST DETECTED DEADLOCK</code> 段看两个事务的 SQL、持有/等待的锁；<code>performance_schema.data_locks</code>/<code>data_lock_waits</code>（8.0）看实时锁等待；<code>information_schema.innodb_trx</code> 看事务状态。
-6. 规避：按固定顺序访问行、缩短事务、避免大范围 <code>UPDATE</code>、少用 <code>SELECT ... FOR UPDATE</code> 锁不存在的行（会产生间隙锁）、给唯一键冲突场景加重试。</p>
-<p><strong>追问方向</strong>：
-- 为什么 RR 需要间隙锁，RC 不需要？
-- 两个事务分别 <code>UPDATE</code> 不同行却死锁，可能是什么原因？（二级索引/间隙锁交叉）
-- 死锁回滚后应用怎么处理？（捕获 1213 重试）</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>记录锁（record lock）锁住索引记录本身；间隙锁（gap lock）锁住两条记录之间的间隙，阻止插入；临键锁（next-key lock）是「记录 + 前面的间隙」，RR 下默认加的就是它。</li>
+<li>加锁规则（简化）：等值查询命中唯一索引 → 记录锁；等值未命中 → 间隙锁；范围查询 → 临键锁，直到不满足条件的第一条记录；非唯一索引等值 → 临键锁 + 向后扫描到第一个不同值。</li>
+<li>插入意向锁是特殊的间隙锁，表示「想在某个间隙插入」，多个插入意向锁不互斥，但会和间隙锁冲突；<code>INSERT</code> 遇到唯一键冲突还会加共享锁。</li>
+<li>死锁成因：两个事务以不同顺序持有/等待锁，形成等待环。InnoDB 默认开启 <code>innodb_deadlock_detect</code>，检测到环就回滚代价小的事务；也可以关掉检测用 <code>innodb_lock_wait_timeout</code> 超时。</li>
+<li>排查：<code>SHOW ENGINE INNODB STATUS</code> 的 <code>LATEST DETECTED DEADLOCK</code> 段看两个事务的 SQL、持有/等待的锁；<code>performance_schema.data_locks</code>/<code>data_lock_waits</code>（8.0）看实时锁等待；<code>information_schema.innodb_trx</code> 看事务状态。</li>
+<li>规避：按固定顺序访问行、缩短事务、避免大范围 <code>UPDATE</code>、少用 <code>SELECT ... FOR UPDATE</code> 锁不存在的行（会产生间隙锁）、给唯一键冲突场景加重试。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么 RR 需要间隙锁，RC 不需要？</li>
+<li>两个事务分别 <code>UPDATE</code> 不同行却死锁，可能是什么原因？（二级索引/间隙锁交叉）</li>
+<li>死锁回滚后应用怎么处理？（捕获 1213 重试）</li>
+</ul>
 <h2 id="_4">日志与两阶段提交<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <h3 id="redo-logundo-logbinlog">redo log、undo log、binlog 分别解决什么问题？两阶段提交是怎么回事？<a class="headerlink" href="#redo-logundo-logbinlog" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：WAL、崩溃恢复、MVCC 与主从复制的一致性。</p>
-<p><strong>参考回答</strong>：
-1. redo log 是 InnoDB 的物理日志，记录「哪个页做了什么修改」，采用 WAL：先写日志再刷脏页。崩溃后按 redo 重放已提交但未落盘的事务，保证<strong>持久性</strong>。循环写，有 checkpoint。
-2. undo log 是逻辑日志，记录旧值，用于事务回滚和 MVCC 版本链；undo 本身也受 redo 保护。
-3. binlog 是 MySQL Server 层的逻辑日志（statement/row/mixed），记录所有修改，用于主从复制和按时间点恢复；与存储引擎无关，追加写。
-4. 两阶段提交解决「redo 和 binlog 不一致」：事务提交时先写 redo 并置为 prepare，再写 binlog，最后写 redo commit。崩溃恢复时，redo 处于 prepare 且 binlog 完整 → 提交；binlog 不完整 → 回滚。
-5. 参数：<code>innodb_flush_log_at_trx_commit=1</code>（每次提交刷 redo，最安全）、<code>sync_binlog=1</code>（每次提交刷 binlog）；双 1 配置保证不丢，但吞吐下降，可按业务降级。
-6. 主从：从库拉取 binlog 重放，<code>row</code> 格式最安全；半同步复制等至少一个从库确认；延迟监控 <code>Seconds_Behind_Master</code>（8.0 用 <code>performance_schema</code> 更准）。</p>
-<p><strong>追问方向</strong>：
-- 为什么需要两阶段提交，不能先写 binlog 再写 redo 吗？
-- redo log 和 binlog 的写入顺序、刷盘时机分别是什么？
-- 主从延迟大怎么排查？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>redo log 是 InnoDB 的物理日志，记录「哪个页做了什么修改」，采用 WAL：先写日志再刷脏页。崩溃后按 redo 重放已提交但未落盘的事务，保证<strong>持久性</strong>。循环写，有 checkpoint。</li>
+<li>undo log 是逻辑日志，记录旧值，用于事务回滚和 MVCC 版本链；undo 本身也受 redo 保护。</li>
+<li>binlog 是 MySQL Server 层的逻辑日志（statement/row/mixed），记录所有修改，用于主从复制和按时间点恢复；与存储引擎无关，追加写。</li>
+<li>两阶段提交解决「redo 和 binlog 不一致」：事务提交时先写 redo 并置为 prepare，再写 binlog，最后写 redo commit。崩溃恢复时，redo 处于 prepare 且 binlog 完整 → 提交；binlog 不完整 → 回滚。</li>
+<li>参数：<code>innodb_flush_log_at_trx_commit=1</code>（每次提交刷 redo，最安全）、<code>sync_binlog=1</code>（每次提交刷 binlog）；双 1 配置保证不丢，但吞吐下降，可按业务降级。</li>
+<li>主从：从库拉取 binlog 重放，<code>row</code> 格式最安全；半同步复制等至少一个从库确认；延迟监控 <code>Seconds_Behind_Master</code>（8.0 用 <code>performance_schema</code> 更准）。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么需要两阶段提交，不能先写 binlog 再写 redo 吗？</li>
+<li>redo log 和 binlog 的写入顺序、刷盘时机分别是什么？</li>
+<li>主从延迟大怎么排查？</li>
+</ul>
 <h2 id="redis_1">Redis 数据结构与持久化<a class="headerlink" href="#redis_1" title="Permanent link">&para;</a></h2>
 <h3 id="redis_2">Redis 的五种基本类型底层用了哪些编码？<a class="headerlink" href="#redis_2" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：对象编码与内存优化，以及编码转换的阈值。</p>
-<p><strong>参考回答</strong>：
-1. Redis 每个对象有 <code>type</code> 和 <code>encoding</code>。String：短整数值用 <code>int</code>，短字符串用 <code>embstr</code>（一次分配，只读），长字符串用 <code>raw</code>（SDS）；<code>APPEND</code>/<code>SETRANGE</code> 会把 <code>embstr</code> 转成 <code>raw</code>。
-2. List：元素少且短用 <code>listpack</code>（7.0 起替代 ziplist），否则用 <code>quicklist</code>（链表节点是 listpack），兼顾内存和随机访问。
-3. Hash：字段少且值短用 <code>listpack</code>，超过阈值转 <code>hashtable</code>；阈值 <code>hash-max-listpack-entries</code>（默认 128）、<code>hash-max-listpack-value</code>（默认 64）。
-4. Set：全是整数且数量少用 <code>intset</code>，否则 <code>listpack</code>（7.2 起小集合）或 <code>hashtable</code>；<code>set-max-intset-entries</code> 默认 512。
-5. ZSet：元素少用 <code>listpack</code>，否则 <code>skiplist</code> + <code>dict</code>（跳表做范围查询，字典做 O(1) 分值查找）；阈值 <code>zset-max-listpack-entries</code> 128、<code>zset-max-listpack-value</code> 64。
-6. 工程意义：编码转换是单向的（变大容易、变小要重建），频繁在阈值附近增删会导致内存抖动；大 key 的 <code>listpack</code> 转换/删除会阻塞主线程，要控制单个 key 的大小。</p>
-<p><strong>追问方向</strong>：
-- 为什么 ZSet 同时用跳表和字典？
-- <code>embstr</code> 和 <code>raw</code> 的区别？为什么 <code>embstr</code> 是只读的？
-- 大 key 怎么发现和处理？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>Redis 每个对象有 <code>type</code> 和 <code>encoding</code>。String：短整数值用 <code>int</code>，短字符串用 <code>embstr</code>（一次分配，只读），长字符串用 <code>raw</code>（SDS）；<code>APPEND</code>/<code>SETRANGE</code> 会把 <code>embstr</code> 转成 <code>raw</code>。</li>
+<li>List：元素少且短用 <code>listpack</code>（7.0 起替代 ziplist），否则用 <code>quicklist</code>（链表节点是 listpack），兼顾内存和随机访问。</li>
+<li>Hash：字段少且值短用 <code>listpack</code>，超过阈值转 <code>hashtable</code>；阈值 <code>hash-max-listpack-entries</code>（默认 128）、<code>hash-max-listpack-value</code>（默认 64）。</li>
+<li>Set：全是整数且数量少用 <code>intset</code>，否则 <code>listpack</code>（7.2 起小集合）或 <code>hashtable</code>；<code>set-max-intset-entries</code> 默认 512。</li>
+<li>ZSet：元素少用 <code>listpack</code>，否则 <code>skiplist</code> + <code>dict</code>（跳表做范围查询，字典做 O(1) 分值查找）；阈值 <code>zset-max-listpack-entries</code> 128、<code>zset-max-listpack-value</code> 64。</li>
+<li>工程意义：编码转换是单向的（变大容易、变小要重建），频繁在阈值附近增删会导致内存抖动；大 key 的 <code>listpack</code> 转换/删除会阻塞主线程，要控制单个 key 的大小。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么 ZSet 同时用跳表和字典？</li>
+<li><code>embstr</code> 和 <code>raw</code> 的区别？为什么 <code>embstr</code> 是只读的？</li>
+<li>大 key 怎么发现和处理？</li>
+</ul>
 <h3 id="redis-rdb-aof">Redis 的 RDB 和 AOF 有什么区别？混合持久化是什么？<a class="headerlink" href="#redis-rdb-aof" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：持久化机制、数据安全性与恢复速度的权衡。</p>
-<p><strong>参考回答</strong>：
-1. RDB 是某一时刻的全量快照（二进制），<code>bgsave</code> 通过 <code>fork</code> 子进程 + COW 生成，文件小、恢复快；缺点是两次快照之间的数据会丢，<code>fork</code> 大实例时可能卡顿。
-2. AOF 追加写命令，<code>appendfsync</code> 三档：<code>always</code>（每条都刷盘，最安全最慢）、<code>everysec</code>（每秒刷，最多丢 1 秒）、<code>no</code>（交给 OS，可能丢更多）。AOF 文件大、恢复慢，需要 rewrite 压缩。
-3. AOF rewrite 也是 <code>fork</code> 子进程，把当前数据写成最小命令集；rewrite 期间的新写会同时追加到旧 AOF 和 rewrite 缓冲区，完成后合并。
-4. 混合持久化（<code>aof-use-rdb-preamble yes</code>）：AOF rewrite 时前半部分写 RDB 格式，后半部分追加增量命令；恢复时先加载 RDB 再重放增量，兼顾恢复速度和数据安全。
-5. 选择：能接受分钟级丢失、追求恢复速度 → RDB；不能丢数据 → AOF <code>everysec</code> + 混合持久化；两者都开是常见配置。
-6. 注意：持久化不保证高可用，主从/哨兵/Cluster 才解决故障切换；<code>fork</code> 的 COW 在写入多时会触发大量页复制，内存可能翻倍，要留余量。</p>
-<p><strong>追问方向</strong>：
-- <code>fork</code> 时 Redis 为什么会内存上涨？
-- AOF rewrite 期间的新写怎么保证不丢？
-- RDB 快照期间主线程还能写吗？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>RDB 是某一时刻的全量快照（二进制），<code>bgsave</code> 通过 <code>fork</code> 子进程 + COW 生成，文件小、恢复快；缺点是两次快照之间的数据会丢，<code>fork</code> 大实例时可能卡顿。</li>
+<li>AOF 追加写命令，<code>appendfsync</code> 三档：<code>always</code>（每条都刷盘，最安全最慢）、<code>everysec</code>（每秒刷，最多丢 1 秒）、<code>no</code>（交给 OS，可能丢更多）。AOF 文件大、恢复慢，需要 rewrite 压缩。</li>
+<li>AOF rewrite 也是 <code>fork</code> 子进程，把当前数据写成最小命令集；rewrite 期间的新写会同时追加到旧 AOF 和 rewrite 缓冲区，完成后合并。</li>
+<li>混合持久化（<code>aof-use-rdb-preamble yes</code>）：AOF rewrite 时前半部分写 RDB 格式，后半部分追加增量命令；恢复时先加载 RDB 再重放增量，兼顾恢复速度和数据安全。</li>
+<li>选择：能接受分钟级丢失、追求恢复速度 → RDB；不能丢数据 → AOF <code>everysec</code> + 混合持久化；两者都开是常见配置。</li>
+<li>注意：持久化不保证高可用，主从/哨兵/Cluster 才解决故障切换；<code>fork</code> 的 COW 在写入多时会触发大量页复制，内存可能翻倍，要留余量。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li><code>fork</code> 时 Redis 为什么会内存上涨？</li>
+<li>AOF rewrite 期间的新写怎么保证不丢？</li>
+<li>RDB 快照期间主线程还能写吗？</li>
+</ul>
 <h3 id="redis_3">Redis 的过期删除和内存淘汰分别是怎么做的？<a class="headerlink" href="#redis_3" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：惰性/定期删除，以及 maxmemory-policy 的选择。</p>
-<p><strong>参考回答</strong>：
-1. 过期删除是「惰性 + 定期」：访问 key 时检查是否过期，过期就删；同时每秒若干次随机抽样过期字典，删掉过期 key。抽样保证不会一次性扫描全部 key，代价是过期 key 可能短暂残留。
-2. 从库不主动删过期 key（3.2 后读时返回空但保留，等主库 DEL 同步），保证主从一致。
-3. 内存达到 <code>maxmemory</code> 时按 <code>maxmemory-policy</code> 淘汰：<code>noeviction</code>（写报错）、<code>allkeys-lru</code>、<code>volatile-lru</code>、<code>allkeys-lfu</code>、<code>volatile-lfu</code>、<code>allkeys-random</code>、<code>volatile-random</code>、<code>volatile-ttl</code>。
-4. Redis 的 LRU 是<strong>近似</strong>：每个对象记录 24 位时钟（最近访问时间），淘汰时随机采样 N 个 key（<code>maxmemory-samples</code>，默认 5）挑最久未用的；LFU 用 8 位计数器 + 衰减，适合热点稳定的场景。
-5. 选择：缓存场景一般 <code>allkeys-lru</code>；有明显热点且希望长期保留用 <code>allkeys-lfu</code>；有持久化数据不想被淘汰用 <code>volatile-*</code>（只淘汰设了 TTL 的）；<code>noeviction</code> 适合当存储用、宁可写失败。
-6. 注意：淘汰会阻塞主线程（删除大 key 尤其），<code>lazyfree-lazy-eviction</code> 可异步释放；淘汰率突增说明内存不足，要扩容或治理大 key。</p>
-<p><strong>追问方向</strong>：
-- 定期删除为什么只抽样不扫描全部？
-- LRU 和 LFU 分别适合什么访问模式？
-- 从库的过期 key 什么时候真正删除？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>过期删除是「惰性 + 定期」：访问 key 时检查是否过期，过期就删；同时每秒若干次随机抽样过期字典，删掉过期 key。抽样保证不会一次性扫描全部 key，代价是过期 key 可能短暂残留。</li>
+<li>从库不主动删过期 key（3.2 后读时返回空但保留，等主库 DEL 同步），保证主从一致。</li>
+<li>内存达到 <code>maxmemory</code> 时按 <code>maxmemory-policy</code> 淘汰：<code>noeviction</code>（写报错）、<code>allkeys-lru</code>、<code>volatile-lru</code>、<code>allkeys-lfu</code>、<code>volatile-lfu</code>、<code>allkeys-random</code>、<code>volatile-random</code>、<code>volatile-ttl</code>。</li>
+<li>Redis 的 LRU 是<strong>近似</strong>：每个对象记录 24 位时钟（最近访问时间），淘汰时随机采样 N 个 key（<code>maxmemory-samples</code>，默认 5）挑最久未用的；LFU 用 8 位计数器 + 衰减，适合热点稳定的场景。</li>
+<li>选择：缓存场景一般 <code>allkeys-lru</code>；有明显热点且希望长期保留用 <code>allkeys-lfu</code>；有持久化数据不想被淘汰用 <code>volatile-*</code>（只淘汰设了 TTL 的）；<code>noeviction</code> 适合当存储用、宁可写失败。</li>
+<li>注意：淘汰会阻塞主线程（删除大 key 尤其），<code>lazyfree-lazy-eviction</code> 可异步释放；淘汰率突增说明内存不足，要扩容或治理大 key。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>定期删除为什么只抽样不扫描全部？</li>
+<li>LRU 和 LFU 分别适合什么访问模式？</li>
+<li>从库的过期 key 什么时候真正删除？</li>
+</ul>
 <h3 id="redis-cluster">Redis 主从、哨兵、Cluster 分别解决什么问题？<a class="headerlink" href="#redis-cluster" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：复制、故障切换与分片。</p>
-<p><strong>参考回答</strong>：
-1. 主从复制：主库写、从库读，<code>PSYNC</code> 增量同步依赖 replication backlog 和 offset；从库断线重连后尽量增量，缺口太大就全量 RDB。解决读扩展和数据冗余，但不自动故障切换。
-2. 哨兵（Sentinel）：独立进程监控主从，主观下线 + 客观下线（quorum 投票）后选一个从库提升为主，通知客户端。解决高可用，但只有一个主库，容量受单机限制；脑裂场景要配 <code>min-replicas-to-write</code>。
-3. Cluster：16384 个哈希槽分片到多个主节点，每个主节点带从节点；客户端按 key 的 CRC16 取模路由，收到 <code>MOVED</code> 重定向，扩缩容时 <code>ASK</code> 迁移。解决水平扩展，但多 key 操作要求同一槽（hash tag），事务/Lua 也受限。
-4. 选择：数据量小于单机内存、只要高可用 → 主从 + 哨兵；数据量大/写压力大 → Cluster；云上还有代理模式（如 Codis/Twemproxy）做分片，但多一层代理。
-5. 一致性：Redis 主从是异步复制，故障切换可能丢少量写；<code>WAIT</code> 可以等从库确认，但会牺牲性能。对强一致要求高的数据不要只放 Redis。</p>
-<p><strong>追问方向</strong>：
-- Cluster 的 16384 个槽是怎么来的？为什么不用一致性哈希？
-- <code>MOVED</code> 和 <code>ASK</code> 的区别？
-- 哨兵脑裂时怎么避免丢数据？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>主从复制：主库写、从库读，<code>PSYNC</code> 增量同步依赖 replication backlog 和 offset；从库断线重连后尽量增量，缺口太大就全量 RDB。解决读扩展和数据冗余，但不自动故障切换。</li>
+<li>哨兵（Sentinel）：独立进程监控主从，主观下线 + 客观下线（quorum 投票）后选一个从库提升为主，通知客户端。解决高可用，但只有一个主库，容量受单机限制；脑裂场景要配 <code>min-replicas-to-write</code>。</li>
+<li>Cluster：16384 个哈希槽分片到多个主节点，每个主节点带从节点；客户端按 key 的 CRC16 取模路由，收到 <code>MOVED</code> 重定向，扩缩容时 <code>ASK</code> 迁移。解决水平扩展，但多 key 操作要求同一槽（hash tag），事务/Lua 也受限。</li>
+<li>选择：数据量小于单机内存、只要高可用 → 主从 + 哨兵；数据量大/写压力大 → Cluster；云上还有代理模式（如 Codis/Twemproxy）做分片，但多一层代理。</li>
+<li>一致性：Redis 主从是异步复制，故障切换可能丢少量写；<code>WAIT</code> 可以等从库确认，但会牺牲性能。对强一致要求高的数据不要只放 Redis。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>Cluster 的 16384 个槽是怎么来的？为什么不用一致性哈希？</li>
+<li><code>MOVED</code> 和 <code>ASK</code> 的区别？</li>
+<li>哨兵脑裂时怎么避免丢数据？</li>
+</ul>
 <h2 id="_5">缓存与一致性<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <h3 id="_6">缓存穿透、击穿、雪崩分别是什么？怎么解决？<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：三类缓存故障的成因与组合防御。</p>
-<p><strong>参考回答</strong>：
-1. 穿透：查询不存在的数据，缓存不命中，每次都打到 DB。解决：缓存空值（短 TTL）、布隆过滤器前置（注意误判和删除困难）、参数校验、限流。
-2. 击穿：热点 key 过期瞬间，大量请求同时回源。解决：互斥锁/单飞（只让一个线程重建，其余等待）、逻辑过期（不设物理 TTL，异步刷新）、热点 key 永不过期 + 后台更新。
-3. 雪崩：大量 key 同时过期，或缓存集群整体故障，流量全部打到 DB。解决：过期时间加随机抖动、多级缓存（本地 + Redis）、缓存集群高可用、DB 限流/降级、预热。
-4. 三者常叠加：穿透导致无效查询放大，击穿让单点热点打穿，雪崩让系统整体不可用。防御要分层：接入层限流、缓存层高可用、DB 层兜底。
-5. 监控：缓存命中率、回源 QPS、DB 连接数、慢查询、Redis 延迟；命中率骤降通常先查大 key/热 key/过期策略。
-6. 一致性兜底：缓存只是加速，DB 才是真相；允许短暂不一致时用 TTL 兜底，强一致场景不要依赖缓存。</p>
-<p><strong>追问方向</strong>：
-- 布隆过滤器为什么不能删除元素？Counting Bloom 怎么解决？
-- 逻辑过期怎么保证重建期间读到的不是脏数据？
-- 本地缓存和 Redis 的一致性怎么处理？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>穿透：查询不存在的数据，缓存不命中，每次都打到 DB。解决：缓存空值（短 TTL）、布隆过滤器前置（注意误判和删除困难）、参数校验、限流。</li>
+<li>击穿：热点 key 过期瞬间，大量请求同时回源。解决：互斥锁/单飞（只让一个线程重建，其余等待）、逻辑过期（不设物理 TTL，异步刷新）、热点 key 永不过期 + 后台更新。</li>
+<li>雪崩：大量 key 同时过期，或缓存集群整体故障，流量全部打到 DB。解决：过期时间加随机抖动、多级缓存（本地 + Redis）、缓存集群高可用、DB 限流/降级、预热。</li>
+<li>三者常叠加：穿透导致无效查询放大，击穿让单点热点打穿，雪崩让系统整体不可用。防御要分层：接入层限流、缓存层高可用、DB 层兜底。</li>
+<li>监控：缓存命中率、回源 QPS、DB 连接数、慢查询、Redis 延迟；命中率骤降通常先查大 key/热 key/过期策略。</li>
+<li>一致性兜底：缓存只是加速，DB 才是真相；允许短暂不一致时用 TTL 兜底，强一致场景不要依赖缓存。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>布隆过滤器为什么不能删除元素？Counting Bloom 怎么解决？</li>
+<li>逻辑过期怎么保证重建期间读到的不是脏数据？</li>
+<li>本地缓存和 Redis 的一致性怎么处理？</li>
+</ul>
 <h3 id="_7">缓存和数据库的一致性怎么保证？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 </blockquote>
 <p><strong>考察点</strong>：Cache Aside 的并发窗口与最终一致方案。</p>
-<p><strong>参考回答</strong>：
-1. 标准做法是 Cache Aside：读时先读缓存，未命中读 DB 并回填；写时<strong>先更新 DB，再删除缓存</strong>。删除而不是更新缓存，是因为删除幂等、避免并发写导致的旧值覆盖。
-2. 仍有不一致窗口：读请求在 DB 更新前读到旧值，回填发生在删除之后，缓存被旧值污染。缓解手段：延迟双删（更新后删一次，延迟几百毫秒再删）、binlog 订阅异步删（canal）、给缓存设 TTL 兜底。
-3. 为什么不是「先删缓存再更新 DB」：删除后、DB 更新前有读请求，会把旧值回填，窗口更大；而且并发写时删除顺序难以保证。
-4. 强一致场景不要靠缓存：直接读主库、用分布式锁/版本号、或让缓存只存不可变数据；缓存适合「读多写少、可接受秒级不一致」的场景。
-5. 多级缓存（本地 + Redis）一致性更难：本地缓存 TTL 要短，或用广播/消息通知失效；跨机房要考虑复制延迟。
-6. 兜底与观测：对账任务比对缓存与 DB 的关键字段、监控不一致率、给缓存加 TTL 上限；出问题时以 DB 为准修复缓存。</p>
-<p><strong>追问方向</strong>：
-- 延迟双删的延迟时间怎么定？第二次删除失败怎么办？
-- binlog 订阅删缓存和业务代码删缓存各自的优缺点？
-- 读写分离 + 缓存时，主从延迟会带来什么一致性问题？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>标准做法是 Cache Aside：读时先读缓存，未命中读 DB 并回填；写时<strong>先更新 DB，再删除缓存</strong>。删除而不是更新缓存，是因为删除幂等、避免并发写导致的旧值覆盖。</li>
+<li>仍有不一致窗口：读请求在 DB 更新前读到旧值，回填发生在删除之后，缓存被旧值污染。缓解手段：延迟双删（更新后删一次，延迟几百毫秒再删）、binlog 订阅异步删（canal）、给缓存设 TTL 兜底。</li>
+<li>为什么不是「先删缓存再更新 DB」：删除后、DB 更新前有读请求，会把旧值回填，窗口更大；而且并发写时删除顺序难以保证。</li>
+<li>强一致场景不要靠缓存：直接读主库、用分布式锁/版本号、或让缓存只存不可变数据；缓存适合「读多写少、可接受秒级不一致」的场景。</li>
+<li>多级缓存（本地 + Redis）一致性更难：本地缓存 TTL 要短，或用广播/消息通知失效；跨机房要考虑复制延迟。</li>
+<li>兜底与观测：对账任务比对缓存与 DB 的关键字段、监控不一致率、给缓存加 TTL 上限；出问题时以 DB 为准修复缓存。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>延迟双删的延迟时间怎么定？第二次删除失败怎么办？</li>
+<li>binlog 订阅删缓存和业务代码删缓存各自的优缺点？</li>
+<li>读写分离 + 缓存时，主从延迟会带来什么一致性问题？</li>
+</ul>
 <h3 id="_8">缓存一致性方案在业务侧怎么落地？<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：通用高频</p>
 <p>同题提示：上一题讲通用缓存一致性，本题是业务侧落地与补偿。</p>
 </blockquote>
 <p><strong>考察点</strong>：Cache Aside 的并发窗口、删除时机与最终一致方案。</p>
-<p><strong>参考回答</strong>：
-1. 主流是 Cache Aside：读时先查缓存，未命中查 DB 并回填；写时<strong>先更新 DB，再删除缓存</strong>。不推荐「更新缓存」，因为并发写会导致缓存值取决于执行顺序，出现旧值覆盖新值。
-2. 为什么是删除而不是更新：删除是幂等的，下一次读会自然回填最新值；更新缓存需要把 DB 的复杂查询结果重新算一遍，成本和一致性都更差。
-3. 仍然存在不一致窗口：读请求在 DB 更新前读到旧值，回填缓存发生在删除之后，缓存就被旧值污染。常见缓解是<strong>延迟双删</strong>（更新 DB 后删一次，延迟几百毫秒再删一次），或者用 binlog 订阅（canal）异步删缓存，把删除动作和 DB 提交解耦。
-4. 强一致要求高的场景不要靠缓存：直接读 DB，或用分布式锁/版本号；缓存只用于「可接受短暂不一致」的读多写少数据。
-5. 缓存穿透/击穿/雪崩要一起考虑：空值缓存/布隆过滤器、热点 key 逻辑过期 + 互斥重建、过期时间加随机抖动。
-6. 兜底：给缓存加 TTL（最终一致的上限）、对账/巡检发现长期不一致、监控缓存命中率和 DB 压力。</p>
-<p><strong>追问方向</strong>：
-- 为什么是先更新 DB 再删缓存，而不是先删缓存再更新 DB？
-- 延迟双删的「延迟」怎么定？第二次删除失败怎么办？
-- binlog 订阅删缓存和业务代码删缓存，各自的优缺点？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>主流是 Cache Aside：读时先查缓存，未命中查 DB 并回填；写时<strong>先更新 DB，再删除缓存</strong>。不推荐「更新缓存」，因为并发写会导致缓存值取决于执行顺序，出现旧值覆盖新值。</li>
+<li>为什么是删除而不是更新：删除是幂等的，下一次读会自然回填最新值；更新缓存需要把 DB 的复杂查询结果重新算一遍，成本和一致性都更差。</li>
+<li>仍然存在不一致窗口：读请求在 DB 更新前读到旧值，回填缓存发生在删除之后，缓存就被旧值污染。常见缓解是<strong>延迟双删</strong>（更新 DB 后删一次，延迟几百毫秒再删一次），或者用 binlog 订阅（canal）异步删缓存，把删除动作和 DB 提交解耦。</li>
+<li>强一致要求高的场景不要靠缓存：直接读 DB，或用分布式锁/版本号；缓存只用于「可接受短暂不一致」的读多写少数据。</li>
+<li>缓存穿透/击穿/雪崩要一起考虑：空值缓存/布隆过滤器、热点 key 逻辑过期 + 互斥重建、过期时间加随机抖动。</li>
+<li>兜底：给缓存加 TTL（最终一致的上限）、对账/巡检发现长期不一致、监控缓存命中率和 DB 压力。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么是先更新 DB 再删缓存，而不是先删缓存再更新 DB？</li>
+<li>延迟双删的「延迟」怎么定？第二次删除失败怎么办？</li>
+<li>binlog 订阅删缓存和业务代码删缓存，各自的优缺点？</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">完整通用答案</p>
 <p>缓存穿透/击穿/雪崩、Redis 持久化的完整回答见本章对应题目。</p>
@@ -5029,6 +5036,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../">总览</a></li></ul></div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../">面试总览</a></li><li><a href="../">总览</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5047,6 +5056,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 计算机网络">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                计算机网络
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B/" class="md-footer__link md-footer__link--next" aria-label="下一页: 并发编程">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                并发编程
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5085,14 +5134,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1609,8 +1623,6 @@
       
         
       
-        
-      
     
     
     
@@ -1666,34 +1678,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1906,8 +1890,6 @@
       
         
       
-        
-      
     
     
     
@@ -1963,34 +1945,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4945,6 +4899,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4953,9 +4908,9 @@
 
 
 <h1 id="_1">算法手撕<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>本章共 <strong>15 题</strong> ｜ 来源：腾讯 4 · 字节跳动 5 · 阿里巴巴 3 · 美团 3</p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>题量 / 来源</strong>：本章共 <strong>15 题</strong> ｜ 来源：腾讯 4 · 字节跳动 5 · 阿里巴巴 3 · 美团 3</p>
+</aside>
 <p>校招手撕 20–30 分钟，考的是写对 + 讲清复杂度 + 扛住追问。本章按数据结构分类，同一类题放在一起，方便一次练透。</p>
 <h2 id="_2">各公司问法<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
@@ -4996,35 +4951,14 @@
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：链表分组、原地反转与指针重连。</p>
-<p><strong>参考回答</strong>：
-1. 先数够 k 个节点，不够就保持原样；够则反转这一组，并把「上一组的尾」接到「本组新的头」，同时把「本组原来的头」（反转后变尾）接到下一组。
-2. 用 dummy 节点统一处理头节点，<code>groupPrev</code> 指向上一组翻转后的尾节点；每轮先向后走 k 步找到 <code>kth</code>，<code>kth-&gt;next</code> 就是下一组的起点。
-3. 反转时把 <code>prev</code> 初始化为 <code>groupNext</code>，这样反转结束后原组头节点的 <code>next</code> 自然指向下一组，不需要额外拼接，也不会有环。
-4. 时间 O(n)，每个节点被访问常数次；空间 O(1)。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">ListNode</span><span class="o">*</span><span class="w"> </span><span class="nf">reverseKGroup</span><span class="p">(</span><span class="n">ListNode</span><span class="o">*</span><span class="w"> </span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>先数够 k 个节点，不够就保持原样；够则反转这一组，并把「上一组的尾」接到「本组新的头」，同时把「本组原来的头」（反转后变尾）接到下一组。</li>
+<li>用 dummy 节点统一处理头节点，<code>groupPrev</code> 指向上一组翻转后的尾节点；每轮先向后走 k 步找到 <code>kth</code>，<code>kth-&gt;next</code> 就是下一组的起点。</li>
+<li>反转时把 <code>prev</code> 初始化为 <code>groupNext</code>，这样反转结束后原组头节点的 <code>next</code> 自然指向下一组，不需要额外拼接，也不会有环。</li>
+<li>时间 O(n)，每个节点被访问常数次；空间 O(1)。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">ListNode</span><span class="o">*</span><span class="w"> </span><span class="nf">reverseKGroup</span><span class="p">(</span><span class="n">ListNode</span><span class="o">*</span><span class="w"> </span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">ListNode</span><span class="w"> </span><span class="n">dummy</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
 <span class="w">    </span><span class="n">dummy</span><span class="p">.</span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
 <span class="w">    </span><span class="n">ListNode</span><span class="o">*</span><span class="w"> </span><span class="n">groupPrev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">dummy</span><span class="p">;</span>
@@ -5048,41 +4982,26 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dummy</span><span class="p">.</span><span class="n">next</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 不是「不足 k 个保持原样」而是「不足 k 个也翻转」，怎么改？
-- 递归写法怎么保证栈深不超过 O(n/k)？
-- 如果链表有环，这个函数会发生什么？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>不是「不足 k 个保持原样」而是「不足 k 个也翻转」，怎么改？</li>
+<li>递归写法怎么保证栈深不超过 O(n/k)？</li>
+<li>如果链表有环，这个函数会发生什么？</li>
+</ul>
 <h3 id="k_1">合并 K 个有序链表<a class="headerlink" href="#k_1" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：多路归并的堆实现与复杂度分析。</p>
-<p><strong>参考回答</strong>：
-1. 每个链表取当前头节点放入小根堆，每次弹出最小节点接到结果尾部，再把该节点的 <code>next</code> 入堆。堆大小不超过 k，单次操作 O(log k)，总时间 O(N log k)，N 是节点总数。
-2. 小根堆用 <code>priority_queue</code> 时注意默认是大根堆，要自定义比较器；C++ 的 <code>priority_queue</code> 比较器返回 <code>true</code> 表示「a 的优先级低于 b」，所以写 <code>a-&gt;val &gt; b-&gt;val</code> 才是小根堆。
-3. 空链表不要入堆；循环结束后把 <code>tail-&gt;next</code> 置空，避免结果链表尾部还挂着原链表的残留指针。
-4. 另一种解法是分治两两合并，时间同样是 O(N log k)，但常数更小、不需要堆；k 很大时堆更直观。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Cmp</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>每个链表取当前头节点放入小根堆，每次弹出最小节点接到结果尾部，再把该节点的 <code>next</code> 入堆。堆大小不超过 k，单次操作 O(log k)，总时间 O(N log k)，N 是节点总数。</li>
+<li>小根堆用 <code>priority_queue</code> 时注意默认是大根堆，要自定义比较器；C++ 的 <code>priority_queue</code> 比较器返回 <code>true</code> 表示「a 的优先级低于 b」，所以写 <code>a-&gt;val &gt; b-&gt;val</code> 才是小根堆。</li>
+<li>空链表不要入堆；循环结束后把 <code>tail-&gt;next</code> 置空，避免结果链表尾部还挂着原链表的残留指针。</li>
+<li>另一种解法是分治两两合并，时间同样是 O(N log k)，但常数更小、不需要堆；k 很大时堆更直观。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Cmp</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">operator</span><span class="p">()(</span><span class="n">ListNode</span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">ListNode</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="o">-&gt;</span><span class="n">val</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">val</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">};</span>
 
@@ -5102,37 +5021,27 @@
 <span class="w">    </span><span class="n">tail</span><span class="o">-&gt;</span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">dummy</span><span class="p">.</span><span class="n">next</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 分治合并怎么写？为什么常数比堆小？
-- 如果链表是流式到达、无法预知总数，怎么设计？
-- k=2 时哪种写法最快？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>分治合并怎么写？为什么常数比堆小？</li>
+<li>如果链表是流式到达、无法预知总数，怎么设计？</li>
+<li>k=2 时哪种写法最快？</li>
+</ul>
 <h2 id="_5">二叉树<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <h3 id="_6">二叉树的最大路径和<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：后序遍历中的「单边贡献」与全局最优的区别。</p>
-<p><strong>参考回答</strong>：
-1. 路径可以从任意节点开始、到任意节点结束，但必须沿父子边连续。对每个节点，经过它的最优路径是 <code>左单边最大贡献 + 节点值 + 右单边最大贡献</code>。
-2. 递归函数返回的是「以当前节点为端点、向下延伸的最大单边和」，即 <code>node-&gt;val + max(0, max(leftGain, rightGain))</code>；负贡献直接舍弃（取 0）。
-3. 全局答案在每一层用「左 + 根 + 右」更新，因为这条路径不能再往上延伸（一旦往上，就只能选一边）。
-4. 时间 O(n)，空间 O(h) 递归栈。注意节点值可能为负，<code>ans</code> 要初始化为 <code>INT_MIN</code>，不能初始化为 0。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>路径可以从任意节点开始、到任意节点结束，但必须沿父子边连续。对每个节点，经过它的最优路径是 <code>左单边最大贡献 + 节点值 + 右单边最大贡献</code>。</li>
+<li>递归函数返回的是「以当前节点为端点、向下延伸的最大单边和」，即 <code>node-&gt;val + max(0, max(leftGain, rightGain))</code>；负贡献直接舍弃（取 0）。</li>
+<li>全局答案在每一层用「左 + 根 + 右」更新，因为这条路径不能再往上延伸（一旦往上，就只能选一边）。</li>
+<li>时间 O(n)，空间 O(h) 递归栈。注意节点值可能为负，<code>ans</code> 要初始化为 <code>INT_MIN</code>，不能初始化为 0。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">maxPathSum</span><span class="p">(</span><span class="n">TreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">root</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT_MIN</span><span class="p">;</span>
@@ -5147,36 +5056,25 @@
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ans</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 如果要返回具体路径而不是和，怎么记录？
-- 迭代写法（后序 + 哈希表）怎么实现？
-- 为什么不能把 <code>ans</code> 初始化为 0？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>如果要返回具体路径而不是和，怎么记录？</li>
+<li>迭代写法（后序 + 哈希表）怎么实现？</li>
+<li>为什么不能把 <code>ans</code> 初始化为 0？</li>
+</ul>
 <h3 id="_7">二叉树的右视图<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：美团 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：层序遍历取每层最后一个，或 DFS 按深度记录。</p>
-<p><strong>参考回答</strong>：
-1. BFS：按层遍历，每层最后一个节点就是该层右视图能看到的节点。时间 O(n)，空间 O(宽度)，最坏 O(n)。
-2. DFS：优先遍历右子树，维护当前深度；第一次到达某个深度时记录节点值，之后同层不再记录。时间 O(n)，空间 O(树高)。
-3. 边界：空树返回空；只有左子树时，左子树的节点也会出现在右视图里（因为它在该层最右侧），不要把「右视图」误解成「只取右孩子」。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">rightSideView</span><span class="p">(</span><span class="n">TreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">root</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>BFS：按层遍历，每层最后一个节点就是该层右视图能看到的节点。时间 O(n)，空间 O(宽度)，最坏 O(n)。</li>
+<li>DFS：优先遍历右子树，维护当前深度；第一次到达某个深度时记录节点值，之后同层不再记录。时间 O(n)，空间 O(树高)。</li>
+<li>边界：空树返回空；只有左子树时，左子树的节点也会出现在右视图里（因为它在该层最右侧），不要把「右视图」误解成「只取右孩子」。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">rightSideView</span><span class="p">(</span><span class="n">TreeNode</span><span class="o">*</span><span class="w"> </span><span class="n">root</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">queue</span><span class="o">&lt;</span><span class="n">TreeNode</span><span class="o">*&gt;</span><span class="w"> </span><span class="n">q</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">root</span><span class="p">)</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">root</span><span class="p">);</span>
@@ -5192,38 +5090,27 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 改成左视图怎么改？
-- DFS 版本怎么实现？为什么先遍历右子树？
-- 如果要求返回每层最右侧的<strong>节点</strong>而不是值，怎么改？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>改成左视图怎么改？</li>
+<li>DFS 版本怎么实现？为什么先遍历右子树？</li>
+<li>如果要求返回每层最右侧的<strong>节点</strong>而不是值，怎么改？</li>
+</ul>
 <h2 id="_8">数组与双指针<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <h3 id="_9">接雨水<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：双指针的正确性证明，以及单调栈解法。</p>
-<p><strong>参考回答</strong>：
-1. 每个位置能接的水是 <code>min(左边最高, 右边最高) - height[i]</code>（负数取 0）。预处理左右最大值数组是 O(n) 时间 + O(n) 空间。
-2. 双指针把空间降到 O(1)：维护 <code>lmax</code>、<code>rmax</code> 和 <code>l</code>、<code>r</code>。当 <code>height[l] &lt; height[r]</code> 时，<code>l</code> 位置的水量由 <code>lmax</code> 决定（右边一定有一个不低于它的柱子），计算 <code>lmax - height[l]</code> 后右移；否则对称处理 <code>r</code>。
-3. 关键点是「矮的一侧先结算」，因为这一侧的瓶颈已经确定，不需要知道另一侧的全部信息。
-4. 时间 O(n)，空间 O(1)。也可以用单调递减栈按「行」计算，适合理解「凹槽」模型，但空间 O(n)。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">trap</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>每个位置能接的水是 <code>min(左边最高, 右边最高) - height[i]</code>（负数取 0）。预处理左右最大值数组是 O(n) 时间 + O(n) 空间。</li>
+<li>双指针把空间降到 O(1)：维护 <code>lmax</code>、<code>rmax</code> 和 <code>l</code>、<code>r</code>。当 <code>height[l] &lt; height[r]</code> 时，<code>l</code> 位置的水量由 <code>lmax</code> 决定（右边一定有一个不低于它的柱子），计算 <code>lmax - height[l]</code> 后右移；否则对称处理 <code>r</code>。</li>
+<li>关键点是「矮的一侧先结算」，因为这一侧的瓶颈已经确定，不需要知道另一侧的全部信息。</li>
+<li>时间 O(n)，空间 O(1)。也可以用单调递减栈按「行」计算，适合理解「凹槽」模型，但空间 O(n)。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">trap</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">())</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">lmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">rmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">ans</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -5239,32 +5126,26 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ans</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 为什么双指针不需要知道另一侧的最大值？
-- 单调栈解法的弹栈条件是什么？按行还是按列？
-- 如果柱子宽度不相等（给定每个柱子的宽度），怎么改？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>为什么双指针不需要知道另一侧的最大值？</li>
+<li>单调栈解法的弹栈条件是什么？按行还是按列？</li>
+<li>如果柱子宽度不相等（给定每个柱子的宽度），怎么改？</li>
+</ul>
 <h3 id="_10">滑动窗口最大值<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：单调队列维护窗口内的候选最大值。</p>
-<p><strong>参考回答</strong>：
-1. 暴力每个窗口扫 k 个是 O(nk)。用双端队列存<strong>下标</strong>，队列里的值从队头到队尾单调递减，队头就是当前窗口最大值。
-2. 新元素入队前，从队尾弹出所有小于等于它的元素——它们不可能再成为最大值；然后压入新下标。
-3. 队头下标如果已经滑出窗口（<code>&lt;= i - k</code>），从队头弹出。
-4. 每个下标最多进出队一次，时间 O(n)，空间 O(k)。用 <code>&lt;=</code> 而不是 <code>&lt;</code> 可以避免重复值堆积。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">maxSlidingWindow</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">nums</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>暴力每个窗口扫 k 个是 O(nk)。用双端队列存<strong>下标</strong>，队列里的值从队头到队尾单调递减，队头就是当前窗口最大值。</li>
+<li>新元素入队前，从队尾弹出所有小于等于它的元素——它们不可能再成为最大值；然后压入新下标。</li>
+<li>队头下标如果已经滑出窗口（<code>&lt;= i - k</code>），从队头弹出。</li>
+<li>每个下标最多进出队一次，时间 O(n)，空间 O(k)。用 <code>&lt;=</code> 而不是 <code>&lt;</code> 可以避免重复值堆积。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">maxSlidingWindow</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">nums</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">deque</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">dq</span><span class="p">;</span><span class="w">              </span><span class="c1">// 存下标，值单调递减</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">nums</span><span class="p">.</span><span class="n">size</span><span class="p">());</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -5275,42 +5156,26 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 如果要求窗口内第 k 大，怎么改？（平衡树/两个堆）
-- 单调队列和单调栈分别适合什么题型？
-- 数据是流式的、k 会变化，怎么设计？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>如果要求窗口内第 k 大，怎么改？（平衡树/两个堆）</li>
+<li>单调队列和单调栈分别适合什么题型？</li>
+<li>数据是流式的、k 会变化，怎么设计？</li>
+</ul>
 <h3 id="_11">螺旋矩阵<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：阿里巴巴 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：边界收缩与单行/单列的特殊处理。</p>
-<p><strong>参考回答</strong>：
-1. 维护四个边界 <code>top/bottom/left/right</code>，按「上边 → 右边 → 下边 → 左边」遍历，每走完一条边就收缩对应边界。
-2. 关键坑：收缩后如果 <code>top &gt; bottom</code> 或 <code>left &gt; right</code>，不能再继续遍历，否则单行/单列会被重复输出。所以下边和左边遍历前要重新判断边界。
-3. 时间 O(mn)，每个元素访问一次；空间 O(1)（不计结果数组）。
-4. 另一种写法是模拟方向 + 访问标记，逻辑直观但空间 O(mn)；面试建议写边界法。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">spiralOrder</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>维护四个边界 <code>top/bottom/left/right</code>，按「上边 → 右边 → 下边 → 左边」遍历，每走完一条边就收缩对应边界。</li>
+<li>关键坑：收缩后如果 <code>top &gt; bottom</code> 或 <code>left &gt; right</code>，不能再继续遍历，否则单行/单列会被重复输出。所以下边和左边遍历前要重新判断边界。</li>
+<li>时间 O(mn)，每个元素访问一次；空间 O(1)（不计结果数组）。</li>
+<li>另一种写法是模拟方向 + 访问标记，逻辑直观但空间 O(mn)；面试建议写边界法。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">spiralOrder</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">m</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">bottom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">m</span><span class="p">.</span><span class="n">size</span><span class="p">())</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
@@ -5331,33 +5196,26 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 如果是螺旋<strong>生成</strong>矩阵（给定 n 填 1..n²），怎么改？
-- 矩阵不是方阵时，你的边界处理还成立吗？
-- 逆时针螺旋怎么调整遍历顺序？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>如果是螺旋<strong>生成</strong>矩阵（给定 n 填 1..n²），怎么改？</li>
+<li>矩阵不是方阵时，你的边界处理还成立吗？</li>
+<li>逆时针螺旋怎么调整遍历顺序？</li>
+</ul>
 <h3 id="_12">合并区间<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：美团 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：排序 + 一次扫描的贪心合并。</p>
-<p><strong>参考回答</strong>：
-1. 先按区间左端点升序排序；排序后，能合并的区间一定相邻，不需要两两比较。
-2. 维护结果数组，遍历每个区间：如果结果为空，或当前区间的左端点大于结果最后一个区间的右端点（无重叠），就追加；否则有重叠，把最后一个区间的右端点更新为两者的最大值。
-3. 注意「相邻但不重叠」的判断：<code>[1,2]</code> 和 <code>[2,3]</code> 是否合并取决于题意，通常按闭区间处理时 <code>res.back()[1] &gt;= cur[0]</code> 就合并。用 <code>max</code> 更新右端点，防止被短区间截断（如 <code>[1,10]</code> 后跟 <code>[2,3]</code>）。
-4. 时间 O(n log n)（排序），空间 O(log n)（排序栈）或 O(n)（结果）。输入可能乱序，不要假设有序。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">merge</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">intervals</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>先按区间左端点升序排序；排序后，能合并的区间一定相邻，不需要两两比较。</li>
+<li>维护结果数组，遍历每个区间：如果结果为空，或当前区间的左端点大于结果最后一个区间的右端点（无重叠），就追加；否则有重叠，把最后一个区间的右端点更新为两者的最大值。</li>
+<li>注意「相邻但不重叠」的判断：<code>[1,2]</code> 和 <code>[2,3]</code> 是否合并取决于题意，通常按闭区间处理时 <code>res.back()[1] &gt;= cur[0]</code> 就合并。用 <code>max</code> 更新右端点，防止被短区间截断（如 <code>[1,10]</code> 后跟 <code>[2,3]</code>）。</li>
+<li>时间 O(n log n)（排序），空间 O(log n)（排序栈）或 O(n)（结果）。输入可能乱序，不要假设有序。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">merge</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">intervals</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">sort</span><span class="p">(</span><span class="n">intervals</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">intervals</span><span class="p">.</span><span class="n">end</span><span class="p">());</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">cur</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">intervals</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -5369,33 +5227,28 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 如果区间是开区间 <code>(a, b)</code>，判断条件怎么改？
-- 要插入一个新区间并保持有序，怎么做？（二分找位置 + 合并）
-- 求「最多有多少个区间重叠」怎么改？（扫描线/差分）</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>如果区间是开区间 <code>(a, b)</code>，判断条件怎么改？</li>
+<li>要插入一个新区间并保持有序，怎么做？（二分找位置 + 合并）</li>
+<li>求「最多有多少个区间重叠」怎么改？（扫描线/差分）</li>
+</ul>
 <h2 id="_13">动态规划<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
 <h3 id="_14">买卖股票的最佳时机（含冷冻期）<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：美团 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：状态机 DP 的状态定义与转移。</p>
-<p><strong>参考回答</strong>：
-1. 每天有三种状态：<code>hold</code>（持有股票）、<code>sold</code>（今天刚卖出）、<code>rest</code>（不持有且不在冷冻期）。卖出后第二天必须冷冻，不能买入。
-2. 转移：<code>hold = max(hold, rest - price)</code>（继续持有，或从 rest 买入）；<code>sold = hold_prev + price</code>（今天卖出）；<code>rest = max(rest, sold_prev)</code>（继续休息，或冷冻结束）。
-3. 顺序很重要：计算 <code>sold</code> 和 <code>hold</code> 时必须用<strong>前一天</strong>的 <code>hold</code>/<code>rest</code>，所以要先把旧值存下来，或者用临时变量。
-4. 初始：<code>hold = -inf</code>（不可能持有）、<code>sold = 0</code>、<code>rest = 0</code>；答案是 <code>max(sold, rest)</code>（最后一天持有股票不算利润）。
-5. 时间 O(n)，空间 O(1)。同类题：含手续费（卖出时减 fee）、最多 k 次交易（加一维交易次数）。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">maxProfit</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">prices</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>每天有三种状态：<code>hold</code>（持有股票）、<code>sold</code>（今天刚卖出）、<code>rest</code>（不持有且不在冷冻期）。卖出后第二天必须冷冻，不能买入。</li>
+<li>转移：<code>hold = max(hold, rest - price)</code>（继续持有，或从 rest 买入）；<code>sold = hold_prev + price</code>（今天卖出）；<code>rest = max(rest, sold_prev)</code>（继续休息，或冷冻结束）。</li>
+<li>顺序很重要：计算 <code>sold</code> 和 <code>hold</code> 时必须用<strong>前一天</strong>的 <code>hold</code>/<code>rest</code>，所以要先把旧值存下来，或者用临时变量。</li>
+<li>初始：<code>hold = -inf</code>（不可能持有）、<code>sold = 0</code>、<code>rest = 0</code>；答案是 <code>max(sold, rest)</code>（最后一天持有股票不算利润）。</li>
+<li>时间 O(n)，空间 O(1)。同类题：含手续费（卖出时减 fee）、最多 k 次交易（加一维交易次数）。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">maxProfit</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">prices</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">hold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">INT_MIN</span><span class="p">,</span><span class="w"> </span><span class="n">sold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">price</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">prices</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">prevSold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sold</span><span class="p">;</span>
@@ -5405,36 +5258,28 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">sold</span><span class="p">,</span><span class="w"> </span><span class="n">rest</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 如果冷冻期是 k 天，状态怎么扩展？
-- 最多交易 k 次怎么做？时间复杂度是多少？
-- 为什么 <code>hold</code> 的初始值是 <code>INT_MIN</code> 而不是 0？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>如果冷冻期是 k 天，状态怎么扩展？</li>
+<li>最多交易 k 次怎么做？时间复杂度是多少？</li>
+<li>为什么 <code>hold</code> 的初始值是 <code>INT_MIN</code> 而不是 0？</li>
+</ul>
 <h2 id="_15">字符串<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
 <h3 id="_16">最长回文子串<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：阿里巴巴 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：中心扩展的正确性，以及 Manacher 的线性思路。</p>
-<p><strong>参考回答</strong>：
-1. 回文串以「中心」对称，中心可以是单个字符（奇数长度）或两个字符之间（偶数长度），共 <code>2n-1</code> 个中心。对每个中心向两边扩展，直到不相等，记录最长。
-2. 时间 O(n²)，空间 O(1)，实现简单、常数小，面试默认写这个。注意偶数中心的下标处理：<code>left = i</code>、<code>right = i+1</code>。
-3. Manacher 用 O(n) 解决：先插入分隔符把奇偶统一（如 <code>#a#b#a#</code>），维护当前最右回文边界 <code>R</code> 和中心 <code>C</code>，利用对称点的已知半径跳过重复比较，再扩展。每个字符最多被访问常数次。
-4. 边界：空串返回空；单字符返回自身；全相同字符时中心扩展是 O(n²)，Manacher 才是 O(n)。
-5. 工程上还有后缀自动机/哈希 + 二分（O(n log n)），但面试性价比不如中心扩展 + 能讲清 Manacher 思路。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">longestPalindrome</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>回文串以「中心」对称，中心可以是单个字符（奇数长度）或两个字符之间（偶数长度），共 <code>2n-1</code> 个中心。对每个中心向两边扩展，直到不相等，记录最长。</li>
+<li>时间 O(n²)，空间 O(1)，实现简单、常数小，面试默认写这个。注意偶数中心的下标处理：<code>left = i</code>、<code>right = i+1</code>。</li>
+<li>Manacher 用 O(n) 解决：先插入分隔符把奇偶统一（如 <code>#a#b#a#</code>），维护当前最右回文边界 <code>R</code> 和中心 <code>C</code>，利用对称点的已知半径跳过重复比较，再扩展。每个字符最多被访问常数次。</li>
+<li>边界：空串返回空；单字符返回自身；全相同字符时中心扩展是 O(n²)，Manacher 才是 O(n)。</li>
+<li>工程上还有后缀自动机/哈希 + 二分（O(n log n)），但面试性价比不如中心扩展 + 能讲清 Manacher 思路。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">longestPalindrome</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">start</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">maxLen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">expand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">s</span><span class="p">.</span><span class="n">size</span><span class="p">())</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="n">l</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="n">r</span><span class="p">])</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">--</span><span class="n">l</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -5447,52 +5292,28 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">substr</span><span class="p">(</span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">maxLen</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- Manacher 的 <code>R</code> 和 <code>C</code> 怎么维护？为什么能保证 O(n)？
-- 如果要返回所有最长回文子串，怎么改？
-- 回文子串的<strong>个数</strong>怎么统计？（中心扩展计数或 Manacher 半径求和）</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>Manacher 的 <code>R</code> 和 <code>C</code> 怎么维护？为什么能保证 O(n)？</li>
+<li>如果要返回所有最长回文子串，怎么改？</li>
+<li>回文子串的<strong>个数</strong>怎么统计？（中心扩展计数或 Manacher 半径求和）</li>
+</ul>
 <h2 id="topk">排序与 TopK<a class="headerlink" href="#topk" title="Permanent link">&para;</a></h2>
 <h3 id="_17">手写快速排序，并说明工程上怎么优化<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：partition 的正确性、最坏情况、以及工业级排序的混合策略。</p>
-<p><strong>参考回答</strong>：
-1. 核心是 <code>partition</code>：选 pivot，把小于它的放左边、大于的放右边，返回分界点，再递归两侧。平均 O(n log n)，最坏 O(n²)（已排序 + 固定取首元素）。
-2. 优化一：pivot 三数取中或随机选取，避免有序输入退化；优化二：小区间（n &lt; 16）改用插入排序，减少递归和函数调用；优化三：三路划分（小于/等于/大于），大量重复元素时避免退化成 O(n²)。
-3. 递归深度平均 O(log n)，最坏 O(n)，可能栈溢出；可以尾递归优化（只递归较短的一侧，另一侧循环），或显式维护栈。
-4. 工业实现是内省排序（introsort）：快排 + 堆排序兜底（递归深度超过 <code>2*log2(n)</code> 转堆排序）+ 插入排序收尾，<code>std::sort</code> 就是这么做的。快排不稳定，需要稳定排序用 <code>std::stable_sort</code>（归并）。
-5. 手写时注意：<code>partition</code> 的边界（<code>i &lt; j</code>、先移动再交换）、pivot 用值拷贝避免被交换掉、随机数用 <code>mt19937</code> 而不是 <code>rand()</code>。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">quick_sort</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>核心是 <code>partition</code>：选 pivot，把小于它的放左边、大于的放右边，返回分界点，再递归两侧。平均 O(n log n)，最坏 O(n²)（已排序 + 固定取首元素）。</li>
+<li>优化一：pivot 三数取中或随机选取，避免有序输入退化；优化二：小区间（n &lt; 16）改用插入排序，减少递归和函数调用；优化三：三路划分（小于/等于/大于），大量重复元素时避免退化成 O(n²)。</li>
+<li>递归深度平均 O(log n)，最坏 O(n)，可能栈溢出；可以尾递归优化（只递归较短的一侧，另一侧循环），或显式维护栈。</li>
+<li>工业实现是内省排序（introsort）：快排 + 堆排序兜底（递归深度超过 <code>2*log2(n)</code> 转堆排序）+ 插入排序收尾，<code>std::sort</code> 就是这么做的。快排不稳定，需要稳定排序用 <code>std::stable_sort</code>（归并）。</li>
+<li>手写时注意：<code>partition</code> 的边界（<code>i &lt; j</code>、先移动再交换）、pivot 用值拷贝避免被交换掉、随机数用 <code>mt19937</code> 而不是 <code>rand()</code>。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">quick_sort</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">l</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// 小区间插入排序</span>
 <span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">r</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -5521,47 +5342,30 @@
 <span class="w">        </span><span class="k">else</span><span class="w">               </span><span class="p">{</span><span class="w"> </span><span class="n">quick_sort</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <blockquote>
 <p>上面这段为了篇幅没有实现三路划分，全相等输入仍会退化成 O(n²)；工程版要么补 <code>lt/gt</code> 双指针三路切分，要么直接用内省排序兜底。</p>
 </blockquote>
-<p><strong>追问方向</strong>：
-- 快排最坏 O(n²) 怎么触发？如何证明内省排序能兜住？
-- 为什么 <code>std::sort</code> 不稳定？什么场景必须要稳定排序？
-- 三路划分在什么数据上优势最大？（大量重复 key）</p>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>快排最坏 O(n²) 怎么触发？如何证明内省排序能兜住？</li>
+<li>为什么 <code>std::sort</code> 不稳定？什么场景必须要稳定排序？</li>
+<li>三路划分在什么数据上优势最大？（大量重复 key）</li>
+</ul>
 <h3 id="k_2">数组中的第 K 大元素<a class="headerlink" href="#k_2" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：阿里巴巴 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：快速选择的分治思想，以及堆解法的适用场景。</p>
-<p><strong>参考回答</strong>：
-1. 排序后取 <code>nums[n-k]</code> 是 O(n log n)，面试官通常要求更优。
-2. 快速选择：对数组做 partition，若分界点正好是目标下标就返回；小于目标就到右半区继续，大于就到左半区。平均 O(n)，最坏 O(n²)（每次 pivot 都取到极值），随机化 pivot 可以把最坏情况的概率压到极低。
-3. 堆解法：维护大小为 k 的小根堆，遍历数组，比堆顶大就替换，最后堆顶就是第 k 大。时间 O(n log k)，空间 O(k)，适合<strong>数据流</strong>或 n 很大、k 较小的场景。
-4. 选择：内存能放下且只查一次 → 快速选择；流式/多次查询/内存受限 → 堆；数据范围小 → 计数排序/桶排序。
-5. 边界：k 从 1 开始，k &gt; n 要报错；数组有重复元素时第 k 大按位置算，partition 的三路划分能避免重复值退化。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">partition</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>排序后取 <code>nums[n-k]</code> 是 O(n log n)，面试官通常要求更优。</li>
+<li>快速选择：对数组做 partition，若分界点正好是目标下标就返回；小于目标就到右半区继续，大于就到左半区。平均 O(n)，最坏 O(n²)（每次 pivot 都取到极值），随机化 pivot 可以把最坏情况的概率压到极低。</li>
+<li>堆解法：维护大小为 k 的小根堆，遍历数组，比堆顶大就替换，最后堆顶就是第 k 大。时间 O(n log k)，空间 O(k)，适合<strong>数据流</strong>或 n 很大、k 较小的场景。</li>
+<li>选择：内存能放下且只查一次 → 快速选择；流式/多次查询/内存受限 → 堆；数据范围小 → 计数排序/桶排序。</li>
+<li>边界：k 从 1 开始，k &gt; n 要报错；数组有重复元素时第 k 大按位置算，partition 的三路划分能避免重复值退化。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="nf">partition</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rand</span><span class="p">()</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">       </span><span class="c1">// 随机 pivot，避免有序输入退化</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">swap</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="n">idx</span><span class="p">],</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">r</span><span class="p">]);</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">pivot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">[</span><span class="n">r</span><span class="p">],</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="p">;</span>
@@ -5583,58 +5387,31 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <blockquote>
 <p>这里用 Lomuto 分区、返回 pivot 的<strong>最终下标</strong>，所以二分边界是 <code>p ± 1</code>；如果换成 Hoare 分区（返回右半区起点），边界要写成 <code>l = p</code>，不要混用。</p>
 </blockquote>
-<p><strong>追问方向</strong>：
-- 最坏 O(n²) 怎么触发？怎么保证随机化后的期望复杂度？
-- 如果要找前 K 个（不只是第 K 个），怎么改？
-- 海量数据、内存放不下，怎么找第 K 大？（分桶 + 外排）</p>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>最坏 O(n²) 怎么触发？怎么保证随机化后的期望复杂度？</li>
+<li>如果要找前 K 个（不只是第 K 个），怎么改？</li>
+<li>海量数据、内存放不下，怎么找第 K 大？（分桶 + 外排）</li>
+</ul>
 <h2 id="_18">设计题<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h2>
 <h3 id="lru-cache">实现一个 LRU Cache<a class="headerlink" href="#lru-cache" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：哈希表 + 双向链表的组合，以及工程边界处理。</p>
-<p><strong>参考回答</strong>：
-1. 核心是 O(1) 的 <code>get</code>/<code>put</code>：<code>unordered_map&lt;key, list::iterator&gt;</code> 负责定位，<code>list</code> 按访问顺序排列，头部最新、尾部最旧。
-2. 命中时用 <code>splice</code> 把节点移到头部（不拷贝元素、迭代器不失效）；插入前若容量已满，先删尾部节点并同步从 map 中 erase。
-3. 边界：容量为 0 时 <code>put</code> 直接返回；key 已存在时更新值并移到头部；删除尾部时<strong>先取 key 再 pop</strong>，否则迭代器失效。
-4. 复杂度：<code>get</code>/<code>put</code> 均摊 O(1)，空间 O(capacity)。<code>list</code> 节点是独立分配，内存不连续，这是和「数组 + 时间戳」方案的取舍。
-5. 工程扩展：加 TTL 可以用「哈希表 + 按过期时间排序的 set」或时间轮；多线程版本按 key 分片加锁，或者用无锁读 + 分段锁写。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">LRUCache</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>核心是 O(1) 的 <code>get</code>/<code>put</code>：<code>unordered_map&lt;key, list::iterator&gt;</code> 负责定位，<code>list</code> 按访问顺序排列，头部最新、尾部最旧。</li>
+<li>命中时用 <code>splice</code> 把节点移到头部（不拷贝元素、迭代器不失效）；插入前若容量已满，先删尾部节点并同步从 map 中 erase。</li>
+<li>边界：容量为 0 时 <code>put</code> 直接返回；key 已存在时更新值并移到头部；删除尾部时<strong>先取 key 再 pop</strong>，否则迭代器失效。</li>
+<li>复杂度：<code>get</code>/<code>put</code> 均摊 O(1)，空间 O(capacity)。<code>list</code> 节点是独立分配，内存不连续，这是和「数组 + 时间戳」方案的取舍。</li>
+<li>工程扩展：加 TTL 可以用「哈希表 + 按过期时间排序的 set」或时间轮；多线程版本按 key 分片加锁，或者用无锁读 + 分段锁写。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">LRUCache</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">LRUCache</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">cap</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">cap_</span><span class="p">(</span><span class="n">cap</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 
@@ -5666,37 +5443,28 @@
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">list</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">items_</span><span class="p">;</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">list</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;&gt;::</span><span class="n">iterator</span><span class="o">&gt;</span><span class="w"> </span><span class="n">pos_</span><span class="p">;</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 怎么加过期时间？过期删除用惰性还是定时？
-- 多线程读多写少怎么加锁？（读写锁 + 分段，或每线程本地缓存 + 全局一致性）
-- 为什么不用 <code>vector</code> 做淘汰？（删除中间元素 O(n)，迭代器失效）</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>怎么加过期时间？过期删除用惰性还是定时？</li>
+<li>多线程读多写少怎么加锁？（读写锁 + 分段，或每线程本地缓存 + 全局一致性）</li>
+<li>为什么不用 <code>vector</code> 做淘汰？（删除中间元素 O(n)，迭代器失效）</li>
+</ul>
 <h2 id="_19">并发手撕<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h2>
 <h3 id="1-100">两个线程交替打印 1 到 100<a class="headerlink" href="#1-100" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：条件变量的正确用法：谓词、唤醒时机、结束条件。</p>
-<p><strong>参考回答</strong>：
-1. 共享状态是 <code>cur</code> 和一把 mutex；每个线程在 <code>wait</code> 时带谓词 <code>cur &gt; N || cur % 2 == parity</code>，被唤醒后重新检查条件。
-2. <code>wait</code> 必须放在 <code>while</code> 或带谓词的版本里，因为条件变量存在<strong>虚假唤醒</strong>，且被唤醒不代表条件成立。
-3. 每次打印后 <code>++cur</code> 并 <code>notify_all</code>；结束线程在发现 <code>cur &gt; N</code> 时也要 <code>notify_all</code>，否则另一个线程可能永远睡在 <code>wait</code> 上。
-4. <code>notify_one</code> 在这里不安全：两个线程等的是不同谓词，唤醒错的那个会立刻继续睡，正确线程收不到通知（虽然通常会再次 notify，但逻辑上不严谨）。
-5. 其他实现：两个信号量（一个初始为 1、一个为 0）互相 <code>post</code>；或者 C++20 的 <code>std::counting_semaphore</code>。原子变量 + 自旋不推荐，白烧 CPU 且不保证公平。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>共享状态是 <code>cur</code> 和一把 mutex；每个线程在 <code>wait</code> 时带谓词 <code>cur &gt; N || cur % 2 == parity</code>，被唤醒后重新检查条件。</li>
+<li><code>wait</code> 必须放在 <code>while</code> 或带谓词的版本里，因为条件变量存在<strong>虚假唤醒</strong>，且被唤醒不代表条件成立。</li>
+<li>每次打印后 <code>++cur</code> 并 <code>notify_all</code>；结束线程在发现 <code>cur &gt; N</code> 时也要 <code>notify_all</code>，否则另一个线程可能永远睡在 <code>wait</code> 上。</li>
+<li><code>notify_one</code> 在这里不安全：两个线程等的是不同谓词，唤醒错的那个会立刻继续睡，正确线程收不到通知（虽然通常会再次 notify，但逻辑上不严谨）。</li>
+<li>其他实现：两个信号量（一个初始为 1、一个为 0）互相 <code>post</code>；或者 C++20 的 <code>std::counting_semaphore</code>。原子变量 + 自旋不推荐，白烧 CPU 且不保证公平。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
 <span class="n">std</span><span class="o">::</span><span class="n">condition_variable</span><span class="w"> </span><span class="n">cv</span><span class="p">;</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">cur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
@@ -5710,49 +5478,27 @@
 <span class="w">        </span><span class="n">cv</span><span class="p">.</span><span class="n">notify_all</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- 三个线程循环打印 ABC 怎么改？（把 <code>cur % 3</code> 换成线程编号，或用三个条件变量降低无效唤醒）
-- 条件变量为什么必须和 mutex 一起用？
-- <code>notify_all</code> 在锁内和锁外调用有什么区别？</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>三个线程循环打印 ABC 怎么改？（把 <code>cur % 3</code> 换成线程编号，或用三个条件变量降低无效唤醒）</li>
+<li>条件变量为什么必须和 mutex 一起用？</li>
+<li><code>notify_all</code> 在锁内和锁外调用有什么区别？</li>
+</ul>
 <h3 id="_20">写一个线程安全的单例<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：腾讯 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：C++11 静态局部变量保证、双检锁的内存序。</p>
-<p><strong>参考回答</strong>：
-1. 首选 Meyers singleton：函数内 <code>static Singleton inst;</code>。C++11 起标准保证局部静态变量的初始化是线程安全的，编译器用 <code>__cxa_guard_acquire/release</code> 加原子标志实现，不需要自己加锁。
-2. 缺点是析构在进程退出时进行，若其他静态对象的析构函数还访问它，会有「静态析构顺序」问题；可以故意 <code>new</code> 出去不释放（泄漏是有意为之）来规避。
-3. 双检锁要正确必须用原子变量 + acquire/release：第一次 <code>load(acquire)</code> 判空，加锁后二次检查，构造完成后 <code>store(release)</code>。否则编译器/CPU 可能把「写指针」重排到「构造对象」之前，另一个线程看到非空指针却访问到未构造完的对象。
-4. 还要禁用拷贝构造和赋值，构造函数私有；C++11 可用 <code>= delete</code>。
-5. 单例本身是全局状态，测试和并发都难受；能用依赖注入就别用单例。若必须用，考虑 <code>std::call_once</code> 或把初始化提前到启动阶段（避免运行期首次调用的延迟毛刺）。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Singleton</span><span class="w"> </span><span class="p">{</span>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>首选 Meyers singleton：函数内 <code>static Singleton inst;</code>。C++11 起标准保证局部静态变量的初始化是线程安全的，编译器用 <code>__cxa_guard_acquire/release</code> 加原子标志实现，不需要自己加锁。</li>
+<li>缺点是析构在进程退出时进行，若其他静态对象的析构函数还访问它，会有「静态析构顺序」问题；可以故意 <code>new</code> 出去不释放（泄漏是有意为之）来规避。</li>
+<li>双检锁要正确必须用原子变量 + acquire/release：第一次 <code>load(acquire)</code> 判空，加锁后二次检查，构造完成后 <code>store(release)</code>。否则编译器/CPU 可能把「写指针」重排到「构造对象」之前，另一个线程看到非空指针却访问到未构造完的对象。</li>
+<li>还要禁用拷贝构造和赋值，构造函数私有；C++11 可用 <code>= delete</code>。</li>
+<li>单例本身是全局状态，测试和并发都难受；能用依赖注入就别用单例。若必须用，考虑 <code>std::call_once</code> 或把初始化提前到启动阶段（避免运行期首次调用的延迟毛刺）。</li>
+</ol>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Singleton</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Singleton</span><span class="o">&amp;</span><span class="w"> </span><span class="n">instance</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">static</span><span class="w"> </span><span class="n">Singleton</span><span class="w"> </span><span class="n">inst</span><span class="p">;</span><span class="w">      </span><span class="c1">// C++11 起线程安全</span>
@@ -5779,11 +5525,13 @@
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<p><strong>追问方向</strong>：
-- <code>static</code> 局部变量的线程安全是怎么实现的？（guard 变量 + 原子 CAS）
-- 双检锁里 <code>acquire/release</code> 各自防的是什么重排？
-- 单例在动态库中被多个 so 各自持有一份，怎么解决？（<code>-fvisibility=hidden</code>、单例放在主库、或显式传入）</p>
+</code></pre></div>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li><code>static</code> 局部变量的线程安全是怎么实现的？（guard 变量 + 原子 CAS）</li>
+<li>双检锁里 <code>acquire/release</code> 各自防的是什么重排？</li>
+<li>单例在动态库中被多个 so 各自持有一份，怎么解决？（<code>-fvisibility=hidden</code>、单例放在主库、或显式传入）</li>
+</ul>
 <p>返回 <a href="../">C++ 后端题库总览</a>。</p>
 
 
@@ -5801,6 +5549,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../">总览</a></li></ul></div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../">面试总览</a></li><li><a href="../">总览</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5819,6 +5569,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 系统设计">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                系统设计
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../%E9%A1%B9%E7%9B%AE%E6%B7%B1%E6%8C%96/" class="md-footer__link md-footer__link--next" aria-label="下一页: 项目深挖">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                项目深挖
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5857,14 +5647,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

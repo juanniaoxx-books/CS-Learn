@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -5963,6 +5917,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -6039,12 +5994,10 @@ Example MapReduce job、Job submission、Tasks、Fault tolerance、Conclusion �
 <hr />
 <h3 id="getting-started">开始（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>要开始，请登录你的开发环境并获取起始代码（starter code）。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal
 git pull staff main
 cd hw-map-reduce
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>如果你在其他（虚拟）机器上改过自己的仓库，请确保也运行 <code>git pull personal main</code>。</p>
 <hr />
 <h2 id="background">背景（Background）<a class="headerlink" href="#background" title="Permanent link">&para;</a></h2>
@@ -6120,57 +6073,7 @@ cd hw-map-reduce
 <p class="admonition-title">代码看起来很多，但大半已经写好了</p>
 <p>这段代码看起来可能很多，但其中大部分已经为你写好。完成本作业你只需要理解并修改大约 3 个文件。</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span><code>.
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>.
 ├── Makefile
 ├── app
 │   ├── app.c
@@ -6221,7 +6124,7 @@ cd hw-map-reduce
 └── worker
     ├── worker.c
     └── worker.h
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong><code>app/</code></strong></p>
 <p>MapReduce 应用，例如词频统计（word count）与分布式 grep。你不能修改该文件夹中任何已有文件，不过如果你愿意，可以自由测试自己写的 MapReduce 应用。</p>
 <p><strong><code>bin/</code></strong></p>
@@ -6261,29 +6164,19 @@ cd hw-map-reduce
 </li>
 <li>
 <p>不带参数运行 <code>mr-coordinator</code> 可执行文件来启动协调者。具体来说，可以运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-coordinator
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-coordinator
+</code></pre></div>
 </li>
 <li>
 <p>在多个终端窗口中（或在同一终端的后台多次）不带参数运行 <code>mr-worker</code> 可执行文件，启动一个或多个工作者。它们随后会连接到协调者的 RPC 服务器请求任务，并且一旦协调者被杀掉，它们也会随之退出。</p>
 <p>我们强烈建议使用 <a href="https://github.com/tmux/tmux/wiki"><code>tmux</code></a>。下面给出了运行单个工作者（应在多个终端中运行）和多个工作者（在一个终端的后台运行）的命令：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-worker                                 # 多个终端
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-worker                                 # 多个终端
 for i in {1..5}; do (./bin/mr-worker &amp;); done   # 单个终端（5 个工作者）
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 <li>
 <p>运行 <code>mr-client submit</code> 提交一个或多个作业。参数解析这一步已经为你实现好了。用法细节如下。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>Usage: mr-client submit [OPTION...] [FILES]...
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Usage: mr-client submit [OPTION...] [FILES]...
 Submit a job to a MapReduce cluster
 
   -a, --app=APP                     The name of the MapReduce application
@@ -6293,7 +6186,7 @@ Submit a job to a MapReduce cluster
   -x, --args=ARGS                   Arguments to the supplied MapReduce application
   -?, --help                        Give this help list
       --usage                       Give a short usage message
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>可用的选项有：</p>
 <p><strong><code>--app</code></strong></p>
 <blockquote>
@@ -6312,19 +6205,12 @@ Submit a job to a MapReduce cluster
 <p>提供给所指定 MapReduce 应用的辅助参数（对 grep 应用来说就是被搜索的那个词）。</p>
 </blockquote>
 <p>例如，要在整个 <code>gutenberg</code> 数据集上提交一个词频统计作业并等它完成，你可以在作业的根目录下运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-client submit -a wc -o out -w -n 10 data/gutenberg/*
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-client submit -a wc -o out -w -n 10 data/gutenberg/*
+</code></pre></div>
 </li>
 <li>
 <p>作业完成后，通过调用 <code>mr-client process</code> 对最终输出做后续处理。用法细节如下。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>Usage: mr-client process [OPTION...]
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Usage: mr-client process [OPTION...]
 Post-process the output of a completed MapReduce job.
 
   -a, --app=APP                     The name of the MapReduce application
@@ -6332,11 +6218,11 @@ Post-process the output of a completed MapReduce job.
   -o, --output-dir=OUTPUT_DIR       The directory in which output files should be stored
   -?, --help                        Give this help list
       --usage                       Give a short usage message
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这些选项与上面相同。不过请注意，这里不需要指定输入文件。</p>
 <p>要处理上一步提交的那个示例作业，你可以在作业的根目录下运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>./bin/mr-client process -a wc -o out -n 10
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./bin/mr-client process -a wc -o out -n 10
+</code></pre></div>
 </li>
 </ol>
 <p>要检查你的词频统计输出是否正确，你可以把 <code>mr-client process</code> 的输出与提供的 <code>words</code> 可执行文件的输出作比较，后者可以用 <code>./words [FILES]...</code> 运行。类似地，你可以用 <code>grep</code> 命令验证你的 grep 输出（例如 <code>grep test data/gutenberg/*</code> 会在 <code>gutenberg</code> 数据集中搜索包含 <code>test</code> 的行）。</p>
@@ -6709,16 +6595,7 @@ Post-process the output of a completed MapReduce job.
 <ol>
 <li>
 <p>一个客户端（<code>mr-client</code>）通过 <code>SUBMIT_JOB</code> RPC 提交这个作业：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>files = [
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>files = [
   "data/gutenberg/p.txt",
   "data/gutenberg/q.txt",
   "data/gutenberg/r.txt",
@@ -6728,7 +6605,7 @@ output_dir = "/tmp/hw-map-reduce/gutenberg"
 app = "wc"
 n_reduce = 2
 args = [1, 2, 3]
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><em>注意：词频统计的 map 与 reduce 函数并不使用 <code>args</code>，这里列出它们只是为了演示在可能依赖 <code>args</code> 的其他应用中该如何使用。</em></p>
 <p>由于有 4 个输入文件，因此有 4 个 map 任务（每个输入文件一个）。由于 <code>n_reduce</code> 是 2，因此有两个 reduce 任务。</p>
 </li>
@@ -6878,18 +6755,7 @@ args = [1, 2, 3]
 <h4 id="code-snippets">代码片段（Code snippets）<a class="headerlink" href="#code-snippets" title="Permanent link">&para;</a></h4>
 <p>下面是一些在实现排队逻辑时可能用得上的代码片段。</p>
 <h5 id="manipulating-a-list-of-integers">操作整数列表（Manipulating a list of integers）<a class="headerlink" href="#manipulating-a-list-of-integers" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">GList</span><span class="o">*</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<div class="highlight"><span class="filename">C</span><pre><span></span><code><span class="n">GList</span><span class="o">*</span><span class="w"> </span><span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
 
 <span class="cm">/* `GList` 通常存放指针，所以插入时要把整数转换成指针。 */</span>
 <span class="n">list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_list_append</span><span class="p">(</span><span class="n">list</span><span class="p">,</span><span class="w"> </span><span class="n">GINT_TO_POINTER</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
@@ -6901,24 +6767,9 @@ args = [1, 2, 3]
 <span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPOINTER_TO_INT</span><span class="p">(</span><span class="n">elem</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">);</span><span class="w"> </span><span class="cm">/* 把 data 转换回整数。 */</span>
 <span class="w">  </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d "</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">);</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h5 id="hash-table-initialization-insertion-and-lookup">哈希表的初始化、插入与查询（Hash table initialization, insertion, and lookup）<a class="headerlink" href="#hash-table-initialization-insertion-and-lookup" title="Permanent link">&para;</a></h5>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C</span><pre><span></span><code><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
 <span class="w">  </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
 <span class="p">}</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
@@ -6934,7 +6785,7 @@ args = [1, 2, 3]
 <span class="n">value</span><span class="o">*</span><span class="w"> </span><span class="n">lookup_val</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_hash_table_lookup</span><span class="p">(</span><span class="n">ht</span><span class="p">,</span><span class="w"> </span><span class="n">GINT_TO_POINTER</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
 
 <span class="n">assert</span><span class="p">(</span><span class="n">val</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">lookup_val</span><span class="p">);</span><span class="w"> </span><span class="cm">/* 查询返回的就是插入时那个指针。 */</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="job-queueing">作业排队（Job queueing）<a class="headerlink" href="#job-queueing" title="Permanent link">&para;</a></h3>
 <p>客户端可能向协调者提交多个作业。协调者应当按<strong>先来先服务（first-come-first-served）</strong> 的方式、即按收到作业的顺序来排定优先级。也就是说，如果作业 1 先于作业 2 提交，那么作业 1 的任务就应当优先于作业 2 的任务。</p>
 <p>然而，协调者<strong>绝不应该浪费时间</strong>：只要有可用的任务，工作者就不该闲着。</p>
@@ -6956,24 +6807,7 @@ args = [1, 2, 3]
 <h3 id="submit_job-rpc">SUBMIT_JOB RPC<a class="headerlink" href="#submit_job-rpc" title="Permanent link">&para;</a></h3>
 <p>现在你要实现 <code>SUBMIT_JOB</code> RPC，让客户端可以把作业排入 MapReduce 集群。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef string path&lt;&gt;;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef string path&lt;&gt;;
 
 struct submit_job_request {
   path files&lt;&gt;; 
@@ -6991,7 +6825,7 @@ program COORDINATOR {
     ...
   } = 1;
 } = 0x20000001;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">先跑一遍 make，看看自动生成的 rpc.h</p>
 <p>先运行 <code>make</code>、再看一眼自动生成的 <code>rpc.h</code> 文件，会有助于理解这些定义如何被翻译成 C。注意 <code>&lt;&gt;</code> 表示变长数组：例如 <code>char args&lt;&gt;</code> 表示变长字符数组，而 <code>path files&lt;&gt;</code> 是变长字符串数组（<code>path</code> 类型本身就是变长字符串）。</p>
@@ -7015,37 +6849,18 @@ program COORDINATOR {
 <p>合法的作业 ID 应当是非负整数。如果作业非法（具体地说，如果提供的 <code>app</code> 不存在），就返回一个负的作业 ID。你可以用 <code>app/app.h</code> 中的 <code>get_app</code> 函数检查应用是否存在。</p>
 <p><code>submit_job_request</code> 的 <code>args</code> 字段是一串字节。它应当作为 <code>aux</code> 参数传给应用的 <code>map</code> 与 <code>reduce</code> 函数。不同应用可能对 <code>args</code> 有不同的解释；你不应以任何方式修改 <code>args</code>。</p>
 <p>回想一下 <code>map</code> 与 <code>reduce</code> 函数的签名，它们定义在 <code>lib/lib.h</code> 与 <code>app/app.h</code> 中：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>typedef struct {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>typedef struct {
   ssize_t length;
   char* buffer;
 } sized_buffer;
 
 typedef key_value_array (*map_fn)(key_value, sized_buffer);
 typedef key_value (*reduce_fn)(sized_buffer, key_value_array, sized_buffer);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="poll_job-rpc">POLL_JOB RPC<a class="headerlink" href="#poll_job-rpc" title="Permanent link">&para;</a></h3>
 <p>现在你要实现 <code>POLL_JOB</code> RPC，让客户端可以检查作业的状态。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code>struct poll_job_reply {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct poll_job_reply {
   bool done;
   bool failed;
   bool invalid_job_id;
@@ -7059,7 +6874,7 @@ program COORDINATOR {
     ...
   } = 1;
 } = 0x20000001;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>在协调者上实现 <code>poll_job_1_svc</code> 存根，返回相关作业的当前状态。目前，你的响应里 <code>done</code> 总是 <code>false</code>、<code>failed</code> 也是 <code>false</code>，除非收到的 <code>job_id</code> 非法 —— 那种情况下你应当返回 <code>invalid_job_id = true</code>。不过我们建议你现在就把数据结构改好，使得在做作业其他部分时，只需对 <code>poll_job_1_svc</code> 做最少的直接改动。</p>
 <div class="admonition warning">
 <p class="admonition-title">POLL_JOB 实现错了，后面全挂</p>
@@ -7078,27 +6893,7 @@ program COORDINATOR {
 <h3 id="receiving-tasks">接收任务（Receiving tasks）<a class="headerlink" href="#receiving-tasks" title="Permanent link">&para;</a></h3>
 <p>现在你要实现 <code>GET_TASK</code> RPC，使工作者能够完成已提交作业对应的任务。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code>struct get_task_reply {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct get_task_reply {
   int job_id;
   int task;
   path file;
@@ -7119,7 +6914,7 @@ program COORDINATOR {
     ...
   } = 1;
 } = 0x20000001;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>没有在执行任务的工作者每 <code>WAIT_TIME_MS</code> 毫秒向协调者轮询一次任务。当某个工作者发来请求时，协调者应当按正确的队列顺序分配下一个任务。在所有 map 任务完成之前，它不应分配任何 reduce 任务；也不应把任何任务同时分配给多个工作者。</p>
 <p>对任意给定作业，你总共需要分配 <code>n_map + n_reduce</code> 个任务。具体来说，你要分配 map 任务 <code>0 &lt;= map_task_id &lt; n_map</code> 和 reduce 任务 <code>0 &lt;= reduce_task_id &lt; n_reduce</code>。</p>
 <p>你还需要用相关作业的相应信息填充 <code>struct get_task_reply</code> 的各个字段。<strong>请记住，不能让任何字符串保持为 <code>NULL</code> 指针，否则 RPC 存根在序列化响应时会段错误。</strong> 具体来说，你的 RPC 实现必须做到：</p>
@@ -7144,21 +6939,7 @@ program COORDINATOR {
 <h3 id="finishing-tasks">完成任务（Finishing tasks）<a class="headerlink" href="#finishing-tasks" title="Permanent link">&para;</a></h3>
 <p>如果一个任务完成（无论成功与否），工作者会向协调者发送 <code>FINISH_TASK</code> RPC。</p>
 <p>协议定义已经在 <code>rpc/rpc.x</code> 中提供给你了：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span></pre></div></td><td class="code"><div><pre><span></span><code>struct finish_task_request {
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>struct finish_task_request {
   int job_id;
   int task;
   bool reduce;
@@ -7173,7 +6954,7 @@ program COORDINATOR {
     ...
   } = 1;
 } = 0x20000001;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>一旦协调者得知某个任务完成，就应更新自己的数据结构。当一个作业的所有 map 任务都完成后，协调者应开始分配 reduce 任务。当一个作业的所有 map 与 reduce 任务都完成后，协调者应把该作业标记为完成。之后对 <code>POLL_JOB</code> RPC 的调用应当返回 <code>done = true</code> 与 <code>failed = false</code>。</p>
 <p>如果协调者收到一个失败的任务（即 <code>success = false</code>），它应当把相应作业标记为失败，并停止为该作业分配任务。之后对 <code>POLL_JOB</code> 的调用应当返回 <code>done = true</code> 与 <code>failed = true</code>。</p>
 <h3 id="autograder">自动评分器（Autograder）<a class="headerlink" href="#autograder" title="Permanent link">&para;</a></h3>
@@ -7188,16 +6969,7 @@ program COORDINATOR {
 <p>你的协调者应当能判断某个工作者是否已经死亡。这应当通过检查「某个未完成的任务是否是在超过 <code>TASK_TIMEOUT_SECS</code> 秒之前被分配出去的」来实现。</p>
 <p>已完成的任务不应被重新分配，因为它们的输出已经存在磁盘上。</p>
 <p>由于我们定义的等待时间恰好都是整秒的倍数，你可以使用 <code>time.h</code>。下面给出一个例子：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<div class="highlight"><span class="filename">C</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
 
@@ -7207,24 +6979,18 @@ program COORDINATOR {
 <span class="w">   </span><span class="n">printf</span><span class="p">(</span><span class="s">"Seconds since start of program = %ld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">(</span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">);</span>
 <span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition tip">
 <p class="admonition-title">更精确的等待（可选）</p>
 <p>虽然我们不会测试你等待时间的精确度，但如果你想支持毫秒级的等待时间，下面的代码片段可能对你有用。<strong>请记住，提高等待时间的精度完全是可选的。</strong></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/time.h&gt;</span>
+<div class="highlight"><span class="filename">C</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/time.h&gt;</span>
 
 <span class="n">suseconds_t</span><span class="w"> </span><span class="nf">micros_elapsed</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">timeval</span><span class="w"> </span><span class="n">time</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">struct</span><span class="w"> </span><span class="nc">timeval</span><span class="w"> </span><span class="n">current_time</span><span class="p">;</span>
 <span class="w">  </span><span class="n">gettimeofday</span><span class="p">(</span><span class="o">&amp;</span><span class="n">current_time</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
 <span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">current_time</span><span class="p">.</span><span class="n">tv_sec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time</span><span class="p">.</span><span class="n">tv_sec</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1000000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">current_time</span><span class="p">.</span><span class="n">tv_usec</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">time</span><span class="p">.</span><span class="n">tv_usec</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <p>为了有效使用它，你的协调者还需要记录每个 map 或 reduce 任务是在何时被分配的。修改你的数据结构，用 <code>time_t</code> 或 <code>struct time_val</code> 记录每个任务的分配时间，并用 <code>time</code> 或 <code>get_time_of_day</code> 函数适时更新该字段。</p>
 <p>做完这些之后，实现「把在 <code>TASK_TIMEOUT_SECS</code> 秒内未完成的任务重新分配出去」的逻辑。</p>
@@ -7312,6 +7078,8 @@ program COORDINATOR {
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../CS162/">导读与 10 周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -7330,6 +7098,46 @@ program COORDINATOR {
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../HW4/" class="md-footer__link md-footer__link--prev" aria-label="上一页: HW4 · Memory（sbrk 与 malloc）">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                HW4 · Memory（sbrk 与 malloc）
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../HW6/" class="md-footer__link md-footer__link--next" aria-label="下一页: HW6 · KV Service + Raft">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                HW6 · KV Service + Raft
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -7368,14 +7176,12 @@ program COORDINATOR {
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4921,6 +4875,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4966,19 +4921,15 @@
 <p>例如，当你运行一个 <code>bash</code> 脚本时，你就是在非交互地使用 <code>bash</code>。而在不带参数调用 <code>bash</code>，或显式提供 <code>-i</code> 标志时，<code>bash</code> 是交互式的。操作系统内核为构建 shell 提供了文档齐全的接口。通过构建你自己的 shell，你会更熟悉这些接口，并且很可能也会对其他 shell 有更多了解。</p>
 <h3 id="getting-started">开始（Getting started）<a class="headerlink" href="#getting-started" title="Permanent link">&para;</a></h3>
 <p>首先，登录你的开发环境并获取起始代码。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal/
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/
 git pull staff main
 cd hw-shell 
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>我们已经为你的 shell 添加了起始代码，其中包含一个字符串分词器（tokenizer），它把字符串切分成单词。要运行这个 shell，执行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>cd ~/code/personal/hw-shell
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd ~/code/personal/hw-shell
 make
 ./shell
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <!-- 原文页面：docs/directory-commands/ -->
 <h2 id="directory-commands">目录命令（Directory commands）<a class="headerlink" href="#directory-commands" title="Permanent link">&para;</a></h2>
 <p>你 shell 的骨架代码里有一个用于“内置”（built-in）命令的<strong>分发器</strong>（dispatcher）。每个 shell 都需要支持若干内置命令，它们是 shell 自身的函数，而不是外部程序。例如，<code>exit</code> 命令必须实现为内置命令，因为它要退出 shell 本身。到目前为止，只支持两个内置命令：<code>?</code>（调出帮助菜单）与 <code>exit</code>（退出 shell）。</p>
@@ -4995,22 +4946,18 @@ make
 <p>实现好这个功能后，你应当能够执行程序了。</p>
 <div class="admonition example">
 <p class="admonition-title">运行 <code>/usr/bin/wc</code></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>./shell
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./shell
 0: /usr/bin/wc shell.c
     77      262     1843 shell.c
 1: exit
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <!-- 原文页面：docs/path-resolution/ -->
 <h2 id="path-resolution">路径解析（Path resolution）<a class="headerlink" href="#path-resolution" title="Permanent link">&para;</a></h2>
 <p>你大概已经发现，上一部分里测试 shell 很痛苦，因为每个程序都得敲完整路径。幸运的是，每个程序（包括你的 shell 程序）都能访问一组<strong>环境变量</strong>（environment variable），其结构是一张从字符串键到字符串值的哈希表。其中一个环境变量就是 <code>PATH</code>。你可以打印出你开发环境的 <code>PATH</code> 变量：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>echo $PATH
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>echo $PATH
 /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:...
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>当 <code>bash</code> 或任何其他 shell 执行 <code>wc</code> 这样的程序时，它会在 <code>PATH</code> 环境变量列出的每个目录里查找名为 <code>wc</code> 的程序，并运行它找到的第一个。<code>PATH</code> 中的各目录用冒号分隔。你可能会发现 <code>strtok_r</code> 函数在解析 <code>PATH</code> 字符串时很有用。</p>
 <p>修改你的 shell，使其使用环境中的 <code>PATH</code> 变量来解析程序名。直接输入可执行文件的完整路径仍应被支持。</p>
 <div class="admonition warning">
@@ -5031,17 +4978,15 @@ make
 </li>
 <li>
 <p>启动你的 shell 可执行文件并运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>./shell
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>./shell
 0: /usr/bin/wc &lt; test_redirection_in &gt; test_redirection_out
 1: exit
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </li>
 <li>
 <p>检查其输出：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code> 1  5 24
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> 1  5 24
+</code></pre></div>
 </li>
 <li>
 <p>这告诉我们，我们的文件有 1 行、5 个单词、共 24 个字符，符合预期。对于一个仍然正确的解法来说，这里的数字可能有细微出入。如果你发现输出在第三个数字后面还跟着一个 <code>test_redirection_in</code>，那就说明第一次重定向出了问题：你的代码是从 infile 读取的，而不是从 stdin 获取的。我们建议在提交给自动评分器<em>之前</em>，用这个测试以及你自己想出的其他简化变体来测试重定向。</p>
@@ -5054,8 +4999,8 @@ make
 <p>另一些时候，把一个程序的输出作为另一个程序的输入会很有用。语法 <code>[process A] |[process B]</code> 告诉你的 shell 把进程 A 的输出管道接到进程 B 的输入。换句话说，程序 A 的输出成为程序 B 的输入。</p>
 <p>修改你的 shell，使其支持程序之间的管道。你可以假设特殊字符 <code>|</code> 的两侧总有空格。</p>
 <p>你必须支持<strong>任意多个</strong>管道串联，如下例所示。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>[process A] | [process B] | [process C]
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>[process A] | [process B] | [process C]
+</code></pre></div>
 <p>要实现 shell 的这一部分，你需要使用 <code>pipe</code> 系统调用。下面提供了关于该系统调用如何工作的解释。历史上，本作业的这一部分一直是学生实现起来最困难的部分，原因是学生没有完全理解创建管道时到底发生了什么。因此，我们<strong>强烈建议</strong>你先在概念层面完全理解管道如何工作，然后再开始写代码。<strong>课程 staff 保留以下权利：如果有证据表明你没有先尝试理解下面列出的基本概念就开始写代码，我们将不帮你调试代码。</strong></p>
 <h3 id="background">背景（Background）<a class="headerlink" href="#background" title="Permanent link">&para;</a></h3>
 <p>管道是一种进程间通信（inter-process communication）机制：一个进程向管道的“写端”（write end）写，另一个进程从“读端”（read end）读。本作业不要求你理解管道的实现细节。</p>
@@ -5126,14 +5071,7 @@ make
 <!-- 原文页面：docs/signal-handling/shells-in-shells/ -->
 <h3 id="shell-shell">示例：shell 里套 shell<a class="headerlink" href="#shell-shell" title="Permanent link">&para;</a></h3>
 <p>在你的 Docker 环境里，你将执行一小串命令，以便更好地理解正确的行为。我们主要会用到两个命令：<code>ps</code> 与 <code>jobs</code>。回想一下，<code>ps</code> 给出系统中所有正在运行的进程的信息，而 <code>jobs</code> 给出当前 shell 正在管理的作业列表。在你的终端里输入下列命令，你应当看到类似的行为：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>workspace $ ps
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>workspace $ ps
 PID TTY TIME CMD
 20970 ttys002 0:01.30 bash
 workspace $ sh
@@ -5141,20 +5079,9 @@ $ ps
 PID TTY TIME CMD
 20970 ttys002 0:00.63 bash
 22323 ttys004 0:00.01 sh
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>到这一步，我们已经在 <code>bash</code> shell 里启动了一个 <code>sh</code> shell。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>$ cat
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cat
 hello
 hello
 world
@@ -5166,19 +5093,10 @@ PID TTY TIME CMD
 20970 ttys004 0:00.63 bash
 22323 ttys004 0:00.02 sh
 22328 ttys004 0:00.01 cat
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>注意，在 <code>cat</code> 程序运行时发送 <code>CTRL-Z</code>，既没有挂起 <code>sh</code> 程序，也没有挂起 <code>bash</code> 程序。</p>
 <p>查看过 <code>jobs</code> 的输出之后，用 <code>CTRL-C</code> 停掉 <code>cat</code> 程序。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>$ jobs
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ jobs
 [1]+ Stopped(SIGTSTP) cat
 $ fg
 cat
@@ -5188,7 +5106,7 @@ $ exit
 workspace $ ps
 PID TTY TIME CMD
 20970 ttys004 0:00.65 bash
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>由于 <code>exit</code> 会终止 shell，我们便终止了 <code>sh</code> 程序。再输入一次 <code>exit</code>，你的终端就会关闭。</p>
 <p>在解释如何实现这一效果之前，我们先讨论一些更多的操作系统概念。</p>
 <!-- 原文页面：docs/signal-handling/process-groups/ -->
@@ -5328,6 +5246,8 @@ PID TTY TIME CMD
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../CS162/">导读与 10 周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5346,6 +5266,46 @@ PID TTY TIME CMD
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../HW1/" class="md-footer__link md-footer__link--prev" aria-label="上一页: HW1 · List（链表与多线程词频）">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                HW1 · List（链表与多线程词频）
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../HW3/" class="md-footer__link md-footer__link--next" aria-label="下一页: HW3 · HTTP（服务器与代理）">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                HW3 · HTTP（服务器与代理）
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5384,14 +5344,12 @@ PID TTY TIME CMD
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

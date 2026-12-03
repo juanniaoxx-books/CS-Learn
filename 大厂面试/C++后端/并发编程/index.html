@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1492,8 +1506,6 @@
       
         
       
-        
-      
     
     
     
@@ -1549,34 +1561,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1789,8 +1773,6 @@
       
         
       
-        
-      
     
     
     
@@ -1846,34 +1828,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4711,6 +4665,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4719,9 +4674,9 @@
 
 
 <h1 id="_1">并发编程<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p>本章共 <strong>9 题</strong> ｜ 来源：腾讯 1 · 字节跳动 5 · 阿里巴巴 3</p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>题量 / 来源</strong>：本章共 <strong>9 题</strong> ｜ 来源：腾讯 1 · 字节跳动 5 · 阿里巴巴 3</p>
+</aside>
 <p>并发是 C++ 后端区分度最高的一章：锁的底层实现、内存序、无锁数据结构、线程池与协程。答题时先说清「什么场景不该用」，比只讲优点可信得多。</p>
 <h2 id="_2">各公司问法<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
@@ -4758,148 +4713,184 @@
 <p>来源：腾讯 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：futex 的快慢路径，以及锁的适用条件。</p>
-<p><strong>参考回答</strong>：
-1. Linux 上 <code>pthread_mutex</code> 是 futex 的封装。无竞争时走快路径：用户态一条 <code>lock cmpxchg</code> 把锁字从 0 改成 1，不进入内核，开销约 20ns。
-2. 有竞争时，线程先在用户态自旋一小会儿（adaptive mutex），仍抢不到就调用 <code>futex(FUTEX_WAIT)</code> 把自己挂到内核等待队列睡眠；解锁方把锁字清零，发现等待者则 <code>futex(FUTEX_WAKE)</code> 唤醒一个。睡眠/唤醒是一次系统调用，微秒级。
-3. 自旋锁在用户态忙等，适合<strong>临界区极短且持锁期间不会睡眠</strong>的场景；单核上自旋没有意义（持有者根本得不到 CPU）。持自旋锁时调用可能阻塞的函数会直接死锁。
-4. 读写锁适合读多写少，但 glibc 默认读者优先，写者可能饿死；写者优先更公平但吞吐略低。读锁期间不能升级为写锁，<code>pthread_rwlock</code> 不支持原子升级。
-5. 选择顺序：能用无锁/线程本地就别加锁；临界区短且无阻塞用自旋；会阻塞或临界区长用 mutex；读远多于写考虑 RCU 或读写锁；多个锁要固定加锁顺序避免死锁。高竞争下锁会让缓存行在核间弹跳（cache line bouncing），分片锁/每线程队列往往比换锁类型更有效。</p>
-<p><strong>追问方向</strong>：
-- 什么是锁护航（lock convoy）？怎么缓解？
-- <code>PTHREAD_MUTEX_ADAPTIVE_NP</code> 的自旋策略是什么？
-- 如何用 <code>perf lock</code> 或 <code>offcputime</code> 观察锁竞争？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>Linux 上 <code>pthread_mutex</code> 是 futex 的封装。无竞争时走快路径：用户态一条 <code>lock cmpxchg</code> 把锁字从 0 改成 1，不进入内核，开销约 20ns。</li>
+<li>有竞争时，线程先在用户态自旋一小会儿（adaptive mutex），仍抢不到就调用 <code>futex(FUTEX_WAIT)</code> 把自己挂到内核等待队列睡眠；解锁方把锁字清零，发现等待者则 <code>futex(FUTEX_WAKE)</code> 唤醒一个。睡眠/唤醒是一次系统调用，微秒级。</li>
+<li>自旋锁在用户态忙等，适合<strong>临界区极短且持锁期间不会睡眠</strong>的场景；单核上自旋没有意义（持有者根本得不到 CPU）。持自旋锁时调用可能阻塞的函数会直接死锁。</li>
+<li>读写锁适合读多写少，但 glibc 默认读者优先，写者可能饿死；写者优先更公平但吞吐略低。读锁期间不能升级为写锁，<code>pthread_rwlock</code> 不支持原子升级。</li>
+<li>选择顺序：能用无锁/线程本地就别加锁；临界区短且无阻塞用自旋；会阻塞或临界区长用 mutex；读远多于写考虑 RCU 或读写锁；多个锁要固定加锁顺序避免死锁。高竞争下锁会让缓存行在核间弹跳（cache line bouncing），分片锁/每线程队列往往比换锁类型更有效。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>什么是锁护航（lock convoy）？怎么缓解？</li>
+<li><code>PTHREAD_MUTEX_ADAPTIVE_NP</code> 的自旋策略是什么？</li>
+<li>如何用 <code>perf lock</code> 或 <code>offcputime</code> 观察锁竞争？</li>
+</ul>
 <h3 id="cas-aba">CAS 是什么？ABA 问题在工程上怎么解决？<a class="headerlink" href="#cas-aba" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：阿里巴巴 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：原子读改写指令、ABA 的成因与工程对策。</p>
-<p><strong>参考回答</strong>：
-1. CAS（compare-and-swap）是一条原子指令（x86 的 <code>lock cmpxchg</code>）：比较内存值与期望值，相等则写入新值，否则返回当前值。C++ 里对应 <code>std::atomic&lt;T&gt;::compare_exchange_weak/strong</code>。
-2. <code>weak</code> 版本允许伪失败（spurious failure，可能因为其他线程的干扰或 LL/SC 架构的冲突），适合放在循环里；<code>strong</code> 不伪失败，但可能更贵。无锁代码通常写 <code>while (!atomic.compare_exchange_weak(expected, desired)) { /* expected 已被更新 */ }</code>。
-3. ABA：线程 1 读到 A，准备把栈顶从 A 改成 B；线程 2 弹出 A、弹出 B、又把 A 压回；线程 1 的 CAS 成功，但 A 的 <code>next</code> 已经指向被释放的 B，栈结构被破坏。
-4. 解决：带版本号的 tagged pointer（指针 + 计数器打包，CAS 比较整体；64 位下通常需要 128 位 CAS）；hazard pointer（读者登记正在访问的地址，回收者扫描后再释放）；epoch/RCU（延迟回收）；引用计数。
-5. CAS 不是免费的：高竞争下大量线程反复失败重试，缓存行在核间弹跳，吞吐可能不如一把 mutex；而且 CAS 循环不保证无饥饿。无锁适合「冲突低、临界区短」的场景，冲突高时用分片锁/队列更稳。
-6. 验证：TSan 查数据竞争；模型检查器（CDSChecker/Relacy）验证内存序；压测看 CAS 失败率和 CPU 的 <code>cmpxchg</code> 占比。</p>
-<p><strong>追问方向</strong>：
-- <code>compare_exchange_weak</code> 为什么会伪失败？什么架构上更常见？
-- tagged pointer 的位数怎么分配？128 位 CAS 的代价？
-- 无锁栈的 pop 为什么比 push 难写？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>CAS（compare-and-swap）是一条原子指令（x86 的 <code>lock cmpxchg</code>）：比较内存值与期望值，相等则写入新值，否则返回当前值。C++ 里对应 <code>std::atomic&lt;T&gt;::compare_exchange_weak/strong</code>。</li>
+<li><code>weak</code> 版本允许伪失败（spurious failure，可能因为其他线程的干扰或 LL/SC 架构的冲突），适合放在循环里；<code>strong</code> 不伪失败，但可能更贵。无锁代码通常写 <code>while (!atomic.compare_exchange_weak(expected, desired)) { /* expected 已被更新 */ }</code>。</li>
+<li>ABA：线程 1 读到 A，准备把栈顶从 A 改成 B；线程 2 弹出 A、弹出 B、又把 A 压回；线程 1 的 CAS 成功，但 A 的 <code>next</code> 已经指向被释放的 B，栈结构被破坏。</li>
+<li>解决：带版本号的 tagged pointer（指针 + 计数器打包，CAS 比较整体；64 位下通常需要 128 位 CAS）；hazard pointer（读者登记正在访问的地址，回收者扫描后再释放）；epoch/RCU（延迟回收）；引用计数。</li>
+<li>CAS 不是免费的：高竞争下大量线程反复失败重试，缓存行在核间弹跳，吞吐可能不如一把 mutex；而且 CAS 循环不保证无饥饿。无锁适合「冲突低、临界区短」的场景，冲突高时用分片锁/队列更稳。</li>
+<li>验证：TSan 查数据竞争；模型检查器（CDSChecker/Relacy）验证内存序；压测看 CAS 失败率和 CPU 的 <code>cmpxchg</code> 占比。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li><code>compare_exchange_weak</code> 为什么会伪失败？什么架构上更常见？</li>
+<li>tagged pointer 的位数怎么分配？128 位 CAS 的代价？</li>
+<li>无锁栈的 pop 为什么比 push 难写？</li>
+</ul>
 <h3 id="rcu-rcu">RCU 和读写锁有什么区别？RCU 的宽限期怎么确定？<a class="headerlink" href="#rcu-rcu" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：阿里巴巴 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：读多写少场景下的同步策略与延迟回收。</p>
-<p><strong>参考回答</strong>：
-1. 读写锁的读者要修改共享的锁变量（原子加/减），高并发读时同一个 cache line 在核间弹跳，扩展性差；写者还要等所有读者退出，可能饿死。
-2. RCU 的读侧几乎零开销：读者只需进入/退出读临界区（在可抢占内核里是禁用抢占或标记 <code>rcu_read_lock</code>），不修改共享状态，因此不产生缓存行竞争。写者采用「复制-修改-替换」：新分配一个副本、改好、原子地把指针换过去，旧副本延迟到<strong>所有读者都离开</strong>后再释放。
-3. 宽限期（grace period）就是「所有在替换前进入读临界区的读者都退出」所需的时间。内核里通过静止状态（quiescent state：上下文切换、用户态、idle）来判定；用户态 liburcu 用每线程的计数器/epoch 来跟踪。
-4. 代价：写者要复制数据结构，内存开销大；旧数据延迟释放，内存峰值高；写多读少时完全不划算。读侧临界区里不能睡眠（经典 RCU），否则宽限期无法结束。
-5. 适用：路由表、配置、黑白名单、服务发现列表这类「读极多、写极少、数据量不大」的场景。Linux 内核大量使用，用户态有 liburcu、<code>std::atomic&lt;shared_ptr&gt;</code> + <code>atomic_load/store</code> 也能实现类似的发布/回收（但回收仍要自己处理）。
-6. 选择：读多写少且能接受内存延迟回收 → RCU；读写均衡 → 读写锁/分段锁；写多 → 互斥锁或无锁结构。</p>
-<p><strong>追问方向</strong>：
-- RCU 的读临界区里睡眠会发生什么？
-- 用户态怎么实现宽限期？<code>liburcu</code> 的 <code>rcu_quiescent_state</code> 做什么？
-- RCU 和 <code>shared_ptr</code> 的原子发布有什么相似之处？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>读写锁的读者要修改共享的锁变量（原子加/减），高并发读时同一个 cache line 在核间弹跳，扩展性差；写者还要等所有读者退出，可能饿死。</li>
+<li>RCU 的读侧几乎零开销：读者只需进入/退出读临界区（在可抢占内核里是禁用抢占或标记 <code>rcu_read_lock</code>），不修改共享状态，因此不产生缓存行竞争。写者采用「复制-修改-替换」：新分配一个副本、改好、原子地把指针换过去，旧副本延迟到<strong>所有读者都离开</strong>后再释放。</li>
+<li>宽限期（grace period）就是「所有在替换前进入读临界区的读者都退出」所需的时间。内核里通过静止状态（quiescent state：上下文切换、用户态、idle）来判定；用户态 liburcu 用每线程的计数器/epoch 来跟踪。</li>
+<li>代价：写者要复制数据结构，内存开销大；旧数据延迟释放，内存峰值高；写多读少时完全不划算。读侧临界区里不能睡眠（经典 RCU），否则宽限期无法结束。</li>
+<li>适用：路由表、配置、黑白名单、服务发现列表这类「读极多、写极少、数据量不大」的场景。Linux 内核大量使用，用户态有 liburcu、<code>std::atomic&lt;shared_ptr&gt;</code> + <code>atomic_load/store</code> 也能实现类似的发布/回收（但回收仍要自己处理）。</li>
+<li>选择：读多写少且能接受内存延迟回收 → RCU；读写均衡 → 读写锁/分段锁；写多 → 互斥锁或无锁结构。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>RCU 的读临界区里睡眠会发生什么？</li>
+<li>用户态怎么实现宽限期？<code>liburcu</code> 的 <code>rcu_quiescent_state</code> 做什么？</li>
+<li>RCU 和 <code>shared_ptr</code> 的原子发布有什么相似之处？</li>
+</ul>
 <h2 id="_5">内存序与无锁结构<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <h3 id="memory_order-acquirerelease">memory_order 有哪几种？双检锁里为什么必须用 acquire/release？<a class="headerlink" href="#memory_order-acquirerelease" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：C++ 内存模型、happens-before，以及编译器和 CPU 的重排。</p>
-<p><strong>参考回答</strong>：
-1. 六种：<code>relaxed</code>（只保证原子性和修改顺序，不建立同步）、<code>consume</code>（依赖顺序，实践中被弃用、编译器普遍当 acquire）、<code>acquire</code>（后面的读写不能上移到该 load 之前）、<code>release</code>（前面的读写不能下移到该 store 之后）、<code>acq_rel</code>（读改写操作同时具备两者）、<code>seq_cst</code>（在 acquire/release 基础上再保证所有线程看到同一个全局顺序，是默认值）。
-2. 同步关系：线程 A 对原子变量 <code>store(release)</code>，线程 B 对同一变量 <code>load(acquire)</code> 读到该值，就建立 happens-before，A 在 store 之前的所有写对 B 可见。没有这层配对，<code>relaxed</code> 下编译器和 CPU 都可以重排。
-3. 双检锁：<code>p = new Singleton()</code> 包含「分配内存、构造对象、把地址写入 p」三步，构造和写指针可能被重排。另一个线程看到非空 <code>p</code> 就使用对象，可能拿到未构造完的内存。所以第一次读取用 <code>acquire</code>，构造完成后 <code>store(release)</code>，保证「对象构造完成」先于「指针可见」。
-4. <code>seq_cst</code> 更贵：x86 上 release store 通常只是一条普通 store（TSO 保证 store-store 不重排），而 seq_cst store 需要 <code>mfence</code> 或 <code>xchg</code>。计数器、统计量用 <code>relaxed</code> 就够；发布数据用 release/acquire；只有需要全局顺序（如 Dekker 模式）才用 seq_cst。
-5. 常见误用：用一个 <code>relaxed</code> 原子标志去保护普通数据；以为 <code>volatile</code> 能替代原子；对多个独立变量分别用 relaxed，却期望它们之间有序；在弱内存模型架构（ARM）上写 x86 能跑的代码。
-6. 验证：TSan 能抓数据竞争，但抓不到所有内存序错误；严格的正确性验证要用 CDSChecker、Relacy 这类模型检查器，或者在 ARM 机器上跑。</p>
-<p><strong>追问方向</strong>：
-- x86 的内存模型（TSO）允许哪些重排？为什么 ARM 上问题更多？
-- acquire/release 和 seq_cst 在什么场景下结果不同？
-- <code>std::atomic&lt;T&gt;</code> 的 <code>is_lock_free</code> 什么时候为 false？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>六种：<code>relaxed</code>（只保证原子性和修改顺序，不建立同步）、<code>consume</code>（依赖顺序，实践中被弃用、编译器普遍当 acquire）、<code>acquire</code>（后面的读写不能上移到该 load 之前）、<code>release</code>（前面的读写不能下移到该 store 之后）、<code>acq_rel</code>（读改写操作同时具备两者）、<code>seq_cst</code>（在 acquire/release 基础上再保证所有线程看到同一个全局顺序，是默认值）。</li>
+<li>同步关系：线程 A 对原子变量 <code>store(release)</code>，线程 B 对同一变量 <code>load(acquire)</code> 读到该值，就建立 happens-before，A 在 store 之前的所有写对 B 可见。没有这层配对，<code>relaxed</code> 下编译器和 CPU 都可以重排。</li>
+<li>双检锁：<code>p = new Singleton()</code> 包含「分配内存、构造对象、把地址写入 p」三步，构造和写指针可能被重排。另一个线程看到非空 <code>p</code> 就使用对象，可能拿到未构造完的内存。所以第一次读取用 <code>acquire</code>，构造完成后 <code>store(release)</code>，保证「对象构造完成」先于「指针可见」。</li>
+<li><code>seq_cst</code> 更贵：x86 上 release store 通常只是一条普通 store（TSO 保证 store-store 不重排），而 seq_cst store 需要 <code>mfence</code> 或 <code>xchg</code>。计数器、统计量用 <code>relaxed</code> 就够；发布数据用 release/acquire；只有需要全局顺序（如 Dekker 模式）才用 seq_cst。</li>
+<li>常见误用：用一个 <code>relaxed</code> 原子标志去保护普通数据；以为 <code>volatile</code> 能替代原子；对多个独立变量分别用 relaxed，却期望它们之间有序；在弱内存模型架构（ARM）上写 x86 能跑的代码。</li>
+<li>验证：TSan 能抓数据竞争，但抓不到所有内存序错误；严格的正确性验证要用 CDSChecker、Relacy 这类模型检查器，或者在 ARM 机器上跑。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>x86 的内存模型（TSO）允许哪些重排？为什么 ARM 上问题更多？</li>
+<li>acquire/release 和 seq_cst 在什么场景下结果不同？</li>
+<li><code>std::atomic&lt;T&gt;</code> 的 <code>is_lock_free</code> 什么时候为 false？</li>
+</ul>
 <h3 id="aba">无锁队列的 ABA 问题怎么解决？出队的节点什么时候能释放？<a class="headerlink" href="#aba" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：CAS 的局限与安全内存回收（safe memory reclamation）。</p>
-<p><strong>参考回答</strong>：
-1. ABA 场景：线程 1 读到栈顶 A、准备 CAS 成 A-&gt;next；此时线程 2 弹出 A、弹出 B、又把 A 压回；线程 1 的 CAS 成功，但栈顶已经变了，<code>A-&gt;next</code> 可能指向已释放的 B。CAS 只比较值，不比较「这段历史」。
-2. 解决一：带版本号的 tagged pointer，把 64 位指针的高位/低位拿出若干位做计数器，CAS 时连版本一起比较；问题是位宽受限，通常需要 128 位 CAS（<code>cmpxchg16b</code>）。
-3. 解决二：hazard pointer——每个线程声明「我正在访问的指针」，回收者扫描所有 hazard 后再决定能否释放；读路径只需写一次自己的 hazard 槽（通常用 release），无锁且可扩展。
-4. 解决三：epoch/RCU——把回收延迟到「所有读者都离开当前 epoch」之后，适合读多写少；实现要处理线程注册、宽限期、回收队列。
-5. 解决四：引用计数（<code>atomic&lt;unsigned&gt;</code> 或侵入式计数），简单但每次访问都有原子操作开销。
-6. 出队节点不能立刻 <code>delete</code>：其他线程可能还持有指针。SPSC 环形队列没有这个问题（节点是数组槽位、只覆盖不释放），所以工程上单生产单消费优先用 ring buffer，而不是链表队列。无锁也不等于更快：高竞争下 CAS 重试、缓存行弹跳可能比 mutex 还慢，先用 <code>perf</code> 和压测证明瓶颈在锁上再换。</p>
-<p><strong>追问方向</strong>：
-- hazard pointer 的开销在哪？读多写少时为什么比引用计数好？
-- Michael-Scott 队列的 enqueue/dequeue 各自需要几个 CAS？
-- 什么时候应该直接用 mutex + 条件变量，而不是无锁队列？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>ABA 场景：线程 1 读到栈顶 A、准备 CAS 成 A-&gt;next；此时线程 2 弹出 A、弹出 B、又把 A 压回；线程 1 的 CAS 成功，但栈顶已经变了，<code>A-&gt;next</code> 可能指向已释放的 B。CAS 只比较值，不比较「这段历史」。</li>
+<li>解决一：带版本号的 tagged pointer，把 64 位指针的高位/低位拿出若干位做计数器，CAS 时连版本一起比较；问题是位宽受限，通常需要 128 位 CAS（<code>cmpxchg16b</code>）。</li>
+<li>解决二：hazard pointer——每个线程声明「我正在访问的指针」，回收者扫描所有 hazard 后再决定能否释放；读路径只需写一次自己的 hazard 槽（通常用 release），无锁且可扩展。</li>
+<li>解决三：epoch/RCU——把回收延迟到「所有读者都离开当前 epoch」之后，适合读多写少；实现要处理线程注册、宽限期、回收队列。</li>
+<li>解决四：引用计数（<code>atomic&lt;unsigned&gt;</code> 或侵入式计数），简单但每次访问都有原子操作开销。</li>
+<li>出队节点不能立刻 <code>delete</code>：其他线程可能还持有指针。SPSC 环形队列没有这个问题（节点是数组槽位、只覆盖不释放），所以工程上单生产单消费优先用 ring buffer，而不是链表队列。无锁也不等于更快：高竞争下 CAS 重试、缓存行弹跳可能比 mutex 还慢，先用 <code>perf</code> 和压测证明瓶颈在锁上再换。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>hazard pointer 的开销在哪？读多写少时为什么比引用计数好？</li>
+<li>Michael-Scott 队列的 enqueue/dequeue 各自需要几个 CAS？</li>
+<li>什么时候应该直接用 mutex + 条件变量，而不是无锁队列？</li>
+</ul>
 <h2 id="_6">线程池与定时器<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <h3 id="_7">设计一个线程池，需要哪些组件和边界处理？<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：任务队列、拒绝策略、扩缩容、优雅退出与可观测性。</p>
-<p><strong>参考回答</strong>：
-1. 基本组件：任务队列（存 <code>std::function&lt;void()&gt;</code> 或 <code>packaged_task</code>）、工作线程集合、互斥锁 + 条件变量、停止标志。<code>submit</code> 入队后 <code>notify_one</code>，工作线程循环 <code>wait</code> 取任务执行。
-2. 队列必须有界：无界队列会让 <code>max_threads</code> 形同虚设，任务堆积到 OOM；有界队列满了要触发拒绝策略——抛异常（Abort）、调用方自己执行（CallerRuns，天然背压）、丢弃、丢弃最旧、或自定义降级。
-3. 线程数：CPU 密集型取 <code>N+1</code>；IO 密集型按 <code>N × (1 + 等待时间/计算时间)</code> 估，或按 Little's law 用目标 QPS × 平均延迟估并发度，再压测校准。不要把所有业务放一个池，慢业务会拖垮快业务，按调用链隔离。
-4. 扩缩容：核心线程常驻，队列积压时扩到 max，空闲超过 <code>keepalive</code> 再回收；扩缩容要避免抖动（滞回/冷却时间）。
-5. 异常与退出：任务里的异常必须捕获，否则线程直接 terminate；<code>shutdown</code> 停止接收新任务、等待队列排空、<code>join</code> 所有线程；析构时如果还有任务在跑，要先 drain 再退出，避免访问已销毁的对象。
-6. 可观测：队列长度、活跃线程数、任务等待时间、拒绝次数；这些指标要能进监控，否则线程池打满时只能靠猜。C++ 里还要注意 <code>fork</code> 后线程池状态（子进程只有调用线程），以及 TLS 数据的清理。</p>
-<p><strong>追问方向</strong>：
-- 无界队列为什么危险？有界队列 + CallerRuns 的背压会带来什么副作用？
-- 任务有优先级怎么办？（多级队列 + 老化，或优先级堆）
-- 线程池和协程调度器能互相替代吗？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>基本组件：任务队列（存 <code>std::function&lt;void()&gt;</code> 或 <code>packaged_task</code>）、工作线程集合、互斥锁 + 条件变量、停止标志。<code>submit</code> 入队后 <code>notify_one</code>，工作线程循环 <code>wait</code> 取任务执行。</li>
+<li>队列必须有界：无界队列会让 <code>max_threads</code> 形同虚设，任务堆积到 OOM；有界队列满了要触发拒绝策略——抛异常（Abort）、调用方自己执行（CallerRuns，天然背压）、丢弃、丢弃最旧、或自定义降级。</li>
+<li>线程数：CPU 密集型取 <code>N+1</code>；IO 密集型按 <code>N × (1 + 等待时间/计算时间)</code> 估，或按 Little's law 用目标 QPS × 平均延迟估并发度，再压测校准。不要把所有业务放一个池，慢业务会拖垮快业务，按调用链隔离。</li>
+<li>扩缩容：核心线程常驻，队列积压时扩到 max，空闲超过 <code>keepalive</code> 再回收；扩缩容要避免抖动（滞回/冷却时间）。</li>
+<li>异常与退出：任务里的异常必须捕获，否则线程直接 terminate；<code>shutdown</code> 停止接收新任务、等待队列排空、<code>join</code> 所有线程；析构时如果还有任务在跑，要先 drain 再退出，避免访问已销毁的对象。</li>
+<li>可观测：队列长度、活跃线程数、任务等待时间、拒绝次数；这些指标要能进监控，否则线程池打满时只能靠猜。C++ 里还要注意 <code>fork</code> 后线程池状态（子进程只有调用线程），以及 TLS 数据的清理。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>无界队列为什么危险？有界队列 + CallerRuns 的背压会带来什么副作用？</li>
+<li>任务有优先级怎么办？（多级队列 + 老化，或优先级堆）</li>
+<li>线程池和协程调度器能互相替代吗？</li>
+</ul>
 <h3 id="_8">定时器怎么设计？时间轮和最小堆怎么选？<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：定时任务的数据结构、精度与规模权衡。</p>
-<p><strong>参考回答</strong>：
-1. 最小堆：按到期时间排序，插入/删除 O(log n)，取最近到期 O(1)。libevent 的小根堆、Go timer 都是这个思路。适合定时器数量不大（万级）、精度要求高的场景。
-2. 时间轮：把时间轴切成固定大小的槽（tick），每个槽挂一个链表；插入 O(1)，到期只需推进指针并处理当前槽。单层轮只能表示一个周期，超过就要用分层时间轮（秒/分/时/天），到期时把上层槽里的任务重新分配到下层。Netty 的 <code>HashedWheelTimer</code> 是典型实现。
-3. 时间轮的问题：精度受 tick 限制；空推进有开销（可以跳过连续空槽）；任务取消是惰性的（标记删除，转到时才清理）；长定时器需要层间降级，实现比堆复杂。
-4. 工程细节：时钟用 <code>CLOCK_MONOTONIC</code>，避免系统时间跳变；定时器线程只负责「到期投递」，实际任务丢给业务线程池，防止一个慢任务阻塞所有定时器；批量到期时限制单次处理数量，避免长时间占用；取消要能 O(1) 定位（存迭代器/句柄）。
-5. 选择：海量连接的空闲超时（百万级）用分层时间轮；少量精确任务（重试、超时）用最小堆；单机还可以直接 <code>timerfd</code> + epoll，把超时当成一个 fd 事件。
-6. 分布式场景不要用单机定时器做业务超时，时钟漂移和进程重启都会丢任务；用延迟消息队列或「扫表 + 状态机」兜底。</p>
-<p><strong>追问方向</strong>：
-- 时间轮的 tick 设多大？太大精度不够，太小空转怎么办？
-- 定时器任务执行时间过长会怎样？怎么隔离？
-- <code>timerfd</code> 和 <code>epoll</code> 配合有什么好处？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>最小堆：按到期时间排序，插入/删除 O(log n)，取最近到期 O(1)。libevent 的小根堆、Go timer 都是这个思路。适合定时器数量不大（万级）、精度要求高的场景。</li>
+<li>时间轮：把时间轴切成固定大小的槽（tick），每个槽挂一个链表；插入 O(1)，到期只需推进指针并处理当前槽。单层轮只能表示一个周期，超过就要用分层时间轮（秒/分/时/天），到期时把上层槽里的任务重新分配到下层。Netty 的 <code>HashedWheelTimer</code> 是典型实现。</li>
+<li>时间轮的问题：精度受 tick 限制；空推进有开销（可以跳过连续空槽）；任务取消是惰性的（标记删除，转到时才清理）；长定时器需要层间降级，实现比堆复杂。</li>
+<li>工程细节：时钟用 <code>CLOCK_MONOTONIC</code>，避免系统时间跳变；定时器线程只负责「到期投递」，实际任务丢给业务线程池，防止一个慢任务阻塞所有定时器；批量到期时限制单次处理数量，避免长时间占用；取消要能 O(1) 定位（存迭代器/句柄）。</li>
+<li>选择：海量连接的空闲超时（百万级）用分层时间轮；少量精确任务（重试、超时）用最小堆；单机还可以直接 <code>timerfd</code> + epoll，把超时当成一个 fd 事件。</li>
+<li>分布式场景不要用单机定时器做业务超时，时钟漂移和进程重启都会丢任务；用延迟消息队列或「扫表 + 状态机」兜底。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>时间轮的 tick 设多大？太大精度不够，太小空转怎么办？</li>
+<li>定时器任务执行时间过长会怎样？怎么隔离？</li>
+<li><code>timerfd</code> 和 <code>epoll</code> 配合有什么好处？</li>
+</ul>
 <h2 id="_9">协程<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <h3 id="epoll">有栈协程和无栈协程的调度有什么区别？协程怎么和 epoll 结合？<a class="headerlink" href="#epoll" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：字节跳动 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：协程的栈管理、挂起/恢复机制，以及 IO 事件驱动的对接。</p>
-<p><strong>参考回答</strong>：
-1. 有栈协程给每个协程分配独立栈（几 KB 到几百 KB），切换时保存/恢复 callee-saved 寄存器和栈指针，可以在任意函数调用深度挂起。实现靠 <code>ucontext</code>、<code>boost.context</code> 或手写汇编；libco 默认栈 128KB，百万协程内存吃不消。
-2. 无栈协程（C++20 coroutine）由编译器把函数改写成状态机，协程帧里只存局部变量和挂起点，没有独立栈；只能在 <code>co_await</code> 处挂起，因此有「传染性」——调用链上的函数都得是协程。优点是内存小、切换就是一次函数返回 + 恢复。
-3. 调度器通常每线程一个：维护就绪队列，协程 <code>co_await</code> 一个 IO 时把自身注册到 fd 的等待回调，然后让出；epoll 事件到达后把协程放回就绪队列。多线程调度可以用工作窃取平衡负载，但一个协程同一时刻只能在一个线程上跑（除非显式迁移）。
-4. 关键是把「阻塞」变成「挂起」：socket 必须非阻塞，<code>read</code> 返回 <code>EAGAIN</code> 就注册 EPOLLIN 并 yield。有栈协程库通过 hook <code>read/write/connect/poll</code> 等符号实现透明转换；无栈协程则在 <code>co_await async_read()</code> 里显式处理。
-5. 坑：在协程里调用未被 hook 的阻塞函数（如 <code>sleep</code>、同步 DNS、文件 IO）会卡住整个调度线程；协程内用锁要注意持锁期间 yield 导致死锁；栈溢出、调试栈不连续、TLS 语义在协程间共享。
-6. 选型：已有同步代码、想低成本改造 → 有栈 + hook；新代码、追求内存和可组合性 → 无栈（C++20 或 ASIO 的 awaitable）。协程不减少 CPU 计算，只降低 IO 等待的线程成本。</p>
-<p><strong>追问方向</strong>：
-- 有栈协程切换时具体保存哪些寄存器？为什么比线程切换便宜？
-- 协程帧的内存分配怎么优化？（HALO、自定义 allocator、池化）
-- 协程能替代线程池吗？CPU 密集任务怎么办？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>有栈协程给每个协程分配独立栈（几 KB 到几百 KB），切换时保存/恢复 callee-saved 寄存器和栈指针，可以在任意函数调用深度挂起。实现靠 <code>ucontext</code>、<code>boost.context</code> 或手写汇编；libco 默认栈 128KB，百万协程内存吃不消。</li>
+<li>无栈协程（C++20 coroutine）由编译器把函数改写成状态机，协程帧里只存局部变量和挂起点，没有独立栈；只能在 <code>co_await</code> 处挂起，因此有「传染性」——调用链上的函数都得是协程。优点是内存小、切换就是一次函数返回 + 恢复。</li>
+<li>调度器通常每线程一个：维护就绪队列，协程 <code>co_await</code> 一个 IO 时把自身注册到 fd 的等待回调，然后让出；epoll 事件到达后把协程放回就绪队列。多线程调度可以用工作窃取平衡负载，但一个协程同一时刻只能在一个线程上跑（除非显式迁移）。</li>
+<li>关键是把「阻塞」变成「挂起」：socket 必须非阻塞，<code>read</code> 返回 <code>EAGAIN</code> 就注册 EPOLLIN 并 yield。有栈协程库通过 hook <code>read/write/connect/poll</code> 等符号实现透明转换；无栈协程则在 <code>co_await async_read()</code> 里显式处理。</li>
+<li>坑：在协程里调用未被 hook 的阻塞函数（如 <code>sleep</code>、同步 DNS、文件 IO）会卡住整个调度线程；协程内用锁要注意持锁期间 yield 导致死锁；栈溢出、调试栈不连续、TLS 语义在协程间共享。</li>
+<li>选型：已有同步代码、想低成本改造 → 有栈 + hook；新代码、追求内存和可组合性 → 无栈（C++20 或 ASIO 的 awaitable）。协程不减少 CPU 计算，只降低 IO 等待的线程成本。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>有栈协程切换时具体保存哪些寄存器？为什么比线程切换便宜？</li>
+<li>协程帧的内存分配怎么优化？（HALO、自定义 allocator、池化）</li>
+<li>协程能替代线程池吗？CPU 密集任务怎么办？</li>
+</ul>
 <h2 id="_10">服务线程模型<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <h3 id="rpc-io">RPC 框架的线程模型为什么要做 IO 线程和业务线程池的隔离？<a class="headerlink" href="#rpc-io" title="Permanent link">&para;</a></h3>
 <blockquote>
 <p>来源：阿里巴巴 面经</p>
 </blockquote>
 <p><strong>考察点</strong>：Reactor 模型、线程分工与故障隔离。</p>
-<p><strong>参考回答</strong>：
-1. IO 线程（Reactor）只负责 <code>epoll_wait</code>、收发包、编解码、连接管理，必须<strong>永不阻塞</strong>；业务逻辑放到独立线程池。否则一个慢查询/慢下游就会卡住整个 IO 线程上的成百上千个连接，延迟雪崩。
-2. 典型结构：主 Reactor 负责 <code>accept</code>，多个 sub Reactor 各管一批连接（按 fd 哈希绑定），收到完整请求后封装成任务投递到业务线程池；业务线程处理完把响应交回 IO 线程发送（或直接写，取决于线程安全设计）。
-3. 编解码放在 IO 线程的好处是减少一次数据拷贝和线程切换，但要注意反序列化也可能是 CPU 热点；有的框架会把解包后的对象直接传给业务线程，有的只传 buffer，取决于零拷贝和生命周期的权衡。
-4. 隔离还要做<strong>按服务/按接口的线程池隔离</strong>：一个下游慢的接口不能占满公共池，否则拖垮所有请求。配合有界队列 + 拒绝策略 + 超时，形成背压。
-5. 线程数：IO 线程通常等于核数（或少一点），业务线程池按 IO 密集/CPU 密集分别设置；两者都绑核可以减少上下文切换和缓存失效。
-6. 观测：IO 线程的 <code>epoll_wait</code> 耗时、任务队列长度、业务线程池活跃数、请求排队时间。这些指标能区分「IO 瓶颈」和「业务处理慢」。</p>
-<p><strong>追问方向</strong>：
-- IO 线程里做了一次同步 RPC，会发生什么？
-- 业务线程池满了，拒绝策略怎么选？如何把背压传回客户端？
-- 响应一定要回到 IO 线程发送吗？能不能业务线程直接写 socket？</p>
+<p><strong>参考回答</strong>：</p>
+<ol>
+<li>IO 线程（Reactor）只负责 <code>epoll_wait</code>、收发包、编解码、连接管理，必须<strong>永不阻塞</strong>；业务逻辑放到独立线程池。否则一个慢查询/慢下游就会卡住整个 IO 线程上的成百上千个连接，延迟雪崩。</li>
+<li>典型结构：主 Reactor 负责 <code>accept</code>，多个 sub Reactor 各管一批连接（按 fd 哈希绑定），收到完整请求后封装成任务投递到业务线程池；业务线程处理完把响应交回 IO 线程发送（或直接写，取决于线程安全设计）。</li>
+<li>编解码放在 IO 线程的好处是减少一次数据拷贝和线程切换，但要注意反序列化也可能是 CPU 热点；有的框架会把解包后的对象直接传给业务线程，有的只传 buffer，取决于零拷贝和生命周期的权衡。</li>
+<li>隔离还要做<strong>按服务/按接口的线程池隔离</strong>：一个下游慢的接口不能占满公共池，否则拖垮所有请求。配合有界队列 + 拒绝策略 + 超时，形成背压。</li>
+<li>线程数：IO 线程通常等于核数（或少一点），业务线程池按 IO 密集/CPU 密集分别设置；两者都绑核可以减少上下文切换和缓存失效。</li>
+<li>观测：IO 线程的 <code>epoll_wait</code> 耗时、任务队列长度、业务线程池活跃数、请求排队时间。这些指标能区分「IO 瓶颈」和「业务处理慢」。</li>
+</ol>
+<p><strong>追问方向</strong>：</p>
+<ul>
+<li>IO 线程里做了一次同步 RPC，会发生什么？</li>
+<li>业务线程池满了，拒绝策略怎么选？如何把背压传回客户端？</li>
+<li>响应一定要回到 IO 线程发送吗？能不能业务线程直接写 socket？</li>
+</ul>
 <p>返回 <a href="../">C++ 后端题库总览</a>。</p>
 
 
@@ -4917,6 +4908,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../">总览</a></li></ul></div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../">面试总览</a></li><li><a href="../">总览</a></li><li><a href="../%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/">系统设计</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -4935,6 +4928,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8ERedis/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 数据库与 Redis">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                数据库与 Redis
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../%E7%B3%BB%E7%BB%9F%E8%AE%BE%E8%AE%A1/" class="md-footer__link md-footer__link--next" aria-label="下一页: 系统设计">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                系统设计
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4973,14 +5006,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

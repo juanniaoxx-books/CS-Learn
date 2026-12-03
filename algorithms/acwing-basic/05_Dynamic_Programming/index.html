@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -92,11 +95,6 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
-        
-        <a href="#mainline" class="md-skip">
-          跳转至
-        </a>
-      
     </div>
     <div data-md-component="announce">
       
@@ -106,6 +104,7 @@
       
 
   
+
 
 
 
@@ -123,8 +122,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,15 +141,19 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
-    
-      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
-      </button>
     
     
       
@@ -209,7 +211,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +256,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1239,8 +1241,6 @@
       
         
       
-        
-      
     
     
     
@@ -1296,34 +1296,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1463,24 +1435,6 @@
       
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    第 5 章 · 动态规划
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1497,166 +1451,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#mainline" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章主线：四问定 DP
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-01" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.1 01 背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-complete" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.2 完全背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-multiple" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.3 多重背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-group" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.4 分组背包 / 依赖背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#linear-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.2 线性 DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interval-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.3 区间 DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#counting-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.4 计数类 DP · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#digit-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.5 数位统计 DP · B
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bitmask-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.6 状态压缩 DP · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tree-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.7 树形 DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#memo-search" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.8 记忆化搜索 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#templates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章模板（★ 白纸默写）
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -1707,8 +1501,6 @@
   
     
     
-      
-        
       
         
       
@@ -1779,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4417,157 +4181,6 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#mainline" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章主线：四问定 DP
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-01" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.1 01 背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-complete" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.2 完全背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-multiple" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.3 多重背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#knapsack-group" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.1.4 分组背包 / 依赖背包 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#linear-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.2 线性 DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#interval-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.3 区间 DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#counting-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.4 计数类 DP · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#digit-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.5 数位统计 DP · B
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bitmask-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.6 状态压缩 DP · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#tree-dp" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.7 树形 DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#memo-search" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5.8 记忆化搜索 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#templates" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章模板（★ 白纸默写）
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -4579,6 +4192,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4588,391 +4202,7 @@
 
   <h1>第 5 章 · 动态规划</h1>
 
-<div class="admonition tip">
-<p class="admonition-title">第 5 章 · 动态规划</p>
-<p>背包（01 / 完全 / 多重 / 分组）· 线性 DP · 区间 DP · 计数 · 数位 · 状压 · 树形 · 记忆化</p>
-<p><strong>W9–W12（01/24–02/08）｜11 个知识点｜必做 37 题 · 选做 24 题｜约 21.5h｜验收：第 5 章测试（上 / 下，各 60min）</strong></p>
-</div>
-<blockquote>
-<p>主计划进入 MySQL / 八股周时，算法切 C 档（1.5h）也可以；但<strong>背包和 LIS 不能跳</strong>，这是手撕高频。
-数位 DP、状压 DP 都是"模板题"：先背框架再理解。</p>
-</blockquote>
-<h2 id="mainline">本章主线：四问定 DP<a class="headerlink" href="#mainline" title="Permanent link">&para;</a></h2>
-<p>每道 DP 题都先回答四个问题，答不上来就别写代码：</p>
-<ol>
-<li><strong>状态</strong>：<code>f[...]</code> 的下标各代表什么？（前 <code>i</code> 个 / 体积 <code>j</code> / 区间 <code>[l,r]</code> / 集合 <code>mask</code> / 树上的 <code>u</code>）</li>
-<li><strong>转移</strong>：最后一步是什么？从哪些状态过来？</li>
-<li><strong>初始化</strong>：<code>f[0]</code> / <code>f[0][0]</code> 是什么？非法状态怎么标？</li>
-<li><strong>顺序</strong>：按什么顺序枚举，才能保证用到的状态已经算好？</li>
-</ol>
-<table>
-<thead>
-<tr>
-<th>知识点</th>
-<th>状态长什么样</th>
-<th>关键顺序</th>
-<th>必做 / 选做</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>5.1.1 01 背包</td>
-<td><code>f[j]</code>：体积 ≤ j 的最优值</td>
-<td>体积<strong>倒序</strong></td>
-<td>4 / 2</td>
-</tr>
-<tr>
-<td>5.1.2 完全背包</td>
-<td><code>f[j]</code>：体积 ≤ j 的最优值</td>
-<td>体积<strong>正序</strong></td>
-<td>3 / 2</td>
-</tr>
-<tr>
-<td>5.1.3 多重背包</td>
-<td>拆成 0/1 或按余数分组</td>
-<td>二进制拆分</td>
-<td>2 / 2</td>
-</tr>
-<tr>
-<td>5.1.4 分组背包</td>
-<td><code>f[j]</code>：前若干组、体积 j</td>
-<td>组 → 体积 → 组内物品</td>
-<td>3 / 1</td>
-</tr>
-<tr>
-<td>5.2 线性 DP</td>
-<td><code>f[i]</code> / <code>f[i][j]</code>：前 i 个</td>
-<td>从前到后</td>
-<td>4 / 4</td>
-</tr>
-<tr>
-<td>5.3 区间 DP</td>
-<td><code>f[l][r]</code>：区间</td>
-<td><strong>按长度</strong>从小到大</td>
-<td>4 / 2</td>
-</tr>
-<tr>
-<td>5.4 计数 DP</td>
-<td>同线性，值是方案数</td>
-<td>不重不漏</td>
-<td>4 / 2</td>
-</tr>
-<tr>
-<td>5.5 数位 DP</td>
-<td><code>f[pos][pre][limit]</code></td>
-<td>从高位到低位</td>
-<td>2 / 3</td>
-</tr>
-<tr>
-<td>5.6 状压 DP</td>
-<td><code>f[mask]</code> / <code>f[i][mask]</code></td>
-<td>按行 / 按点</td>
-<td>4 / 2</td>
-</tr>
-<tr>
-<td>5.7 树形 DP</td>
-<td><code>f[u][0/1]</code></td>
-<td>后序（先儿子后父亲）</td>
-<td>5 / 2</td>
-</tr>
-<tr>
-<td>5.8 记忆化搜索</td>
-<td>递归函数 + 缓存</td>
-<td>天然后序</td>
-<td>2 / 2</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>背包四兄弟的区分只看两件事：<strong>每个物品能选几次</strong>（1 / ∞ / 有限 / 每组选一个）和<strong>体积循环方向</strong>（倒序 / 正序）。</p>
-</blockquote>
-<h2 id="knapsack-01">5.1.1 01 背包 · S<a class="headerlink" href="#knapsack-01" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：每个物品选或不选，<code>f[j] = max(f[j], f[j - v] + w)</code>，体积<strong>倒序</strong>保证每个物品只用一次。</p>
-<p><strong>识别</strong>：每个物品只能用一次、容量有限、求最大价值 / 能否装满 / 方案数。</p>
-<p><strong>别用</strong>：物品能用无限次 → 完全背包；物品有数量上限 → 多重背包。</p>
-<p><strong>为什么倒序</strong>：一维数组里 <code>f[j - v]</code> 必须是"上一轮"的值；正序会让它变成"这一轮已经选过当前物品"的值，等于允许重复选。</p>
-<p><strong>三种问法</strong>：最大价值（初始 0）；恰好装满（初始 <code>-INF</code>、<code>f[0]=0</code>）；方案数（初始 <code>f[0]=1</code>，转移相加）。</p>
-<p><strong>坑</strong>：倒序写成正序；"恰好装满"忘了把非法状态设成 <code>-INF</code>；方案数会超 <code>int</code>；<code>LC 494</code> 是计数、<code>LC 1049</code> 是最小差，转移都是 01 背包。</p>
-<p><strong>复杂度</strong>：<code>O(nV)</code>，空间 <code>O(V)</code>。</p>
-<p><strong>题单</strong> · 必做 4 题 / 约 120 min · 选做 2 题 / 约 65 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 2</strong> 01 背包问题 · 一维倒序 · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 416</strong> 分割等和子集 · 恰好装满 · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 494</strong> 目标和 · 计数型 · <code>35min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 1049</strong> 最后一块石头的重量 II · 最小差 · <code>30min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1164</strong> 小A点菜 · 计数（同 494） · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>LC 474</strong> 一和零 · 二维费用 · <code>40min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 2 ≡ P1048 ≡ P1060。</p>
-</blockquote>
-<p><strong>过关</strong>：一维倒序；能解释"为什么 01 背包体积要倒序"；"恰好装满"的初始化能写对。</p>
-<h2 id="knapsack-complete">5.1.2 完全背包 · S<a class="headerlink" href="#knapsack-complete" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：每个物品能用无限次，和 01 背包只差<strong>体积循环方向</strong>（正序）。</p>
-<p><strong>识别</strong>：硬币 / 物品无限、求最少个数 / 方案数。</p>
-<p><strong>别用</strong>：物品有数量限制 → 多重背包；求"具体方案"要额外记录路径。</p>
-<p><strong>正序为什么对</strong>：<code>f[j - v]</code> 已经是"这一轮"的值，允许同一物品被反复选，正好对应无限次。</p>
-<p><strong><code>LC 322</code> 与 <code>LC 518</code> 的区别</strong>：322 求"最少硬币个数"（<code>min</code>，初始 <code>INF</code>）；518 求"方案数"（<code>+</code>，外层物品、内层容量 → 组合，不重复计数；反过来就是排列）。</p>
-<p><strong>坑</strong>：322 的 <code>INF</code> 要够大且 <code>INF + 1</code> 不溢出；518 的外层必须是物品（否则数成排列）；<code>LC 279</code>（选做）是完全背包的"最少个数"。</p>
-<p><strong>复杂度</strong>：<code>O(nV)</code>，空间 <code>O(V)</code>。</p>
-<p><strong>题单</strong> · 必做 3 题 / 约 85 min · 选做 2 题 / 约 45 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 3</strong> 完全背包问题 · 一维正序 · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 322</strong> 零钱兑换 · 最少个数 · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 518</strong> 零钱兑换 II · 方案数（组合，不看顺序） · <code>30min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 279</strong> 完全平方数 · 同 LC 322（平方数版） · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1616</strong> 疯狂的采药 · 同 AcW 3 · <code>20min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 3 ≡ P1616 ≡ P2722；LC 322 与 LC 279 同构。</p>
-</blockquote>
-<p><strong>过关</strong>：正序；讲清 322 / 518 的转移差异；<code>LC 518</code> 的外层循环为什么必须是物品。</p>
-<h2 id="knapsack-multiple">5.1.3 多重背包 · S<a class="headerlink" href="#knapsack-multiple" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：第 <code>i</code> 种物品有 <code>s[i]</code> 个，把 <code>s[i]</code> 做<strong>二进制拆分</strong>（1,2,4,…,余数），变成 0/1 背包。</p>
-<p><strong>识别</strong>：每种物品有数量上限 / 有限库存。</p>
-<p><strong>别用</strong>：数量都很大且要最优 → 单调队列优化（<code>AcW 6</code>，看懂即可）。</p>
-<p><strong>二进制拆分</strong>：<code>s = 13 → 1 + 2 + 4 + 6</code>，任何 <code>0..13</code> 都能由这几堆凑出来，复杂度从 <code>O(V·s)</code> 降到 <code>O(V log s)</code>。</p>
-<p><strong>坑</strong>：拆分的余数别丢；拆分后按 01 背包倒序；<code>AcW 6</code> 的单调队列是"按余数分组 + 滑动窗口最值"，面试基本不问。</p>
-<p><strong>复杂度</strong>：朴素 <code>O(nVs)</code>；二进制拆分 <code>O(nV log s)</code>；单调队列 <code>O(nV)</code>。</p>
-<p><strong>题单</strong> · 必做 2 题 / 约 55 min · 选做 2 题 / 约 80 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 4</strong> 多重背包问题 I · 朴素三重循环 · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>AcW 5</strong> 多重背包问题 II · 二进制拆分 · <code>30min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>AcW 6</strong> 多重背包问题 III · 单调队列优化（看懂即可） · <code>50min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>P1776</strong> 宝物筛选 · 二进制拆分 · <code>30min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：无。</p>
-</blockquote>
-<p><strong>过关</strong>：二进制拆分手写；能说清"为什么拆成 1,2,4,… 能表示所有数量"；<code>AcW 5</code> 独立 AC。</p>
-<h2 id="knapsack-group">5.1.4 分组背包 / 依赖背包 · S<a class="headerlink" href="#knapsack-group" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：每组里最多选一个，循环顺序是<strong>组 → 体积（倒序）→ 组内物品</strong>。</p>
-<p><strong>识别</strong>：互斥选择 / 每组选一个 / 有主件和附件（依赖）。</p>
-<p><strong>别用</strong>：组内可以选多个 → 拆成 0/1 背包。</p>
-<p><strong>循环顺序为什么不能换</strong>：体积必须在组内物品外层，才能保证"这一组只选一个"；如果物品在最外层，会跨组重复选。</p>
-<p><strong>依赖背包</strong>：<code>P1064</code> 金明的预算方案，每个主件最多带 2 个附件，把"主件 + 附件组合"预先做成一个组，就变成分组背包。</p>
-<p><strong>坑</strong>：三层循环顺序；<code>P1064</code> 的组合要枚举所有附件子集；组内物品体积可能超过当前 <code>j</code>。</p>
-<p><strong>复杂度</strong>：<code>O(V · Σ组内物品数)</code>。</p>
-<p><strong>题单</strong> · 必做 3 题 / 约 105 min · 选做 1 题 / 约 25 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 9</strong> 分组背包问题 · 三重循环顺序 · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 1155</strong> 掷骰子的 N 种方法 · 分组计数 · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1064</strong> 金明的预算方案 · 依赖背包 → 分组 · <code>45min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1757</strong> 通天之分组背包 · 同 AcW 9 · <code>25min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 9 ≡ P1757。</p>
-</blockquote>
-<p><strong>过关</strong>：三重循环顺序；<code>P1064</code> 能讲清"怎么转成分组背包"；<code>AcW 9</code> 独立 AC。</p>
-<h2 id="linear-dp">5.2 线性 DP · S<a class="headerlink" href="#linear-dp" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：状态是"前 <code>i</code> 个 / 到第 <code>i</code> 个"，转移只依赖前面有限个状态，按 <code>i</code> 从小到大推。</p>
-<p><strong>识别</strong>：序列上的最优 / 计数，<code>n</code> 在 <code>1e3–1e5</code>，有"以 <code>i</code> 结尾"的味道。</p>
-<p><strong>别用</strong>：状态要记区间 → 区间 DP；要记集合 → 状压。</p>
-<p><strong>四个必会</strong>：数字三角形（从下往上，<code>f[i][j] = a[i][j] + max(f[i+1][j], f[i+1][j+1])</code>）；LIS（<code>O(n²)</code> 与 <code>O(n log n)</code> 的 <code>tails</code> 数组）；LCS（<code>f[i][j]</code> 两个前缀）；编辑距离（增 / 删 / 改三选一）。</p>
-<p><strong>LIS 的 <code>O(n log n)</code></strong>：<code>tails[k]</code> = 长度为 <code>k+1</code> 的上升子序列的最小结尾；新元素用 <code>lower_bound</code> 替换，长度用 <code>upper_bound</code>（严格上升 vs 非降要分清）。</p>
-<p><strong>坑</strong>：<code>AcW 895</code> 和 <code>LC 300</code> 是同一题，但 300 的数据范围要求 <code>O(n log n)</code>；编辑距离的 <code>f[0][j] = j</code>、<code>f[i][0] = i</code> 不能漏；数字三角形从下往上比从上往下少判边界。</p>
-<p><strong>复杂度</strong>：<code>O(n²)</code> 或 <code>O(n log n)</code>；空间可以滚动成一维。</p>
-<p><strong>题单</strong> · 必做 4 题 / 约 110 min · 选做 4 题 / 约 110 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 898</strong> 数字三角形 · 从下往上 · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 895</strong> 最长上升子序列 · O(n²) 模板 · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>AcW 896</strong> 最长公共子序列 · LCS 模板 · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>AcW 897</strong> 最短编辑距离 · 三种操作 · <code>35min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 300</strong> 最长递增子序列 · 同 AcW 895（换 O(n log n)：贪心 + 二分） · <code>35min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 72</strong> 编辑距离 · 同 AcW 897 · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 53</strong> 最大子数组和 · 线性 DP / 前缀和 · <code>20min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 198</strong> 打家劫舍 · 选 / 不选 · <code>25min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 895 与 LC 300 是同一题：先写 O(n²)，再换 O(n log n)；896 ≡ LC 1143；897 ≡ LC 72。</p>
-</blockquote>
-<p><strong>过关</strong>：数字三角形 / LIS <code>O(nlogn)</code> / LCS / 编辑距离四个模板；LIS 的 <code>tails</code> 更新能手动模拟一遍（<code>O(n log n)</code> 的 LC 300 是选做）。</p>
-<h2 id="interval-dp">5.3 区间 DP · S<a class="headerlink" href="#interval-dp" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：<code>f[l][r]</code> 表示区间 <code>[l,r]</code> 的答案，<strong>按区间长度从小到大</strong>枚举，转移枚举分割点 <code>k</code>。</p>
-<p><strong>识别</strong>：合并石子 / 括号 / 回文 / 删除字符串 / "最后一次操作"。</p>
-<p><strong>别用</strong>：区间之间没有重叠子问题 → 贪心 / 分治。</p>
-<p><strong>模板</strong>：<code>for (len = 2; len &lt;= n; len++) for (l = 1; l + len - 1 &lt;= n; l++) { r = l + len - 1; for (k = l; k &lt; r; k++) f[l][r] = min/max(f[l][k] + f[k+1][r] + cost); }</code></p>
-<p><strong>环形</strong>：断环成链，数组开 <code>2n</code>，答案是 <code>min/max(f[i][i+n-1])</code>。</p>
-<p><strong><code>LC 312</code> 戳气球</strong>：反过来想"最后戳破哪个"，<code>f[l][r]</code> 表示开区间 <code>(l,r)</code> 的最大得分，转移枚举最后戳的 <code>k</code>。</p>
-<p><strong>坑</strong>：<code>len</code> 从 2 开始（长度 1 是初值）；环形数组开两倍；<code>LC 312</code> 的边界是"开区间"，<code>nums[l]</code>、<code>nums[r]</code> 是哨兵。</p>
-<p><strong>复杂度</strong>：<code>O(n³)</code>，空间 <code>O(n²)</code>。</p>
-<p><strong>题单</strong> · 必做 4 题 / 约 165 min · 选做 2 题 / 约 70 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 282</strong> 石子合并 · 按区间长度枚举 · <code>40min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>P1880</strong> 石子合并（环形） · 断环成链 · <code>40min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 312</strong> 戳气球 · 枚举最后戳破的那个 · <code>50min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 516</strong> 最长回文子序列 · 区间 DP · <code>35min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 5</strong> 最长回文子串 · 中心扩展 / 区间 DP · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>P1063</strong> 能量项链 · 环形区间 DP · <code>40min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 282 ≈ P1775（弱化版）。</p>
-</blockquote>
-<p><strong>过关</strong>：三重循环顺序；环形石子合并（<code>P1880</code>）独立 AC；<code>LC 312</code> 能讲清"为什么枚举最后戳破"。</p>
-<h2 id="counting-dp">5.4 计数类 DP · A<a class="headerlink" href="#counting-dp" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：转移从 <code>max/min</code> 换成加法，核心是<strong>不重不漏</strong>：想清楚"按什么分类"。</p>
-<p><strong>识别</strong>：数方案 / 路径数 / 划分 / 传球 / 爬楼梯。</p>
-<p><strong>别用</strong>：方案数会爆 <code>long long</code> → 取模；要求输出具体方案 → 回溯 + 记录前驱。</p>
-<p><strong><code>AcW 900</code> 整数划分</strong>：把 <code>n</code> 拆成正整数之和，两种视角——"完全背包"（物品 1..n，容量 n，求方案数）或"<code>f[i][j]</code> = 用前 i 个数凑 j"。</p>
-<p><strong>组合 vs 排列</strong>：外层物品、内层容量 → 组合；外层容量、内层物品 → 排列。这是计数 DP 最容易错的地方。</p>
-<p><strong>坑</strong>：初始化 <code>f[0] = 1</code>；循环顺序决定组合 / 排列；<code>P1057</code> 传球游戏是环形，边界要取模。</p>
-<p><strong>复杂度</strong>：<code>O(n²)</code> 或 <code>O(nV)</code>。</p>
-<p><strong>题单</strong> · 必做 4 题 / 约 95 min · 选做 2 题 / 约 60 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 900</strong> 整数划分 · 完全背包视角 · <code>35min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 70</strong> 爬楼梯 · 斐波那契 · <code>10min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 62</strong> 不同路径 · 网格计数（↻4.8） · <code>20min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1057</strong> 传球游戏 · 环形计数 · <code>30min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1025</strong> 数的划分 · 同 900 · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>P1002</strong> 过河卒 · 坐标计数 + 障碍 · <code>30min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：900 ≈ P1025。</p>
-</blockquote>
-<p><strong>过关</strong>：整数划分两种写法；讲清"为什么外层循环顺序决定组合 / 排列"；<code>LC 62</code> 与 <code>AcW 900</code> 各 AC 一次。</p>
-<h2 id="digit-dp">5.5 数位统计 DP · B<a class="headerlink" href="#digit-dp" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：从高位到低位逐位填数，用 <code>limit</code>（是否贴着上界）和 <code>lead</code>（是否有前导零）控制分支。</p>
-<p><strong>识别</strong>：统计 <code>1..n</code> 中满足某性质的数 / 数字出现次数 / 不含某数字的数。</p>
-<p><strong>别用</strong>：<code>n</code> 很小 → 直接枚举。</p>
-<p><strong>框架</strong>：<code>dfs(pos, pre, limit, lead)</code>，返回"填完 <code>pos</code> 位后的方案数"，用 <code>f[pos][pre][limit]</code> 记忆化（<code>limit=1</code> 和 <code>lead=1</code> 的状态不能复用）。</p>
-<p><strong><code>AcW 338</code></strong>：统计 <code>1..n</code> 中每个数字出现次数，也可以按位直接算（不写数位 DP 也行）。</p>
-<p><strong>坑</strong>：前导零会多算 0；<code>limit</code> 为 1 时不能记忆化；<code>LC 233</code> 与 <code>AcW 338</code> 是同一题。</p>
-<p><strong>复杂度</strong>：<code>O(位数 × 状态数)</code>，通常很小。</p>
-<p><strong>题单</strong> · 必做 2 题 / 约 95 min · 选做 3 题 / 约 125 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 338</strong> 计数问题 · 按位统计（模板） · <code>45min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 902</strong> 最大为 N 的数字组合 · 数位 DP 框架 · <code>50min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 233</strong> 数字 1 的个数 · 同 AcW 338（只统计 1） · <code>40min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P2602</strong> 数字计数 · 同 AcW 338（区间 [a,b] 版） · <code>40min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>P2657</strong> windy 数 · 相邻差 ≥ 2 · <code>45min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 338 与 LC 233 是同一题：338 统计 0–9，233 只统计 1。</p>
-</blockquote>
-<p><strong>过关</strong>：数位 DP 框架能独立写；<code>count(n)</code> 处理区间 <code>[a,b] = count(b) - count(a-1)</code>；<code>AcW 338</code> 独立 AC（<code>LC 233</code> / <code>P2602</code> 是选做）。</p>
-<h2 id="bitmask-dp">5.6 状态压缩 DP · A<a class="headerlink" href="#bitmask-dp" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：用二进制位表示"选了哪些 / 哪些格子放了东西"，状态数 <code>2^n</code>（<code>n ≤ 20</code> 左右）。</p>
-<p><strong>识别</strong>：<code>n ≤ 20</code>、棋盘放子、集合覆盖、Hamilton 路径、博弈 + 记忆化。</p>
-<p><strong>别用</strong>：<code>n &gt; 25</code> → 状压会爆；状态有连续结构 → 区间 DP。</p>
-<p><strong>两类</strong>：棋盘状压（<code>AcW 291</code> 骨牌、<code>P1879</code> 玉米田、<code>P1896</code> 互不侵犯）先预处理"行内合法状态"，再枚举"行间合法转移"；集合状压（<code>AcW 91</code> Hamilton、<code>LC 464</code> 博弈）用 <code>mask</code> 表示已访问集合。</p>
-<p><strong><code>LC 464</code></strong>：<code>mask</code> 表示已选的数，<code>dfs(mask, remain)</code> 判断当前玩家能否赢，记忆化。</p>
-<p><strong>坑</strong>：<code>1 &lt;&lt; n</code> 用 <code>int</code> 够但别 <code>1 &lt;&lt; 31</code>；行列合法性预处理能省一个数量级；<code>P1896</code> 的国王攻击范围要按位与判断。</p>
-<p><strong>复杂度</strong>：<code>O(2^n · n)</code> 或 <code>O(2^n · n²)</code>。</p>
-<p><strong>题单</strong> · 必做 4 题 / 约 185 min · 选做 2 题 / 约 100 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 291</strong> 蒙德里安的梦想 · 行内 / 行间合法性 · <code>45min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>P1879</strong> 玉米田 · 相邻不同时选 · <code>45min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1896</strong> 互不侵犯 · 计数 + 国王 · <code>50min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 464</strong> 我能赢吗 · 博弈 + 状压 + 记忆化 · <code>45min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>AcW 91</strong> 最短 Hamilton 路径 · 状压最短路 · <code>45min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>LC 1125</strong> 最小的必要团队 · 覆盖型状压 · <code>55min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：无。</p>
-</blockquote>
-<p><strong>过关</strong>：棋盘状压的行内 / 行间合法性；Hamilton 路径能写；<code>LC 464</code> 能讲清"为什么记忆化的是 <code>mask</code>"。</p>
-<h2 id="tree-dp">5.7 树形 DP · S<a class="headerlink" href="#tree-dp" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：在树上做后序遍历，先算儿子再算父亲；状态通常是 <code>f[u][0/1]</code>（选 / 不选）。</p>
-<p><strong>识别</strong>：树上选点 / 覆盖 / 路径 / 子树 / 树上背包。</p>
-<p><strong>别用</strong>：树上线段 / 路径查询 → 树剖 / LCA；换根问题 → 两次 DFS。</p>
-<p><strong>三类</strong>：选 / 不选（<code>AcW 285</code>、<code>LC 337</code>）；路径贡献（<code>LC 543</code> 直径、<code>LC 124</code> 最大路径和，用"单边贡献"避免分叉）；树上背包（<code>P2014</code>，<code>f[u][j]</code> 表示 <code>u</code> 的子树选 <code>j</code> 门课）。</p>
-<p><strong><code>LC 543</code> vs <code>LC 124</code></strong>：都是"左贡献 + 右贡献 + 根"，区别是 543 求边数、124 求点权和，且都不能同时取两边往上传。</p>
-<p><strong>坑</strong>：递归深度 <code>1e5</code> 会爆栈（改迭代或开栈）；<code>f[u][1]</code> 的初值是 <code>w[u]</code>；树上背包的循环要倒序且先扣掉根节点占用的体积。</p>
-<p><strong>复杂度</strong>：<code>O(n)</code>；树上背包 <code>O(n²)</code>（有的题是 <code>O(nV)</code>）。</p>
-<p><strong>题单</strong> · 必做 5 题 / 约 200 min · 选做 2 题 / 约 60 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 285</strong> 没有上司的舞会 · f[u][0/1] · <code>35min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 543</strong> 二叉树的直径 · 后序 + 全局答案 · <code>25min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 124</strong> 二叉树中的最大路径和 · 单边贡献 · <code>40min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 968</strong> 监控二叉树 · 三状态 · <code>50min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P2014</strong> 选课 · 树形背包 · <code>50min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 337</strong> 打家劫舍 III · 同 AcW 285（LC 版） · <code>30min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>P1122</strong> 最大子树和 · 选 / 不选子树 · <code>30min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 285 ≡ P1352；LC 337 是 285 的 LC 版。</p>
-</blockquote>
-<p><strong>过关</strong>：选 / 不选状态；<code>LC 543</code> 与 <code>LC 124</code> 的"单边贡献"能讲清；<code>P2014</code> 树上背包能写。</p>
-<h2 id="memo-search">5.8 记忆化搜索 · A<a class="headerlink" href="#memo-search" title="Permanent link">&para;</a></h2>
-<p><strong>一句话</strong>：递归写转移，用数组缓存算过的状态；状态必须<strong>无后效性</strong>。</p>
-<p><strong>识别</strong>：转移方向不明确 / 有环但可以用"是否访问"判 / 状态是坐标 + 参数。</p>
-<p><strong>别用</strong>：状态数太多（缓存装不下）；递推顺序很清楚（直接递推更快）。</p>
-<p><strong><code>AcW 901</code> 滑雪</strong>：<code>f[i][j] = 1 + max(四个方向更低的格子)</code>，天然有向无环，记忆化最好写。</p>
-<p><strong>记忆化 vs 递推</strong>：记忆化只算用到的状态，代码短；递推没有递归开销，但要自己定顺序。</p>
-<p><strong>坑</strong>：状态定义漏参数（比如"还剩几步"）；缓存初值 <code>-1</code> 与合法值 0 混淆；递归深度。</p>
-<p><strong>复杂度</strong>：<code>O(状态数 × 转移数)</code>。</p>
-<p><strong>题单</strong> · 必做 2 题 / 约 70 min · 选做 2 题 / 约 80 min</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L0</code> <strong>AcW 901</strong> 滑雪 · 递归 + 缓存 · <code>35min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L2</code> <strong>LC 139</strong> 单词拆分 · memo + 枚举切分 · <code>35min</code></li>
-</ul>
-<p><strong>选做</strong>（不排进日程，做完必做再挑）</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L1</code> <strong>LC 329</strong> 矩阵中的最长递增路径 · 同 AcW 901（LC 版） · <code>35min</code></li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> <code>L3</code> <strong>LC 140</strong> 单词拆分 II · 输出所有方案 · <code>45min</code></li>
-</ul>
-<blockquote>
-<p><strong>≡ 同题异站</strong>：AcW 901 ≡ P1434；LC 329 是 901 的矩阵版。</p>
-</blockquote>
-<p><strong>过关</strong>：滑雪独立写；能说清"记忆化搜索和 DP 的关系"；<code>LC 139</code> 的 <code>memo</code> 能写对。</p>
-<h2 id="templates">本章模板（★ 白纸默写）<a class="headerlink" href="#templates" title="Permanent link">&para;</a></h2>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ 01 背包</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ 完全背包</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 多重背包（二进制拆分）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 分组背包</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ LIS（O(nlogn)）</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ LCS</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ 编辑距离</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ 区间 DP</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 计数 DP</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 数位 DP</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ 状压 DP</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ★ 树形 DP</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 记忆化搜索</li>
-</ul>
-<div class="admonition warning">
-<p class="admonition-title">第 5 章测试（上）· W10 D70（02/01）· 60 分钟</p>
-<p>01 背包 + 完全背包 + LIS O(nlogn) + 区间 DP：四个模板无错；01 倒序、完全正序的原因要能讲清。</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">第 5 章测试（下）· W11 D77（02/08）· 60 分钟</p>
-<p>数位 DP 能独立写 <code>count(n)</code>；状压 DP 能判断行内 / 行间合法性；树形 DP 的"单边贡献"能讲清。</p>
-</div>
-<div class="admonition note">
-<p class="admonition-title">本章怎么算过</p>
-<p>必做 37 题里独立 AC ≥ 25；背包四兄弟 + LIS + 编辑距离 + 树形 DP 能白纸默写；拿到题能先说出"状态是什么"。</p>
-</div>
+
 
 
 
@@ -4989,6 +4219,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Basic/">导读与十二周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5007,6 +4239,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../04_Number_Theory/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 4 章 · 数学知识">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 4 章 · 数学知识
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../06_Greedy_and_Complexity/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 6 章 · 贪心与时空复杂度">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 6 章 · 贪心与时空复杂度
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5045,14 +4317,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

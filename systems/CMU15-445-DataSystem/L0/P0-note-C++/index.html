@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4459,6 +4413,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4468,10 +4423,9 @@
 
   <h1>P0 C++</h1>
 
-<blockquote>
-<p><a href="../../Project/P0/">🔗项目0-C++ Primer</a></p>
-<p><a href="https://github.com/cmu-db/15445-bootcamp">🔗CMU15445-bootcamp</a></p>
-</blockquote>
+<aside class="note-intro">
+<p><strong>项目</strong>：<a href="../../Project/P0/">🔗项目0-C++ Primer</a> ｜ <a href="https://github.com/cmu-db/15445-bootcamp">🔗CMU15445-bootcamp</a></p>
+</aside>
 <h2 id="bootcamp">Bootcamp<a class="headerlink" href="#bootcamp" title="Permanent link">&para;</a></h2>
 <h3 id="c">C++引用与移动语义<a class="headerlink" href="#c" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
@@ -4484,27 +4438,7 @@
 <blockquote>
 <p>引用: 为变量创建<strong>别名</strong>的方法，这些别名指向内存中的<strong>同一份数据</strong>。</p>
 </blockquote>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 一个接收 int 引用并将其加 3 的函数。</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 一个接收 int 引用并将其加 3 的函数。</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">add_three</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 
 <span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -4525,7 +4459,7 @@
 
 <span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
 <blockquote>
@@ -4549,53 +4483,29 @@
 <li><code><del class="critic">std::move 会移动数据</del><ins class="critic">真正移动数据的是移动构造/移动赋值</ins></code>——这是初学者最常见的误解。</li>
 </ul>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">int_array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">};</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">int_array</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">};</span>
 <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">stealing_ints</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">int_array</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">rvalue_stealing_ints</span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">stealing_ints</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing from stealing_ints: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">stealing_ints</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>std::vector&lt;int&gt; stealing_ints = std::move(int_array);</code> 这一步其实发生了两件事情</p>
 <ul>
-<li><code>std::move()</code> 把 <code>int_array</code> 转换为一个类型为 <code>std::vector&lt;int&gt;&amp;&amp;</code> 的<strong>将亡值（xvalue）</strong>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;&amp;&gt;</span><span class="p">(</span><span class="n">int_array</span><span class="p">)</span>
-</code></pre></div></td></tr></table></div>
-这一步<strong>并不移动数据</strong>,仅仅告诉编译器 "我要准备窃取int_array的资源了"</li>
-<li>然后在用这个<strong>右值</strong>去<strong>移动构造</strong> <code>stealing_ints</code>.此时<code>std::vector</code>的移动构造函数负责去窃取<code>int_array</code>
-内部的资源.</li>
+<li>
+<p><code>std::move()</code> 把 <code>int_array</code> 转换为一个类型为 <code>std::vector&lt;int&gt;&amp;&amp;</code> 的<strong>将亡值（xvalue）</strong>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;&amp;&gt;</span><span class="p">(</span><span class="n">int_array</span><span class="p">)</span>
+</code></pre></div>
+这一步<strong>并不移动数据</strong>,仅仅告诉编译器 "我要准备窃取int_array的资源了"</p>
+</li>
+<li>
+<p>然后在用这个<strong>右值</strong>去<strong>移动构造</strong> <code>stealing_ints</code>.此时<code>std::vector</code>的移动构造函数负责去窃取<code>int_array</code>
+内部的资源.</p>
+</li>
 </ul>
 <p><code>std::vector&lt;int&gt; &amp;&amp;rvalue_stealing_ints=std::move(stealing_ints);</code> 理解了上面再来看这一行就没啥问题了
 <code>std::move(stealing_ints)</code> 产生一个类型为 <code>std::vector&lt;int&gt;&amp;&amp;</code> 的<strong>将亡值（xvalue）</strong>，所以可以初始化 <code>std::vector&lt;int&gt;&amp;&amp;</code> 类型的引用。拆开看，它只是一个<strong>引用</strong>；既然是引用，自然不会移动数据。 </p>
 <p>从上面这个例子可以看出来<code>std::move()</code>本身并不移动构造/移动赋值,而仅仅做了一步类型转换,真正的移动构造/移动赋值发生在
 <code>=</code> 这一步,而非调用<code>std::move()</code>这一过程.</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 接受右值引用作为参数的函数 它夺取传入vector的所有权并在末尾加上3,且打印vector中的值 </span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 接受右值引用作为参数的函数 它夺取传入vector的所有权并在末尾加上3,且打印vector中的值 </span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">move_add_three_and_print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">vec</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">vec1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">vec</span><span class="p">);</span><span class="w"> </span><span class="c1">// 这一步会移交所有权(调用vector移动构造函数)</span>
 <span class="w">    </span><span class="n">vec1</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span>
@@ -4621,17 +4531,13 @@
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Calling add_three_and_print...</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="n">add_three_and_print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">int_array3</span><span class="p">));</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing from int_array3: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">int_array3</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>Calling<span class="w"> </span>move_add_three_and_print...
+</code></pre></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>Calling<span class="w"> </span>move_add_three_and_print...
 <span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">3</span>
 Calling<span class="w"> </span>add_three_and_print...
 <span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">3</span>
 Printing<span class="w"> </span>from<span class="w"> </span>int_array3:<span class="w"> </span><span class="m">2</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="admonition note">
@@ -4644,41 +4550,7 @@ the reference parameter in the move constructor is an <strong>rvalue reference</
 <p>The <strong>move-assignment operator</strong> ... destroys the old state of the left-hand operand.</p>
 </div>
 <p>移动构造函数和移动赋值运算符是<strong>类内部</strong>实现的方法. 用于有效的将资源从一个对象移动到另一个对象,通常使用<code>std::move</code>. 这些方法接受另一个同类型的对象,并将其资源移动到调用该方法的实例中.</p>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Person</span><span class="w"> </span><span class="p">{</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">Person</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">Person</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">age_</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">nicknames_</span><span class="p">({}),</span><span class="w"> </span><span class="n">valid_</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 <span class="w">    </span><span class="n">Person</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">nicknames</span><span class="p">)</span>
@@ -4713,28 +4585,17 @@ the reference parameter in the move constructor is an <strong>rvalue reference</
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nicknames_</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">valid_</span><span class="p">;</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 逐行分析一下上面这个<code>person</code>类 </p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Person</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">age_</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">nicknames_</span><span class="p">({}),</span><span class="w"> </span><span class="n">valid_</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// 简简单单的构造函数</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">Person</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">age_</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">nicknames_</span><span class="p">({}),</span><span class="w"> </span><span class="n">valid_</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="c1">// 简简单单的构造函数</span>
 
 <span class="c1">// 这个构造函数接受一个 std::vector&lt;std::string&gt; &amp;&amp;的参数(右值),不会深拷贝 vector 实例</span>
 <span class="n">Person</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">nicknames</span><span class="p">)</span>
 <span class="w">  </span><span class="o">:</span><span class="w"> </span><span class="n">age_</span><span class="p">(</span><span class="n">age</span><span class="p">),</span><span class="w"> </span><span class="n">nicknames_</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">nicknames</span><span class="p">)),</span><span class="w"> </span><span class="n">valid_</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong>深拷贝</strong> 复制对象的时候,把对象拥有的资源也复制一副,新对象拥有完全独立的资源.  </p>
 <p><strong>浅拷贝</strong> 只复制指针/句柄，不复制指针指向的资源。两个对象共享同一块资源</p>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Person类的移动构造函数</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// Person类的移动构造函数</span>
 <span class="n">Person</span><span class="p">(</span><span class="n">Person</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">person</span><span class="p">)</span>
 <span class="w">    </span><span class="o">:</span><span class="w"> </span><span class="n">age_</span><span class="p">(</span><span class="n">person</span><span class="p">.</span><span class="n">age_</span><span class="p">),</span><span class="w"> </span><span class="n">nicknames_</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">person</span><span class="p">.</span><span class="n">nicknames_</span><span class="p">)),</span>
 <span class="w">        </span><span class="n">valid_</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -4742,19 +4603,9 @@ the reference parameter in the move constructor is an <strong>rvalue reference</
 <span class="w">    </span><span class="c1">// 被移动对象的有效性标记被设置为 false。</span>
 <span class="w">    </span><span class="n">person</span><span class="p">.</span><span class="n">valid_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <img alt="" src="../../images/P0_move_constructors.svg" /></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// Person 类的移动赋值运算符</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// Person 类的移动赋值运算符</span>
 <span class="n">Person</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="n">Person</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Calling the move assignment operator for class Person.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="w">    </span><span class="n">age_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">age_</span><span class="p">;</span>
@@ -4765,27 +4616,12 @@ the reference parameter in the move constructor is an <strong>rvalue reference</
 <span class="w">    </span><span class="n">other</span><span class="p">.</span><span class="n">valid_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 显式删除拷贝构造函数与拷贝赋值运算符</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 显式删除拷贝构造函数与拷贝赋值运算符</span>
 <span class="n">Person</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="o">&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
 <span class="n">Person</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Person</span><span class="w"> </span><span class="o">&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">Person</span><span class="w"> </span><span class="n">andy</span><span class="p">(</span><span class="mi">15445</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">"andy"</span><span class="p">,</span><span class="w"> </span><span class="s">"pavlo"</span><span class="p">});</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">Person</span><span class="w"> </span><span class="n">andy</span><span class="p">(</span><span class="mi">15445</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">"andy"</span><span class="p">,</span><span class="w"> </span><span class="s">"pavlo"</span><span class="p">});</span>
 
 <span class="c1">// 要将andy对象的内容移动到另一个对象,有如下几种方法</span>
 <span class="c1">// 1) 使用std::move(),这个方法会调用移动赋值运算符</span>
@@ -4799,23 +4635,8 @@ the reference parameter in the move constructor is an <strong>rvalue reference</
 <span class="n">Person</span><span class="w"> </span><span class="n">andy3</span><span class="p">;</span>
 <span class="n">andy3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">andy2</span><span class="p">;</span><span class="w">           </span><span class="c1">// 错误：拷贝赋值被 delete</span>
 <span class="n">Person</span><span class="w"> </span><span class="nf">andy4</span><span class="p">(</span><span class="n">andy2</span><span class="p">);</span><span class="w">     </span><span class="c1">// 错误：拷贝构造被 delete</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code>/Volumes/MAC<span class="w"> </span>Extern/Forever_Learn/Coding/CMU15445/bootcamp/src/move_constructors.cpp:133:11:<span class="w"> </span>error:
+</code></pre></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>/Volumes/MAC<span class="w"> </span>Extern/Forever_Learn/Coding/CMU15445/bootcamp/src/move_constructors.cpp:133:11:<span class="w"> </span>error:
 <span class="w">  </span>overload<span class="w"> </span>resolution<span class="w"> </span>selected<span class="w"> </span>deleted<span class="w"> </span>operator<span class="w"> </span><span class="s1">'='</span>
 <span class="m">133</span><span class="w"> </span><span class="p">|</span><span class="w">     </span><span class="nv">andy3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>andy2<span class="p">;</span>
 <span class="w">    </span><span class="p">|</span><span class="w">     </span>~~~~~<span class="w"> </span>^<span class="w"> </span>~~~~~
@@ -4831,7 +4652,7 @@ the reference parameter in the move constructor is an <strong>rvalue reference</
 make<span class="o">[</span><span class="m">2</span><span class="o">]</span>:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>CMakeFiles/move_constructors.dir/src/move_constructors.cpp.o<span class="o">]</span><span class="w"> </span>Error<span class="w"> </span><span class="m">1</span>
 make<span class="o">[</span><span class="m">1</span><span class="o">]</span>:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>CMakeFiles/move_constructors.dir/all<span class="o">]</span><span class="w"> </span>Error<span class="w"> </span><span class="m">2</span>
 make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>all<span class="o">]</span><span class="w"> </span>Error<span class="w"> </span><span class="m">2</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 </div>
 </div>
@@ -4844,117 +4665,45 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">C++模板函数</label><label for="__tabbed_2_2">C++模板类</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 基本的模板函数，用于将两个数相加</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 基本的模板函数，用于将两个数相加</span>
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">T</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;}</span>
 <span class="c1">// 可以通过模板函数传入多个类型名</span>
 <span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="p">,</span><span class="w"> </span><span class="k">typename</span><span class="w"> </span><span class="nc">U</span><span class="o">&gt;</span><span class="w"> </span>
 <span class="kt">void</span><span class="w"> </span><span class="n">print_two_values</span><span class="p">(</span><span class="n">T</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">U</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" and "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 主模板</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 主模板</span>
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">print_msg</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello world!</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 
 <span class="c1">// 对float的特化函数</span>
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">print_msg</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"print_msg called with float type!</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ul>
 <li>⚠️ 特化函数必须位于主模板之后,且主模板必须先声明.</li>
-<li>⚠️ 函数模板只能<strong>全特化, 不能偏特化</strong>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 错误：函数模板不能偏特化（这里只是“试图”偏特化，编译器会拒绝）</span>
+<li>
+<p>⚠️ 函数模板只能<strong>全特化, 不能偏特化</strong>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 错误：函数模板不能偏特化（这里只是“试图”偏特化，编译器会拒绝）</span>
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 <span class="kt">void</span><span class="w"> </span><span class="n">print_msg</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div></td></tr></table></div></li>
-<li>⚠️ <strong>特化不是重载</strong>：特化与主模板共享同一个名字和签名，只是对特定类型提供不同实现；重载则是<strong>不同的函数</strong>（参数列表不同）。</li>
+</code></pre></div></p>
+</li>
+<li>
+<p>⚠️ <strong>特化不是重载</strong>：特化与主模板共享同一个名字和签名，只是对特定类型提供不同实现；重载则是<strong>不同的函数</strong>（参数列表不同）。</p>
+</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing add&lt;int&gt;(3, 5): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">add</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing add&lt;int&gt;(3, 5): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">add</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing add&lt;float&gt;(2.8, 3.7): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">add</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="p">(</span><span class="mf">2.8</span><span class="p">,</span><span class="w"> </span><span class="mf">3.7</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing add(3, 5): "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">add</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ul>
 <li>⚠️ 函数模板一直支持实参推导；类模板从 C++17 起支持 CTAD（类模板实参推导）。对 C++ 初学者来说，不建议依赖 CTAD 写过于简短的代码。</li>
 </ul>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span>
-<span class="normal">56</span>
-<span class="normal">57</span>
-<span class="normal">58</span>
-<span class="normal">59</span>
-<span class="normal">60</span>
-<span class="normal">61</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 基本的模板类,存储一个模板类型的元素,并在调用 print 函数时打印它</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 基本的模板类,存储一个模板类型的元素,并在调用 print 函数时打印它</span>
 <span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Foo</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
@@ -5015,7 +4764,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">};</span>
 <span class="c1">// 标准库里面 std::array&lt;int, 5&gt; a;  5 就是非类型模板参数</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 </div>
 </div>
@@ -5031,26 +4780,13 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <p class="admonition-title">RAII</p>
 <p>这是一个极其强大的概念，却有一个非常糟糕的名字；这或许也是 C++ 开发者转向其他语言后最怀念的东西之一。一直有人在尝试把这个概念改名为“作用域绑定资源管理”（Scope-Bound Resource Management），不过似乎还没有流行起来。</p>
 <p>当我们说“资源”时，指的不只是内存——还可能是文件句柄、网络套接字、数据库句柄、GDI 对象……简而言之，就是那些供应有限、因此我们需要能够控制其使用的东西。“作用域绑定”这一方面意味着：<strong>对象的生命周期绑定到变量的作用域，所以当变量离开作用域时，析构函数就会释放资源</strong>。这样做的一个非常有用的性质是，它能带来更好的异常安全性。例如，对比下面这段：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">RawResourceHandle</span><span class="o">*</span><span class="w"> </span><span class="n">handle</span><span class="o">=</span><span class="n">createNewResource</span><span class="p">();</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">RawResourceHandle</span><span class="o">*</span><span class="w"> </span><span class="n">handle</span><span class="o">=</span><span class="n">createNewResource</span><span class="p">();</span>
 <span class="n">handle</span><span class="o">-&gt;</span><span class="n">performInvalidOperation</span><span class="p">();</span><span class="w">  </span><span class="c1">// 糟糕，抛出异常</span>
 <span class="p">...</span>
 <span class="n">deleteResource</span><span class="p">(</span><span class="n">handle</span><span class="p">);</span><span class="w"> </span><span class="c1">// 哎呀，这里永远不会被调用，所以资源泄漏了</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>以及使用 RAII 的版本：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ManagedResourceHandle</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ManagedResourceHandle</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="n">ManagedResourceHandle</span><span class="p">(</span><span class="n">RawResourceHandle</span><span class="o">*</span><span class="w"> </span><span class="n">rawHandle_</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">rawHandle</span><span class="p">(</span><span class="n">rawHandle_</span><span class="p">)</span><span class="w"> </span><span class="p">{};</span>
 <span class="o">~</span><span class="n">ManagedResourceHandle</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="k">delete</span><span class="w"> </span><span class="n">rawHandle</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
@@ -5061,32 +4797,19 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 
 <span class="n">ManagedResourceHandle</span><span class="w"> </span><span class="nf">handle</span><span class="p">(</span><span class="n">createNewResource</span><span class="p">());</span>
 <span class="n">handle</span><span class="p">.</span><span class="n">performInvalidOperation</span><span class="p">();</span><span class="w">   </span><span class="c1">// 对象不是指针，用 . 调用</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>在后一种情况下，当异常被抛出、栈开始展开时，局部变量会被销毁，这就确保我们的资源被清理掉，不会泄漏。</p>
 <p><a href="https://stackoverflow.com/questions/2321511/what-is-meant-by-resource-acquisition-is-initialization-raii">翻译自: stackoverflow What is meant by Resource Acquisition is Initialization</a></p>
 </div>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IntPtrManager</span><span class="w"> </span><span class="p">{</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IntPtrManager</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="c1">// ....</span>
 <span class="k">private</span><span class="o">:</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">ptr_</span><span class="p">;</span>
 <span class="p">};</span><span class="w">  </span><span class="c1">// 注意类定义末尾的分号</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <code>IntPtrManager</code>类是一个管理 <code>int*</code>的包装类. 管理通过指针<code>ptr_</code>访问的动态内存.</p>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">IntPtrManager</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">IntPtrManager</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">ptr_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">;</span><span class="w"> </span><span class="c1">// 堆上分配一个 sizeof(int) 大小的内存,并返回首地址给ptr_,此时内存的值是未初始化的垃圾值</span>
 <span class="w">    </span><span class="o">*</span><span class="n">ptr_</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 初始化ptr_指向的那块sizeof(int)大小内存值为0</span>
 <span class="p">}</span>
@@ -5095,32 +4818,14 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="n">ptr_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="kt">int</span><span class="p">;</span>
 <span class="w">    </span><span class="o">*</span><span class="n">ptr_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">val</span><span class="p">;</span><span class="w"> </span><span class="c1">// 初始化ptr_指向的那块sizeof(int)大小内存值为 val</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 包装类的所有构造函数都应该 <strong>初始化</strong> 一个资源,这意味着分配我们正在管理的内存.</p>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="o">~</span><span class="n">IntPtrManager</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="o">~</span><span class="n">IntPtrManager</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ptr_</span><span class="p">)</span><span class="w"> </span><span class="k">delete</span><span class="w"> </span><span class="n">ptr_</span><span class="p">;</span><span class="w"> </span><span class="c1">// 由于在移动构造函数通过将ptr_设置为nullptr来标记对象无效,从而析构函数要考虑这一点.</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 包装类的析构函数必须销毁其正在管理的资源,此处为指针.</p>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">IntPtrManager</span><span class="p">(</span><span class="n">IntPtrManager</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">IntPtrManager</span><span class="p">(</span><span class="n">IntPtrManager</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="n">other</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">ptr_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">ptr_</span><span class="p">;</span>
 <span class="w">    </span><span class="n">other</span><span class="p">.</span><span class="n">ptr_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span><span class="w"> </span><span class="c1">// 通过将ptr_设置为nullptr来标记对象无效</span>
 <span class="p">}</span>
@@ -5137,50 +4842,17 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="p">}</span>
 <span class="n">IntPtrManager</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">IntPtrManager</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
 <span class="n">IntPtrManager</span><span class="w"> </span><span class="o">&amp;</span><span class="k">operator</span><span class="o">=</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">IntPtrManager</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">delete</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 根据 RAII 技术的原则，<strong>包装类对象不应可拷贝，因为一个对象应该管理一个资源</strong>.因此，拷贝赋值运算符和拷贝构造函数从这个类中被删除.然而，这个类仍然可以从不同的左值/所有者移动，并具有移动构造函数和移动赋值运算符.包装类禁止拷贝的另一个原因是因为它们在析构函数中销毁资源，<strong>如果两个对象管理同一个资源，就有重复删除资源的风险</strong>.</p>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="p">{</span>
 <span class="n">Node</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">next_</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">),</span><span class="w"> </span><span class="n">prev_</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">),</span><span class="w"> </span><span class="n">value_</span><span class="p">(</span><span class="n">val</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
 <span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">next_</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">prev_</span><span class="p">;</span>
 <span class="kt">int</span><span class="w"> </span><span class="n">value_</span><span class="p">;</span>
 <span class="p">};</span><span class="w"> </span><span class="c1">// 构造一个双向链表的节点</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// C++ 风格的 双向链表(DLL)迭代器</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// C++ 风格的 双向链表(DLL)迭代器</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">DLLIterator</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="k">explicit</span><span class="w"> </span><span class="n">DLLIterator</span><span class="p">(</span><span class="n">Node</span><span class="o">*</span><span class="w"> </span><span class="n">head</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">curr_</span><span class="p">(</span><span class="n">head</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
@@ -5210,23 +4882,8 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="k">private</span><span class="o">:</span>
 <span class="w">    </span><span class="n">Node</span><span class="o">*</span><span class="w"> </span><span class="n">curr_</span><span class="p">;</span><span class="w">   </span><span class="c1">// 指向当前节点</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 使用上面的迭代器实现的双向链表类</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用上面的迭代器实现的双向链表类</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">DLL</span><span class="w"> </span><span class="p">{</span>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">DLL</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">head_</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">),</span><span class="w"> </span><span class="n">size_</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span>
@@ -5242,32 +4899,14 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">head_</span><span class="p">{</span><span class="nb">nullptr</span><span class="p">};</span>
 <span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size_</span><span class="p">;</span>
 <span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="admonition note">
 <p class="admonition-title">命名空间</p>
 <p>命名函数为标识符（函数、类型、变量等）提供作用域。将代码组织成逻辑分组，例如一个库可以放在一个命名空间中。防止不同标识符之间的命名冲突。C++ 标准库使用 std 命名空间，因此常见写法是 std::cout</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">ABC</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">namespace</span><span class="w"> </span><span class="nn">ABC</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">spam</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello from ABC::spam: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
@@ -5286,22 +4925,17 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="p">}</span>
 <span class="c1">// 调用方法</span>
 <span class="n">ABC</span><span class="o">::</span><span class="n">DEF</span><span class="o">::</span><span class="n">bar</span><span class="p">(</span><span class="mf">4.45</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// using 关键字</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// using 关键字</span>
 <span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">B</span><span class="p">;</span><span class="w"> </span>
 <span class="n">foo</span><span class="p">(</span><span class="mi">440</span><span class="p">);</span><span class="w"> </span><span class="c1">// B::foo(440)</span>
 <span class="n">peloton</span><span class="p">(</span><span class="mi">721</span><span class="p">);</span><span class="w"> </span><span class="c1">// B::peloton(721)</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>⚠️直接使用<code>using</code>引入整个命名空间很可能导致命名冲突</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 更推荐精确的单独引入某人成员</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 更推荐精确的单独引入某人成员</span>
 <span class="k">using</span><span class="w"> </span><span class="n">C</span><span class="o">::</span><span class="n">eggs</span><span class="p">;</span>
 <span class="n">eggs</span><span class="p">(</span><span class="mi">990</span><span class="p">);</span><span class="w"> </span><span class="c1">// C::eggs(990)</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 </div>
 </div>
@@ -5318,33 +4952,23 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <p class="admonition-title">std::vector 动态数组容器</p>
 <p><code>std::vector</code> 是 C++ 标准库中的<strong>顺序容器</strong>，本质上是<strong>能够自动管理内存、可动态调整大小的连续数组</strong>；它支持 <strong>O(1) 随机访问</strong>，在尾部插入/删除元素的<strong>均摊时间复杂度为 O(1)</strong>，而在中间或头部插入/删除通常为 <strong>O(n)</strong>，并会在容量不足时自动重新分配更大的连续内存（可通过 <code>capacity()</code> 与 <code>reserve()</code> 管理容量）；由于元素连续存储，可通过 <code>data()</code> 获取底层数组指针，但<strong>扩容等操作可能导致迭代器、指针和引用失效</strong>，因此 <code>std::vector</code> 通常是需要连续存储与随机访问时的默认首选顺序容器。</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 类似于数组的使用</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 类似于数组的使用</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">print_int_vector</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vec</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&amp;</span><span class="n">elem</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">vec</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">elem</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
 <span class="p">}</span><span class="w">   </span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>💭 (C++11)引入范围for循环(range-based for loop) </p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">declaration</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">range</span><span class="o">-</span><span class="n">expression</span><span class="w"> </span><span class="p">)</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="w"> </span><span class="n">declaration</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">range</span><span class="o">-</span><span class="n">expression</span><span class="w"> </span><span class="p">)</span>
 <span class="n">statement</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Point</span><span class="o">&gt;</span><span class="w"> </span><span class="n">point_vector</span><span class="p">;</span><span class="w"> </span><span class="c1">// 声明一个Point vector</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">Point</span><span class="o">&gt;</span><span class="w"> </span><span class="n">point_vector</span><span class="p">;</span><span class="w"> </span><span class="c1">// 声明一个Point vector</span>
 <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">int_vector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">};</span><span class="w"> </span><span class="c1">// 支持列表初始化</span>
 <span class="n">point_vector</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">Point</span><span class="p">(</span><span class="mi">35</span><span class="p">,</span><span class="w"> </span><span class="mi">36</span><span class="p">));</span><span class="w"> </span><span class="c1">// 使用 push_back 在 vector 末尾添加</span>
 <span class="n">point_vector</span><span class="p">.</span><span class="n">emplace_back</span><span class="p">(</span><span class="mi">37</span><span class="p">,</span><span class="w"> </span><span class="mi">38</span><span class="p">);</span><span class="w">      </span><span class="c1">// 使用 emplace_back 在 vector 末尾添加</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition abstract">
 <p class="admonition-title">push_back VS emplace_back</p>
 <p><code>push_back</code> 和 <code>emplace_back</code> 都是 <code>std::vector</code>（以及 <code>std::deque</code>、<code>std::list</code>、<code>std::string</code> 等序列容器）在<strong>尾部添加元素</strong>的成员函数，核心区别在于<strong>构造方式</strong>：</p>
@@ -5354,35 +4978,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 </ul>
 <p>所以一般来说 <code>emplace_back()</code> 会快一点；但如果传入的是<strong>已存在的对象</strong>，它仍会调用移动/拷贝构造，不一定更快，而且对 explicit 构造函数更“宽松”，要小心误用。</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 遍历vector有许多种方法</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 遍历vector有许多种方法</span>
 <span class="c1">// 1) 类似于数组使用下标索引 ⚠️使用无符号(size_t) 类型是良好的实践原则.</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">point_vector</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">point_vector</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">PrintPoint</span><span class="p">();</span>
@@ -5411,23 +5007,8 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 
 <span class="c1">// *6) C++20可以使用ranges</span>
 <span class="n">std</span><span class="o">::</span><span class="n">ranges</span><span class="o">::</span><span class="n">for_each</span><span class="p">(</span><span class="n">point_vector</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">SetY</span><span class="p">(</span><span class="mi">445</span><span class="p">);</span><span class="w"> </span><span class="p">});</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 删除 vector 中的元素</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 删除 vector 中的元素</span>
 <span class="n">int_vector</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">int_vector</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w"> </span><span class="c1">// 相当于删除int_vector[2]</span>
 <span class="n">int_vector</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">int_vector</span><span class="p">.</span><span class="n">begin</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">int_vector</span><span class="p">.</span><span class="n">end</span><span class="p">());</span><span class="w"> </span><span class="c1">// 相当于删除 int_vector[1] ~ 最后一个元素</span>
 <span class="c1">// 使用 algorithm.h 库中的 std::remove_if 函数</span>
@@ -5443,18 +5024,15 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">remove_if</span><span class="p">(</span><span class="n">point_vector</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">point_vector</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span>
 <span class="w">                    </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">&amp;</span><span class="n">point</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">point</span><span class="p">.</span><span class="n">GetX</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">37</span><span class="p">;</span><span class="w"> </span><span class="p">}),</span>
 <span class="w">    </span><span class="n">point_vector</span><span class="p">.</span><span class="n">end</span><span class="p">());</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">std::remove_if</p>
 <p><a href="https://en.cppreference.com/cpp/algorithm/remove">🔗cppreference: std::remove,std::remove_if</a></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
 
 <span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">ForwardIt</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">UnaryPredicate</span><span class="o">&gt;</span>
 <span class="n">ForwardIt</span><span class="w"> </span><span class="n">remove_if</span><span class="p">(</span><span class="n">ForwardIt</span><span class="w"> </span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="n">ForwardIt</span><span class="w"> </span><span class="n">last</span><span class="p">,</span><span class="w"> </span><span class="n">UnaryPredicate</span><span class="w"> </span><span class="n">p</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ul>
 <li><code>first</code> <code>last</code> 要处理的前向迭代器区间 <code>[first, last)</code></li>
 <li><code>p</code> 一元谓词,接受一个元素,返回<code>bool</code>,若返回<code>true</code>表示要移除.</li>
@@ -5467,29 +5045,14 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 </li>
 </ul>
 <p><a href="https://en.cppreference.com/cpp/language/lambda">cppreference lambda expression</a></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// lambda表达式/匿名函数</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// lambda表达式/匿名函数</span>
 <span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">Point</span><span class="o">&amp;</span><span class="w"> </span><span class="n">point</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">point</span><span class="p">.</span><span class="n">GetX</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">37</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
 <span class="p">[</span><span class="n">捕获列表</span><span class="p">](</span><span class="n">参数列表</span><span class="p">)</span><span class="w"> </span><span class="k">mutable</span><span class="p">(</span><span class="n">可选</span><span class="p">)</span><span class="w"> </span><span class="n">异常说明</span><span class="p">(</span><span class="n">可选</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">返回类型</span><span class="p">(</span><span class="n">可选</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">函数体</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <ul>
 <li>函数体默认看不到外部局部变量，必须通过<strong>捕获列表</strong>显式捕获</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// 拷贝 x 的当前值</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">f_r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="n">x</span><span class="p">]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
 <span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
@@ -5503,7 +5066,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="c1">// 可以将对象移入lambda</span>
 <span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"hello"</span><span class="p">;</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">s</span><span class="p">)]()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <p><div class="admonition note">
 <p class="admonition-title">先看动画，再回去读上面的语义</p>
@@ -5525,41 +5088,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <p><code>std::set</code> 是 C++ 标准库 <code>&lt;set&gt;</code> 中的<strong>有序、唯一</strong>关联容器(associative containers)。
 它通常基于<strong>红黑树</strong>实现（标准未强制要求具体平衡树），元素自动按 <code>Compare</code>（默认 <code>std::less&lt;T&gt;</code>）升序排列，插入、删除、查找均为 <code>O(log n)</code>。它不提供下标访问，元素<strong>不可直接修改</strong>，需要修改时先 <code>erase</code> 再 <code>insert</code>。</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;set&gt;</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;set&gt;</span>
 
 <span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">int_set</span><span class="p">;</span><span class="w"> </span><span class="c1">// 声明一个 int 集合</span>
 
@@ -5594,7 +5123,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="c1">// 我们可以通过解引用迭代器来访问元素本身。</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">it</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="admonition note">
@@ -5603,49 +5132,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 它基于<strong>哈希表</strong>实现，元素按哈希值分桶存储，不保证遍历顺序。
 平均情况下插入、删除、查找均为 <code>O(1)</code>，最坏 <code>O(n)</code>。键不可直接修改，需要修改时先 <code>erase</code> 再 <code>insert</code>。</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unordered_map&gt;</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unordered_map&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span><span class="w"> </span><span class="c1">// 引入std::make_pair</span>
 <span class="n">std</span><span class="o">::</span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">map</span><span class="p">;</span><span class="w"> </span><span class="c1">// 声明一个 string -&gt; int 映射</span>
 
@@ -5688,7 +5175,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="c1">// 我们可以通过解引用迭代器来访问元素本身。</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"("</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">it</span><span class="o">-&gt;</span><span class="n">first</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">it</span><span class="o">-&gt;</span><span class="n">second</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"), "</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="admonition note">
@@ -5696,18 +5183,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <p><code>auto</code> 是 C++11 引入的<strong>类型推导占位符</strong>，让编译器从初始化表达式推导变量类型。
 它不改变类型系统，只是减少冗余书写。</p>
 <p>核心规则：<strong><code>auto</code> 的推导规则与模板参数推导一致</strong>（按值推导会丢弃引用和顶层 <code>const</code>）。需要保留引用/<code>const</code> 时显式写 <code>auto&amp;</code>、<code>const auto&amp;</code>；需要精确类型用 <code>decltype(auto)</code></p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 1) auto默认会复制对象</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 1) auto默认会复制对象</span>
 <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">int_values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">};</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">copy_int_values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">int_values</span><span class="p">;</span><span class="w"> </span><span class="c1">// 拷贝</span>
 <span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ref_int_values</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">int_values</span><span class="p">;</span><span class="w"> </span><span class="c1">// 引用</span>
@@ -5719,7 +5195,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">elem</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 </div>
 </div>
 </div>
@@ -5735,37 +5211,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 离开作用域自动 delete；不能拷贝，只能移动。
 默认删除器下大小通常与裸指针相同，是典型的“<strong>零开销抽象</strong>”（zero-overhead abstraction）</p>
 </div>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span><span class="w"> </span><span class="c1">// 包含std::unique_ptr</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span><span class="w"> </span><span class="c1">// 包含std::unique_ptr</span>
 
 <span class="c1">// 只观察/修改 Point，不参与所有权：传 Point&amp;（或 Point*）即可</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">SetXTo445</span><span class="p">(</span><span class="n">Point</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">SetX</span><span class="p">(</span><span class="mi">445</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
@@ -5796,7 +5242,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="c1">// 只修改对象：传 Point&amp;，所有权完全不受影响</span>
 <span class="n">SetXTo445</span><span class="p">(</span><span class="o">*</span><span class="n">u4</span><span class="p">);</span>
 <span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Pointer u4's x value is "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">u4</span><span class="o">-&gt;</span><span class="n">GetX</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">// 值会发生改变但所有权仍在u4</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <img alt="" src="../../images/P0_unique_ptr_ownership.svg" /></p>
 <p>🌟🌟<ins class="critic">始终使用 std::make_unique() 创建 unique_ptr </ins></p>
 </div>
@@ -5808,61 +5254,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 当最后一个 <code>shared_ptr</code> 被销毁或重置时，对象自动 <code>delete</code>.
 它解决了 <code>unique_ptr</code> 不能共享的问题，但带来额外开销（控制块、原子计数）和<strong>循环引用</strong>风险.</p>
 </div>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span>
-<span class="normal">41</span>
-<span class="normal">42</span>
-<span class="normal">43</span>
-<span class="normal">44</span>
-<span class="normal">45</span>
-<span class="normal">46</span>
-<span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span>
-<span class="normal">52</span>
-<span class="normal">53</span>
-<span class="normal">54</span>
-<span class="normal">55</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;memory&gt;</span><span class="w"> </span><span class="c1">// 包含 std::shared_ptr 功能</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="cpf">&lt;memory&gt;</span><span class="w"> </span><span class="c1">// 包含 std::shared_ptr 功能</span>
 <span class="cp">#include</span><span class="cpf">&lt;utility&gt;</span><span class="w"> </span><span class="c1">// 包含 utility 头文件以使用 std::move</span>
 
 <span class="c1">// 通过共享指针参数作为引用传递,修改共享指针内部 Point 对象的函数</span>
@@ -5917,7 +5309,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 
 <span class="c1">// 与 unique_ptr 不同，共享指针可以按值传递：函数拥有该 shared_ptr 的一份副本，函数结束时副本销毁、引用计数减一</span>
 <span class="n">copy_shared_ptr_in_function</span><span class="p">(</span><span class="n">s2</span><span class="p">);</span><span class="w"> </span><span class="c1">// 调用这个函数之前之后 use_count均为1,但调用过程中为2</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <img alt="" src="../../images/P0_shared_ptr_control_block.svg" /></p>
 </div>
 </div>
@@ -5972,30 +5364,11 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <p>它用来解决多线程<strong>数据竞争</strong>问题——当多个线程同时读写同一份数据时，保证访问是串行的。</p>
 <p>C++11 在 <code>&lt;mutex&gt;</code> 中提供 <code>std::mutex</code>，并配套 <code>std::lock_guard</code>、<code>std::unique_lock</code> 等 RAII 封装</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w"> </span><span class="c1">// std::cout</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w"> </span><span class="c1">// std::cout</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mutex&gt;</span><span class="w">    </span><span class="c1">// std::mutex</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span><span class="w">   </span><span class="c1">// std::thread</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 定义一个全局计数变量</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 定义一个全局计数变量</span>
 <span class="n">std</span><span class="o">::</span><span class="n">mutex</span><span class="w"> </span><span class="n">m</span><span class="p">;</span><span class="w"> </span><span class="c1">// 声明并默认初始化一个互斥锁</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">add_count</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -6013,7 +5386,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing count: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="c1">// 打印 2；不加锁是数据竞争（未定义行为），可能输出 1、2 或其他值</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">手写 lock/unlock 的隐患</p>
 <p><code>m.lock()</code> 和 <code>m.unlock()</code> 之间如果抛异常，<code>unlock()</code> 不会执行，锁永远不释放；实际代码优先用 <code>std::lock_guard</code> / <code>std::scoped_lock</code> / <code>std::unique_lock</code>，让析构函数自动解锁。</p>
@@ -6028,29 +5401,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 多锁时内部使用<strong>死锁避免算法</strong>（基于 <code>try_lock</code> 回退，等价于 <code>std::lock</code>；注意这不是“银行家算法”），无需关心加锁顺序。</p>
 <p>它是 <code>std::lock_guard</code> 的升级版：单锁时行为相同，多锁时直接替代 <code>std::lock</code> + <code>lock_guard(adopt_lock)</code> 的繁琐写法。</p>
 </div>
-<p><div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w"> </span><span class="c1">// std::cout</span>
+<p><div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w"> </span><span class="c1">// std::cout</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mutex&gt;</span><span class="w">    </span><span class="c1">// std::scoped_lock</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span><span class="w">   </span><span class="c1">// std::thread</span>
 
@@ -6073,7 +5424,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Printing count: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span><span class="w"> </span><span class="c1">// 这个例子中scoped_lock与上一个例子结果一致.</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <img alt="" src="../../images/P0_scoped_lock_deadlock.svg" /></p>
 </div>
 <div class="tabbed-block">
@@ -6084,39 +5435,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <p>它必须配合 <code>std::mutex</code> 和 <code>std::unique_lock&lt;std::mutex&gt;</code> 使用，不能单独工作.</p>
 <p>核心用途是解决“忙等待”问题——让线程睡眠而不是空转轮询.</p>
 </div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;condition_variable&gt;</span><span class="w"> </span><span class="c1">// std::condition_variable</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;condition_variable&gt;</span><span class="w"> </span><span class="c1">// std::condition_variable</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w">           </span><span class="c1">// std::cout</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;mutex&gt;</span><span class="w">              </span><span class="c1">// std::mutex / std::unique_lock</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span><span class="w">             </span><span class="c1">// std::thread</span>
@@ -6149,7 +5468,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <span class="w">    </span><span class="n">t3</span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">两个经典错误</p>
 <ul>
@@ -6172,46 +5491,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 <li><code>shared_lock</code> 可用作 RAII 风格的<strong>读锁</strong></li>
 <li><code>unique_lock</code> 可用于 RAII 风格<strong>写锁</strong></li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span>
-<span class="normal">21</span>
-<span class="normal">22</span>
-<span class="normal">23</span>
-<span class="normal">24</span>
-<span class="normal">25</span>
-<span class="normal">26</span>
-<span class="normal">27</span>
-<span class="normal">28</span>
-<span class="normal">29</span>
-<span class="normal">30</span>
-<span class="normal">31</span>
-<span class="normal">32</span>
-<span class="normal">33</span>
-<span class="normal">34</span>
-<span class="normal">35</span>
-<span class="normal">36</span>
-<span class="normal">37</span>
-<span class="normal">38</span>
-<span class="normal">39</span>
-<span class="normal">40</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w">     </span><span class="c1">// std::cout</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span><span class="w">     </span><span class="c1">// std::cout</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;shared_mutex&gt;</span><span class="w"> </span><span class="c1">// std::shared_mutex / std::shared_lock</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span><span class="w">       </span><span class="c1">// std::to_string</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;thread&gt;</span><span class="w">       </span><span class="c1">// std::thread</span>
@@ -6251,7 +5531,7 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">读写锁的边界</p>
 <p><code>shared_mutex</code> 只保证“读锁之间可并发、读写/写写互斥”，不保证写者优先；读者持续到来时写者可能饥饿。读锁下修改共享数据仍是数据竞争，编译器不会阻止。</p>
@@ -6276,6 +5556,8 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">本文引用</span><ul class="backlinks__list"><li><a href="../../Project/P0/">P0 · C++ Primer（Count-Min Sketch）</a></li><li><a href="../Containers_Library/">C++ 容器库</a></li><li><a href="../RAII/">RAII</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -6294,6 +5576,46 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../SQL/" class="md-footer__link md-footer__link--prev" aria-label="上一页: SQL">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                SQL
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../P0-note-Count-Min/" class="md-footer__link md-footer__link--next" aria-label="下一页: P0 CMS">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                P0 CMS
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -6332,14 +5654,12 @@ make:<span class="w"> </span>***<span class="w"> </span><span class="o">[</span>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

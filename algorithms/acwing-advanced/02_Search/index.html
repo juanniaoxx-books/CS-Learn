@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -92,11 +95,6 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
-        
-        <a href="#ch2-map" class="md-skip">
-          跳转至
-        </a>
-      
     </div>
     <div data-md-component="announce">
       
@@ -106,6 +104,7 @@
       
 
   
+
 
 
 
@@ -123,8 +122,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,15 +141,19 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
-    
-      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
-      </button>
     
     
       
@@ -209,7 +211,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +256,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1237,8 +1239,6 @@
       
         
       
-        
-      
     
     
     
@@ -1294,34 +1294,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1536,8 +1508,6 @@
       
         
       
-        
-      
     
     
     
@@ -1613,34 +1583,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../01_Dynamic_Programming/" class="md-nav__link">
         
   
@@ -1676,24 +1618,6 @@
       
       
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    第 2 章 · 搜索
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1710,211 +1634,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch2-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bfs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1 BFS · S
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2.1 BFS · S">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#bfs-flood-fill" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.1 Flood Fill · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-shortest" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.2 最短路模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-multi-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.3 多源BFS · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-min-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.4 最小步数模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-0-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.5 双端队列广搜 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-bidirectional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.6 双向广搜 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-a-star" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.7 A* · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dfs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2 DFS · S
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2.2 DFS · S">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#dfs-connectivity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.1 连通性模型 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-order" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.2 搜索顺序 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-pruning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.3 剪枝与优化 · S
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-iddfs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.4 迭代加深 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-bidirectional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.5 双向DFS · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-ida-star" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.6 IDA* · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -4462,202 +4181,6 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch2-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#bfs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1 BFS · S
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2.1 BFS · S">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#bfs-flood-fill" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.1 Flood Fill · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-shortest" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.2 最短路模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-multi-source" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.3 多源BFS · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-min-steps" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.4 最小步数模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-0-1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.5 双端队列广搜 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-bidirectional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.6 双向广搜 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#bfs-a-star" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.1.7 A* · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dfs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2 DFS · S
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="2.2 DFS · S">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#dfs-connectivity" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.1 连通性模型 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-order" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.2 搜索顺序 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-pruning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.3 剪枝与优化 · S
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-iddfs" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.4 迭代加深 · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-bidirectional" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.5 双向DFS · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#dfs-ida-star" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2.2.6 IDA* · A
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -4669,6 +4192,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4678,296 +4202,6 @@
 
   <h1>第 2 章 · 搜索</h1>
 
-<div class="admonition tip">
-<p class="admonition-title">第 2 章 · 搜索</p>
-<p>搜索的本质是枚举：BFS 管“最少步数”，DFS 管“可行解 / 方案”；优化靠搜索顺序、剪枝和估价函数。2.1 / 2.2 是框架，下面共 13 个具体模型。</p>
-<p><strong>W7–W9｜15 个知识点｜验收：第 2 章测试</strong></p>
-</div>
-<h2 id="ch2-map">本章地图<a class="headerlink" href="#ch2-map" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>知识点</th>
-<th>建议</th>
-<th>前置</th>
-<th>识别信号</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2.1 BFS</td>
-<td>—（框架）</td>
-<td>基础班 3.1</td>
-<td>最少步数 / 最短距离 / 层序 / 多源扩散</td>
-</tr>
-<tr>
-<td>2.1.1 Flood Fill</td>
-<td>1 天</td>
-<td>2.1 BFS</td>
-<td>数岛屿 / 连通块 / 洪水填充</td>
-</tr>
-<tr>
-<td>2.1.2 最短路模型</td>
-<td>1 天</td>
-<td>2.1 BFS</td>
-<td>网格上下左右走、最少步数、障碍</td>
-</tr>
-<tr>
-<td>2.1.3 多源BFS</td>
-<td>0.5 天</td>
-<td>2.1 BFS</td>
-<td>多个源、最近 / 同时扩散 / 腐烂的橘子</td>
-</tr>
-<tr>
-<td>2.1.4 最小步数模型</td>
-<td>1 天</td>
-<td>2.1 BFS、字符串哈希</td>
-<td>操作改变整体局面、问最少步数、状态可哈希</td>
-</tr>
-<tr>
-<td>2.1.5 双端队列广搜</td>
-<td>1 天</td>
-<td>2.1 BFS、双端队列</td>
-<td>两种转移代价、0/1 边权、电路维修</td>
-</tr>
-<tr>
-<td>2.1.6 双向广搜</td>
-<td>1 天</td>
-<td>2.1 BFS</td>
-<td>状态数大、目标明确、操作可逆（字串变换）</td>
-</tr>
-<tr>
-<td>2.1.7 A*</td>
-<td>1.5 天</td>
-<td>2.1 BFS、优先队列</td>
-<td>求最短路但状态多、有可设计的启发式（第 k 短路）</td>
-</tr>
-<tr>
-<td>2.2 DFS</td>
-<td>—（框架）</td>
-<td>基础班 3.1</td>
-<td>排列 / 组合 / 棋盘 / 可行性 / 方案数</td>
-</tr>
-<tr>
-<td>2.2.1 连通性模型</td>
-<td>0.5 天</td>
-<td>2.2 DFS</td>
-<td>连通块、能否到达、迷宫</td>
-</tr>
-<tr>
-<td>2.2.2 搜索顺序</td>
-<td>1 天</td>
-<td>2.2 DFS</td>
-<td>搜索树巨大、有“先处理谁”的选择（小猫爬山、数独）</td>
-</tr>
-<tr>
-<td>2.2.3 剪枝与优化</td>
-<td>2 天</td>
-<td>2.2 DFS</td>
-<td>搜索超时、有上下界、有重复状态</td>
-</tr>
-<tr>
-<td>2.2.4 迭代加深</td>
-<td>1 天</td>
-<td>2.2 DFS</td>
-<td>求最少步数但状态存不下（加成序列）</td>
-</tr>
-<tr>
-<td>2.2.5 双向DFS</td>
-<td>1 天</td>
-<td>2.2 DFS、二分 / 哈希</td>
-<td>n ≈ 40、2^n 太大、3^m 可接受（送礼物）</td>
-</tr>
-<tr>
-<td>2.2.6 IDA*</td>
-<td>1.5 天</td>
-<td>2.2.4 迭代加深、2.1.7 A*</td>
-<td>最少步数 + 状态多 + 有可采纳启发式（排书）</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>每个知识点先按五步法过一遍：看视频 → 白纸写模板 → 模板题 → 2 道变式 → 1 道综合；笔记只写“识别信号 / 坑 / 复杂度”，不抄题解。</p>
-</blockquote>
-<h2 id="bfs">2.1 BFS · S<a class="headerlink" href="#bfs" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：队列逐层扩展，第一次到达就是最短（边权为 1）；入队时就标记，避免重复入队。</p>
-<p><strong>前置</strong>：基础班 3.1</p>
-<p><strong>识别</strong>：最少步数 / 最短距离 / 层序 / 多源扩散</p>
-<p><strong>学习顺序</strong>：先看本节框架，再按下面的小节逐个过。</p>
-<h3 id="bfs-flood-fill">2.1.1 Flood Fill · A<a class="headerlink" href="#bfs-flood-fill" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：连通块填充：DFS / BFS 都行，网格染色，4 连通或 8 连通。</p>
-<p><strong>前置</strong>：2.1 BFS</p>
-<p><strong>识别</strong>：数岛屿 / 连通块 / 洪水填充</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="bfs-shortest">2.1.2 最短路模型 · S<a class="headerlink" href="#bfs-shortest" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：边权为 1 的图 / 网格，BFS 求单源最短路；距离数组 + 队列。</p>
-<p><strong>前置</strong>：2.1 BFS</p>
-<p><strong>识别</strong>：网格上下左右走、最少步数、障碍</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="bfs-multi-source">2.1.3 多源BFS · A<a class="headerlink" href="#bfs-multi-source" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：多个起点同时入队（距离都设 0），求每个点到“最近源点”的距离。</p>
-<p><strong>前置</strong>：2.1 BFS</p>
-<p><strong>识别</strong>：多个源、最近 / 同时扩散 / 腐烂的橘子</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="bfs-min-steps">2.1.4 最小步数模型 · S<a class="headerlink" href="#bfs-min-steps" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：状态是一个局面（八数码 / 魔板），BFS 求最少操作；状态要能编码、去重。</p>
-<p><strong>前置</strong>：2.1 BFS、字符串哈希</p>
-<p><strong>识别</strong>：操作改变整体局面、问最少步数、状态可哈希</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="bfs-0-1">2.1.5 双端队列广搜 · A<a class="headerlink" href="#bfs-0-1" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：边权只有 0 / 1：0 边入队头、1 边入队尾，用 <code>deque</code> 实现 0-1 BFS。</p>
-<p><strong>前置</strong>：2.1 BFS、双端队列</p>
-<p><strong>识别</strong>：两种转移代价、0/1 边权、电路维修</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="bfs-bidirectional">2.1.6 双向广搜 · A<a class="headerlink" href="#bfs-bidirectional" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：从起点和终点同时 BFS，每次扩展一层，相遇即最短，状态数从 b^d 降到 2·b^(d/2)。</p>
-<p><strong>前置</strong>：2.1 BFS</p>
-<p><strong>识别</strong>：状态数大、目标明确、操作可逆（字串变换）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="bfs-a-star">2.1.7 A* · A<a class="headerlink" href="#bfs-a-star" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：优先队列按 <code>f = g + h</code> 扩展，<code>h</code> 必须可采纳（不高估真实代价），否则不保证最优。</p>
-<p><strong>前置</strong>：2.1 BFS、优先队列</p>
-<p><strong>识别</strong>：求最短路但状态多、有可设计的启发式（第 k 短路）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dfs">2.2 DFS · S<a class="headerlink" href="#dfs" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：递归到底再回溯；三个问题：路径是什么、还能选什么、什么时候结算。</p>
-<p><strong>前置</strong>：基础班 3.1</p>
-<p><strong>识别</strong>：排列 / 组合 / 棋盘 / 可行性 / 方案数</p>
-<p><strong>学习顺序</strong>：先看本节框架，再按下面的小节逐个过。</p>
-<h3 id="dfs-connectivity">2.2.1 连通性模型 · A<a class="headerlink" href="#dfs-connectivity" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：网格 / 图的连通性、染色、可达性；DFS 维护访问标记。</p>
-<p><strong>前置</strong>：2.2 DFS</p>
-<p><strong>识别</strong>：连通块、能否到达、迷宫</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="dfs-order">2.2.2 搜索顺序 · A<a class="headerlink" href="#dfs-order" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：先搜分支少的、先排序、先放限制强的，能大幅缩小搜索树。</p>
-<p><strong>前置</strong>：2.2 DFS</p>
-<p><strong>识别</strong>：搜索树巨大、有“先处理谁”的选择（小猫爬山、数独）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="dfs-pruning">2.2.3 剪枝与优化 · S<a class="headerlink" href="#dfs-pruning" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：可行性剪枝、最优性剪枝、记忆化、上下界；先写暴力，再逐个加剪枝。</p>
-<p><strong>前置</strong>：2.2 DFS</p>
-<p><strong>识别</strong>：搜索超时、有上下界、有重复状态</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="dfs-iddfs">2.2.4 迭代加深 · A<a class="headerlink" href="#dfs-iddfs" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：限制深度从小到大 DFS：既保证最短，又只占 DFS 的栈空间。</p>
-<p><strong>前置</strong>：2.2 DFS</p>
-<p><strong>识别</strong>：求最少步数但状态存不下（加成序列）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="dfs-bidirectional">2.2.5 双向DFS · A<a class="headerlink" href="#dfs-bidirectional" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：把 n 分成两半分别搜，排序 + 二分 / 哈希合并两半结果。</p>
-<p><strong>前置</strong>：2.2 DFS、二分 / 哈希</p>
-<p><strong>识别</strong>：n ≈ 40、2^n 太大、3^m 可接受（送礼物）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h3 id="dfs-ida-star">2.2.6 IDA* · A<a class="headerlink" href="#dfs-ida-star" title="Permanent link">&para;</a></h3>
-<p><strong>定位</strong>：迭代加深 + 估价函数 <code>h</code> 剪枝：<code>g + h &gt; max_depth</code> 就剪。</p>
-<p><strong>前置</strong>：2.2.4 迭代加深、2.1.7 A*</p>
-<p><strong>识别</strong>：最少步数 + 状态多 + 有可采纳启发式（排书）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
 
 
 
@@ -4975,8 +4209,6 @@
 
 
 
-  
-  
 
 
 
@@ -4984,6 +4216,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Advanced/">导读与二十一周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -5002,6 +4236,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../01_Dynamic_Programming/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 第 1 章 · 动态规划">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                第 1 章 · 动态规划
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../03_Graph_Theory/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 3 章 · 图论">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 3 章 · 图论
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -5040,14 +4314,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

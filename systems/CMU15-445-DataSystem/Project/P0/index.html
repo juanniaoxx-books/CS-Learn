@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4663,6 +4617,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4721,75 +4676,57 @@
 <li><code>hash family / seeds</code>——派生 <code>d</code> 个两两独立哈希函数的方法（例如对基础哈希用不同种子）。</li>
 </ul>
 <p>为了说明它如何工作，沿用上面的场景，考虑输入流：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>["24.156.99.202", "172.217.22.14", "64.104.78.227", "24.156.99.202"]
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>["24.156.99.202", "172.217.22.14", "64.104.78.227", "24.156.99.202"]
+</code></pre></div>
 <p>使用 <code>width = 4</code>、<code>depth = 3</code> 的 Count-Min Sketch。对 3 行分别用该行的种子哈希字符串，得到一个整数，再对 4 取模得到列下标，然后把 <code>(row, column)</code> 处的计数器加一。</p>
 <p>首先，把 3×4 的哈希矩阵初始化为全 0：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>0 0 0 0
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>0 0 0 0
 0 0 0 0
 0 0 0 0
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>处理第一个元素 <code>"24.156.99.202"</code>。假设哈希位置（mod 4）为：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>hash1 → 2
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>hash1 → 2
 hash2 → 0
 hash3 → 3
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>更新后：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>0 0 1 0
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>0 0 1 0
 1 0 0 0
 0 0 0 1
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>接着插入 <code>"172.217.22.14"</code>，假设哈希位置为：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>hash1 → 1
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>hash1 → 1
 hash2 → 0   （与第一个元素在第 2 行发生冲突）
 hash3 → 2
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>更新后：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>0 1 1 0
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>0 1 1 0
 2 0 0 0
 0 0 1 1
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>再插入 <code>"64.104.78.227"</code>：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>hash1 → 3
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>hash1 → 3
 hash2 → 1
 hash3 → 2   （与第二个元素在第 3 行发生冲突）
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>矩阵变为：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>0 1 1 1
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>0 1 1 1
 2 1 0 0
 0 0 2 1
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>最后重复 <code>"24.156.99.202"</code>（哈希位置仍然是 2、0、3），再次增加对应单元格：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>0 1 2 1
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>0 1 2 1
 3 1 0 0
 0 0 2 2
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>现在估计 <code>"24.156.99.202"</code> 的频率。查询插入该键时用到的同一组列：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>第 0 行，第 2 列 → 2
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>第 0 行，第 2 列 → 2
 第 1 行，第 0 列 → 3
 第 2 行，第 3 列 → 2
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>估计值取各行最小值：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Estimate("24.156.99.202") = min(2, 3, 2) = 2
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Estimate("24.156.99.202") = min(2, 3, 2) = 2
+</code></pre></div>
 <p><strong>为什么要取最小值？</strong> 每一行的计数器都可能因为与其他元素冲突而被抬高；在多个独立哈希行之间取最小，能得到对真实频率最紧的上界。</p>
 <h2 id="_3">资源<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>想进一步了解 Count-Min Sketch 及其原理：</p>
@@ -4831,68 +4768,56 @@ hash3 → 2   （与第二个元素在第 3 行发生冲突）
 <p>如果下面的 git 概念（例如 repository、merge、pull、fork）对你来说不清楚，请先花点时间学习 git。</p>
 <p>按照<a href="https://github.com/cmu-db/bustub#cloning-this-repository">说明</a>创建你自己的<strong>私有</strong>仓库和开发分支。如果你之前通过 GitHub UI（点击 Fork）fork 过仓库，<strong>请不要把任何代码推送到公开的 fork 仓库</strong>！在 <code>git push</code> 任何代码之前，确保你的仓库是 <strong>PRIVATE</strong> 的。</p>
 <p>如果教师对代码做了修改，你可以通过让私有仓库与 CMU-DB master 仓库保持连接，把修改合并到你的代码中。执行以下命令添加远程源：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>public<span class="w"> </span>https://github.com/cmu-db/bustub.git
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>public<span class="w"> </span>https://github.com/cmu-db/bustub.git
+</code></pre></div>
 <p>然后就可以在学期中按需拉取最新修改：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>fetch<span class="w"> </span>public
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span>git<span class="w"> </span>fetch<span class="w"> </span>public
 $<span class="w"> </span>git<span class="w"> </span>merge<span class="w"> </span>public/master
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h2 id="_7">配置开发环境<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <p>首先安装 BusTub 需要的软件包：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1"># Linux</span>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code><span class="c1"># Linux</span>
 $<span class="w"> </span>sudo<span class="w"> </span>build_support/packages.sh
 
 <span class="c1"># macOS</span>
 $<span class="w"> </span>build_support/packages.sh
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>更多关于不同操作系统环境的信息见 <a href="https://github.com/cmu-db/bustub/blob/master/README.md">README</a>。</p>
 <p>从命令行构建系统：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>mkdir<span class="w"> </span>build
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span>mkdir<span class="w"> </span>build
 $<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
 $<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>..
 $<span class="w"> </span>make<span class="w"> </span>-j<span class="sb">`</span>nproc<span class="sb">`</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>我们建议始终以 debug 模式配置 CMake。这样可以输出调试信息并检查内存泄漏（见下文）。</p>
 <h2 id="_8">测试<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p>你可以用我们的测试框架测试本作业的各个组件。我们使用 <a href="https://github.com/google/googletest">GTest</a> 作为单元测试框架。可以通过在测试名后加 <code>DISABLED_</code> 前缀来禁用测试。从命令行运行：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build
 $<span class="w"> </span>make<span class="w"> </span>-j<span class="k">$(</span>nproc<span class="k">)</span><span class="w"> </span>count_min_sketch_test
 $<span class="w"> </span>./test/count_min_sketch_test
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>本项目<strong>没有隐藏测试</strong>。后续项目中，starter code 提供的测试只是全部评分测试的一个子集；你应该自己补充测试，检查实现的完整功能。</p>
 <p>确保删除测试名中的 <code>DISABLED_</code> 前缀，否则它们不会运行！</p>
 <h2 id="_9">格式检查<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <p>你的代码必须遵循 <a href="https://google.github.io/styleguide/cppguide.html">Google C++ Style Guide</a>。我们使用 Clang 自动检查源码质量。如果提交未通过任何一项检查，项目成绩记 <strong>0 分</strong>。</p>
 <p>执行以下命令检查语法。<code>format</code> 目标会自动修正代码；<code>check-lint</code> 与 <code>check-clang-tidy</code> 会打印错误，需要你手动修复以符合风格指南。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>make<span class="w"> </span>format
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span>make<span class="w"> </span>format
 $<span class="w"> </span>make<span class="w"> </span>check-clang-tidy-p0
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h2 id="_10">内存泄漏<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h2>
 <p>本项目使用 <a href="https://clang.llvm.org/docs/AddressSanitizer.html">LLVM Address Sanitizer (ASAN) 与 Leak Sanitizer (LSAN)</a> 检查内存错误。要启用 ASAN 与 LSAN，请以 debug 模式配置 CMake，然后照常运行测试。如果有内存错误，你会看到报告。注意 macOS 只支持 address sanitizer，不支持 leak sanitizer。</p>
 <p>某些情况下，address sanitizer 可能影响调试器的可用性；此时可以用下面的命令禁用所有 sanitizer：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>-DBUSTUB_SANITIZER<span class="o">=</span><span class="w"> </span>..
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug<span class="w"> </span>-DBUSTUB_SANITIZER<span class="o">=</span><span class="w"> </span>..
+</code></pre></div>
 <h2 id="_11">开发提示<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
 <ul>
 <li>在 debug 模式下可以用 <code>BUSTUB_ASSERT</code> 做断言。注意 <code>BUSTUB_ASSERT</code> 里的语句在 release 模式下<strong>不会执行</strong>。</li>
 <li>如果需要在所有模式下都断言，请使用 <code>BUSTUB_ENSURE</code>。</li>
 <li>我们会在 release 模式下测试你的实现。以 release 模式编译：</li>
 </ul>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>mkdir<span class="w"> </span>build_rel<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build_rel
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span>mkdir<span class="w"> </span>build_rel<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>build_rel
 $<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release<span class="w"> </span>..
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>关于本项目的所有问题请发到 Piazza。不要直接给 TA 发邮件。TA 不会查看你的代码或帮你调试本项目。</p>
 <h2 id="_12">评分标准<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
 <p>要通过本项目，必须确保代码符合以下要求：</p>
@@ -4908,8 +4833,8 @@ $<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span cl
 <p>把实现提交到 Gradescope：</p>
 <p><a href="https://www.gradescope.com/courses/1074751">https://www.gradescope.com/courses/1074751</a></p>
 <p>在 <code>build</code> 目录中运行以下命令，会创建 <code>project0-submission.zip</code>，可提交到 Gradescope：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$<span class="w"> </span>make<span class="w"> </span>submit-p0
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>$<span class="w"> </span>make<span class="w"> </span>submit-p0
+</code></pre></div>
 <p>虽然可以无限次提交，但不要把 Gradescope 当作唯一的调试工具。大多数学生会在截止日期前集中提交，Gradescope 处理请求会变慢，你可能无法及时得到反馈；而且 Gradescope 的输出通常不如调试器（如 gdb）详细——前提是你花时间学会使用调试器。</p>
 <p>CMU 学生应使用 Piazza 上公布的 Gradescope 课程代码。</p>
 <h2 id="_15">合作政策<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
@@ -4937,6 +4862,8 @@ $<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span cl
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../L0/P0-note-C%2B%2B/">P0 C++</a></li><li><a href="../../L0/P0-note-Count-Min/">P0 CMS</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -4955,6 +4882,46 @@ $<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span cl
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../CMU15-445/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 导读与 8 周计划">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                导读与 8 周计划
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../P1/" class="md-footer__link md-footer__link--next" aria-label="下一页: P1 · Buffer Pool Manager">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                P1 · Buffer Pool Manager
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4993,14 +4960,12 @@ $<span class="w"> </span>cmake<span class="w"> </span>-DCMAKE_BUILD_TYPE<span cl
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

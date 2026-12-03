@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -4543,6 +4497,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4638,8 +4593,8 @@
 <p><strong>（b）</strong> 投递率是多少（收到对应「echo reply」的「echo request」占百分之多少）？丢失率是多少（即 100% 减去投递率）？请至少发送 <strong>1,000</strong> 个 ping，以获得可靠的估计。（如果用 <code>ping -i 0.2</code>，这大约需要三分钟。）</p>
 <p><strong>（c）</strong> 你看到重复的数据报了吗（<code>ping</code> 会打印「DUP」）？</p>
 <p><strong>（d）</strong> 在 ping 运行期间，你和组员可以运行</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>rm<span class="w"> </span>/tmp/capture.raw<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-n<span class="w"> </span>-w<span class="w"> </span>/tmp/capture.raw<span class="w"> </span>-i<span class="w"> </span>wg0<span class="w"> </span>--print<span class="w"> </span>--packet-buffered
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>sudo<span class="w"> </span>rm<span class="w"> </span>/tmp/capture.raw<span class="p">;</span><span class="w"> </span>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-n<span class="w"> </span>-w<span class="w"> </span>/tmp/capture.raw<span class="w"> </span>-i<span class="w"> </span>wg0<span class="w"> </span>--print<span class="w"> </span>--packet-buffered
+</code></pre></div>
 <p>抓取一些原始的 Internet 数据报。这条命令会把 <code>wg0</code> 接口（班级私有网络）上的数据报抓到一个文件（<code>/tmp/capture.raw</code>）里，同时把它们打印到屏幕上。请确认你看到了打印出来的「echo request」和「echo reply」行——这说明你的组员收到了你的数据报并正在回复。</p>
 <p><strong>（e）</strong> 在各自的虚拟机上，用 Wireshark 程序检查 <code>/tmp/capture.raw</code> 文件。你可能想先把 <code>capture.raw</code> 用 <code>scp</code> 拷到自己的电脑上（比如 Mac 或 Windows 机器），再用 Wireshark 打开它，这样就能用它的图形界面。你能找到课堂上讲过的那些 Internet 数据报字段吗？</p>
 <p><strong>（f）</strong> 同一个数据报，在你的虚拟机上抓到的、与在你朋友虚拟机上抓到的，有什么差异（具体差在哪里）？请确保你分析的确实是<strong>同一个数据报</strong>，只是从两个不同的观察点（发送方 vs 接收方）抓到的。</p>
@@ -4650,8 +4605,8 @@
 <ol>
 <li>
 <p>向你的组员发送一个 IP 协议号为 <code>5</code> 的 Internet 数据报（你需要用 <code>sudo</code> 来运行 <code>./build/apps/ip_raw</code> 程序），并让朋友用 <code>tcpdump</code> 确认他们收到了。他们可以运行</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-n<span class="w"> </span>-i<span class="w"> </span>wg0<span class="w"> </span><span class="s1">'proto 5'</span>
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Bash</span><pre><span></span><code>sudo<span class="w"> </span>tcpdump<span class="w"> </span>-n<span class="w"> </span>-i<span class="w"> </span>wg0<span class="w"> </span><span class="s1">'proto 5'</span>
+</code></pre></div>
 <p>只打印匹配协议号 <code>5</code> 的数据报。确保他们收到了！</p>
 </li>
 <li>
@@ -4668,15 +4623,7 @@
 <p>TCP 发送端会把自己的字节流切分成一个个短的<strong>段</strong>（segment，即子串，每段不超过约 1,460 字节），好让每一段都能塞进一个数据报。但网络可能会重排这些数据报、丢弃它们，或者把它们投递多次。接收端必须把这些段重新组装成它们最初所属的连续字节流。</p>
 <p>在这个 checkpoint 中，你要创建负责这种重组的模块：<strong><code>Reassembler</code></strong>（重组器）。它会接收子串（一串字节，以及该串第一个字节在更大流中的索引）。流中的每个字节都有自己唯一的索引，从 0 开始向上计数。一旦 <code>Reassembler</code> 知道了流中的下一个字节，就会把它写入 <code>ByteStream</code> 的 <code>Writer</code> 一侧——就是你曾在 Checkpoint 0 中实现的同一个 <code>ByteStream</code>。<code>Reassembler</code> 的「客户」可以从 <code>Reader</code> 一侧读取。</p>
 <p>它的接口如下：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="c1">// 插入一段新的子串，等待被重组进 ByteStream。</span>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 插入一段新的子串，等待被重组进 ByteStream。</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">first_index</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">is_last_substring</span><span class="w"> </span><span class="p">);</span>
 
 <span class="c1">// Reassembler 自身存了多少字节？</span>
@@ -4685,7 +4632,7 @@
 
 <span class="c1">// 访问输出流的 reader</span>
 <span class="n">Reader</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">reader</span><span class="p">();</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition question">
 <p class="admonition-title">⋆ 为什么我要做这件事？</p>
 <p>TCP 对重排和重复的鲁棒性，来自它能把字节流的任意片段重新拼接回原始流。把这件事实现在一个独立的、可测试的模块里，会让一切都更容易。</p>
@@ -4763,11 +4710,11 @@
 <li><strong><code>Reassembler</code> 会用到 <code>ByteStream</code> 的 <code>Reader</code> 一侧吗？</strong> 不会——那是给外部客户用的。<code>Reassembler</code> 只使用 <code>Writer</code> 一侧。</li>
 <li>
 <p><strong>你们期望写多少行代码？</strong> 当我们在骨架代码上运行 <code>./scripts/lines-of-code</code> 时，它打印：</p>
-<div class="highlight"><pre><span></span><code>ByteStream:     90 lines of code
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ByteStream:     90 lines of code
 Reassembler:    26 lines of code
 </code></pre></div>
 <p>而当我们对自己的解答运行时，它打印：</p>
-<div class="highlight"><pre><span></span><code>ByteStream:    109 lines of code
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>ByteStream:    109 lines of code
 Reassembler:    87 lines of code
 </code></pre></div>
 <p>所以，一个合理的 <code>Reassembler</code> 实现大约需要 <strong>50–60 行代码</strong>（在骨架代码之上）。</p>
@@ -4839,6 +4786,8 @@ Reassembler:    87 lines of code
 
 
                 
+  
+
               </article>
             </div>
           
@@ -4857,6 +4806,46 @@ Reassembler:    87 lines of code
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../C0/" class="md-footer__link md-footer__link--prev" aria-label="上一页: C0 · networking warmup">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                C0 · networking warmup
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../C2/" class="md-footer__link md-footer__link--next" aria-label="下一页: C2 · the TCP receiver">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                C2 · the TCP receiver
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4895,14 +4884,12 @@ Reassembler:    87 lines of code
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

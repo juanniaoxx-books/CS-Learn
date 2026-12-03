@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/algorithms/acwing-advanced/01_Dynamic_Programming/">
       
       
-        <link rel="prev" href="../00_Study_Plan/">
+        <link rel="prev" href="../../Acwing-Advanced/">
       
       
         <link rel="next" href="../02_Search/">
@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -92,11 +95,6 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
-        
-        <a href="#ch1-map" class="md-skip">
-          跳转至
-        </a>
-      
     </div>
     <div data-md-component="announce">
       
@@ -106,6 +104,7 @@
       
 
   
+
 
 
 
@@ -123,8 +122,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,15 +141,19 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
-    
-      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
-      </button>
     
     
       
@@ -209,7 +211,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +256,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1237,8 +1239,6 @@
       
         
       
-        
-      
     
     
     
@@ -1294,34 +1294,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1536,8 +1508,6 @@
       
         
       
-        
-      
     
     
     
@@ -1610,34 +1580,6 @@
                 
   
   
-  
-  
-    <li class="md-nav__item">
-      <a href="../00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
     
   
   
@@ -1647,24 +1589,6 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    第 1 章 · 动态规划
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
       
       <a href="./" class="md-nav__link md-nav__link--active">
         
@@ -1682,144 +1606,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="目录">
-  
-  
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch1-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-triangle" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.1 数字三角形模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-lis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.2 最长上升子序列模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-knapsack" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.3 背包模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-state-machine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.4 状态机模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-bitmask" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.5 状态压缩DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-interval" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.6 区间DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-tree" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.7 树形DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-digit" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.8 数位DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-monotone-queue" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.9 单调队列优化的DP问题 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-slope" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.10 斜率优化的DP问题 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
       
     </li>
   
@@ -4395,135 +4181,6 @@
   
   
   
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      目录
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#ch1-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        本章地图
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-triangle" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.1 数字三角形模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-lis" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.2 最长上升子序列模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-knapsack" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.3 背包模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-state-machine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.4 状态机模型 · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-bitmask" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.5 状态压缩DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-interval" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.6 区间DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-tree" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.7 树形DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-digit" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.8 数位DP · S
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-monotone-queue" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.9 单调队列优化的DP问题 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#dp-slope" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1.10 斜率优化的DP问题 · A
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
 </nav>
                   </div>
                 </div>
@@ -4535,6 +4192,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -4544,217 +4202,6 @@
 
   <h1>第 1 章 · 动态规划</h1>
 
-<div class="admonition tip">
-<p class="admonition-title">第 1 章 · 动态规划</p>
-<p>从集合角度考虑 DP：先定义状态表示哪个集合，再划分集合、写转移，最后定初始化与遍历顺序。</p>
-<p><strong>W1–W6｜10 个知识点｜验收：第 1 章测试</strong></p>
-</div>
-<h2 id="ch1-map">本章地图<a class="headerlink" href="#ch1-map" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>知识点</th>
-<th>建议</th>
-<th>前置</th>
-<th>识别信号</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1.1 数字三角形模型</td>
-<td>2 天</td>
-<td>基础班 5.2 线性 DP</td>
-<td>三角形 / 矩阵上走格子、路径最大最小和、两条路径同时走（方格取数）</td>
-</tr>
-<tr>
-<td>1.2 最长上升子序列模型</td>
-<td>2 天</td>
-<td>基础班 5.2、1.3 二分</td>
-<td>最长上升 / 下降子序列、导弹拦截、合唱队形、最长公共上升子序列</td>
-</tr>
-<tr>
-<td>1.3 背包模型</td>
-<td>4 天</td>
-<td>基础班 5.1.1–5.1.4</td>
-<td>容量 + 价值 + 数量限制；求最大价值 / 方案数 / 具体方案</td>
-</tr>
-<tr>
-<td>1.4 状态机模型</td>
-<td>2 天</td>
-<td>基础班 5.2、2.3 KMP</td>
-<td>有明显“阶段 + 状态”、状态数量少、可以画状态机图</td>
-</tr>
-<tr>
-<td>1.5 状态压缩DP</td>
-<td>2 天</td>
-<td>基础班 5.6、1.7 位运算</td>
-<td>n ≤ 20、放子 / 覆盖 / Hamilton 路径 / 集合划分</td>
-</tr>
-<tr>
-<td>1.6 区间DP</td>
-<td>1.5 天</td>
-<td>基础班 5.3</td>
-<td>合并 / 消除 / 括号 / 回文 / 区间最优</td>
-</tr>
-<tr>
-<td>1.7 树形DP</td>
-<td>1.5 天</td>
-<td>基础班 5.7</td>
-<td>树上选点 / 覆盖 / 路径 / 依赖关系 / 换根</td>
-</tr>
-<tr>
-<td>1.8 数位DP</td>
-<td>2 天</td>
-<td>基础班 5.5</td>
-<td>统计 1..n 中满足某性质的数、数字出现次数、区间 [a,b] 计数</td>
-</tr>
-<tr>
-<td>1.9 单调队列优化的DP问题</td>
-<td>1.5 天</td>
-<td>基础班 5.1.3、2.2 单调队列</td>
-<td>多重背包、滑动窗口、转移是 <code>min(f[j] + w(i,j))</code> 且 j 在一个滑动区间里</td>
-</tr>
-<tr>
-<td>1.10 斜率优化的DP问题</td>
-<td>2 天</td>
-<td>1.9 单调队列、基础班 1.3 二分</td>
-<td>转移里含 <code>i*j</code>、<code>(s[i]-s[j])²</code> 这类交叉项，且决策有单调性</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>每个知识点先按五步法过一遍：看视频 → 白纸写模板 → 模板题 → 2 道变式 → 1 道综合；笔记只写“识别信号 / 坑 / 复杂度”，不抄题解。</p>
-</blockquote>
-<h2 id="dp-triangle">1.1 数字三角形模型 · S<a class="headerlink" href="#dp-triangle" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：路径类 DP 的母题：<code>f[i][j]</code> 表示走到 <code>(i,j)</code> 的最优值，从上方 / 左上方转移，按行推进。</p>
-<p><strong>前置</strong>：基础班 5.2 线性 DP</p>
-<p><strong>识别</strong>：三角形 / 矩阵上走格子、路径最大最小和、两条路径同时走（方格取数）</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-lis">1.2 最长上升子序列模型 · S<a class="headerlink" href="#dp-lis" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：以 <code>i</code> 结尾的 LIS：<code>f[i] = max(f[j]) + 1</code>；O(n²) 不够时换“贪心 + 二分”的 tails 数组。</p>
-<p><strong>前置</strong>：基础班 5.2、1.3 二分</p>
-<p><strong>识别</strong>：最长上升 / 下降子序列、导弹拦截、合唱队形、最长公共上升子序列</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-knapsack">1.3 背包模型 · S<a class="headerlink" href="#dp-knapsack" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：背包九讲：01 / 完全 / 多重 / 分组 / 二维费用 / 求方案数 / 求具体方案，先判断“每件物品选几次”。</p>
-<p><strong>前置</strong>：基础班 5.1.1–5.1.4</p>
-<p><strong>识别</strong>：容量 + 价值 + 数量限制；求最大价值 / 方案数 / 具体方案</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-state-machine">1.4 状态机模型 · S<a class="headerlink" href="#dp-state-machine" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：把过程拆成有限个状态（持股 / 不持股、KMP 匹配到第几位），状态之间连边做 DP。</p>
-<p><strong>前置</strong>：基础班 5.2、2.3 KMP</p>
-<p><strong>识别</strong>：有明显“阶段 + 状态”、状态数量少、可以画状态机图</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-bitmask">1.5 状态压缩DP · S<a class="headerlink" href="#dp-bitmask" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：用二进制表示集合，<code>f[mask]</code>；棋盘类先预处理行内合法状态，再枚举行间转移。</p>
-<p><strong>前置</strong>：基础班 5.6、1.7 位运算</p>
-<p><strong>识别</strong>：n ≤ 20、放子 / 覆盖 / Hamilton 路径 / 集合划分</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-interval">1.6 区间DP · S<a class="headerlink" href="#dp-interval" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：<code>f[l][r]</code> 按区间长度从小到大枚举，再枚举分割点；环形问题断环成链。</p>
-<p><strong>前置</strong>：基础班 5.3</p>
-<p><strong>识别</strong>：合并 / 消除 / 括号 / 回文 / 区间最优</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-tree">1.7 树形DP · S<a class="headerlink" href="#dp-tree" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：树上后序遍历，先算儿子再算父亲；<code>f[u][0/1]</code> 表示选 / 不选，树形背包是“分组背包上树”。</p>
-<p><strong>前置</strong>：基础班 5.7</p>
-<p><strong>识别</strong>：树上选点 / 覆盖 / 路径 / 依赖关系 / 换根</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-digit">1.8 数位DP · S<a class="headerlink" href="#dp-digit" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：从高位到低位填数，用 <code>limit</code>（是否贴上限）与 <code>lead</code>（前导零）控制分支，记忆化统计。</p>
-<p><strong>前置</strong>：基础班 5.5</p>
-<p><strong>识别</strong>：统计 1..n 中满足某性质的数、数字出现次数、区间 [a,b] 计数</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-monotone-queue">1.9 单调队列优化的DP问题 · A<a class="headerlink" href="#dp-monotone-queue" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：转移式能拆成“只和 j 有关”的窗口最值，用单调队列 O(1) 取，整体从 O(n²) 降到 O(n)。</p>
-<p><strong>前置</strong>：基础班 5.1.3、2.2 单调队列</p>
-<p><strong>识别</strong>：多重背包、滑动窗口、转移是 <code>min(f[j] + w(i,j))</code> 且 j 在一个滑动区间里</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
-<h2 id="dp-slope">1.10 斜率优化的DP问题 · A<a class="headerlink" href="#dp-slope" title="Permanent link">&para;</a></h2>
-<p><strong>定位</strong>：把转移写成 <code>y = kx + b</code>，决策点维护凸包，用单调队列 / 二分找最优决策。</p>
-<p><strong>前置</strong>：1.9 单调队列、基础班 1.3 二分</p>
-<p><strong>识别</strong>：转移里含 <code>i*j</code>、<code>(s[i]-s[j])²</code> 这类交叉项，且决策有单调性</p>
-<p><strong>模板</strong>：（待填：状态定义 / 初始化 / 转移 / 边界）</p>
-<p><strong>坑</strong>：（待填 2–3 条，写自己踩过的）</p>
-<p><strong>题单</strong>：（待填 3–5 题，按 L0–L3 排：模板题 → 变式 → 综合）</p>
-<p><strong>过关</strong>：</p>
-<ul class="task-list">
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 白纸写出模板，编译通过</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 能讲清“为什么这样定义状态 / 这一步为什么对”</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 40 分钟独立 AC 首题</li>
-</ul>
 
 
 
@@ -4762,8 +4209,6 @@
 
 
 
-  
-  
 
 
 
@@ -4771,6 +4216,8 @@
 
 
                 
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Advanced/">导读与二十一周计划</a></li></ul></div></section>
+
               </article>
             </div>
           
@@ -4789,6 +4236,46 @@
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../../Acwing-Advanced/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 导读与二十一周计划">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                导读与二十一周计划
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../02_Search/" class="md-footer__link md-footer__link--next" aria-label="下一页: 第 2 章 · 搜索">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                第 2 章 · 搜索
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -4827,14 +4314,12 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../theme/js/main.js"></script>
       

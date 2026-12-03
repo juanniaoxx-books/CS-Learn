@@ -122,6 +122,22 @@
     margin-bottom: 0;
 }
 
+/* ---------- 关键字（[[term]]） ---------- */
+.md-typeset .term {
+    padding: 0 .16em;
+    color: var(--accent-hover);
+    background: var(--accent-soft);
+    border-radius: 3px;
+    font-weight: 500;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.md-typeset .term[title] {
+    border-bottom: 1px dotted var(--accent-border);
+    cursor: help;
+}
+
 /* ---------- 强调 ---------- */
 .md-typeset strong {
     color: var(--text);

@@ -68,11 +68,14 @@
         nav = window.localStorage.getItem('wb-sidebar-nav');
         toc = window.localStorage.getItem('wb-sidebar-toc');
       } catch (e) {
-        /* 隐私模式下 localStorage 可能不可用，保持默认折叠 */
+        /* 隐私模式下 localStorage 不可用，使用默认的展开状态 */
       }
 
-      if (nav !== 'open') root.classList.add('nav-collapsed');
-      if (toc !== 'open') root.classList.add('toc-collapsed');
+      if (nav === 'closed') root.classList.add('nav-collapsed');
+      if (toc === 'closed') root.classList.add('toc-collapsed');
+
+      /* 上下文导航只在 JS 可用时启用；无 JS 时保留完整目录，避免走不到别的章节 */
+      root.classList.add('nav-scoped');
     })();
   </script>
 
@@ -110,6 +113,7 @@
 
 
 
+
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="页眉">
     <a href="../../../.." title="Weary Bird" class="md-header__button md-logo" aria-label="Weary Bird" data-md-component="logo">
@@ -123,8 +127,7 @@
     </label>
     
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="nav" title="折叠 / 展开左侧导航" aria-label="折叠或展开左侧导航">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m0 14H9V6h11Z"/></svg>
       </button>
     
     <div class="md-header__title" data-md-component="header-title">
@@ -143,14 +146,25 @@
         </div>
       </div>
     </div>
+    <div class="md-page-nav" aria-label="页面导航">
+      <button type="button" class="md-page-nav__btn" data-page-back title="回到上一页" aria-label="回到上一页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      </button>
+      <a href="../../../.." class="md-page-nav__btn" data-page-home title="回到首页" aria-label="回到首页">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      </a>
+    </div>
     
       
     
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
       <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
       </button>
     
     
@@ -209,7 +223,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
       </div>
@@ -254,7 +268,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    juanniaoxx/Algorithm-notes
+    笔记源码
   </div>
 </a>
     </div>
@@ -1235,8 +1249,6 @@
       
         
       
-        
-      
     
     
     
@@ -1292,34 +1304,6 @@
     
   
     导读与十二周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-basic/00_Method_and_Review/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -1532,8 +1516,6 @@
       
         
       
-        
-      
     
     
     
@@ -1589,34 +1571,6 @@
     
   
     导读与二十一周计划
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../../algorithms/acwing-advanced/00_Study_Plan/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    学习法与验收
   
 
     
@@ -5431,6 +5385,7 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
                   
 
 
@@ -5479,21 +5434,12 @@
 <p>BusTub 的架构如下：</p>
 <p><img alt="BusTub 架构" src="https://15445.courses.cs.cmu.edu/fall2025/project3/img/project-structure.svg" /></p>
 <p>在公开的 BusTub 仓库中，我们提供了完整的查询处理层。你可以像在其他数据库系统中那样，用 BusTub shell 执行 SQL 查询。使用以下命令编译并运行 BusTub shell：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>cd build &amp;&amp; make -j$(nproc) shell
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>cd build &amp;&amp; make -j$(nproc) shell
 ./bin/bustub-shell
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你也可以使用 <a href="https://15445.courses.cs.cmu.edu/fall2025/bustub/">BusTub Web Shell</a> 运行下面的示例。它是在你浏览器中运行的系统完整参考实现！</p>
 <p>在 shell 中，你可以使用 <code>\dt</code> 查看所有表。默认情况下，BusTub shell 会自动创建三张已预先填充数据的表。这样做的目的是方便你：每次重新构建自己的实现后，不必再重新加载数据。重启 DBMS 后，对这些表的修改不会被持久化。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; \dt
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; \dt
 +-----+----------------+------------------------------+
 | oid | name           | cols                         |
 +-----+----------------+------------------------------+
@@ -5502,20 +5448,9 @@
 | 2   | __mock_table_3 | (colE:INTEGER, colF:VARCHAR) |
 | ... | ...            | ...                          |
 +-----+----------------+------------------------------+
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你可以使用 <code>SELECT</code> 语句查看一张表中的所有数据：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; SELECT * FROM __mock_table_1;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; SELECT * FROM __mock_table_1;
 +---------------------+---------------------+
 | __mock_table_1.colA | __mock_table_1.colB |
 +---------------------+---------------------+
@@ -5527,7 +5462,7 @@
 | 5                   | 500                 |
 | ...                 | ...                 |
 +---------------------+---------------------+
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>请注意：</p>
 <ul>
 <li>BusTub 只支持 SQL 的一个小子集。如果某些 SQL 查询无法工作，不必惊讶。BusTub 支持的所有 SQL 查询，请参考 <code>tests/sql</code> 中的 SQLLogicTest 文件。</li>
@@ -5537,24 +5472,7 @@
 </ul>
 <h3 id="sql">检查 SQL 查询计划<a class="headerlink" href="#sql" title="Permanent link">&para;</a></h3>
 <p>BusTub 支持 <code>EXPLAIN</code> 命令来打印查询的执行计划。你可以在任何查询前面加上 <code>EXPLAIN</code>。例如：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; EXPLAIN SELECT * FROM __mock_table_1;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; EXPLAIN SELECT * FROM __mock_table_1;
 === BINDER ===
 BoundSelect {
   table=BoundBaseTableRef { table=__mock_table_1, oid=0 },
@@ -5572,26 +5490,20 @@ Projection { exprs=[#0.0, #0.1] } | (__mock_table_1.colA:INTEGER, __mock_table_1
 MockScan { table=__mock_table_1 } | (__mock_table_1.colA:INTEGER, __mock_table_1.colB:INTEGER)
 === OPTIMIZER ===
 MockScan { table=__mock_table_1 } | (__mock_table_1.colA:INTEGER, __mock_table_1.colB:INTEGER)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>EXPLAIN</code> 的结果给出了查询处理层内部变换过程的概览。该语句首先由解析器（parser）和绑定器（binder）处理，生成表示该查询的抽象语法树（AST）。在这个例子中，查询表示为对 <code>__mock_table_1</code> 的 <code>BoundSelect</code>，它会取出两列（<code>colA</code> 和 <code>colB</code>）。注意，绑定器会把原始 SQL 查询中的 <code>*</code> 字符自动展开为表中的实际列。</p>
 <p>接着，绑定器产生的 AST 由规划器（planner）处理，生成合适的查询计划。在这个例子中，查询计划是一棵包含两个节点的树，数据从叶子流向根：</p>
 <p><img alt="MockScan 查询计划" src="https://15445.courses.cs.cmu.edu/fall2025/project3/img/mock_scan.svg" /></p>
 <p>之后，优化器（optimizer）会优化查询计划。在这个例子中，由于投影是冗余的，它把投影去掉了。</p>
 <p>让我们看一个更复杂的例子：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; EXPLAIN (o) SELECT colA, MAX(colB) FROM
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; EXPLAIN (o) SELECT colA, MAX(colB) FROM
   (SELECT * FROM __mock_table_1, __mock_table_3 WHERE colA = colE) GROUP BY colA;
 === OPTIMIZER ===
 Agg { types=[max], aggregates=[#0.1], group_by=[#0.0] }
   NestedLoopJoin { type=Inner, predicate=(#0.0=#1.0) }
     MockScan { table=__mock_table_1 }
     MockScan { table=__mock_table_3 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>对于这个例子，优化后的查询计划是：</p>
 <p><img alt="更复杂的查询计划" src="https://15445.courses.cs.cmu.edu/fall2025/project3/img/more_complex_example.svg" /></p>
 <p>在本项目中，你需要构造 SQL 查询来测试你实现的每一个执行器。<code>EXPLAIN</code> 对于判断某个 SQL 查询是否使用了特定执行器非常有帮助。</p>
@@ -5599,12 +5511,10 @@ Agg { types=[max], aggregates=[#0.1], group_by=[#0.0] }
 <p>在 BusTub 公开仓库中，我们提供了几个示例执行器实现。</p>
 <h4 id="projection">Projection<a class="headerlink" href="#projection" title="Permanent link">&para;</a></h4>
 <p><strong>投影（projection）</strong> 节点可以表示对其输入的各种计算。它总是恰好有一个子节点。在 BusTub shell 中，检查以下查询的查询计划：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT 1 + 2;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN SELECT 1 + 2;
 EXPLAIN SELECT colA FROM __mock_table_1;
 EXPLAIN SELECT colA + colB AS a, 1 + 2 AS b FROM __mock_table_1;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>投影计划节点由一个或多个表示计算的表达式组成：</p>
 <ul>
 <li><code>ColumnValueExpression</code>：直接把子执行器的一列放到输出中。语法 <code>#0.0</code> 表示第一个子节点的第一列。在连接的计划中你会看到类似 <code>#0.0 = #1.0</code> 的内容。</li>
@@ -5613,22 +5523,20 @@ EXPLAIN SELECT colA + colB AS a, 1 + 2 AS b FROM __mock_table_1;
 </ul>
 <h4 id="filter">Filter<a class="headerlink" href="#filter" title="Permanent link">&para;</a></h4>
 <p><strong>过滤（filter）</strong> 计划节点用于根据谓词过滤子节点的输出。例如：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 WHERE colA &gt; 1;
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 WHERE colA &gt; 1;
+</code></pre></div>
 <p>过滤节点恰好有一个子节点，并包含一个谓词。</p>
 <h4 id="values">Values<a class="headerlink" href="#values" title="Permanent link">&para;</a></h4>
 <p><strong>值（values）</strong> 计划节点用于直接产生值：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN values (1, 2, 'a'), (3, 4, 'b');
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN values (1, 2, 'a'), (3, 4, 'b');
 CREATE TABLE table1(v1 INT, v2 INT, v3 VARCHAR(128));
 EXPLAIN INSERT INTO table1 VALUES (1, 2, 'a'), (3, 4, 'b');
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>当把用户提供的值插入表中时，Values 计划节点很有用。</p>
 <h3 id="_5">查询计划语法<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>你可能已经注意到，<code>EXPLAIN</code> 会在每个计划节点之后产生一串列描述。那是该节点的输出模式（schema）。看下面这个示例输出：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>Projection { exprs=[#0.0, #0.1] } | (__mock_table_1.colA:INTEGER, __mock_table_1.colB:INTEGER)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>Projection { exprs=[#0.0, #0.1] } | (__mock_table_1.colA:INTEGER, __mock_table_1.colB:INTEGER)
+</code></pre></div>
 <p>这表明，表示该计划节点的执行器将产生两列，且都是整数类型。输出模式是在规划器内部推断出来的。在本项目中，你的执行器实现必须产生模式与计划节点中指定的完全一致的元组，否则它们将无法通过我们的单元测试。</p>
 <h2 id="_6">项目规范<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>在本项目中，你将为 BusTub 添加新的算子执行器和查询优化。BusTub 使用**行式向量化（row-based vectorization）**查询处理模型，其中每个执行器都实现一个 <code>Next</code> 函数，用来获取下一批最多 <code>BUSTUB_BATCH_SIZE</code> 个元组。当 DBMS 调用某个执行器的 <code>Next</code> 函数时，该执行器要么返回（1）一批元组，要么返回（2）一个表示没有更多元组的指示。每个执行器都实现一个循环，不断对子节点调用 <code>Next</code>，逐批处理元组。</p>
@@ -5654,16 +5562,12 @@ EXPLAIN INSERT INTO table1 VALUES (1, 2, 'a'), (3, 4, 'b');
 <p>下面将逐一描述这些执行器。</p>
 <h4 id="seqscan">SeqScan<a class="headerlink" href="#seqscan" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/seq_scan_plan.h"><code>SeqScanPlanNode</code></a> 可以通过 <code>SELECT * FROM table</code> 语句来规划。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; CREATE TABLE t1(v1 INT, v2 VARCHAR(100));
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; CREATE TABLE t1(v1 INT, v2 VARCHAR(100));
 Table created with id = 15
 bustub&gt; EXPLAIN (o,s) SELECT * FROM t1;
 === OPTIMIZER ===
 SeqScan { table=t1 } | (t1.v1:INTEGER, t1.v2:VARCHAR)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>SeqScanExecutor</code> 遍历一张表，并逐批返回元组。</p>
 <p><strong>提示：</strong> 使用 <code>TableIterator</code> 对象时，务必理解前置自增与后置自增运算符的区别。（快速复习见<a href="https://en.cppreference.com/w/cpp/language/operator_incdec">这里</a>。）</p>
 <p><strong>提示：</strong> 不要输出在 <code>TableHeap</code> 中已被删除的元组。请检查每个元组对应的 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/table/tuple.h"><code>TupleMeta</code></a> 的 <code>is_deleted_</code> 字段。</p>
@@ -5671,43 +5575,27 @@ SeqScan { table=t1 } | (t1.v1:INTEGER, t1.v2:VARCHAR)
 <p><strong>注意：</strong> BusTub 不支持 <code>DROP TABLE</code> 或 <code>DROP INDEX</code>。你可以通过重启 shell 来重置数据库。</p>
 <h4 id="insert">Insert<a class="headerlink" href="#insert" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/insert_plan.h"><code>InsertPlanNode</code></a> 可以通过 <code>INSERT</code> 语句来规划。注意，指定 <code>VARCHAR</code> 值需要使用单引号。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; EXPLAIN (o,s) INSERT INTO t1 VALUES (1, 'a'), (2, 'b');
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; EXPLAIN (o,s) INSERT INTO t1 VALUES (1, 'a'), (2, 'b');
 === OPTIMIZER ===
 Insert { table_oid=15 } | (__bustub_internal.insert_rows:INTEGER)
   Values { rows=2 } | (__values#0.0:INTEGER, __values#0.1:VARCHAR)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>InsertExecutor</code> 把元组插入表中，并更新所有受影响的索引。它恰好有一个子节点，用于产生要插入表中的值。规划器会确保这些值与表的模式一致。该执行器将产生一个整数类型的元组作为输出，表示已插入表中的行数。如果表上有关联的索引，记得在向表中插入时更新索引。</p>
 <p><strong>提示：</strong> 关于系统目录（system catalog）的信息见下面的<a href="#system-catalog">系统目录</a>一节。要初始化该执行器，你需要查询被插入的表的信息。</p>
 <p><strong>提示：</strong> 关于更新表索引的更多细节，见下面的<a href="#index-updates">索引更新</a>一节。</p>
 <p><strong>提示：</strong> 你将需要使用 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/table/table_heap.h"><code>TableHeap</code></a> 类来执行表修改。</p>
 <h4 id="update">Update<a class="headerlink" href="#update" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/update_plan.h"><code>UpdatePlanNode</code></a> 可以通过 <code>UPDATE</code> 语句来规划。它恰好有一个子节点，该子节点带有表中待更新的记录。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; explain (o,s) update test_1 set colB = 15445;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; explain (o,s) update test_1 set colB = 15445;
 === OPTIMIZER ===
 Update { table_oid=20, target_exprs=[#0.0, 15445, #0.2, #0.3] } | (__bustub_internal.update_rows:INTEGER)
   SeqScan { table=test_1 } | (test_1.colA:INTEGER, test_1.colB:INTEGER, test_1.colC:INTEGER, test_1.colD:INTEGER)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><code>UpdateExecutor</code> 修改指定表中已有的元组。该执行器将产生一个整数类型的元组作为输出，表示已更新的行数。记得更新所有受更新影响的索引。</p>
 <p><strong>提示：</strong> 要实现更新，先删除受影响的元组，然后插入一个新的元组。</p>
 <h4 id="delete">Delete<a class="headerlink" href="#delete" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/delete_plan.h"><code>DeletePlanNode</code></a> 可以通过 <code>DELETE</code> 语句来规划。它恰好有一个子节点，该子节点带有表中待删除的记录。你的删除执行器应产生一个整数输出，表示它从表中删除的行数。它还需要更新所有受影响的索引。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; EXPLAIN (o,s) DELETE FROM t1;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; EXPLAIN (o,s) DELETE FROM t1;
 === OPTIMIZER ===
 Delete { table_oid=15 } | (__bustub_internal.delete_rows:INTEGER)
   Filter { predicate=true } | (t1.v1:INTEGER, t1.v2:VARCHAR)
@@ -5718,7 +5606,7 @@ bustub&gt; EXPLAIN (o,s) DELETE FROM t1 where v1 = 1;
 Delete { table_oid=15 } | (__bustub_internal.delete_rows:INTEGER)
   Filter { predicate=#0.0=1 } | (t1.v1:INTEGER, t1.v2:VARCHAR)
     SeqScan { table=t1 } | (t1.v1:INTEGER, t1.v2:VARCHAR)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你可以假设 <code>DeleteExecutor</code> 总是位于它所出现的查询计划的根节点。<code>DeleteExecutor</code> 不应修改它的结果集。</p>
 <p><strong>提示：</strong> 要删除一个元组，你需要从子执行器获取一个 <code>RID</code>，并更新该元组对应的 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/storage/table/tuple.h"><code>TupleMeta</code></a> 的 <code>is_deleted_</code> 字段。</p>
 <h4 id="indexscan">IndexScan<a class="headerlink" href="#indexscan" title="Permanent link">&para;</a></h4>
@@ -5728,19 +5616,7 @@ Delete { table_oid=15 } | (__bustub_internal.delete_rows:INTEGER)
 <li>Point Lookup（点查询）：<code>SELECT FROM &lt;table&gt; WHERE &lt;index column&gt; = &lt;val&gt;</code>。你将在下一节实现优化器规则，把 <code>SeqScan</code> 变换为 <code>IndexScan</code>。</li>
 <li>Ordered Scan（有序扫描）：<code>SELECT FROM &lt;table&gt; ORDER BY &lt;index column&gt;</code>。为带索引列 <code>ORDER BY</code> 的查询生成 <code>IndexScan</code> 的优化器规则已经为你实现好了。你的任务是在 <code>IndexScan</code> 中只处理 <code>ASC</code>（或默认）排序。</li>
 </ol>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; CREATE TABLE t1(v1 int, v2 int);
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; CREATE TABLE t1(v1 int, v2 int);
 Table created with id = 22
 
 bustub&gt; CREATE INDEX t1v1 ON t1(v1);
@@ -5753,10 +5629,10 @@ IndexScan { index_oid=0, filter=(#0.0=1) } | (t1.v1:INTEGER, t1.v2:INTEGER)
 bustub&gt; EXPLAIN (o,s) SELECT * FROM t1 ORDER BY v1;
 === OPTIMIZER ===
 IndexScan { index_oid=0 } | (t1.v1:INTEGER, t1.v2:INTEGER)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>本项目计划中的索引对象类型始终是 <code>BPlusTreeIndexForTwoIntegerColumn</code>。你可以安全地把该对象转换成这个类型，并保存在执行器中需要的地方：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>tree_ = dynamic_cast&lt;BPlusTreeIndexForTwoIntegerColumn *&gt;(index_info_-&gt;index_.get())
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>tree_ = dynamic_cast&lt;BPlusTreeIndexForTwoIntegerColumn *&gt;(index_info_-&gt;index_.get())
+</code></pre></div>
 <p>然后你就可以用 B+ 树索引做点查询或有序扫描，并输出满足条件的元组。本学期的索引只需支持单个、唯一的整数列上的索引。我们的测试用例不会包含重复键。因此，若存在匹配元组，该执行器每次点查询返回一个元组。</p>
 <p>你需要在下一节完成优化器规则，把 <code>SeqScan</code> 变换为 <code>IndexScan</code>。先<strong>实现优化器规则、再实现 <code>IndexScan</code></strong> 可能更合理，这样你能理解 <code>IndexScanExecutor</code> 需要支持哪些查询。</p>
 <p><strong>提示：</strong> 我们绝不会向带索引的表中插入重复行。</p>
@@ -5766,16 +5642,15 @@ IndexScan { index_oid=0 } | (t1.v1:INTEGER, t1.v2:INTEGER)
 <p>正如课堂所学，当我们在带索引的列上查询时，使用 IndexScan 会显著提升查找性能。为此，我们需要把过滤条件下推到扫描器中，这样我们就知道要在索引中查找的键。然后就可以直接通过索引取回值，而不必做全表扫描。</p>
 <p>你需要修改优化器，在可能的情况下把 <code>SeqScanPlanNode</code> 变换为 <code>IndexScanPlanNode</code>。</p>
 <p>考虑下面的例子：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; EXPLAIN (o) SELECT * FROM t1 WHERE v1 = 1;
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; EXPLAIN (o) SELECT * FROM t1 WHERE v1 = 1;
+</code></pre></div>
 <p>在不应用 MergeFilterScan 和 SeqScan as IndexScan 优化器规则时，计划可能如下：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code> Filter { predicate=(#0.0=1) } | (t1.v1:INTEGER, t1.v2:INTEGER, t1.v3:INTEGER)
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> Filter { predicate=(#0.0=1) } | (t1.v1:INTEGER, t1.v2:INTEGER, t1.v3:INTEGER)
    SeqScan { table=t1 } | (t1.v1:INTEGER, t1.v2:INTEGER, t1.v3:INTEGER)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>在应用 MergeFilterScan 和 SeqScan as IndexScan 优化器规则之后，我们只需做一次快速的索引查找，而不必遍历整张表。得到的计划将如下：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code> IndexScan { index_oid=0, filter=(#0.0=1) } | (t1.v1:INTEGER, t1.v2:INTEGER, t1.v3:INTEGER)
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> IndexScan { index_oid=0, filter=(#0.0=1) } | (t1.v1:INTEGER, t1.v2:INTEGER, t1.v3:INTEGER)
+</code></pre></div>
 <p>以下是实现该优化器规则的简要步骤：</p>
 <ol>
 <li>
@@ -5803,14 +5678,11 @@ IndexScan { index_oid=0 } | (t1.v1:INTEGER, t1.v2:INTEGER)
 </ul>
 <h4 id="_7">聚合<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/aggregation_plan.h"><code>AggregationPlanNode</code></a> 用于支持如下查询：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT colA, MIN(colB) FROM __mock_table_1 GROUP BY colA;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN SELECT colA, MIN(colB) FROM __mock_table_1 GROUP BY colA;
 EXPLAIN SELECT COUNT(colA), min(colB) FROM __mock_table_1;
 EXPLAIN SELECT colA, MIN(colB) FROM __mock_table_1 GROUP BY colA HAVING MAX(colB) &gt; 10;
 EXPLAIN SELECT DISTINCT colA, colB FROM __mock_table_1;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>聚合执行器为每一组输入计算一个聚合函数。它恰好有一个子节点。输出模式由 group-by 列后接聚合列组成。</p>
 <p>正如课堂上讨论的，实现聚合的一种常见策略是使用哈希表，以 group-by 列作为键。在本项目中，你可以假设聚合哈希表能完全放入内存。这意味着你不需要实现多阶段的、基于分区的策略，哈希表也不需要由缓冲池页面支撑。</p>
 <p>我们提供了一个 <code>SimpleAggregationHashTable</code> 数据结构，它对外暴露一个内存哈希表（<code>std::unordered_map</code>），但接口是为计算聚合而设计的。这个类还暴露了 <code>SimpleAggregationHashTable::Iterator</code> 类型，可用于遍历哈希表。你需要为这个类补全 <code>CombineAggregateValues</code> 函数。</p>
@@ -5821,29 +5693,16 @@ EXPLAIN SELECT DISTINCT colA, colB FROM __mock_table_1;
 <p><strong>提示：</strong> 对空表做聚合时，<code>CountStarAggregate</code> 应返回零，其他所有聚合类型应返回 <code>integer_null</code>。这就是 <code>GenerateInitialAggregateValue</code> 把大多数聚合值初始化为 NULL 的原因。</p>
 <h4 id="nestedloopjoin">NestedLoopJoin<a class="headerlink" href="#nestedloopjoin" title="Permanent link">&para;</a></h4>
 <p>默认情况下，DBMS 对所有连接操作都使用 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/nested_loop_join_plan.h"><code>NestedLoopJoinPlanNode</code></a>。考虑以下示例查询：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1, __mock_table_3 WHERE colA = colE;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1, __mock_table_3 WHERE colA = colE;
 EXPLAIN SELECT * FROM __mock_table_1 INNER JOIN __mock_table_3 ON colA = colE;
 EXPLAIN SELECT * FROM __mock_table_1 LEFT OUTER JOIN __mock_table_3 ON colA = colE;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你需要使用课堂上讲过的简单嵌套循环连接算法，为 <code>NestedLoopJoinExecutor</code> 实现内连接（inner join）和<a href="https://en.wikipedia.org/wiki/Join_(SQL)#Left_outer_join">左外连接</a>。该算子的输出模式是左表的所有列，后接右表的所有列。对外表中的每个元组，考察内表中的每个元组，若连接谓词得到满足，就输出一个结果元组。</p>
 <p><strong>提示：</strong> 你应使用 <code>NestedLoopJoinPlanNode</code> 中的谓词。参见 <code>AbstractExpression::EvaluateJoin</code>，它处理左元组和右元组以及它们各自的模式。注意它返回一个 <code>Value</code>，可能是 false、true 或 NULL。关于如何对元组应用谓词，参见 <code>FilterExecutor</code>。</p>
 <h4 id="nestedindexjoin">NestedIndexJoin<a class="headerlink" href="#nestedindexjoin" title="Permanent link">&para;</a></h4>
 <p>如果查询包含带等值条件的连接，且连接右侧在该条件上有索引，DBMS 将使用 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/nested_index_join_plan.h"><code>NestedIndexJoinPlanNode</code></a>。</p>
 <p>考虑下面的例子：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code>CREATE TABLE t1(v1 int, v2 int);
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>CREATE TABLE t1(v1 int, v2 int);
 CREATE TABLE t2(v3 int, v4 int);
 CREATE INDEX t2v3 on t2(v3);
 EXPLAIN SELECT * FROM t1 INNER JOIN t2 ON v1 = v3;
@@ -5855,7 +5714,7 @@ Projection { exprs=[#0.0, #0.1, #0.2, #0.3] } | (t1.v1:INTEGER, t1.v2:INTEGER, t
 === OPTIMIZER ===
 NestedIndexJoin { type=Inner, key_predicate=#0.0, index=t2v3, index_table=t2 } | (t1.v1:INTEGER, t1.v2:INTEGER, t2.v3:INTEGER, t2.v4:INTEGER)
   SeqScan { table=t1 } | (t1.v1:INTEGER, t1.v2:INTEGER)
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>在规划阶段，该查询被规划为两张表的 <code>NestedLoopJoin</code>。优化器发现连接的右侧（<code>SeqScan t2</code>）在列 <code>v3</code> 上有索引，且连接条件是等值条件 <code>v1 = v3</code>。这意味着，对于左侧的所有元组，系统都可以用键 <code>v1</code> 查询索引 <code>t2v3</code> 来产生连接结果。</p>
 <p><code>NestedIndexJoin</code> 的模式是左表（子节点，外）的所有列，后接右表（索引，内）的所有列。该执行器只有一个子节点，它传播连接外表中的元组。对于每一批中的每个元组，你需要利用目录中的索引，在内表中找到与给定索引键匹配的对应元组。</p>
 <p><strong>提示：</strong> 你会希望从外表中取回元组，用 <code>key_predicate</code> 构造索引探测键，然后在索引中查找 RID，以取回内表对应的元组。</p>
@@ -5871,18 +5730,13 @@ NestedIndexJoin { type=Inner, key_predicate=#0.0, index=t2v3, index_table=t2 } |
 <p>在开始本任务之前，你需要先在 <a href="#task2">Task #2</a> 中实现 <code>NestedLoopJoinExecutor</code>。</p>
 <h4 id="hashjoin">HashJoin<a class="headerlink" href="#hashjoin" title="Permanent link">&para;</a></h4>
 <p>如果查询包含的连接带有由若干等值条件构成的合取（等值条件之间用 <code>AND</code> 分隔），DBMS 可以使用 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/hash_join_plan.h"><code>HashJoinPlanNode</code></a>。考虑以下示例查询：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1, __mock_table_3 WHERE colA = colE;
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1, __mock_table_3 WHERE colA = colE;
 EXPLAIN SELECT * FROM __mock_table_1 INNER JOIN __mock_table_3 ON colA = colE;
 EXPLAIN SELECT * FROM __mock_table_1 LEFT OUTER JOIN __mock_table_3 ON colA = colE;
 EXPLAIN SELECT * FROM test_1 t1, test_2 t2 WHERE t1.colA = t2.colA AND t1.colB = t2.colC;
 EXPLAIN SELECT * FROM test_1 t1 INNER JOIN test_2 t2 on t1.colA = t2.colA AND t2.colC = t1.colB;
 EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA AND t2.colC = t1.colB;
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你需要使用课堂上讲过的哈希连接算法，为 <code>HashJoinExecutor</code> 实现内连接和<a href="https://en.wikipedia.org/wiki/Join_(SQL)#Left_outer_join">左外连接</a>。该算子的输出模式是左表的所有列，后接右表的所有列。<strong>探测侧哈希表不一定能完全放入内存</strong>（假设内存最多支持 4KB 元组的哈希表），因此你的实现应遵循课堂上讲的 <strong>Grace Hash</strong> 算法。</p>
 <p>中间分区结果需要特定的页面格式，本项目由你自己设计。查看 <code>src/include/storage/page/intermediate_result_page.h</code>，你会找到 <code>IntermediateResultPage</code>：它专门用于存放中间执行结果，但只包含最少的预定义成员/方法。你应设计页面布局并实现读写方法。设计之前，建议先读 Task #4 的 External Merge Sort，决定是否让两个任务复用同一套页面格式。</p>
 <p>你的实现应正确处理多个元组出现哈希冲突的情况（连接的两侧都可能发生）。你会希望利用 <code>HashJoinPlanNode</code> 中的连接键访问函数 <code>GetLeftJoinKey()</code> 与 <code>GetRightJoinKey()</code>，分别为连接的左侧和右侧构造连接键。</p>
@@ -5891,22 +5745,18 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 <h4 id="nestedloopjoin-hashjoin">把 NestedLoopJoin 优化为 HashJoin<a class="headerlink" href="#nestedloopjoin-hashjoin" title="Permanent link">&para;</a></h4>
 <p>哈希连接通常比嵌套循环连接性能更好。当可以使用哈希连接时，你应该修改优化器，把 <code>NestedLoopJoinPlanNode</code> 变换为 <code>HashJoinPlanNode</code>。具体来说，当连接谓词是由若干等值条件构成的合取时，就可以使用哈希连接算法。在本项目中，你应能处理通过 <code>AND</code> 连接的、数量不定的等值条件。</p>
 <p>考虑下面的例子：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>bustub&gt; EXPLAIN (o) SELECT * FROM test_1 t1, test_2 t2 WHERE t1.colA = t2.colA AND t1.colB = t2.colC;
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>bustub&gt; EXPLAIN (o) SELECT * FROM test_1 t1, test_2 t2 WHERE t1.colA = t2.colA AND t1.colB = t2.colC;
+</code></pre></div>
 <p>在不应用 <code>NLJAsHashJoin</code> 优化器规则时，计划可能如下：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code> NestedLoopJoin { type=Inner, predicate=((#0.0=#1.0)and(#0.1=#1.2)) }
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> NestedLoopJoin { type=Inner, predicate=((#0.0=#1.0)and(#0.1=#1.2)) }
    SeqScan { table=test_1 }
    SeqScan { table=test_2 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>在应用 <code>NLJAsHashJoin</code> 优化器规则之后，左右连接键表达式将从 <code>NestedLoopJoinPlanNode</code> 中单一的连接谓词中提取出来。得到的计划将如下：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code> HashJoin { type=Inner, left_key=[#0.0, #0.1], right_key=[#0.0, #0.2] }
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code> HashJoin { type=Inner, left_key=[#0.0, #0.1], right_key=[#0.0, #0.2] }
    SeqScan { table=test_1 }
    SeqScan { table=test_2 }
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>实现优化器规则的细节请参见<a href="#optimizer-guide">优化器规则实现指南</a>一节。此时，你应该通过 <a href="#testing">SQLLogicTest - #14 到 #15</a>。</p>
 <p><strong>提示：</strong> 务必检查等值条件每一侧的列属于哪张表。外表的列有可能位于等值条件的右侧。你可能会发现 <code>ColumnValueExpression::GetTupleIdx</code> 很有用。</p>
 <p><strong>提示：</strong> 优化器规则的施加顺序很重要。例如，你希望在与过滤器和 NestedLoopJoin 合并之后再优化 NestedLoopJoin 为 HashJoin。</p>
@@ -5928,8 +5778,8 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 <p>对于所有 <code>ORDER BY</code> 子句，我们假设每个排序键只出现一次。你不需要担心排序中的相等情况。你还需要支持对包含 NULL 的列做外部归并排序。</p>
 <h4 id="external-merge-sort">External Merge Sort<a class="headerlink" href="#external-merge-sort" title="Permanent link">&para;</a></h4>
 <p>除了 <code>ORDER BY</code> 属性与某个索引的键匹配的情况之外，BusTub 对所有 <code>ORDER BY</code> 算子都会使用 <a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/sort_plan.h"><code>SortPlanNode</code></a>。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 ORDER BY colA ASC, colB DESC NULLS FIRST;
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 ORDER BY colA ASC, colB DESC NULLS FIRST;
+</code></pre></div>
 <p>该计划节点不改变模式（即输出模式与输入模式相同）。你可以从 <code>order_bys</code> 中提取排序键。如果查询的 <code>ORDER BY</code> 子句中未包含排序方向（即 <code>ASC</code>、<code>DESC</code>），那么排序模式为 <code>default</code>（也就是 <code>ASC</code>）。如果未指定 <code>NULLS FIRST</code> / <code>NULLS LAST</code>，NULL 的默认位置是：升序时 <code>NULLS FIRST</code>，降序时 <code>NULLS LAST</code>。</p>
 <p>关于外部归并排序的一个重要假设是：表中的条目无法全部放入内存。因此，你需要遵循课堂上所学的内容：把中间排序结果存放在临时页面中，并基于上一轮的排序结果递归地进行归并排序。</p>
 <p>你可能已经意识到，中间排序结果需要一种特定的页面格式。与 HashJoin 类似，本项目由你自己设计页面格式并实现读写方法；你可以复用 HashJoin 的 <code>IntermediateResultPage</code> 布局，也可以按需定义新的布局。</p>
@@ -5942,8 +5792,8 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 <p><strong>提示：</strong> 做外部归并排序时，你其实不需要手动操作「写盘」的部分。缓冲池管理器会为你处理这些。回想你在 P1 中实现的内容：页面守卫（page guard）会自动对页面加 pin 和解除 pin，并设置可驱逐性。只要正确使用页面守卫，你在本项目中就不用太担心页面操作。</p>
 <h4 id="limit">Limit<a class="headerlink" href="#limit" title="Permanent link">&para;</a></h4>
 <p><a href="https://github.com/cmu-db/bustub/blob/master/src/include/execution/plans/limit_plan.h"><code>LimitPlanNode</code></a> 指定查询将产生的元组数量。考虑下面的例子：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 LIMIT 10;
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>EXPLAIN SELECT * FROM __mock_table_1 LIMIT 10;
+</code></pre></div>
 <p><code>LimitExecutor</code> 约束其子执行器的输出元组数量。如果其子执行器产生的元组数量少于计划节点中指定的 limit，那么该执行器不产生任何效果，会输出它收到的所有元组。</p>
 <p>该计划节点不改变模式（即输出模式与输入模式相同）。你不需要支持 offset。</p>
 <h4 id="window-functions">Window Functions<a class="headerlink" href="#window-functions" title="Permanent link">&para;</a></h4>
@@ -5955,39 +5805,21 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 <li>在每个分区（已排序）中逐行遍历，计算当前行对应的帧的边界（帧有起点和终点，由 window frame 子句指定）；窗口函数在这个帧内的元组上计算，并输出结果。</li>
 </ol>
 <p>下面的例子使用同一张表：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">(</span><span class="n">user_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">dept_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="nb">INT</span><span class="p">);</span>
+<div class="highlight"><span class="filename">SQL</span><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="p">(</span><span class="n">user_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">dept_name</span><span class="w"> </span><span class="nb">VARCHAR</span><span class="p">(</span><span class="mi">16</span><span class="p">),</span><span class="w"> </span><span class="n">salary</span><span class="w"> </span><span class="nb">INT</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept1'</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'b'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept1'</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'c'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept1'</span><span class="p">,</span><span class="w"> </span><span class="mi">300</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'e'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept2'</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'d'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept2'</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
 <span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">'f'</span><span class="p">,</span><span class="w"> </span><span class="s1">'dept2'</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong>例 1：带窗口帧的移动平均。</strong> 按部门分区、按姓名排序，然后对“前一行、当前行、后一行”求平均：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span>
+<div class="highlight"><span class="filename">SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span>
 <span class="w">       </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">dept_name</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">user_name</span>
 <span class="w">                         </span><span class="k">ROWS</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">PRECEDING</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="n">FOLLOWING</span><span class="p">)</span>
 <span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+</code></pre></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>+-----------+-----------+--------+
 | user_name | dept_name | salary |
 +-----------+-----------+--------+
 | a         | dept1     | 150    |
@@ -5997,24 +5829,13 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 | e         | dept2     | 70     |
 | f         | dept2     | 80     |
 +-----------+-----------+--------+
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong>例 2：省略窗口帧，但保留 <code>ORDER BY</code>。</strong> 默认帧是从分区第一行到当前行（累计平均）：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span>
+<div class="highlight"><span class="filename">SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span>
 <span class="w">       </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">dept_name</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">user_name</span><span class="p">)</span>
 <span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+</code></pre></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>+-----------+-----------+--------+
 | user_name | dept_name | salary |
 +-----------+-----------+--------+
 | a         | dept1     | 100    |
@@ -6024,20 +5845,11 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 | e         | dept2     | 75     |
 | f         | dept2     | 70     |
 +-----------+-----------+--------+
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong>例 3：<code>ORDER BY</code> 和窗口帧都省略。</strong> 默认帧是整个分区，所以分区内每一行的结果相同：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">dept_name</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+<div class="highlight"><span class="filename">SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">dept_name</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>+-----------+-----------+--------+
 | user_name | dept_name | salary |
 +-----------+-----------+--------+
 | a         | dept1     | 200    |
@@ -6047,20 +5859,11 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 | d         | dept2     | 70     |
 | f         | dept2     | 70     |
 +-----------+-----------+--------+
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>如果连 <code>PARTITION BY</code> 也省略，则整个表是一个分区：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span></pre></div></td><td class="code"><div><pre><span></span><code>+-----------+-----------+--------+
+<div class="highlight"><span class="filename">SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">user_name</span><span class="p">,</span><span class="w"> </span><span class="n">dept_name</span><span class="p">,</span><span class="w"> </span><span class="k">AVG</span><span class="p">(</span><span class="n">salary</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t</span><span class="p">;</span>
+</code></pre></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>+-----------+-----------+--------+
 | user_name | dept_name | salary |
 +-----------+-----------+--------+
 | a         | dept1     | 135    |
@@ -6070,18 +5873,21 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 | d         | dept2     | 135    |
 | f         | dept2     | 135    |
 +-----------+-----------+--------+
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">本任务的范围</p>
 <ul>
 <li><strong>不需要实现窗口帧</strong>；上面的 <code>ROWS BETWEEN ...</code> 只是解释概念。你只需实现 <code>PARTITION BY</code> 与 <code>ORDER BY</code>。</li>
 <li><code>ORDER BY</code> 也会改变非窗口函数列的顺序，但输出顺序本来就不保证，取决于实现。</li>
-<li>为简化，BusTub 保证同一查询里的所有窗口函数使用<strong>相同的 <code>ORDER BY</code> 子句</strong>；因此下面这种查询不支持，你也不需要处理：
-  <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v1</span><span class="p">),</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v2</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+<li>
+<p>为简化，BusTub 保证同一查询里的所有窗口函数使用<strong>相同的 <code>ORDER BY</code> 子句</strong>；因此下面这种查询不支持，你也不需要处理：
+  <div class="highlight"><span class="filename">SQL</span><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v1</span><span class="p">),</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v2</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v1</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">v1</span><span class="p">),</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">v2</span><span class="p">)</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
-</code></pre></div></td></tr></table></div></li>
-<li>测试只检查每一行内各列是否匹配，不检查输出行顺序。因此有 <code>ORDER BY</code> 时可以先排序再计算；没有 <code>ORDER BY</code> 时不要改变子执行器输出的元组顺序。</li>
+</code></pre></div></p>
+</li>
+<li>
+<p>测试只检查每一行内各列是否匹配，不检查输出行顺序。因此有 <code>ORDER BY</code> 时可以先排序再计算；没有 <code>ORDER BY</code> 时不要改变子执行器输出的元组顺序。</p>
+</li>
 </ul>
 </div>
 <p>实现步骤：</p>
@@ -6098,30 +5904,19 @@ EXPLAIN SELECT * FROM test_1 t1 LEFT OUTER JOIN test_2 t2 on t2.colA = t1.colA A
 <p>在实现排行榜优化之后，你的实现可能会对已有查询产生不同的结果。我们要求你在实现新优化规则后通过所有测试。对于某些测试用例，我们还会强制使用初始规则。例如，为了确保你的索引扫描执行器正常工作，我们在该 sqllogictest 文件中用 <code>set force_optimizer_starter_rule=yes</code> 强制使用初始规则。</p>
 <h4 id="1">查询 1：连接太多了！<a class="headerlink" href="#1" title="Permanent link">&para;</a></h4>
 <p>考虑下面的示例数据库：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>CREATE TABLE t4(x int, y int);
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>CREATE TABLE t4(x int, y int);
 CREATE TABLE t5(x int, y int);
 CREATE TABLE t6(x int, y int);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>这个用户不是 CMU 的，而且写出了糟糕的 SQL。他们忘了怎么写带连接的查询，于是把所有谓词都放进了 <code>WHERE</code> 子句。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>SELECT * FROM t4, t5, t6
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>SELECT * FROM t4, t5, t6
   WHERE (t4.x = t5.x) AND (t5.y = t6.y) AND (t4.y &gt;= 1000000)
     AND (t4.y &lt; 1500000) AND (t6.x &gt;= 100000) AND (t6.x &lt; 150000);
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p><strong>推荐的优化：</strong> 分解过滤条件以提取哈希连接键，并把剩余的过滤条件下推到哈希连接之下。</p>
 <h4 id="2">查询 2：疯狂的数据科学家<a class="headerlink" href="#2" title="Permanent link">&para;</a></h4>
 <p>有一位数据科学家把所有的钱都投到了 NFT 上。在意识到自己的严重错误后，他疯了，并开始写一些古怪的 SQL 查询。考虑下面的例子：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span>
-<span class="normal">4</span>
-<span class="normal">5</span>
-<span class="normal">6</span>
-<span class="normal">7</span>
-<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code>SELECT v, d1, d2 FROM (
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>SELECT v, d1, d2 FROM (
   SELECT v,
          MAX(v1) AS d1, MIN(v1), MAX(v2), MIN(v2),
          MAX(v1) + MIN(v1), MAX(v2) + MIN(v2),
@@ -6129,7 +5924,7 @@ CREATE TABLE t6(x int, y int);
     FROM t7 LEFT JOIN (SELECT v4 FROM t8 WHERE 1 == 2) ON v &lt; v4
     GROUP BY v
 )
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>（这与实际的排行榜查询并不相同；请参考测试文件。）</p>
 <p><strong>推荐的优化：</strong></p>
 <ul>
@@ -6140,8 +5935,8 @@ CREATE TABLE t6(x int, y int);
 <p><strong>提示：</strong> 你不需要为优化这些查询实现完整的规则。(1) 完整的谓词下推需要你处理所有计划节点 —— limit、order by 等。但为了优化 Q2，你只需要实现跨哈希连接 / 嵌套循环连接的谓词下推。(2) 完整的连接重排序需要你正确处理谓词（也许还要把中间的过滤器吸收回连接谓词），而你不需要做这些。只要让你的优化器能处理这些查询就足够了。</p>
 <h4 id="3">查询 3：做了这么多，却只得到一点点？<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
 <p>在 Q1 和 Q2 上的艰苦工作之后，这里有一个简短甜美的题目。想象你有下面两张表，分别代表 16 岁以下的每个人，以及目前正在读大学的每个人。有人试图构造一个查询，输出这两张表的交集，以发现“神童”。你知道匹配结果会非常少，但你的连接执行器并不知道，你能做些什么来加速这个过程？</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>SELECT * FROM under_16s a INNER JOIN college_students b ON a.id = b.id
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>SELECT * FROM under_16s a INNER JOIN college_students b ON a.id = b.id
+</code></pre></div>
 <p>（这与实际的排行榜查询并不相同；请参考测试文件。）</p>
 <p><strong>推荐的优化：</strong> 在哈希连接构建阶段为哈希表使用布隆过滤器（Bloom filter）。</p>
 <h4 id="_8">排行榜政策<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
@@ -6177,25 +5972,22 @@ CREATE TABLE t6(x int, y int);
 <p>你必须从上游 BusTub 仓库拉取最新的改动，以获取本项目提供的测试文件和其他补充文件。</p>
 <h3 id="testing">测试<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h3>
 <p>我们将使用 <code>SQLLogicTest</code> 进行测试和基准测试。使用方法：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>make -j$(nproc) sqllogictest
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>make -j$(nproc) sqllogictest
 ./bin/bustub-sqllogictest ../test/sql/p3.00-primer.slt --verbose
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <p>你可以用 <code>bustub-sqllogictest</code> 程序运行 <code>slt</code> 文件。做任何测试之前记得重新编译 <code>sqllogictest</code>。在本项目中，我们把所有测试用例都提供给你。没有隐藏测试。测试用例位于 <a href="https://github.com/cmu-db/bustub/blob/master/test/sql/">test/sql/</a>。</p>
 <h3 id="_11">格式<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <p>你的代码必须遵循 <a href="https://google.github.io/styleguide/cppguide.html">Google C++ Style Guide</a>。我们使用 <a href="https://clang.llvm.org/">Clang</a> 自动检查源代码质量。如果你的提交未能通过其中任何一项检查，你的项目成绩将记 <strong>零分</strong>。</p>
 <p>执行以下命令检查你的语法。<code>format</code> 目标会自动修正你的代码。<code>check-lint</code> 和 <code>check-clang-tidy-p3</code> 目标会打印错误，并指导你如何修改以符合我们的风格指南。</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code>$ make format
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ make format
 $ make check-lint
 $ make check-clang-tidy-p3
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h3 id="_12">内存泄漏<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <p>在本项目中，我们使用 <a href="https://clang.llvm.org/docs/AddressSanitizer.html">LLVM Address Sanitizer (ASAN) 与 Leak Sanitizer (LSAN)</a> 检查内存错误。要启用 ASAN 和 LSAN，请以 debug 模式配置 CMake，然后照常运行测试。如果有内存错误，你会看到一份内存错误报告。注意，macOS <strong>只支持 address sanitizer，不支持 leak sanitizer</strong>。</p>
 <p>某些情况下，address sanitizer 可能影响调试器的可用性。这时，你可能需要通过如下方式配置 CMake 项目来禁用所有 sanitizer：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>$ cmake -DCMAKE_BUILD_TYPE=Debug -DBUSTUB_SANITIZER= ..
-</code></pre></div></td></tr></table></div>
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>$ cmake -DCMAKE_BUILD_TYPE=Debug -DBUSTUB_SANITIZER= ..
+</code></pre></div>
 <h3 id="_13">开发提示<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <p>在 debug 模式下，你可以使用 <code>BUSTUB_ASSERT</code> 做断言。注意，<code>BUSTUB_ASSERT</code> 中的语句在 release 模式下<strong>不会</strong>被执行。如果你有需要在所有情况下都成立的断言，请改用 <code>BUSTUB_ENSURE</code>。</p>
 <p>如果你遇到问题，我们鼓励你使用图形化调试器来调试项目。</p>
@@ -6217,10 +6009,9 @@ $ make check-clang-tidy-p3
 </ul>
 <p>在你的 <code>build/</code> 目录中运行 <code>make submit-p3</code>，会在你的项目根目录下生成一个名为 <code>project3-submission.zip</code> 的 <code>zip</code> 归档文件，你可以把它提交到 Gradescope。</p>
 <p>提交前记得解决所有风格问题：</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
-<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code>make format
+<div class="highlight"><span class="filename">Text Only</span><pre><span></span><code>make format
 make check-clang-tidy-p3
-</code></pre></div></td></tr></table></div>
+</code></pre></div>
 <h2 id="_17">合作政策<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h2>
 <ul>
 <li>每位学生都必须独立完成本作业。</li>
@@ -6245,6 +6036,8 @@ make check-clang-tidy-p3
 
 
                 
+  
+
               </article>
             </div>
           
@@ -6263,6 +6056,46 @@ make check-clang-tidy-p3
       </main>
       
         <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../P2/" class="md-footer__link md-footer__link--prev" aria-label="上一页: P2 · B+Tree">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                P2 · B+Tree
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../P4/" class="md-footer__link md-footer__link--next" aria-label="下一页: P4 · Concurrency Control">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                P4 · Concurrency Control
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
   
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
@@ -6301,14 +6134,12 @@ make check-clang-tidy-p3
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.tracking", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "content.tooltips"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../../../../javascripts/mathjax.js"></script>
-      
-        <script src="../../../../javascripts/mathjax/tex-mml-svg.js"></script>
       
         <script src="../../../../theme/js/main.js"></script>
       

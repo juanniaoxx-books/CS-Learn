@@ -204,3 +204,61 @@
     border-radius: var(--radius);
     background: var(--bg-subtle);
 }
+
+/* ---------- 最近更新 / 打开最新 ---------- */
+.topic-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.topic-card__link {
+    flex: 1;
+    height: auto;
+}
+
+.topic-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: 0 1rem .8rem;
+}
+
+.topic-updated {
+    font-size: .6rem;
+    color: var(--text-3);
+    white-space: nowrap;
+}
+
+.topic-latest {
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    margin: 0 1rem .35rem;
+    padding: .22rem .5rem;
+    overflow: hidden;
+    font-size: .62rem;
+    line-height: 1.4;
+    color: var(--accent);
+    text-decoration: none;
+    background: var(--accent-soft);
+    border-radius: var(--radius-xs);
+}
+
+.topic-latest:hover {
+    color: #fff;
+    background: var(--accent);
+    border-bottom: 0;
+}
+
+.topic-latest__icon {
+    flex: none;
+    width: 11px;
+    height: 11px;
+}
+
+.topic-latest__text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
