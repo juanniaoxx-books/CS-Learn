@@ -1,6 +1,6 @@
 # kvcore 文档
 
-> 项目代码在 [`Code/kvcore/`](https://github.com/juanniaoxx/Algorithm-notes/tree/main/Code/kvcore)。
+> 项目代码在 [`Code/kvcore/`](https://github.com/juanniaoxx/CS-Learn/tree/main/Code/kvcore)。
 
 设计与面试文档：WHY / ARCHITECTURE / ROADMAP / CODE_STYLE / TESTING / INTERVIEW_MAP 六件套，
 外加 DEV_ENV（macOS + Linux 容器的开发环境配置）与 RESUME（简历话术与证据链）。

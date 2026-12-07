@@ -1,5 +1,5 @@
 # Weary Bird's Algorithm Notes
-- 线上地址：<https://juanniaoxx.github.io/Algorithm-notes/>
+- 线上地址：<https://juanniaoxx.github.io/CS-Learn/>
 
 ## 学习记录
 

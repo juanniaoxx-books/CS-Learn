@@ -1,5 +1,5 @@
 site_name: Weary Bird
-site_url: https://juanniaoxx.github.io/Algorithm-notes/
+site_url: https://juanniaoxx.github.io/CS-Learn/
 site_description: 学习笔记 · 算法 · 系统 · C++
 site_author: Weary Bird
 
@@ -33,7 +33,7 @@ theme:
     - content.tooltips
 
 # ----- 仓库 -----
-repo_url: https://github.com/juanniaoxx/Algorithm-notes
+repo_url: https://github.com/juanniaoxx/CS-Learn
 repo_name: 笔记源码
 edit_uri: edit/main/docs
 
@@ -88,6 +88,8 @@ nav:
               - Q59-Q70 · 栈、堆、贪心: algorithms/LC-Hot100/Q59-Q70.md 
               - Q71-Q85 · 动态规划: algorithms/LC-Hot100/Q71-Q85.md 
               - Q86-Q100 · 多维 DP、技巧: algorithms/LC-Hot100/Q86-Q100.md 
+          - 力扣 Plus 会员题:
+              - 2026-12-06 · 用 Read4 读取 N 个字符: algorithms/LC_Plus_only/Easy/2026-12-6.md
       - AcWing 算法基础班(基础算法ing):
           - 导读: algorithms/Acwing-Basic.md
           - 第 1 章 · 基础算法: algorithms/acwing-basic/01_Basic_Algorithms.md
@@ -159,6 +161,18 @@ nav:
           - C5 · the network interface: systems/CS144-ComputerNetwork/checkpoint/C5.md
           - C6 · building an IP router: systems/CS144-ComputerNetwork/checkpoint/C6.md
           - C7 · making an Internet: systems/CS144-ComputerNetwork/checkpoint/C7.md
+  - 读书笔记:
+      - OSTEP(操作系统导论):
+          - 2 · 导论: read_book/OSTEP/2_导论.md
+          - 3 · 进程抽象与进程 API: read_book/OSTEP/3_进程抽象与进程API.md
+          - 4 · CPU 调度: read_book/OSTEP/4_CPU调度.md
+          - 5 · 地址空间与地址转换: read_book/OSTEP/5_地址空间与地址转换.md
+          - 6 · 分段与分页系统: read_book/OSTEP/6_分段与分页系统.md
+          - 7 · 超越物理内存与完整系统: read_book/OSTEP/7_超越物理内存与完整系统.md
+      - APUE(UNIX 环境高级编程):
+          - 第 7 章 · 进程环境: read_book/APUE/c7_进程环境.md
+      - "计算机网络: 自顶向下方法":
+          - 第 2 章 · 应用层: read_book/CN_Top-Down Approach/应用层.md
   - C++:
       - C++ Primer 5th:
           - 导读: languages/cpp/primer.md
@@ -177,6 +191,7 @@ not_in_nav: |
   languages/cpp/effective/chapter_1.md
   languages/cpp/effective/chapter_2.md
   languages/cpp/primer/08_Squential_Containers.md
+  languages/cpp/primer/13_Copy_Control.md
   大厂面试/CTCI/数组与字符串.md
 
 # 演示数据只给构建钩子(hooks/algo_player.py)读取，不发布成页面

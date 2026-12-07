@@ -10,7 +10,7 @@
 1. 只检查真实 HTML 标签上的 href / src（不扫描 <pre><code> 里的示例代码）
 2. 跳过 http(s)、mailto、tel、#、javascript、data、ftp
 3. 任何以 / 开头的站内链接都视为错误 —— 本站部署在 GitHub Pages 子路径
-   (/Algorithm-notes/)，根路径链接在线上必然 404
+   (/CS-Learn/)，根路径链接在线上必然 404
 4. 目标文件必须存在于构建产物中
 """
 import os
@@ -100,7 +100,7 @@ def main():
             if value in IGNORE_TARGETS:
                 continue
 
-            # 单斜杠开头 = 根路径链接，在 /Algorithm-notes/ 子路径部署下会 404
+            # 单斜杠开头 = 根路径链接，在 /CS-Learn/ 子路径部署下会 404
             if value.startswith('/'):
                 problems.append((page_rel, value, '根路径绝对链接，子路径部署时会 404'))
                 continue
