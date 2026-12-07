@@ -1,0 +1,38 @@
+title: "0/1 背包 · 一维滚动数组"
+meta: "4 件物品 · 容量 5 · j 倒序"
+lang: cpp
+array: [0, 0, 0, 0, 0, 0]
+code: |
+  const int N = 1010;
+  int n = 4, m = 5;              // 演示数据
+  int v[N] = {0, 1, 2, 3, 4};
+  int w[N] = {0, 2, 5, 6, 9};
+  int f[N] = {0};                // 一维滚动数组
+  
+  for (int i = 1; i <= n; ++i)
+      for (int j = m; j >= v[i]; --j)
+          f[j] = max(f[j], f[j - v[i]] + w[i]);
+  
+  cout << f[m] << endl;
+frames:
+  - {line: 7, pointers: {}, visited: [], caption: "一维数组只有一行 f[0..m]，初始全为 0。外层仍然是物品 i，内层是容量 j。"}
+  - {line: 7, array: [0, 0, 0, 0, 0, 0], pointers: {}, visited: [], caption: "第 1 件：v=1, w=2。j 从 m=5 倒序走到 v[1]=1。"}
+  - {line: 9, array: [0, 0, 0, 0, 0, 2], pointers: {j: 5, "j-v": 4}, visited: [5], caption: "i=1, j=5：f[5] 原值=0；f[4]=0，候选=0+2=2；更新为 2。"}
+  - {line: 9, array: [0, 0, 0, 0, 2, 2], pointers: {j: 4, "j-v": 3}, visited: [5, 4], caption: "i=1, j=4：f[4] 原值=0；f[3]=0，候选=0+2=2；更新为 2。"}
+  - {line: 9, array: [0, 0, 0, 2, 2, 2], pointers: {j: 3, "j-v": 2}, visited: [5, 4, 3], caption: "i=1, j=3：f[3] 原值=0；f[2]=0，候选=0+2=2；更新为 2。"}
+  - {line: 9, array: [0, 0, 2, 2, 2, 2], pointers: {j: 2, "j-v": 1}, visited: [5, 4, 3, 2], caption: "i=1, j=2：f[2] 原值=0；f[1]=0，候选=0+2=2；更新为 2。"}
+  - {line: 9, array: [0, 2, 2, 2, 2, 2], pointers: {j: 1, "j-v": 0}, visited: [5, 4, 3, 2, 1], caption: "i=1, j=1：f[1] 原值=0；f[0]=0，候选=0+2=2；更新为 2。"}
+  - {line: 7, array: [0, 2, 2, 2, 2, 2], pointers: {}, visited: [], caption: "第 2 件：v=2, w=5。j 从 m=5 倒序走到 v[2]=2。"}
+  - {line: 8, array: [0, 2, 2, 2, 2, 2], pointers: {}, visited: [], caption: "注意倒序：算 f[5] 时，f[3] 还必须是上一件的 2；如果正序，f[3] 会先变成 7，f[5] 就成了 12，第 2 件被用了两次。"}
+  - {line: 9, array: [0, 2, 2, 2, 2, 7], pointers: {j: 5, "j-v": 3}, visited: [5], caption: "i=2, j=5：f[5] 原值=2；f[3]=2，候选=2+5=7；更新为 7。"}
+  - {line: 9, array: [0, 2, 2, 2, 7, 7], pointers: {j: 4, "j-v": 2}, visited: [5, 4], caption: "i=2, j=4：f[4] 原值=2；f[2]=2，候选=2+5=7；更新为 7。"}
+  - {line: 9, array: [0, 2, 2, 7, 7, 7], pointers: {j: 3, "j-v": 1}, visited: [5, 4, 3], caption: "i=2, j=3：f[3] 原值=2；f[1]=2，候选=2+5=7；更新为 7。"}
+  - {line: 9, array: [0, 2, 5, 7, 7, 7], pointers: {j: 2, "j-v": 0}, visited: [5, 4, 3, 2], caption: "i=2, j=2：f[2] 原值=2；f[0]=0，候选=0+5=5；更新为 5。"}
+  - {line: 7, array: [0, 2, 5, 7, 7, 7], pointers: {}, visited: [], caption: "第 3 件：v=3, w=6。j 从 m=5 倒序走到 v[3]=3。"}
+  - {line: 9, array: [0, 2, 5, 7, 7, 11], pointers: {j: 5, "j-v": 2}, visited: [5], caption: "i=3, j=5：f[5] 原值=7；f[2]=5，候选=5+6=11；更新为 11。"}
+  - {line: 9, array: [0, 2, 5, 7, 8, 11], pointers: {j: 4, "j-v": 1}, visited: [5, 4], caption: "i=3, j=4：f[4] 原值=7；f[1]=2，候选=2+6=8；更新为 8。"}
+  - {line: 9, array: [0, 2, 5, 7, 8, 11], pointers: {j: 3, "j-v": 0}, visited: [5, 4, 3], caption: "i=3, j=3：f[3] 原值=7；f[0]=0，候选=0+6=6；保留 7。"}
+  - {line: 7, array: [0, 2, 5, 7, 8, 11], pointers: {}, visited: [], caption: "第 4 件：v=4, w=9。j 从 m=5 倒序走到 v[4]=4。"}
+  - {line: 9, array: [0, 2, 5, 7, 8, 11], pointers: {j: 5, "j-v": 1}, visited: [5], caption: "i=4, j=5：f[5] 原值=11；f[1]=2，候选=2+9=11；保留 11。"}
+  - {line: 9, array: [0, 2, 5, 7, 9, 11], pointers: {j: 4, "j-v": 0}, visited: [5, 4], caption: "i=4, j=4：f[4] 原值=8；f[0]=0，候选=0+9=9；更新为 9。"}
+  - {line: 11, array: [0, 2, 5, 7, 9, 11], pointers: {ans: 5}, visited: [], result: [5], tone: ok, caption: "答案 f[5] = 11。倒序保证了每件物品最多用一次。"}

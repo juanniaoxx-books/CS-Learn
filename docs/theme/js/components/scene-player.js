@@ -19,6 +19,12 @@
         return [String(a), String(b)].sort().join('|');
     }
 
+    function boardLabelNode(el) {
+        if (!el) return null;
+        if (el.classList.contains('board-label')) return el;
+        return el.querySelector('.board-box__label');
+    }
+
     function reduced() {
         return !!(window.matchMedia &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -55,6 +61,12 @@
         var edgeEls = Array.prototype.slice.call(root.querySelectorAll('.scene-edge'));
         var boardMode = root.hasAttribute('data-board-player');
         var boardItems = Array.prototype.slice.call(root.querySelectorAll('[data-board-item]'));
+        // 每帧可以覆盖 box / label 的文字；先记下构建期的原始文字，渲染时先还原再覆盖
+        var boardTextDefaults = {};
+        boardItems.forEach(function (el) {
+            var node = boardLabelNode(el);
+            if (node) boardTextDefaults[el.getAttribute('data-board-item')] = node.textContent;
+        });
         var codeEls = Array.prototype.slice.call(root.querySelectorAll('[data-code-line]'));
         var boardSvg = root.querySelector('svg');
         var boardCamera = root.querySelector('[data-board-camera]');
@@ -244,10 +256,18 @@
             if (boardMode) {
                 var focus = frame.focus || [];
                 var error = frame.error || [];
+                var overrides = frame.set || null;
                 boardItems.forEach(function (el) {
                     var id = el.getAttribute('data-board-item');
                     el.classList.toggle('is-active', focus.indexOf(id) >= 0);
                     el.classList.toggle('is-error', error.indexOf(id) >= 0);
+                    var node = boardLabelNode(el);
+                    if (!node) return;
+                    var base = boardTextDefaults[id];
+                    if (base !== undefined && node.textContent !== base) node.textContent = base;
+                    if (overrides && Object.prototype.hasOwnProperty.call(overrides, id)) {
+                        node.textContent = overrides[id];
+                    }
                 });
                 renderErrorBadges(error);
                 var currentLine = Number(frame.line) || 0;

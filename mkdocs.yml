@@ -9,12 +9,12 @@ theme:
   custom_dir: theme-overrides
   language: zh
 
-  # 不加载 Google Fonts，使用系统字体栈（见 theme/css/core/variables.css）
+  # 不加载 Google Fonts，使用系统字体栈(见 theme/css/core/variables.css)
   font: false
   logo: assets/logo.svg
 
   palette:
-    scheme: default          # 亮色主题（唯一主题）
+    scheme: default          # 亮色主题(唯一主题)
     primary: white           # 顶栏白底深字
     accent: indigo
 
@@ -47,7 +47,7 @@ extra:
       link: https://github.com/juanniaoxx
       name: GitHub
 
-# ----- 导航（只收录已成稿的页面，占位章节不进侧栏） -----
+# ----- 导航(只收录已成稿的页面，占位章节不进侧栏) -----
 nav:
   - 首页: index.md
   - 大厂面试:
@@ -65,20 +65,31 @@ nav:
       - 项目:
           - kvcore 内存 KV 内核(未开始):
               - 文档总览: 大厂面试/项目/kvcore/README.md
-              - 开发环境（DEV_ENV）: 大厂面试/项目/kvcore/DEV_ENV.md
+              - 开发环境(DEV_ENV): 大厂面试/项目/kvcore/DEV_ENV.md
               - 笔记:
                   - 阶段0 · P0 任务书: 大厂面试/项目/kvcore/Note/P0.md
                   - 阶段0 · P0 复盘: 大厂面试/项目/kvcore/Note/P0_Learn.md
-              - 为什么做（WHY）: 大厂面试/项目/kvcore/WHY.md
-              - 架构决策（ADR）: 大厂面试/项目/kvcore/ARCHITECTURE.md
-              - 路线图（ROADMAP）: 大厂面试/项目/kvcore/ROADMAP.md
-              - 代码规范（CODE_STYLE）: 大厂面试/项目/kvcore/CODE_STYLE.md
-              - 测试策略（TESTING）: 大厂面试/项目/kvcore/TESTING.md
-              - 面试地图（INTERVIEW_MAP）: 大厂面试/项目/kvcore/INTERVIEW_MAP.md
-              - 简历话术（RESUME）: 大厂面试/项目/kvcore/RESUME.md
+              - 为什么做(WHY): 大厂面试/项目/kvcore/WHY.md
+              - 架构决策(ADR): 大厂面试/项目/kvcore/ARCHITECTURE.md
+              - 路线图(ROADMAP): 大厂面试/项目/kvcore/ROADMAP.md
+              - 代码规范(CODE_STYLE): 大厂面试/项目/kvcore/CODE_STYLE.md
+              - 测试策略(TESTING): 大厂面试/项目/kvcore/TESTING.md
+              - 面试地图(INTERVIEW_MAP): 大厂面试/项目/kvcore/INTERVIEW_MAP.md
+              - 简历话术(RESUME): 大厂面试/项目/kvcore/RESUME.md
   - 算法:
+      - 刷题:
+          - 力扣热门100题:
+              - 题目总览与打卡: algorithms/LC-Hot100/Hot100.md 
+              - Q1-Q9 · 哈希、双指针: algorithms/LC-Hot100/Q1-Q9.md 
+              - Q10-Q21 · 滑动窗口、子串、数组、矩阵: algorithms/LC-Hot100/Q10-Q21.md 
+              - Q22-Q35 · 链表: algorithms/LC-Hot100/Q22-35.md 
+              - Q36-Q50 · 二叉树: algorithms/LC-Hot100/Q36-50.md 
+              - Q51-Q58 · 图论、回溯、二分: algorithms/LC-Hot100/Q51-Q58.md 
+              - Q59-Q70 · 栈、堆、贪心: algorithms/LC-Hot100/Q59-Q70.md 
+              - Q71-Q85 · 动态规划: algorithms/LC-Hot100/Q71-Q85.md 
+              - Q86-Q100 · 多维 DP、技巧: algorithms/LC-Hot100/Q86-Q100.md 
       - AcWing 算法基础班(基础算法ing):
-          - 导读与十二周计划: algorithms/Acwing-Basic.md
+          - 导读: algorithms/Acwing-Basic.md
           - 第 1 章 · 基础算法: algorithms/acwing-basic/01_Basic_Algorithms.md
           - 第 2 章 · 数据结构: algorithms/acwing-basic/02_Data_Structures.md
           - 第 3 章 · 搜索与图论: algorithms/acwing-basic/03_Search_and_Graph.md
@@ -86,7 +97,7 @@ nav:
           - 第 5 章 · 动态规划: algorithms/acwing-basic/05_Dynamic_Programming.md
           - 第 6 章 · 贪心与时空复杂度: algorithms/acwing-basic/06_Greedy_and_Complexity.md
       - AcWing 算法进阶班(未开始):
-          - 导读与二十一周计划: algorithms/Acwing-Advanced.md
+          - 导读: algorithms/Acwing-Advanced.md
           - 第 1 章 · 动态规划: algorithms/acwing-advanced/01_Dynamic_Programming.md
           - 第 2 章 · 搜索: algorithms/acwing-advanced/02_Search.md
           - 第 3 章 · 图论: algorithms/acwing-advanced/03_Graph_Theory.md
@@ -94,11 +105,11 @@ nav:
           - 第 5 章 · 数学知识: algorithms/acwing-advanced/05_Mathematics.md
           - 第 6 章 · 基础算法: algorithms/acwing-advanced/06_Basic_Algorithms.md
   - CSAPP:
-      - 导读与 10 周计划: systems/CSAPP/csapp.md
+      - 导读: systems/CSAPP/csapp.md
   - CMU 15-445 数据库系统:
-      - 导读与 8 周计划: systems/CMU15-445-DataSystem/CMU15-445.md
+      - 导读: systems/CMU15-445-DataSystem/CMU15-445.md
       - 项目:
-          - P0 · C++ Primer（Count-Min Sketch）: systems/CMU15-445-DataSystem/Project/P0.md
+          - P0 · C++ Primer(Count-Min Sketch): systems/CMU15-445-DataSystem/Project/P0.md
           - P1 · Buffer Pool Manager: systems/CMU15-445-DataSystem/Project/P1.md
           - P2 · B+Tree: systems/CMU15-445-DataSystem/Project/P2.md
           - P3 · Query Execution: systems/CMU15-445-DataSystem/Project/P3.md
@@ -119,25 +130,26 @@ nav:
       - L1 · 关系模型与代数: systems/CMU15-445-DataSystem/L1/L1.md
       - L2 · Modern SQL: systems/CMU15-445-DataSystem/L2/L2.md
       - L3 · Files & Pages: systems/CMU15-445-DataSystem/L3/L3.md
+      - L4 · ARC 论文翻译: systems/CMU15-445-DataSystem/L4/ARC.md
   - CS162 操作系统:
-      - 导读与 8 周计划: systems/CS162-OperatingSystem/CS162.md
+      - 导读: systems/CS162-OperatingSystem/CS162.md
       - 项目:
           - P0 · Pregame: systems/CS162-OperatingSystem/Project/P0.md
           - P1 · User Programs: systems/CS162-OperatingSystem/Project/P1.md
           - P2 · Threads: systems/CS162-OperatingSystem/Project/P2.md
           - P3 · File Systems: systems/CS162-OperatingSystem/Project/P3.md
       - 作业:
-          - HW0 · Introduction（环境与工具）: systems/CS162-OperatingSystem/Homework/HW0.md
-          - HW1 · List（链表与多线程词频）: systems/CS162-OperatingSystem/Homework/HW1.md
-          - HW2 · Shell（进程控制与管道）: systems/CS162-OperatingSystem/Homework/HW2.md
-          - HW3 · HTTP（服务器与代理）: systems/CS162-OperatingSystem/Homework/HW3.md
-          - HW4 · Memory（sbrk 与 malloc）: systems/CS162-OperatingSystem/Homework/HW4.md
-          - HW5 · MapReduce（容错调度）: systems/CS162-OperatingSystem/Homework/HW5.md
+          - HW0 · Introduction(环境与工具): systems/CS162-OperatingSystem/Homework/HW0.md
+          - HW1 · List(链表与多线程词频): systems/CS162-OperatingSystem/Homework/HW1.md
+          - HW2 · Shell(进程控制与管道): systems/CS162-OperatingSystem/Homework/HW2.md
+          - HW3 · HTTP(服务器与代理): systems/CS162-OperatingSystem/Homework/HW3.md
+          - HW4 · Memory(sbrk 与 malloc): systems/CS162-OperatingSystem/Homework/HW4.md
+          - HW5 · MapReduce(容错调度): systems/CS162-OperatingSystem/Homework/HW5.md
           - HW6 · KV Service + Raft: systems/CS162-OperatingSystem/Homework/HW6.md
-          - RPC Lab（RPC 与 KV Store）: systems/CS162-OperatingSystem/Homework/RPCLab.md
+          - RPC Lab(RPC 与 KV Store): systems/CS162-OperatingSystem/Homework/RPCLab.md
       - L1 · 什么是操作系统: systems/CS162-OperatingSystem/L1/L1.md
   - CS144 计算机网络:
-      - 导读与 8 周计划: systems/CS144-ComputerNetwork/cs144.md
+      - 导读: systems/CS144-ComputerNetwork/cs144.md
       - Lab Checkpoints:
           - C0 · networking warmup: systems/CS144-ComputerNetwork/checkpoint/C0.md
           - C1 · stitching substrings: systems/CS144-ComputerNetwork/checkpoint/C1.md
@@ -149,12 +161,15 @@ nav:
           - C7 · making an Internet: systems/CS144-ComputerNetwork/checkpoint/C7.md
   - C++:
       - C++ Primer 5th:
-          - 导读与 8 周计划: languages/cpp/primer.md
+          - 导读: languages/cpp/primer.md
           - 类: languages/cpp/primer/07_Classes.md
           - IO库: languages/cpp/primer/08_IO_Library.md
+      - Effective C++:
+          - 让自己习惯C++: languages/cpp/effective/chapter_1.md 
+          - 构造·析构与赋值运算: languages/cpp/effective/chapter_2.md 
   - 站点说明: 备注.md
 
-# 不在侧栏展示的页面（占位页 / 临时笔记），保留可访问，但不算进 nav
+# 不在侧栏展示的页面(占位页 / 临时笔记)，保留可访问，但不算进 nav
 not_in_nav: |
   tag.md
   systems/CMU15-445-DataSystem/L2/HW1-note.md
@@ -164,7 +179,7 @@ not_in_nav: |
   languages/cpp/primer/08_Squential_Containers.md
   大厂面试/CTCI/数组与字符串.md
 
-# 演示数据只给构建钩子（hooks/algo_player.py）读取，不发布成页面
+# 演示数据只给构建钩子(hooks/algo_player.py)读取，不发布成页面
 exclude_docs: |
   _demos/
 
@@ -175,7 +190,7 @@ plugins:
       lang:
         - zh
 
-# ----- 构建钩子（algo-player 围栏 → 播放器 HTML）-----
+# ----- 构建钩子(algo-player 围栏 → 播放器 HTML)-----
 hooks:
   - hooks/algo_player.py
   - hooks/term.py
@@ -217,7 +232,7 @@ markdown_extensions:
   - pymdownx.highlight:
       anchor_linenums: false
       linenums: false
-      # 在代码框左上角显示语言名（由下方 code-block.css 压成小标签）
+      # 在代码框左上角显示语言名(由下方 code-block.css 压成小标签)
       auto_title: true
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
@@ -234,8 +249,8 @@ extra_css:
   - theme/css/main.css?v=20251204-camera
 
 extra_javascript:
-  # 内部按需加载 mathjax/tex-mml-svg.js（只有含公式的页面才会下载 2MB 的引擎）
+  # 内部按需加载 mathjax/tex-mml-svg.js(只有含公式的页面才会下载 2MB 的引擎)
   - javascripts/mathjax.js?v=20251204-mathfix
-  - theme/js/main.js
+  - theme/js/main.js?v=20261206-queens
   - theme/js/video-player.js
   - theme/js/pdf-viewer.js

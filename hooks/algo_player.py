@@ -807,6 +807,21 @@ def _normalize_board(raw: dict) -> dict:
                     raise _SpecError(f"{_where()}board 第 {i} 帧 error 引用了不存在的元素 {item_id!r}")
                 bad.append(item_id)
             out["error"] = bad
+        if "set" in frame and frame["set"] is not None:
+            sets = frame["set"]
+            if not isinstance(sets, dict):
+                raise _SpecError(f"{_where()}board 第 {i} 帧的 set 必须是 {{元素 id: 文本}}")
+            clean_sets = {}
+            for key, value in sets.items():
+                item_id = _scene_id(key, f"board 第 {i} 帧 set 的元素")
+                if item_id not in by_id:
+                    raise _SpecError(f"{_where()}board 第 {i} 帧 set 引用了不存在的元素 {item_id!r}")
+                if by_id[item_id]["type"] not in ("box", "label"):
+                    raise _SpecError(
+                        f"{_where()}board 第 {i} 帧 set 只支持 box / label，{item_id!r} 是 {by_id[item_id]['type']}"
+                    )
+                clean_sets[item_id] = str(value)
+            out["set"] = clean_sets
         if "camera" in frame:
             cam = frame["camera"]
             if not isinstance(cam, dict):
@@ -844,6 +859,7 @@ def _normalize_board(raw: dict) -> dict:
         "view": "board",
         "width": width,
         "height": height,
+        "zoom": bool(raw.get("zoom", True)),
         "elements": elements,
         "frames": frames,
     }
@@ -922,7 +938,7 @@ def _render_board(spec: dict, code_lines: list[str] | None = None) -> str:
         if kind == "label":
             svg.append(
                 '<text class="board-label" data-board-item="%s" x="%s" y="%s" font-size="%s">%s</text>'
-                % (esc(elem["id"]), elem["x"], elem["y"], elem.get("size", 14), esc(elem["label"] or elem["id"]))
+                % (esc(elem["id"]), elem["x"], elem["y"], elem.get("size", 14), esc(elem["label"]))
             )
             continue
         if kind == "arrow":
@@ -952,8 +968,8 @@ def _render_board(spec: dict, code_lines: list[str] | None = None) -> str:
                 svg.append('<text class="board-group__label" x="%s" y="%s">%s</text>' % (elem["x"] + 10, elem["y"] - 8, esc(elem["label"])))
         elif kind == "box":
             svg.append('<rect class="board-box__rect" x="%s" y="%s" width="%s" height="%s" rx="6"/>' % (elem["x"], elem["y"], elem["width"], elem["height"]))
-            if elem["label"]:
-                svg.append('<text class="board-box__label" x="%s" y="%s" text-anchor="middle">%s</text>' % (elem["x"] + elem["width"] / 2, elem["y"] + elem["height"] / 2, esc(elem["label"])))
+            # 文字节点总是生成：帧里的 set 可能给「初始为空」的格子填内容
+            svg.append('<text class="board-box__label" x="%s" y="%s" text-anchor="middle">%s</text>' % (elem["x"] + elem["width"] / 2, elem["y"] + elem["height"] / 2, esc(elem["label"])))
         elif kind == "table":
             col_w = elem["width"] / len(elem["columns"])
             svg.append('<rect class="board-table__frame" x="%s" y="%s" width="%s" height="%s" rx="3"/>' % (elem["x"], elem["y"], elem["width"], elem["height"]))
@@ -992,12 +1008,14 @@ def _render_board(spec: dict, code_lines: list[str] | None = None) -> str:
         "</div>",
         '<div class="%s">' % body_class,
         '<div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas>',
-        '<div class="board-camera" data-board-camera>',
-        '<button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button>',
-        '<span class="board-camera__value" data-zoom>100%</span>',
-        '<button type="button" class="board-camera__btn" data-act="zoom-in" aria-label="放大">+</button>',
-        '<button type="button" class="board-camera__btn board-camera__btn--reset" data-act="zoom-reset">重置</button>',
-        "</div>",
+        *((
+            '<div class="board-camera" data-board-camera>',
+            '<button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button>',
+            '<span class="board-camera__value" data-zoom>100%</span>',
+            '<button type="button" class="board-camera__btn" data-act="zoom-in" aria-label="放大">+</button>',
+            '<button type="button" class="board-camera__btn board-camera__btn--reset" data-act="zoom-reset">重置</button>',
+            "</div>",
+        ) if spec.get("zoom", True) else ()),
         "".join(svg),
         "</div>",
         *(['<div class="algo-player__code">',
@@ -1143,6 +1161,8 @@ class _AlgoPlayerExtension(Extension):
 def on_config(config):
     global _docs_dir
     _docs_dir = config["docs_dir"]
+    # mkdocs serve 是常驻进程：每次重建都清掉 demo 缓存，改了 _demos/*.yml 才能立刻生效
+    _demo_cache.clear()
     config["markdown_extensions"].append(_AlgoPlayerExtension())
     return config
 

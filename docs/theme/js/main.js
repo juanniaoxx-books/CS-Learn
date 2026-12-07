@@ -12,7 +12,7 @@
     window.__themeBooted = true;
 
     /* ---------- 1. 定位 theme/js/ 目录 ---------- */
-    function resolveBasePath() {
+    function resolveScriptInfo() {
         var script = document.currentScript;
         if (!script) {
             var scripts = document.getElementsByTagName('script');
@@ -23,14 +23,20 @@
                 }
             }
         }
-        if (script && script.src) {
+        if (!script || !script.src) return { base: '/theme/js/', query: '' };
+        var src = script.src;
+        var q = src.indexOf('?');
+        return {
             // script.src 已被浏览器解析为绝对地址，直接截断即可
-            return script.src.replace(/theme\/js\/main\.js(\?.*)?$/, 'theme/js/');
-        }
-        return '/theme/js/';
+            base: src.replace(/theme\/js\/main\.js(\?.*)?$/, 'theme/js/'),
+            // 把 main.js 自己的版本号传给按需加载的模块，改组件后加在 mkdocs.yml 的 ?v= 上即可刷新缓存
+            query: q >= 0 ? src.slice(q) : ''
+        };
     }
 
-    var basePath = resolveBasePath();
+    var scriptInfo = resolveScriptInfo();
+    var basePath = scriptInfo.base;
+    var cacheQuery = scriptInfo.query;
 
     /* ---------- 2. 页面判定 ---------- */
     function hasHomeContainer() {
@@ -74,7 +80,7 @@
     /* ---------- 4. 顺序加载 ---------- */
     function loadScript(relativePath) {
         return new Promise(function (resolve) {
-            var src = basePath + relativePath;
+            var src = basePath + relativePath + cacheQuery;
             if (document.querySelector('script[src="' + src + '"]')) return resolve();
 
             var el = document.createElement('script');

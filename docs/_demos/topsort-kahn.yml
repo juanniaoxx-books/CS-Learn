@@ -1,0 +1,170 @@
+view: board
+title: 拓扑排序 · Kahn 算法
+meta: AcWing 848 有向图的拓扑序列 · C++ · n = 6
+lang: cpp
+zoom: false
+canvas: {width: 800, height: 340}
+code: |
+  bool topsort() {
+      int hh = 0, tt = -1;
+  
+      // 入度为 0 的点先入队
+      for (int i = 1; i <= n; i++) {
+          if (!d[i])
+              q[++tt] = i;
+      }
+  
+      while (hh <= tt) {
+          int t = q[hh++];
+  
+          for (int i = h[t]; i != -1; i = ne[i]) {
+              int j = e[i];
+              if (--d[j] == 0)
+                  q[++tt] = j;
+          }
+      }
+  
+      return tt == n - 1;
+  }
+elements:
+  - {type: "label", id: "g_title", x: 30, y: 26, size: 13, label: "有向图（边上的数字是入度）"}
+  - {type: "box", id: "n1", x: 37.0, y: 40.0, width: 46.0, height: 40.0, label: "1"}
+  - {type: "box", id: "n2", x: 177.0, y: 150.0, width: 46.0, height: 40.0, label: "2"}
+  - {type: "box", id: "n3", x: 317.0, y: 95.0, width: 46.0, height: 40.0, label: "3"}
+  - {type: "box", id: "n4", x: 177.0, y: 40.0, width: 46.0, height: 40.0, label: "4"}
+  - {type: "box", id: "n5", x: 317.0, y: 210.0, width: 46.0, height: 40.0, label: "5"}
+  - {type: "box", id: "n6", x: 37.0, y: 150.0, width: 46.0, height: 40.0, label: "6"}
+  - {type: "arrow", id: "e12", from: {id: n1, side: bottom}, to: {id: n2, side: top}}
+  - {type: "arrow", id: "e14", from: {id: n1, side: right}, to: {id: n4, side: left}}
+  - {type: "arrow", id: "e65", from: {id: n6, side: right}, to: {id: n5, side: left}}
+  - {type: "arrow", id: "e62", from: {id: n6, side: right}, to: {id: n2, side: left}}
+  - {type: "arrow", id: "e23", from: {id: n2, side: right}, to: {id: n3, side: left}}
+  - {type: "arrow", id: "e43", from: {id: n4, side: bottom}, to: {id: n3, side: top}}
+  - {type: "arrow", id: "e35", from: {id: n3, side: bottom}, to: {id: n5, side: top}}
+  - {type: "label", id: "d_title", x: 430.0, y: 64, size: 12, label: "d[]：当前入度（建图时 d[b]++）"}
+  - {type: "label", id: "didx1", x: 450.0, y: 86, size: 10, label: "1"}
+  - {type: "box", id: "d1", x: 430.0, y: 96.0, width: 50.0, height: 40.0, label: "0"}
+  - {type: "label", id: "didx2", x: 506.0, y: 86, size: 10, label: "2"}
+  - {type: "box", id: "d2", x: 486.0, y: 96.0, width: 50.0, height: 40.0, label: "2"}
+  - {type: "label", id: "didx3", x: 562.0, y: 86, size: 10, label: "3"}
+  - {type: "box", id: "d3", x: 542.0, y: 96.0, width: 50.0, height: 40.0, label: "2"}
+  - {type: "label", id: "didx4", x: 618.0, y: 86, size: 10, label: "4"}
+  - {type: "box", id: "d4", x: 598.0, y: 96.0, width: 50.0, height: 40.0, label: "1"}
+  - {type: "label", id: "didx5", x: 674.0, y: 86, size: 10, label: "5"}
+  - {type: "box", id: "d5", x: 654.0, y: 96.0, width: 50.0, height: 40.0, label: "2"}
+  - {type: "label", id: "didx6", x: 730.0, y: 86, size: 10, label: "6"}
+  - {type: "box", id: "d6", x: 710.0, y: 96.0, width: 50.0, height: 40.0, label: "0"}
+  - {type: "label", id: "q_title", x: 430.0, y: 178, size: 12, label: "q[]：拓扑序（前 hh 个已定序，hh..tt 还在队列里）"}
+  - {type: "box", id: "q0", x: 430.0, y: 206.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q1", x: 486.0, y: 206.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q2", x: 542.0, y: 206.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q3", x: 598.0, y: 206.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q4", x: 654.0, y: 206.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q5", x: 710.0, y: 206.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "label", id: "p_ht", x: 430.0, y: 280, size: 12, label: "hh = 0, tt = -1"}
+  - {type: "label", id: "p_t", x: 430.0, y: 306, size: 12, label: "t = —"}
+  - {type: "label", id: "legend", x: 30, y: 320, size: 12, label: "蓝框 = 当前出队的点 · 一起点亮的格子 = 这一帧刚被改动"}
+frames:
+  - line: 1
+    focus: []
+    duration: 2200
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "2", d3: "2", d4: "1", d5: "2", d6: "0", q0: "", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 0, tt = -1（队列里 0 个）", p_t: "t = —"}
+    caption: "6 个点、7 条边。先把入度为 0 的点挑出来当起点：只有 1 和 6 没有前驱。"
+  - line: 6
+    focus: [n1, q0]
+    duration: 1500
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "2", d3: "2", d4: "1", d5: "2", d6: "0", q0: "1", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 0, tt = 0（队列里 1 个）", p_t: "t = —"}
+    caption: "1 号点入度为 0，先入队。队列 = [1]。"
+  - line: 6
+    focus: [n6, q1]
+    duration: 1500
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "2", d3: "2", d4: "1", d5: "2", d6: "0", q0: "1", q1: "6", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 0, tt = 1（队列里 2 个）", p_t: "t = —"}
+    caption: "6 号点入度为 0，先入队。队列 = [1 6]。"
+  - line: 11
+    focus: [n1]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "2", d3: "2", d4: "1", d5: "2", d6: "0", q0: "1", q1: "6", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 1, tt = 1（队列里 1 个）", p_t: "t = 1"}
+    caption: "出队 t = 1（hh 走到 1）。它的出边有：4、2，逐条把终点的入度减 1。"
+  - line: 15
+    focus: [n1, n4, d4, q2]
+    duration: 1600
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "2", d3: "2", d4: "0", d5: "2", d6: "0", q0: "1", q1: "6", q2: "4", q3: "", q4: "", q5: "", p_ht: "hh = 1, tt = 2（队列里 2 个）", p_t: "t = 1"}
+    caption: "处理边 1→4：d[4] 减到 0 —— 它的前驱全处理完了，入队。"
+  - line: 15
+    focus: [n1, n2, d2]
+    duration: 1100
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "1", d3: "2", d4: "0", d5: "2", d6: "0", q0: "1", q1: "6", q2: "4", q3: "", q4: "", q5: "", p_ht: "hh = 1, tt = 2（队列里 2 个）", p_t: "t = 1"}
+    caption: "处理边 1→2：d[2] 从 2 减到 1，还没归零，先不进队。"
+  - line: 11
+    focus: [n6]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "1", d3: "2", d4: "0", d5: "2", d6: "0", q0: "1", q1: "6", q2: "4", q3: "", q4: "", q5: "", p_ht: "hh = 2, tt = 2（队列里 1 个）", p_t: "t = 6"}
+    caption: "出队 t = 6（hh 走到 2）。它的出边有：2、5，逐条把终点的入度减 1。"
+  - line: 15
+    focus: [n6, n2, d2, q3]
+    duration: 1600
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "2", d4: "0", d5: "2", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "", q5: "", p_ht: "hh = 2, tt = 3（队列里 2 个）", p_t: "t = 6"}
+    caption: "处理边 6→2：d[2] 减到 0 —— 它的前驱全处理完了，入队。"
+  - line: 15
+    focus: [n6, n5, d5]
+    duration: 1100
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "2", d4: "0", d5: "1", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "", q5: "", p_ht: "hh = 2, tt = 3（队列里 2 个）", p_t: "t = 6"}
+    caption: "处理边 6→5：d[5] 从 2 减到 1，还没归零，先不进队。"
+  - line: 11
+    focus: [n4]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "2", d4: "0", d5: "1", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "", q5: "", p_ht: "hh = 3, tt = 3（队列里 1 个）", p_t: "t = 4"}
+    caption: "出队 t = 4（hh 走到 3）。它的出边有：3，逐条把终点的入度减 1。"
+  - line: 15
+    focus: [n4, n3, d3]
+    duration: 1100
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "1", d4: "0", d5: "1", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "", q5: "", p_ht: "hh = 3, tt = 3（队列里 1 个）", p_t: "t = 4"}
+    caption: "处理边 4→3：d[3] 从 2 减到 1，还没归零，先不进队。"
+  - line: 11
+    focus: [n2]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "1", d4: "0", d5: "1", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "", q5: "", p_ht: "hh = 4, tt = 3（队列里 0 个）", p_t: "t = 2"}
+    caption: "出队 t = 2（hh 走到 4）。它的出边有：3，逐条把终点的入度减 1。"
+  - line: 15
+    focus: [n2, n3, d3, q4]
+    duration: 1600
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "0", d4: "0", d5: "1", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "3", q5: "", p_ht: "hh = 4, tt = 4（队列里 1 个）", p_t: "t = 2"}
+    caption: "处理边 2→3：d[3] 减到 0 —— 它的前驱全处理完了，入队。"
+  - line: 11
+    focus: [n3]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "0", d4: "0", d5: "1", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "3", q5: "", p_ht: "hh = 5, tt = 4（队列里 0 个）", p_t: "t = 3"}
+    caption: "出队 t = 3（hh 走到 5）。它的出边有：5，逐条把终点的入度减 1。"
+  - line: 15
+    focus: [n3, n5, d5, q5]
+    duration: 1600
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "0", d4: "0", d5: "0", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "3", q5: "5", p_ht: "hh = 5, tt = 5（队列里 1 个）", p_t: "t = 3"}
+    caption: "处理边 3→5：d[5] 减到 0 —— 它的前驱全处理完了，入队。"
+  - line: 11
+    focus: [n5]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "0", d4: "0", d5: "0", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "3", q5: "5", p_ht: "hh = 6, tt = 5（队列里 0 个）", p_t: "t = 5"}
+    caption: "出队 t = 5（hh 走到 6）。它的出边有：，逐条把终点的入度减 1。"
+  - line: 20
+    focus: [q0, q1, q2, q3, q4, q5]
+    tone: ok
+    duration: 2600
+    camera: {x: 0, y: 0, width: 800, height: 340}
+    set: {d1: "0", d2: "0", d3: "0", d4: "0", d5: "0", d6: "0", q0: "1", q1: "6", q2: "4", q3: "2", q4: "3", q5: "5", p_ht: "hh = 6, tt = 5（队列里 0 个）", p_t: "t = —"}
+    caption: "队列空：一共 6 个点全进了拓扑序 —— 本次得到的顺序是 1 6 4 2 3 5。"

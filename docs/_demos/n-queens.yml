@@ -1,0 +1,1221 @@
+view: board
+title: 4 皇后 · 逐格 DFS 与剪枝回溯
+meta: AcWing 843 n-皇后 · C++ · n = 4 · 2 组解
+lang: cpp
+zoom: false
+canvas: {width: 700, height: 420}
+code: |
+  int n;                      // 4
+  char g[N][N];               // 棋盘
+  bool rows[N], cols[N];      // 行 / 列
+  bool dg[2 * N], udg[2 * N]; // 两条斜线
+  
+  void dfs(int x, int y, int s) {
+      if (s > n) return ;
+      if (y == n) y = 0, ++x;
+  
+      if (x == n) {
+          if (s == n) {
+              for (int i = 0; i < n; ++i)
+                  puts(g[i]);
+              puts("");
+          }
+          return;
+      }
+  
+      g[x][y] = '.';
+      dfs(x, y + 1, s);
+  
+      if (!rows[x] && !cols[y] &&
+          !dg[x + y] && !udg[x - y + n]) {
+          rows[x] = cols[y] = dg[x + y] =
+              udg[x - y + n] = true;
+          g[x][y] = 'Q';
+          dfs(x, y + 1, s + 1);
+          g[x][y] = '.';
+          rows[x] = cols[y] = dg[x + y] =
+              udg[x - y + n] = false;
+      }
+  }
+elements:
+  - {type: group, id: board, x: 58, y: 74, width: 248, height: 248, dashed: true, label: ""}
+  - {type: label, id: board_title, x: 58, y: 40, size: 13, label: "棋盘 g[4][4]"}
+  - {type: label, id: colh0, x: 94.0, y: 66, size: 11, label: "y=0"}
+  - {type: label, id: colh1, x: 150.0, y: 66, size: 11, label: "y=1"}
+  - {type: label, id: colh2, x: 206.0, y: 66, size: 11, label: "y=2"}
+  - {type: label, id: colh3, x: 262.0, y: 66, size: 11, label: "y=3"}
+  - {type: label, id: rowh0, x: 36, y: 118.0, size: 11, label: "x=0"}
+  - {type: label, id: rowh1, x: 36, y: 174.0, size: 11, label: "x=1"}
+  - {type: label, id: rowh2, x: 36, y: 230.0, size: 11, label: "x=2"}
+  - {type: label, id: rowh3, x: 36, y: 286.0, size: 11, label: "x=3"}
+  - {type: box, id: c00, x: 70, y: 86, width: 56, height: 56, label: "."}
+  - {type: box, id: c01, x: 126, y: 86, width: 56, height: 56, label: "."}
+  - {type: box, id: c02, x: 182, y: 86, width: 56, height: 56, label: "."}
+  - {type: box, id: c03, x: 238, y: 86, width: 56, height: 56, label: "."}
+  - {type: box, id: c10, x: 70, y: 142, width: 56, height: 56, label: "."}
+  - {type: box, id: c11, x: 126, y: 142, width: 56, height: 56, label: "."}
+  - {type: box, id: c12, x: 182, y: 142, width: 56, height: 56, label: "."}
+  - {type: box, id: c13, x: 238, y: 142, width: 56, height: 56, label: "."}
+  - {type: box, id: c20, x: 70, y: 198, width: 56, height: 56, label: "."}
+  - {type: box, id: c21, x: 126, y: 198, width: 56, height: 56, label: "."}
+  - {type: box, id: c22, x: 182, y: 198, width: 56, height: 56, label: "."}
+  - {type: box, id: c23, x: 238, y: 198, width: 56, height: 56, label: "."}
+  - {type: box, id: c30, x: 70, y: 254, width: 56, height: 56, label: "."}
+  - {type: box, id: c31, x: 126, y: 254, width: 56, height: 56, label: "."}
+  - {type: box, id: c32, x: 182, y: 254, width: 56, height: 56, label: "."}
+  - {type: box, id: c33, x: 238, y: 254, width: 56, height: 56, label: "."}
+  - {type: label, id: p_title, x: 380, y: 100, size: 13, label: "剪枝标志（1 = 已被占）"}
+  - {type: label, id: p_rows, x: 380, y: 130, size: 12, label: "rows  0 0 0 0"}
+  - {type: label, id: p_cols, x: 380, y: 156, size: 12, label: "cols  0 0 0 0"}
+  - {type: label, id: p_dg, x: 380, y: 182, size: 12, label: "dg    0 0 0 0 0 0 0 0"}
+  - {type: label, id: p_udg, x: 380, y: 208, size: 12, label: "udg   0 0 0 0 0 0 0 0"}
+  - {type: label, id: p_hint, x: 380, y: 234, size: 11, label: "dg[x+y] · udg[x-y+n]"}
+  - {type: label, id: p_s, x: 380, y: 270, size: 13, label: "已放皇后 s = 0"}
+  - {type: label, id: p_xy, x: 380, y: 296, size: 12, label: "当前格子 (x, y) = (0, 0)"}
+  - {type: label, id: legend, x: 30, y: 394, size: 12, label: "Q = 皇后 · 蓝框 = 正在处理的格子 · 1 = 已被占用"}
+frames:
+  - line: 6
+    focus: []
+    duration: 2600
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (0, 0)"}
+    caption: "4 皇后：棋盘 4×4，rows / cols / dg / udg 全是 0。DFS 按行优先逐格扫描，放满 4 个且互不攻击就是一组解。注意代码先递归『这个格子不放』，所以第一颗皇后会出现在最右下角，搜索是从后往前铺开的。"
+  - line: 26
+    focus: [c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c33: "Q", p_rows: "rows  0 0 0 1", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 0 0 1 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c32: "Q", p_rows: "rows  0 0 0 1", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 0 0 0 1 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c31: "Q", p_rows: "rows  0 0 0 1", p_cols: "cols  0 1 0 0", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 0 0 0 0 1 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c30: "Q", p_rows: "rows  0 0 0 1", p_cols: "cols  1 0 0 0", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 1", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c23]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c23: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "扫描到 (2, 3)：rows[2]、cols[3]、dg[5]、udg[3] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c23, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c23: "Q", c31: "Q", p_rows: "rows  0 0 1 1", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 0 0 1 1 0 0", p_udg: "udg   0 0 0 1 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c23: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c23, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c23: "Q", c30: "Q", p_rows: "rows  0 0 1 1", p_cols: "cols  1 0 0 1", p_dg: "dg    0 0 0 1 0 1 0 0", p_udg: "udg   0 0 0 1 0 0 0 1", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c23: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "从 (2, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c22]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c22: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "扫描到 (2, 2)：rows[2]、cols[2]、dg[4]、udg[4] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c22, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c22: "Q", c30: "Q", p_rows: "rows  0 0 1 1", p_cols: "cols  1 0 1 0", p_dg: "dg    0 0 0 1 1 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 1", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c22]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c22: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "从 (2, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c21]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c21: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "扫描到 (2, 1)：rows[2]、cols[1]、dg[3]、udg[5] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c21, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c21: "Q", c33: "Q", p_rows: "rows  0 0 1 1", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 0 1 0 0 1 0", p_udg: "udg   0 0 0 0 1 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c21]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c21: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "从 (2, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c20]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c20: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 1 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "扫描到 (2, 0)：rows[2]、cols[0]、dg[2]、udg[6] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c20, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c20: "Q", c33: "Q", p_rows: "rows  0 0 1 1", p_cols: "cols  1 0 0 1", p_dg: "dg    0 0 1 0 0 0 1 0", p_udg: "udg   0 0 0 0 1 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c20: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 1 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c20, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c20: "Q", c32: "Q", p_rows: "rows  0 0 1 1", p_cols: "cols  1 0 1 0", p_dg: "dg    0 0 1 0 0 1 0 0", p_udg: "udg   0 0 0 0 0 1 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c20: "Q", p_rows: "rows  0 0 1 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 1 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "从 (2, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c13]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 3)"}
+    caption: "扫描到 (1, 3)：rows[1]、cols[3]、dg[4]、udg[2] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c13, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", c32: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 0 0 1 1 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c13, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", c30: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  1 0 0 1", p_dg: "dg    0 0 0 1 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 1", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c13, c21]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", c21: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 0 1 1 0 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "扫描到 (2, 1)：rows[2]、cols[1]、dg[3]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "从 (2, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c13, c20]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", c20: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 0 1 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "扫描到 (2, 0)：rows[2]、cols[0]、dg[2]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c13, c20, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", c20: "Q", c32: "Q", p_rows: "rows  0 1 1 1", p_cols: "cols  1 0 1 1", p_dg: "dg    0 0 1 0 1 1 0 0", p_udg: "udg   0 0 1 0 0 1 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c13, c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", c20: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 0 1 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c13: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "从 (2, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (1, 3)"}
+    caption: "从 (1, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c12]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 2)"}
+    caption: "扫描到 (1, 2)：rows[1]、cols[2]、dg[3]、udg[3] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c12, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", c33: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 0 1 0 0 1 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c12]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c12, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", c31: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  0 1 1 0", p_dg: "dg    0 0 0 1 1 0 0 0", p_udg: "udg   0 0 0 1 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c12]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c12, c20]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", c20: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  1 0 1 0", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "扫描到 (2, 0)：rows[2]、cols[0]、dg[2]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c12, c20, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", c20: "Q", c33: "Q", p_rows: "rows  0 1 1 1", p_cols: "cols  1 0 1 1", p_dg: "dg    0 0 1 1 0 0 1 0", p_udg: "udg   0 0 0 1 1 0 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c12, c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", c20: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  1 0 1 0", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c12]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c12: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "从 (2, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (1, 2)"}
+    caption: "从 (1, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c11]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 1)"}
+    caption: "扫描到 (1, 1)：rows[1]、cols[1]、dg[2]、udg[4] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c11, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", c32: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  0 1 1 0", p_dg: "dg    0 0 1 0 0 1 0 0", p_udg: "udg   0 0 0 0 1 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c11]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c11, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", c30: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  1 1 0 0", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 1", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c11]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c11, c23]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", c23: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 1 0 0 1 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "扫描到 (2, 3)：rows[2]、cols[3]、dg[5]、udg[3] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c11, c23, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", c23: "Q", c30: "Q", p_rows: "rows  0 1 1 1", p_cols: "cols  1 1 0 1", p_dg: "dg    0 0 1 1 0 1 0 0", p_udg: "udg   0 0 0 1 1 0 0 1", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c11, c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", c23: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 1 0 0 1 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c11]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c11: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "从 (2, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (1, 1)"}
+    caption: "从 (1, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c10]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 0)"}
+    caption: "扫描到 (1, 0)：rows[1]、cols[0]、dg[1]、udg[5] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c10, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", c33: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  1 0 0 1", p_dg: "dg    0 1 0 0 0 0 1 0", p_udg: "udg   0 0 0 0 1 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c10, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", c31: "Q", p_rows: "rows  0 1 0 1", p_cols: "cols  1 1 0 0", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 0 0 0 1 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c10, c23]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", c23: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 1 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "扫描到 (2, 3)：rows[2]、cols[3]、dg[5]、udg[3] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c10, c23, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", c23: "Q", c31: "Q", p_rows: "rows  0 1 1 1", p_cols: "cols  1 1 0 1", p_dg: "dg    0 1 0 0 1 1 0 0", p_udg: "udg   0 0 0 1 0 1 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c10, c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", c23: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 1 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "从 (2, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c10, c22]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", c22: "Q", p_rows: "rows  0 1 1 0", p_cols: "cols  1 0 1 0", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 0 0 1 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "扫描到 (2, 2)：rows[2]、cols[2]、dg[4]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c10: "Q", p_rows: "rows  0 1 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 1 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "从 (2, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (1, 0)"}
+    caption: "从 (1, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c03]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (0, 3)"}
+    caption: "扫描到 (0, 3)：rows[0]、cols[3]、dg[3]、udg[1] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c03, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c32: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 0 1 0 1 0 0", p_udg: "udg   0 1 0 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c03]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c03, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c31: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 0 1 1 0 0 0", p_udg: "udg   0 1 0 0 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c03]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c03, c22]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c22: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 0 1 1 0 0 0", p_udg: "udg   0 1 0 0 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "扫描到 (2, 2)：rows[2]、cols[2]、dg[4]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c03]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "从 (2, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c03, c20]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c20: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "扫描到 (2, 0)：rows[2]、cols[0]、dg[2]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c03, c20, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c20: "Q", c32: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  1 0 1 1", p_dg: "dg    0 0 1 1 0 1 0 0", p_udg: "udg   0 1 0 0 0 1 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c03, c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c20: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c03]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "从 (2, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c03, c11]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c11: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 1 0 0 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (1, 1)"}
+    caption: "扫描到 (1, 1)：rows[1]、cols[1]、dg[2]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c03, c11, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c11: "Q", c32: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  0 1 1 1", p_dg: "dg    0 0 1 1 0 1 0 0", p_udg: "udg   0 1 0 0 1 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c03, c11]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c11: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 1 0 0 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c03]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 1)"}
+    caption: "从 (1, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c03, c10]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c10: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 1 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (1, 0)"}
+    caption: "扫描到 (1, 0)：rows[1]、cols[0]、dg[1]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c03, c10, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c10: "Q", c31: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  1 1 0 1", p_dg: "dg    0 1 0 1 1 0 0 0", p_udg: "udg   0 1 0 0 0 1 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c03, c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c10: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 1 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c03, c10, c22]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c10: "Q", c22: "Q", p_rows: "rows  1 1 1 0", p_cols: "cols  1 0 1 1", p_dg: "dg    0 1 0 1 1 0 0 0", p_udg: "udg   0 1 0 0 1 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "扫描到 (2, 2)：rows[2]、cols[2]、dg[4]、udg[4] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c03, c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", c10: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 0 1", p_dg: "dg    0 1 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "从 (2, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c03]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c03: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 0 1", p_dg: "dg    0 0 0 1 0 0 0 0", p_udg: "udg   0 1 0 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 0)"}
+    caption: "从 (1, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (0, 3)"}
+    caption: "从 (0, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (0, 2)"}
+    caption: "扫描到 (0, 2)：rows[0]、cols[2]、dg[2]、udg[2] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c02, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c33: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 1 0 0 0 1 0", p_udg: "udg   0 0 1 0 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c31: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  0 1 1 0", p_dg: "dg    0 0 1 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c30: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  1 0 1 0", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 1", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c23]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c23: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 1 0 0 1 0 0", p_udg: "udg   0 0 1 1 0 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "扫描到 (2, 3)：rows[2]、cols[3]、dg[5]、udg[3] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c02, c23, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c23: "Q", c31: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  0 1 1 1", p_dg: "dg    0 0 1 0 1 1 0 0", p_udg: "udg   0 0 1 1 0 0 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02, c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c23: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 1 0 0 1 0 0", p_udg: "udg   0 0 1 1 0 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c23, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c23: "Q", c30: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  1 0 1 1", p_dg: "dg    0 0 1 1 0 1 0 0", p_udg: "udg   0 0 1 1 0 0 0 1", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02, c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c23: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 0 1 1", p_dg: "dg    0 0 1 0 0 1 0 0", p_udg: "udg   0 0 1 1 0 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c02]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "从 (2, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c21]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c21: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 1 1 0", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "扫描到 (2, 1)：rows[2]、cols[1]、dg[3]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c02, c21, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c21: "Q", c33: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  0 1 1 1", p_dg: "dg    0 0 1 1 0 0 1 0", p_udg: "udg   0 0 1 0 1 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02, c21]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c21: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 1 1 0", p_dg: "dg    0 0 1 1 0 0 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c02]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "从 (2, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c10]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 1 0", p_dg: "dg    0 1 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (1, 0)"}
+    caption: "扫描到 (1, 0)：rows[1]、cols[0]、dg[1]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c02, c10, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", c33: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  1 0 1 1", p_dg: "dg    0 1 1 0 0 0 1 0", p_udg: "udg   0 0 1 0 1 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02, c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 1 0", p_dg: "dg    0 1 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c10, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", c31: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  1 1 1 0", p_dg: "dg    0 1 1 0 1 0 0 0", p_udg: "udg   0 0 1 0 0 1 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c02, c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 1 0", p_dg: "dg    0 1 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c02, c10, c23]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", c23: "Q", p_rows: "rows  1 1 1 0", p_cols: "cols  1 0 1 1", p_dg: "dg    0 1 1 0 0 1 0 0", p_udg: "udg   0 0 1 1 0 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "扫描到 (2, 3)：rows[2]、cols[3]、dg[5]、udg[3] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c02, c10, c23, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", c23: "Q", c31: "Q", p_rows: "rows  1 1 1 1", p_cols: "cols  1 1 1 1", p_dg: "dg    0 1 1 0 1 1 0 0", p_udg: "udg   0 0 1 1 0 1 1 0", p_s: "已放皇后 s = 4", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 4 个皇后，四条线一起置 1。"
+  - line: 13
+    focus: [c02, c10, c23, c31]
+    tone: ok
+    duration: 1900
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", c23: "Q", c31: "Q", p_rows: "rows  1 1 1 1", p_cols: "cols  1 1 1 1", p_dg: "dg    0 1 1 0 1 1 0 0", p_udg: "udg   0 0 1 1 0 1 1 0", p_s: "已放皇后 s = 4", p_xy: "当前格子 (x, y) = (4, 0)"}
+    caption: "x == n（越界）且 s == n：四个皇后各占一行一列、两条斜线也互不相交 —— 第 1 组解，输出棋盘。"
+  - line: 30
+    focus: [c02, c10, c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", c23: "Q", p_rows: "rows  1 1 1 0", p_cols: "cols  1 0 1 1", p_dg: "dg    0 1 1 0 0 1 0 0", p_udg: "udg   0 0 1 1 0 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c02, c10]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", c10: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 1 0", p_dg: "dg    0 1 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "从 (2, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c02]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c02: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 0 1 0", p_dg: "dg    0 0 1 0 0 0 0 0", p_udg: "udg   0 0 1 0 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 0)"}
+    caption: "从 (1, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (0, 2)"}
+    caption: "从 (0, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (0, 1)"}
+    caption: "扫描到 (0, 1)：rows[0]、cols[1]、dg[1]、udg[3] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c01, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c33: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  0 1 0 1", p_dg: "dg    0 1 0 0 0 0 1 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c32: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  0 1 1 0", p_dg: "dg    0 1 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 0 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c30: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  1 1 0 0", p_dg: "dg    0 1 0 1 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 1", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c22]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c22: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 1 1 0", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "扫描到 (2, 2)：rows[2]、cols[2]、dg[4]、udg[4] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c01, c22, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c22: "Q", c30: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  1 1 1 0", p_dg: "dg    0 1 0 1 1 0 0 0", p_udg: "udg   0 0 0 1 1 0 0 1", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01, c22]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c22: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  0 1 1 0", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c01]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 2)"}
+    caption: "从 (2, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c20]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c20: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 1 0 0", p_dg: "dg    0 1 1 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "扫描到 (2, 0)：rows[2]、cols[0]、dg[2]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c01, c20, c33]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c20: "Q", c33: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  1 1 0 1", p_dg: "dg    0 1 1 0 0 0 1 0", p_udg: "udg   0 0 0 1 1 0 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "扫描到 (3, 3)：rows[3]、cols[3]、dg[6]、udg[4] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01, c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c20: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 1 0 0", p_dg: "dg    0 1 1 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 3)"}
+    caption: "从 (3, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c20, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c20: "Q", c32: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  1 1 1 0", p_dg: "dg    0 1 1 0 0 1 0 0", p_udg: "udg   0 0 0 1 0 1 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01, c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c20: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 1 0 0", p_dg: "dg    0 1 1 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c01]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "从 (2, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c13]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 1 1 0 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (1, 3)"}
+    caption: "扫描到 (1, 3)：rows[1]、cols[3]、dg[4]、udg[2] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c01, c13, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", c32: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  0 1 1 1", p_dg: "dg    0 1 0 0 1 1 0 0", p_udg: "udg   0 0 1 1 0 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01, c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 1 1 0 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c13, c30]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", c30: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  1 1 0 1", p_dg: "dg    0 1 0 1 1 0 0 0", p_udg: "udg   0 0 1 1 0 0 0 1", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "扫描到 (3, 0)：rows[3]、cols[0]、dg[3]、udg[7] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c01, c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 1 1 0 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 0)"}
+    caption: "从 (3, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c01, c13, c20]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", c20: "Q", p_rows: "rows  1 1 1 0", p_cols: "cols  1 1 0 1", p_dg: "dg    0 1 1 0 1 0 0 0", p_udg: "udg   0 0 1 1 0 0 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "扫描到 (2, 0)：rows[2]、cols[0]、dg[2]、udg[6] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c01, c13, c20, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", c20: "Q", c32: "Q", p_rows: "rows  1 1 1 1", p_cols: "cols  1 1 1 1", p_dg: "dg    0 1 1 0 1 1 0 0", p_udg: "udg   0 0 1 1 0 1 1 0", p_s: "已放皇后 s = 4", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 4 个皇后，四条线一起置 1。"
+  - line: 13
+    focus: [c01, c13, c20, c32]
+    tone: ok
+    duration: 1900
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", c20: "Q", c32: "Q", p_rows: "rows  1 1 1 1", p_cols: "cols  1 1 1 1", p_dg: "dg    0 1 1 0 1 1 0 0", p_udg: "udg   0 0 1 1 0 1 1 0", p_s: "已放皇后 s = 4", p_xy: "当前格子 (x, y) = (4, 0)"}
+    caption: "x == n（越界）且 s == n：四个皇后各占一行一列、两条斜线也互不相交 —— 第 2 组解，输出棋盘。"
+  - line: 30
+    focus: [c01, c13, c20]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", c20: "Q", p_rows: "rows  1 1 1 0", p_cols: "cols  1 1 0 1", p_dg: "dg    0 1 1 0 1 0 0 0", p_udg: "udg   0 0 1 1 0 0 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c01, c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", c13: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  0 1 0 1", p_dg: "dg    0 1 0 0 1 0 0 0", p_udg: "udg   0 0 1 1 0 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 0)"}
+    caption: "从 (2, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c01]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c01: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  0 1 0 0", p_dg: "dg    0 1 0 0 0 0 0 0", p_udg: "udg   0 0 0 1 0 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 3)"}
+    caption: "从 (1, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (0, 1)"}
+    caption: "从 (0, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c00]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    1 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (0, 0)"}
+    caption: "扫描到 (0, 0)：rows[0]、cols[0]、dg[0]、udg[4] 全为 0，这个格子安全 —— 放第 1 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c00, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c32: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  1 0 1 0", p_dg: "dg    1 0 0 0 0 1 0 0", p_udg: "udg   0 0 0 0 1 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c00]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    1 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c00, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c31: "Q", p_rows: "rows  1 0 0 1", p_cols: "cols  1 1 0 0", p_dg: "dg    1 0 0 0 1 0 0 0", p_udg: "udg   0 0 0 0 1 0 1 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c00]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    1 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c00, c23]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c23: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    1 0 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "扫描到 (2, 3)：rows[2]、cols[3]、dg[5]、udg[3] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c00, c23, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c23: "Q", c31: "Q", p_rows: "rows  1 0 1 1", p_cols: "cols  1 1 0 1", p_dg: "dg    1 0 0 0 1 1 0 0", p_udg: "udg   0 0 0 1 1 0 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c00, c23]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c23: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 0 0 1", p_dg: "dg    1 0 0 0 0 1 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c00]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    1 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 3)"}
+    caption: "从 (2, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c00, c21]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c21: "Q", p_rows: "rows  1 0 1 0", p_cols: "cols  1 1 0 0", p_dg: "dg    1 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 0 1 1 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "扫描到 (2, 1)：rows[2]、cols[1]、dg[3]、udg[5] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c00]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    1 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "从 (2, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c00, c13]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c13: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 0 1", p_dg: "dg    1 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (1, 3)"}
+    caption: "扫描到 (1, 3)：rows[1]、cols[3]、dg[4]、udg[2] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c00, c13, c32]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c13: "Q", c32: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  1 0 1 1", p_dg: "dg    1 0 0 0 1 1 0 0", p_udg: "udg   0 0 1 0 1 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "扫描到 (3, 2)：rows[3]、cols[2]、dg[5]、udg[5] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c00, c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c13: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 0 1", p_dg: "dg    1 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 2)"}
+    caption: "从 (3, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c00, c13, c21]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c13: "Q", c21: "Q", p_rows: "rows  1 1 1 0", p_cols: "cols  1 1 0 1", p_dg: "dg    1 0 0 1 1 0 0 0", p_udg: "udg   0 0 1 0 1 1 0 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "扫描到 (2, 1)：rows[2]、cols[1]、dg[3]、udg[5] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c00, c13]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c13: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 0 1", p_dg: "dg    1 0 0 0 1 0 0 0", p_udg: "udg   0 0 1 0 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (2, 1)"}
+    caption: "从 (2, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c00]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    1 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 3)"}
+    caption: "从 (1, 3) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 26
+    focus: [c00, c12]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c12: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 1 0", p_dg: "dg    1 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (1, 2)"}
+    caption: "扫描到 (1, 2)：rows[1]、cols[2]、dg[3]、udg[3] 全为 0，这个格子安全 —— 放第 2 个皇后，四条线一起置 1。"
+  - line: 26
+    focus: [c00, c12, c31]
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c12: "Q", c31: "Q", p_rows: "rows  1 1 0 1", p_cols: "cols  1 1 1 0", p_dg: "dg    1 0 0 1 1 0 0 0", p_udg: "udg   0 0 0 1 1 0 1 0", p_s: "已放皇后 s = 3", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "扫描到 (3, 1)：rows[3]、cols[1]、dg[4]、udg[6] 全为 0，这个格子安全 —— 放第 3 个皇后，四条线一起置 1。"
+  - line: 30
+    focus: [c00, c12]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", c12: "Q", p_rows: "rows  1 1 0 0", p_cols: "cols  1 0 1 0", p_dg: "dg    1 0 0 1 0 0 0 0", p_udg: "udg   0 0 0 1 1 0 0 0", p_s: "已放皇后 s = 2", p_xy: "当前格子 (x, y) = (3, 1)"}
+    caption: "从 (3, 1) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: [c00]
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {c00: "Q", p_rows: "rows  1 0 0 0", p_cols: "cols  1 0 0 0", p_dg: "dg    1 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 1 0 0 0", p_s: "已放皇后 s = 1", p_xy: "当前格子 (x, y) = (1, 2)"}
+    caption: "从 (1, 2) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 30
+    focus: []
+    tone: warn
+    duration: 800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (0, 0)"}
+    caption: "从 (0, 0) 往后的分支都试完了：把皇后拿掉，rows/cols/dg/udg 复位 —— 这就是回溯，退回来换下一个格子。"
+  - line: 15
+    focus: []
+    tone: ok
+    duration: 1800
+    camera: {x: 0, y: 0, width: 700, height: 420}
+    set: {p_rows: "rows  0 0 0 0", p_cols: "cols  0 0 0 0", p_dg: "dg    0 0 0 0 0 0 0 0", p_udg: "udg   0 0 0 0 0 0 0 0", p_s: "已放皇后 s = 0", p_xy: "当前格子 (x, y) = (0, 0)"}
+    caption: "全部格子都扫完了，4 皇后一共 2 组解。"

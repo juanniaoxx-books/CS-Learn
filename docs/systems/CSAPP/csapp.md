@@ -1,19 +1,7 @@
----
-title: "Computer System: A Programmer's Perspective"
----
-
 !!! tip "CSAPP · Computer Systems: A Programmer's Perspective (3rd Edition)"
-    *Bryant & O'Hallaron · 12 章正文 + 7 个核心实验（Arch / Perf 两个选做）*
-
-    这门课的主线是**读一章、写一章、用一个实验验收**：每一块知识都配一个 lab，做不出来通常说明那一节还没读懂。
-    自学者不需要 CMU 的 Autolab 账号——官方给每个实验都提供了 self-study handout，本地的 `btest` / `mdriver` / `tsh` 就能自评。
-
-    官方材料：[教材主页](https://csapp.cs.cmu.edu/) ｜ [实验与 handout 下载](https://csapp.cs.cmu.edu/3e/labs.html) ｜ [学生站点（代码示例 / 勘误）](https://csapp.cs.cmu.edu/3e/students.html) ｜ [CMU 15-213 日程](https://www.cs.cmu.edu/~213/schedule.html)
+    官方材料：[教材主页](https://csapp.cs.cmu.edu/)
 
 ## 日程安排 {#schedule}
-
-按 **10 周 / 70 天** 排，每个阶段的最后一天是验收日。天数是预算不是死线：一章读不完就顺延，但**别跳过验收**——那是后面实验的地基。
-
 :::weeks
 ### 阶段 0 起步
 Day 1-2 · 验收：跑通工具链，讲清 hello 的一生
@@ -153,9 +141,6 @@ Day 69-70 · 验收：一页图讲 15 分钟
 :::
 
 ## 学习单元打卡 {#checkin}
-
-一个「单元」≈ 2–4 天，等于上面一个阶段里的一块知识或一个实验，**不再按小节拆**。点 ❌ 即可标记完成，状态存在浏览器本地；折叠头会显示 `(已完成 / 总数)`。
-
 ```checklist
 title: "阶段 0 · 起步"
 icon: "🌱"
@@ -334,23 +319,3 @@ items:
     icon: "📝"
     status: todo
 ```
-## 实验一览 {#labs}
-
-| 实验 | 对应章节 | 难度 / 投入 | 写什么 | 材料 |
-| --- | --- | --- | --- | --- |
-| Data Lab | Ch.2 | ★★ · 2–3 天 | 用受限 C 实现位运算、补码与浮点函数 | <a href="https://csapp.cs.cmu.edu/3e/datalab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/datalab-handout.tar">handout</a> |
-| Bomb Lab | Ch.3.1–3.9 | ★★★ · 3 天 | gdb 逆向二进制，找出 6 个 phase 的输入 | <a href="https://csapp.cs.cmu.edu/3e/bomblab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/bomb.tar">self-study bomb</a> |
-| Attack Lab | Ch.3.10 | ★★★★ · 2–3 天 | 栈溢出代码注入 + 返回导向编程（ROP） | <a href="https://csapp.cs.cmu.edu/3e/attacklab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/target1.tar">targets</a> |
-| Arch Lab（选做） | Ch.4 | ★★★★ · 3–5 天 | 写 Y86-64 汇编，优化 ncopy，改流水线 | <a href="https://csapp.cs.cmu.edu/3e/archlab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/archlab-handout.tar">handout</a> |
-| Perf Lab（选做） | Ch.5 | ★★★ · 2–3 天 | 优化卷积 / 转置内核，压到目标 CPE | <a href="https://csapp.cs.cmu.edu/3e/perflab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/perflab-handout.tar">handout</a> |
-| Cache Lab | Ch.6 | ★★★★ · 3–4 天 | LRU 缓存模拟器 + 矩阵转置优化 | <a href="https://csapp.cs.cmu.edu/3e/cachelab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/cachelab-handout.tar">handout</a> |
-| Shell Lab | Ch.8 | ★★★★ · 3 天 | 带作业控制的 shell：fork / exec / 信号 | <a href="https://csapp.cs.cmu.edu/3e/shlab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/shlab-handout.tar">handout</a> |
-| Malloc Lab | Ch.9.9 | ★★★★★ · 4–5 天 | 实现 malloc / free / realloc 并调优 | <a href="https://csapp.cs.cmu.edu/3e/malloclab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/malloclab-handout.tar">handout</a> |
-| Proxy Lab | Ch.10–12 | ★★★★★ · 4–5 天 | 并发 + 缓存的 HTTP 代理 | <a href="https://csapp.cs.cmu.edu/3e/proxylab.pdf">writeup</a> · <a href="https://csapp.cs.cmu.edu/3e/proxylab-handout.tar">handout</a> |
-
-## 参考资源 {#resources}
-
-- **教材**：Bryant & O'Hallaron, *Computer Systems: A Programmer's Perspective*, 3rd Ed.；中文版《深入理解计算机系统》（第 3 版）。3e 以 x86-64 为主线，实验也全部改为 64 位，尽量用 3e。
-- **官方**：[教材主页](https://csapp.cs.cmu.edu/) · [3e 学生站点](https://csapp.cs.cmu.edu/3e/students.html)（代码示例、勘误、handout） · [实验页](https://csapp.cs.cmu.edu/3e/labs.html)
-- **课程**：[CMU 15-213 日程](https://www.cs.cmu.edu/~213/schedule.html)，与本书同源，可按讲次对照阅读顺序。
-- **工具**：`gcc` / `objdump` / `readelf` / `nm` / `gdb` / `valgrind` / `perf`。实验一律在 64 位 Linux 上做（WSL2、Docker 或虚拟机均可）。

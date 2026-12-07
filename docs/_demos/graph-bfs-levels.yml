@@ -1,0 +1,169 @@
+view: board
+title: 图中点的层次 · BFS 求最短路
+meta: AcWing 847 · C++ · n = 6 · 答案 3
+lang: cpp
+zoom: false
+canvas: {width: 700, height: 384}
+code: |
+  int bfs() {
+      memset(d, -1, sizeof d);
+      int hh = 0, tt = -1;
+      d[1] = 0;
+      q[++tt] = 1;
+  
+      while(hh <= tt) {
+          int t = q[hh++];
+  
+          for(int i = h[t]; i != -1; i = ne[i]) {
+              int j = e[i];
+              if (d[j] == -1) d[j] = d[t] + 1, q[++tt] = j;
+          }
+      }
+  
+      return d[n];
+  }
+elements:
+  - {type: "label", id: "graph_title", x: 30, y: 34, size: 13, label: "有向图（1 号点是起点）"}
+  - {type: "box", id: "n1", x: 46.0, y: 60.0, width: 48.0, height: 40.0, label: "1"}
+  - {type: "box", id: "n2", x: 196.0, y: 60.0, width: 48.0, height: 40.0, label: "2"}
+  - {type: "box", id: "n3", x: 46.0, y: 180.0, width: 48.0, height: 40.0, label: "3"}
+  - {type: "box", id: "n4", x: 196.0, y: 180.0, width: 48.0, height: 40.0, label: "4"}
+  - {type: "box", id: "n5", x: 196.0, y: 300.0, width: 48.0, height: 40.0, label: "5"}
+  - {type: "box", id: "n6", x: 46.0, y: 300.0, width: 48.0, height: 40.0, label: "6"}
+  - {type: "arrow", id: "e12", from: {id: n1, side: right}, to: {id: n2, side: left}}
+  - {type: "arrow", id: "e13", from: {id: n1, side: bottom}, to: {id: n3, side: top}}
+  - {type: "arrow", id: "e24", from: {id: n2, side: bottom}, to: {id: n4, side: top}}
+  - {type: "arrow", id: "e34", from: {id: n3, side: right}, to: {id: n4, side: left}}
+  - {type: "arrow", id: "e35", from: {id: n3, side: bottom}, to: {id: n5, side: top}}
+  - {type: "arrow", id: "e45", from: {id: n4, side: bottom}, to: {id: n5, side: top}}
+  - {type: "arrow", id: "e56", from: {id: n5, side: left}, to: {id: n6, side: right}}
+  - {type: "label", id: "d_title", x: 320.0, y: 52, size: 12, label: "d[]：到 1 号点的最短距离（-1 = 没访问过）"}
+  - {type: "label", id: "didx1", x: 340.0, y: 74, size: 10, label: "1"}
+  - {type: "box", id: "d1", x: 320.0, y: 80.0, width: 50.0, height: 40.0, label: "-1"}
+  - {type: "label", id: "didx2", x: 396.0, y: 74, size: 10, label: "2"}
+  - {type: "box", id: "d2", x: 376.0, y: 80.0, width: 50.0, height: 40.0, label: "-1"}
+  - {type: "label", id: "didx3", x: 452.0, y: 74, size: 10, label: "3"}
+  - {type: "box", id: "d3", x: 432.0, y: 80.0, width: 50.0, height: 40.0, label: "-1"}
+  - {type: "label", id: "didx4", x: 508.0, y: 74, size: 10, label: "4"}
+  - {type: "box", id: "d4", x: 488.0, y: 80.0, width: 50.0, height: 40.0, label: "-1"}
+  - {type: "label", id: "didx5", x: 564.0, y: 74, size: 10, label: "5"}
+  - {type: "box", id: "d5", x: 544.0, y: 80.0, width: 50.0, height: 40.0, label: "-1"}
+  - {type: "label", id: "didx6", x: 620.0, y: 74, size: 10, label: "6"}
+  - {type: "box", id: "d6", x: 600.0, y: 80.0, width: 50.0, height: 40.0, label: "-1"}
+  - {type: "label", id: "q_title", x: 320.0, y: 182, size: 12, label: "队列 q（左 = 队头 hh，右 = 队尾 tt）"}
+  - {type: "box", id: "q0", x: 320.0, y: 210.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q1", x: 376.0, y: 210.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q2", x: 432.0, y: 210.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q3", x: 488.0, y: 210.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q4", x: 544.0, y: 210.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "box", id: "q5", x: 600.0, y: 210.0, width: 50.0, height: 40.0, label: ""}
+  - {type: "label", id: "p_ht", x: 320.0, y: 286, size: 12, label: "hh = 0, tt = -1（空队列）"}
+  - {type: "label", id: "p_t", x: 320.0, y: 312, size: 12, label: "t = —"}
+  - {type: "label", id: "legend", x: 30, y: 366, size: 12, label: "蓝框 = 正在处理的节点 · 一起点亮的格子 = 这一帧刚被改动"}
+frames:
+  - line: 2
+    focus: []
+    duration: 2200
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "-1", d2: "-1", d3: "-1", d4: "-1", d5: "-1", d6: "-1", q0: "", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 0, tt = -1（队列里 0 个）", p_t: "t = —"}
+    caption: "6 个点、7 条有向边。先把 d[] 全部置成 -1（没访问过），起点 1 的距离是 0。"
+  - line: 4
+    focus: [n1, d1, q0]
+    duration: 1900
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "-1", d3: "-1", d4: "-1", d5: "-1", d6: "-1", q0: "1", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 0, tt = 0（队列里 1 个）", p_t: "t = —"}
+    caption: "d[1] = 0 表示「离起点 0 步」；同时把 1 压进队列，BFS 从队头一个一个取。"
+  - line: 8
+    focus: [n1]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "-1", d3: "-1", d4: "-1", d5: "-1", d6: "-1", q0: "", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 1, tt = 0（队列里 0 个）", p_t: "t = 1"}
+    caption: "出队 t = 1（hh 走到 1）。接下来扫它的所有出边：3、2。"
+  - line: 12
+    focus: [n3, d3, q0]
+    duration: 1500
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "-1", d3: "1", d4: "-1", d5: "-1", d6: "-1", q0: "3", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 1, tt = 1（队列里 1 个）", p_t: "t = 1"}
+    caption: "邻居 3 还是 -1：d[3] = d[1] + 1 = 1，然后入队。BFS 第一次碰到它，拿到的就是最短路。"
+  - line: 12
+    focus: [n2, d2, q1]
+    duration: 1500
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "-1", d5: "-1", d6: "-1", q0: "3", q1: "2", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 1, tt = 2（队列里 2 个）", p_t: "t = 1"}
+    caption: "邻居 2 还是 -1：d[2] = d[1] + 1 = 1，然后入队。BFS 第一次碰到它，拿到的就是最短路。"
+  - line: 8
+    focus: [n3]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "-1", d5: "-1", d6: "-1", q0: "2", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 2, tt = 2（队列里 1 个）", p_t: "t = 3"}
+    caption: "出队 t = 3（hh 走到 2）。接下来扫它的所有出边：5、4。"
+  - line: 12
+    focus: [n5, d5, q1]
+    duration: 1500
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "-1", d5: "2", d6: "-1", q0: "2", q1: "5", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 2, tt = 3（队列里 2 个）", p_t: "t = 3"}
+    caption: "邻居 5 还是 -1：d[5] = d[3] + 1 = 2，然后入队。BFS 第一次碰到它，拿到的就是最短路。"
+  - line: 12
+    focus: [n4, d4, q2]
+    duration: 1500
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "-1", q0: "2", q1: "5", q2: "4", q3: "", q4: "", q5: "", p_ht: "hh = 2, tt = 4（队列里 3 个）", p_t: "t = 3"}
+    caption: "邻居 4 还是 -1：d[4] = d[3] + 1 = 2，然后入队。BFS 第一次碰到它，拿到的就是最短路。"
+  - line: 8
+    focus: [n2]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "-1", q0: "5", q1: "4", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 3, tt = 4（队列里 2 个）", p_t: "t = 2"}
+    caption: "出队 t = 2（hh 走到 3）。接下来扫它的所有出边：4。"
+  - line: 8
+    focus: [n2]
+    tone: warn
+    duration: 1300
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "-1", q0: "5", q1: "4", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 3, tt = 4（队列里 2 个）", p_t: "t = 2"}
+    caption: "t = 2 的邻居 4 都已经有值了，全部跳过，队列不变 —— 这正是 BFS 不会重复入队的原因。"
+  - line: 8
+    focus: [n5]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "-1", q0: "4", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 4, tt = 4（队列里 1 个）", p_t: "t = 5"}
+    caption: "出队 t = 5（hh 走到 4）。接下来扫它的所有出边：6。"
+  - line: 12
+    focus: [n6, d6, q1]
+    duration: 1500
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "3", q0: "4", q1: "6", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 4, tt = 5（队列里 2 个）", p_t: "t = 5"}
+    caption: "邻居 6 还是 -1：d[6] = d[5] + 1 = 3，然后入队。BFS 第一次碰到它，拿到的就是最短路。"
+  - line: 8
+    focus: [n4]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "3", q0: "6", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 5, tt = 5（队列里 1 个）", p_t: "t = 4"}
+    caption: "出队 t = 4（hh 走到 5）。接下来扫它的所有出边：5。"
+  - line: 8
+    focus: [n4]
+    tone: warn
+    duration: 1300
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "3", q0: "6", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 5, tt = 5（队列里 1 个）", p_t: "t = 4"}
+    caption: "t = 4 的邻居 5 都已经有值了，全部跳过，队列不变 —— 这正是 BFS 不会重复入队的原因。"
+  - line: 8
+    focus: [n6]
+    duration: 1400
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "3", q0: "", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 6, tt = 5（队列里 0 个）", p_t: "t = 6"}
+    caption: "出队 t = 6（hh 走到 6）。接下来扫它的所有出边：没有出边。"
+  - line: 8
+    focus: [n6]
+    tone: warn
+    duration: 1300
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "3", q0: "", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 6, tt = 5（队列里 0 个）", p_t: "t = 6"}
+    caption: "t = 6 的邻居 （无） 都已经有值了，全部跳过，队列不变 —— 这正是 BFS 不会重复入队的原因。"
+  - line: 16
+    focus: [n6, d6]
+    tone: ok
+    duration: 2400
+    camera: {x: 0, y: 0, width: 700, height: 384}
+    set: {d1: "0", d2: "1", d3: "1", d4: "2", d5: "2", d6: "3", q0: "", q1: "", q2: "", q3: "", q4: "", q5: "", p_ht: "hh = 6, tt = 5（队列里 0 个）", p_t: "t = —"}
+    caption: "队列空，搜索结束：d[6] = 3。这就是 1 到 6 的最短边数（走不到的话会是 -1）。"

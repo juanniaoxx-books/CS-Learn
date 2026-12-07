@@ -1,0 +1,86 @@
+view: board
+title: "0/1 背包 · 二维 DP 填表"
+meta: "4 件物品 · 容量 5 · 27 步"
+canvas: {width: 760, height: 500}
+zoom: false
+elements:
+  - {type: group, id: grid, x: 155, y: 75, width: 492, height: 300, dashed: true, label: "f[i][j]：前 i 件物品、容量 j 的最大价值"}
+  - {type: label, id: col_0, x: 194, y: 96, size: 13, label: "j=0"}
+  - {type: label, id: col_1, x: 272, y: 96, size: 13, label: "j=1"}
+  - {type: label, id: col_2, x: 350, y: 96, size: 13, label: "j=2"}
+  - {type: label, id: col_3, x: 428, y: 96, size: 13, label: "j=3"}
+  - {type: label, id: col_4, x: 506, y: 96, size: 13, label: "j=4"}
+  - {type: label, id: col_5, x: 584, y: 96, size: 13, label: "j=5"}
+  - {type: label, id: cap_label, x: 470, y: 58, size: 14, label: "容量 j →"}
+  - {type: label, id: item_label, x: 30, y: 78, size: 14, label: "物品 i ↓"}
+  - {type: label, id: row_0_name, x: 130, y: 135, size: 13, label: "i=0"}
+  - {type: label, id: row_0_info, x: 35, y: 135, size: 12, label: "空"}
+  - {type: label, id: row_1_name, x: 130, y: 183, size: 13, label: "i=1"}
+  - {type: label, id: row_1_info, x: 35, y: 183, size: 12, label: "v=1,w=2"}
+  - {type: label, id: row_2_name, x: 130, y: 231, size: 13, label: "i=2"}
+  - {type: label, id: row_2_info, x: 35, y: 231, size: 12, label: "v=2,w=5"}
+  - {type: label, id: row_3_name, x: 130, y: 279, size: 13, label: "i=3"}
+  - {type: label, id: row_3_info, x: 35, y: 279, size: 12, label: "v=3,w=6"}
+  - {type: label, id: row_4_name, x: 130, y: 327, size: 13, label: "i=4"}
+  - {type: label, id: row_4_info, x: 35, y: 327, size: 12, label: "v=4,w=9"}
+  - {type: box, id: f_0_0, x: 170, y: 110, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_0_1, x: 248, y: 110, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_0_2, x: 326, y: 110, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_0_3, x: 404, y: 110, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_0_4, x: 482, y: 110, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_0_5, x: 560, y: 110, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_1_0, x: 170, y: 158, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_1_1, x: 248, y: 158, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_1_2, x: 326, y: 158, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_1_3, x: 404, y: 158, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_1_4, x: 482, y: 158, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_1_5, x: 560, y: 158, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_2_0, x: 170, y: 206, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_2_1, x: 248, y: 206, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_2_2, x: 326, y: 206, width: 72, height: 42, label: "5"}
+  - {type: box, id: f_2_3, x: 404, y: 206, width: 72, height: 42, label: "7"}
+  - {type: box, id: f_2_4, x: 482, y: 206, width: 72, height: 42, label: "7"}
+  - {type: box, id: f_2_5, x: 560, y: 206, width: 72, height: 42, label: "7"}
+  - {type: box, id: f_3_0, x: 170, y: 254, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_3_1, x: 248, y: 254, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_3_2, x: 326, y: 254, width: 72, height: 42, label: "5"}
+  - {type: box, id: f_3_3, x: 404, y: 254, width: 72, height: 42, label: "7"}
+  - {type: box, id: f_3_4, x: 482, y: 254, width: 72, height: 42, label: "8"}
+  - {type: box, id: f_3_5, x: 560, y: 254, width: 72, height: 42, label: "11"}
+  - {type: box, id: f_4_0, x: 170, y: 302, width: 72, height: 42, label: "0"}
+  - {type: box, id: f_4_1, x: 248, y: 302, width: 72, height: 42, label: "2"}
+  - {type: box, id: f_4_2, x: 326, y: 302, width: 72, height: 42, label: "5"}
+  - {type: box, id: f_4_3, x: 404, y: 302, width: 72, height: 42, label: "7"}
+  - {type: box, id: f_4_4, x: 482, y: 302, width: 72, height: 42, label: "9"}
+  - {type: box, id: f_4_5, x: 560, y: 302, width: 72, height: 42, label: "11"}
+  - {type: label, id: legend1, x: 170, y: 420, size: 13, label: "蓝框：当前 f[i][j] 与它依赖的状态"}
+  - {type: label, id: legend2, x: 170, y: 450, size: 13, label: "f[i][j] = max( f[i-1][j], f[i-1][j-v[i]] + w[i] )"}
+  - {type: label, id: legend3, x: 170, y: 475, size: 12, label: "每一帧只计算一个格子；整张表按 100% 显示"}
+frames:
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, caption: "先看整张表：行 i 表示前 i 件物品，列 j 表示容量；答案是右下角的 f[4][5]。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_0_0, f_0_1, f_0_2, f_0_3, f_0_4, f_0_5], caption: "没有物品时，整行都是 0：f[0][j] = 0。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_1_0, f_0_0], caption: "i=1, j=0：j < v[1]=1，第 1 件装不下，直接继承上一行：f[1][0] = f[0][0] = 0。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_1_1, f_0_1, f_0_0], caption: "i=1, j=1：不选 = f[0][1] = 0；选 = f[0][0] + w[1]=0+2=2；取 max = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_1_2, f_0_2, f_0_1], caption: "i=1, j=2：不选 = f[0][2] = 0；选 = f[0][1] + w[1]=0+2=2；取 max = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_1_3, f_0_3, f_0_2], caption: "i=1, j=3：不选 = f[0][3] = 0；选 = f[0][2] + w[1]=0+2=2；取 max = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_1_4, f_0_4, f_0_3], caption: "i=1, j=4：不选 = f[0][4] = 0；选 = f[0][3] + w[1]=0+2=2；取 max = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_1_5, f_0_5, f_0_4], caption: "i=1, j=5：不选 = f[0][5] = 0；选 = f[0][4] + w[1]=0+2=2；取 max = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_2_0, f_1_0], caption: "i=2, j=0：j < v[2]=2，第 2 件装不下，直接继承上一行：f[2][0] = f[1][0] = 0。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_2_1, f_1_1], caption: "i=2, j=1：j < v[2]=2，第 2 件装不下，直接继承上一行：f[2][1] = f[1][1] = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_2_2, f_1_2, f_1_0], caption: "i=2, j=2：不选 = f[1][2] = 2；选 = f[1][0] + w[2]=0+5=5；取 max = 5。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_2_3, f_1_3, f_1_1], caption: "i=2, j=3：不选 = f[1][3] = 2；选 = f[1][1] + w[2]=2+5=7；取 max = 7。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_2_4, f_1_4, f_1_2], caption: "i=2, j=4：不选 = f[1][4] = 2；选 = f[1][2] + w[2]=2+5=7；取 max = 7。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_2_5, f_1_5, f_1_3], caption: "i=2, j=5：不选 = f[1][5] = 2；选 = f[1][3] + w[2]=2+5=7；取 max = 7。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_3_0, f_2_0], caption: "i=3, j=0：j < v[3]=3，第 3 件装不下，直接继承上一行：f[3][0] = f[2][0] = 0。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_3_1, f_2_1], caption: "i=3, j=1：j < v[3]=3，第 3 件装不下，直接继承上一行：f[3][1] = f[2][1] = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_3_2, f_2_2], caption: "i=3, j=2：j < v[3]=3，第 3 件装不下，直接继承上一行：f[3][2] = f[2][2] = 5。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_3_3, f_2_3, f_2_0], caption: "i=3, j=3：不选 = f[2][3] = 7；选 = f[2][0] + w[3]=0+6=6；取 max = 7。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_3_4, f_2_4, f_2_1], caption: "i=3, j=4：不选 = f[2][4] = 7；选 = f[2][1] + w[3]=2+6=8；取 max = 8。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_3_5, f_2_5, f_2_2], caption: "i=3, j=5：不选 = f[2][5] = 7；选 = f[2][2] + w[3]=5+6=11；取 max = 11。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_4_0, f_3_0], caption: "i=4, j=0：j < v[4]=4，第 4 件装不下，直接继承上一行：f[4][0] = f[3][0] = 0。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_4_1, f_3_1], caption: "i=4, j=1：j < v[4]=4，第 4 件装不下，直接继承上一行：f[4][1] = f[3][1] = 2。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_4_2, f_3_2], caption: "i=4, j=2：j < v[4]=4，第 4 件装不下，直接继承上一行：f[4][2] = f[3][2] = 5。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_4_3, f_3_3], caption: "i=4, j=3：j < v[4]=4，第 4 件装不下，直接继承上一行：f[4][3] = f[3][3] = 7。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_4_4, f_3_4, f_3_0], caption: "i=4, j=4：不选 = f[3][4] = 8；选 = f[3][0] + w[4]=0+9=9；取 max = 9。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_4_5, f_3_5, f_3_1], caption: "i=4, j=5：不选 = f[3][5] = 11；选 = f[3][1] + w[4]=2+9=11；取 max = 11。"}
+  - {camera: {x: 0, y: 0, width: 760, height: 500}, focus: [f_4_5], caption: "答案 f[4][5] = 11。两种最优选择：物品 2+3（体积 2+3=5，价值 5+6=11），或物品 1+4（体积 1+4=5，价值 2+9=11）。", tone: ok}
