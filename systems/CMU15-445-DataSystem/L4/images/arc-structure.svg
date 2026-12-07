@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="arcTitle arcDesc">
+  <title id="arcTitle">ARC 的四条链表结构</title>
+  <desc id="arcDesc">T1 与 T2 是缓存中的两条 LRU 链表，B1 与 B2 是只保存页号的幽灵链表；p 是 T1 的目标大小。</desc>
+  <rect width="1000" height="620" fill="#ffffff"/>
+
+  <!-- cache region -->
+  <rect x="70" y="70" width="720" height="270" rx="16" fill="#fbfcff" stroke="#2f6df6" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <text x="70" y="52" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="19" font-weight="600" fill="#2f6df6">缓存 c 页 · 存放真实数据</text>
+
+  <!-- T1 -->
+  <rect x="100" y="115" width="300" height="180" rx="12" fill="#eff4ff" stroke="#2f6df6" stroke-width="1.8"/>
+  <text x="250" y="152" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="32" font-weight="700" fill="#1f3f8f">T1</text>
+  <text x="250" y="176" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" fill="#475569">最近只被看到过一次</text>
+  <text x="122" y="214" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">MRU</text>
+  <text x="378" y="214" text-anchor="end" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">LRU</text>
+  <line x1="140" y1="230" x2="360" y2="230" stroke="#2f6df6" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <text x="250" y="262" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">新页总是从这里进入</text>
+
+  <!-- T2 -->
+  <rect x="460" y="115" width="300" height="180" rx="12" fill="#eff4ff" stroke="#2f6df6" stroke-width="1.8"/>
+  <text x="610" y="152" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="32" font-weight="700" fill="#1f3f8f">T2</text>
+  <text x="610" y="176" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" fill="#475569">最近至少被看到过两次</text>
+  <text x="482" y="214" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">MRU</text>
+  <text x="738" y="214" text-anchor="end" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">LRU</text>
+  <line x1="500" y1="230" x2="720" y2="230" stroke="#2f6df6" stroke-width="1.6" marker-end="url(#arrowBlue)"/>
+  <text x="610" y="262" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">所有命中都把页移到 T2 的 MRU</text>
+
+  <!-- p bracket -->
+  <line x1="430" y1="70" x2="430" y2="348" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <circle cx="430" cy="102" r="14" fill="#7c3aed"/>
+  <text x="430" y="108" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#ffffff">p</text>
+
+  <!-- ghost region -->
+  <rect x="70" y="380" width="720" height="200" rx="16" fill="#fafafa" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 6"/>
+
+  <!-- B1 -->
+  <rect x="100" y="420" width="300" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="250" y="456" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="30" font-weight="700" fill="#475569">B1</text>
+  <text x="250" y="480" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">T1 中被逐出的页</text>
+  <text x="122" y="508" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#94a3b8">MRU</text>
+  <text x="378" y="508" text-anchor="end" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#94a3b8">LRU</text>
+  <line x1="145" y1="522" x2="355" y2="522" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arrowGray)"/>
+
+  <!-- B2 -->
+  <rect x="460" y="420" width="300" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="610" y="456" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="30" font-weight="700" fill="#475569">B2</text>
+  <text x="610" y="480" text-anchor="middle" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#64748b">T2 中被逐出的页</text>
+  <text x="482" y="508" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#94a3b8">MRU</text>
+  <text x="738" y="508" text-anchor="end" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="15" fill="#94a3b8">LRU</text>
+  <line x1="505" y1="522" x2="715" y2="522" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arrowGray)"/>
+
+  <!-- eviction arrows -->
+  <line x1="250" y1="295" x2="250" y2="414" stroke="#2f6df6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <text x="262" y="330" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#2f6df6">LRU 逐出</text>
+  <line x1="610" y1="295" x2="610" y2="414" stroke="#2f6df6" stroke-width="1.8" marker-end="url(#arrowBlue)"/>
+  <text x="622" y="330" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#2f6df6">LRU 逐出</text>
+
+  <!-- new page arrow -->
+  <line x1="18" y1="180" x2="94" y2="180" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="18" y="168" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="600" fill="#059669">新页 x</text>
+
+  <!-- ghost hit note -->
+  <text x="838" y="440" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#059669">B1 命中：</text>
+  <text x="838" y="462" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#059669">p ↑，页回 T2</text>
+  <text x="838" y="500" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#dc2626">B2 命中：</text>
+  <text x="838" y="522" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#dc2626">p ↓，页回 T2</text>
+
+  <text x="838" y="590" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="14" fill="#94a3b8">示意图按 p ≈ c/2 绘制</text>
+
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2f6df6"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+</svg>

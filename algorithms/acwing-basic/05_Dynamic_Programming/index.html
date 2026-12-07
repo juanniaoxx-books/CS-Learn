@@ -12,7 +12,7 @@
         <meta name="author" content="Weary Bird">
       
       
-        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/algorithms/acwing-basic/05_Dynamic_Programming/">
+        <link rel="canonical" href="https://juanniaoxx.github.io/CS-Learn/algorithms/acwing-basic/05_Dynamic_Programming/">
       
       
         <link rel="prev" href="../04_Number_Theory/">
@@ -95,6 +95,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -155,6 +160,13 @@
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
+      </button>
+    
     
       
       
@@ -205,7 +217,7 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+        <a href="https://github.com/juanniaoxx/CS-Learn" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -250,7 +262,7 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+      <a href="https://github.com/juanniaoxx/CS-Learn" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -811,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    开发环境（DEV_ENV）
+    开发环境(DEV_ENV)
   
 
     
@@ -956,7 +968,7 @@
   <span class="md-ellipsis">
     
   
-    为什么做（WHY）
+    为什么做(WHY)
   
 
     
@@ -984,7 +996,7 @@
   <span class="md-ellipsis">
     
   
-    架构决策（ADR）
+    架构决策(ADR)
   
 
     
@@ -1012,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-    路线图（ROADMAP）
+    路线图(ROADMAP)
   
 
     
@@ -1040,7 +1052,7 @@
   <span class="md-ellipsis">
     
   
-    代码规范（CODE_STYLE）
+    代码规范(CODE_STYLE)
   
 
     
@@ -1068,7 +1080,7 @@
   <span class="md-ellipsis">
     
   
-    测试策略（TESTING）
+    测试策略(TESTING)
   
 
     
@@ -1096,7 +1108,7 @@
   <span class="md-ellipsis">
     
   
-    面试地图（INTERVIEW_MAP）
+    面试地图(INTERVIEW_MAP)
   
 
     
@@ -1124,7 +1136,7 @@
   <span class="md-ellipsis">
     
   
-    简历话术（RESUME）
+    简历话术(RESUME)
   
 
     
@@ -1171,6 +1183,8 @@
   
     
     
+      
+        
       
         
       
@@ -1220,6 +1234,481 @@
                 
   
   
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    刷题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    刷题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_1" id="__nav_3_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力扣热门100题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    力扣热门100题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Hot100/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题目总览与打卡
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q1-Q9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q1-Q9 · 哈希、双指针
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q10-Q21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q10-Q21 · 滑动窗口、子串、数组、矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q22-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q22-Q35 · 链表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q36-50/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q36-Q50 · 二叉树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q51-Q58/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q51-Q58 · 图论、回溯、二分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q59-Q70/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q59-Q70 · 栈、堆、贪心
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q71-Q85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q71-Q85 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q86-Q100/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q86-Q100 · 多维 DP、技巧
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_2" id="__nav_3_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力扣 Plus 会员题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    力扣 Plus 会员题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC_Plus_only/Easy/2026-12-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-06 · 用 Read4 读取 N 个字符
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1249,10 +1738,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -1270,8 +1759,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1295,7 +1784,7 @@
   <span class="md-ellipsis">
     
   
-    导读与十二周计划
+    导读
   
 
     
@@ -1435,6 +1924,24 @@
       
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 5 章 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1451,6 +1958,161 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        背包问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="背包问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        01背包问题 -- 每件物品最多只用一次
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完全背包问题 -- 每件物品有无限个
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多重背包
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分组背包
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        区间DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        技术类DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数位统计DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        状态压缩DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        树形DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        记忆化搜索
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1524,10 +2186,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
             
   
   
@@ -1545,8 +2207,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1570,7 +2232,7 @@
   <span class="md-ellipsis">
     
   
-    导读与二十一周计划
+    导读
   
 
     
@@ -1832,7 +2494,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 10 周计划
+    导读
   
 
     
@@ -1861,6 +2523,8 @@
   
     
     
+      
+        
       
         
       
@@ -1930,7 +2594,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -2017,7 +2681,7 @@
   <span class="md-ellipsis">
     
   
-    P0 · C++ Primer（Count-Min Sketch）
+    P0 · C++ Primer(Count-Min Sketch)
   
 
     
@@ -2679,6 +3343,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/CMU15-445-DataSystem/L4/ARC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4 · ARC 论文翻译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2757,7 +3449,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -3027,7 +3719,7 @@
   <span class="md-ellipsis">
     
   
-    HW0 · Introduction（环境与工具）
+    HW0 · Introduction(环境与工具)
   
 
     
@@ -3055,7 +3747,7 @@
   <span class="md-ellipsis">
     
   
-    HW1 · List（链表与多线程词频）
+    HW1 · List(链表与多线程词频)
   
 
     
@@ -3083,7 +3775,7 @@
   <span class="md-ellipsis">
     
   
-    HW2 · Shell（进程控制与管道）
+    HW2 · Shell(进程控制与管道)
   
 
     
@@ -3111,7 +3803,7 @@
   <span class="md-ellipsis">
     
   
-    HW3 · HTTP（服务器与代理）
+    HW3 · HTTP(服务器与代理)
   
 
     
@@ -3139,7 +3831,7 @@
   <span class="md-ellipsis">
     
   
-    HW4 · Memory（sbrk 与 malloc）
+    HW4 · Memory(sbrk 与 malloc)
   
 
     
@@ -3167,7 +3859,7 @@
   <span class="md-ellipsis">
     
   
-    HW5 · MapReduce（容错调度）
+    HW5 · MapReduce(容错调度)
   
 
     
@@ -3223,7 +3915,7 @@
   <span class="md-ellipsis">
     
   
-    RPC Lab（RPC 与 KV Store）
+    RPC Lab(RPC 与 KV Store)
   
 
     
@@ -3347,7 +4039,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -3676,6 +4368,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3694,7 +4390,7 @@
   <span class="md-ellipsis">
     
   
-    C++
+    读书笔记
   
 
     
@@ -3710,7 +4406,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    C++
+    读书笔记
   
 
           </label>
@@ -3724,6 +4420,12 @@
   
     
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -3749,7 +4451,7 @@
   <span class="md-ellipsis">
     
   
-    C++ Primer 5th
+    OSTEP(操作系统导论)
   
 
     
@@ -3762,6 +4464,471 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OSTEP(操作系统导论)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/2_%E5%AF%BC%E8%AE%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · 导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/3_%E8%BF%9B%E7%A8%8B%E6%8A%BD%E8%B1%A1%E4%B8%8E%E8%BF%9B%E7%A8%8BAPI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · 进程抽象与进程 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/4_CPU%E8%B0%83%E5%BA%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · CPU 调度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/5_%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4%E4%B8%8E%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · 地址空间与地址转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/6_%E5%88%86%E6%AE%B5%E4%B8%8E%E5%88%86%E9%A1%B5%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · 分段与分页系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/7_%E8%B6%85%E8%B6%8A%E7%89%A9%E7%90%86%E5%86%85%E5%AD%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · 超越物理内存与完整系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APUE(UNIX 环境高级编程)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    APUE(UNIX 环境高级编程)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/APUE/c7_%E8%BF%9B%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 · 进程环境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络: 自顶向下方法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机网络: 自顶向下方法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/CN_Top-Down%20Approach/%E5%BA%94%E7%94%A8%E5%B1%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 应用层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3785,7 +4952,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -3863,6 +5030,123 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effective C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Effective C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/effective/chapter_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    让自己习惯C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/effective/chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构造·析构与赋值运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3915,6 +5199,152 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        背包问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="背包问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#01-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        01背包问题 -- 每件物品最多只用一次
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完全背包问题 -- 每件物品有无限个
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多重背包
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        分组背包
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        线性DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        区间DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        技术类DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        数位统计DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        状态压缩DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dp_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        树形DP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        记忆化搜索
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3936,16 +5366,103 @@
 
   <h1>第 5 章 · 动态规划</h1>
 
+<div class="admonition tip">
+<p class="admonition-title">DP问题</p>
+<p>动态规划（DP）是一类通过把复杂问题拆成子问题并保存子问题结果来避免重复计算的算法思想，常用于求最值、计数和可行性判断。它的核心是定义状态、写出<strong>状态转移方程</strong>、确定初始化与边界、安排遍历顺序并明确最终答案位置，本质上是<strong>用空间换时间</strong>。</p>
+<p>DP 通常适用于满足<span class="term">最优子结构</span>、<span class="term">重叠子问题</span>和<span class="term">无后效性</span>的问题。也就是说，大问题的最优解能由子问题最优解推出，不同计算路径会重复遇到相同子问题，并且当前状态确定后未来只依赖当前状态而不依赖到达它的历史路径。</p>
+<p>常见 DP 类型包括<span class="term" tabindex="0" title="按线性顺序划分阶段、用一维或多维状态递推最优化/计数结果的 DP">线性 DP</span>；<span class="term" tabindex="0" title="在容量或资源约束下决定物品选/不选及数量，以最大化价值或计数方案的 DP">背包 DP</span>；<span class="term" tabindex="0" title="以序列位置为状态，处理子序列、子串、LIS、LCS 等序列结构问题的 DP">序列 DP</span>；<span class="term" tabindex="0" title="以区间 klzzwxh:0007 为状态，通过合并更小区间来求解区间最优值或方案数的 DP">区间 DP</span>；<span class="term" tabindex="0" title="在树上自底向上合并子树信息，求解树上选择、覆盖、路径等问题的 DP">树形 DP</span>；<span class="term" tabindex="0" title="用二进制位表示集合或选择状态，把指数级状态压缩后转移的 DP">状压 DP</span>；<span class="term" tabindex="0" title="按十进制等数位从高到低逐位转移，统计满足数位限制的数字个数的 DP">数位 DP</span>；<span class="term" tabindex="0" title="以概率或期望为状态值，利用全概率公式或全期望公式进行转移的 DP">概率或期望 DP</span>。
+一般解题时先判断是否满足 DP 条件，再定义状态、写转移方程、初始化、确定遍历顺序并返回答案，必要时用滚动数组等方法优化空间。其时间复杂度通常等于状态数乘以单次转移代价。以爬楼梯为例，每次走 1 或 2 阶时，状态转移为 dp[i]=dp[i-1]+dp[i-2]，初始化 dp[0]=1、dp[1]=1，答案就是 dp[n]，时间 O(n)，空间可优化到 O(1)。</p>
+<p>一句话概括，<strong>DP 就是定义状态、找转移、按顺序递推或记忆化搜索，用空间换时间</strong>. </p>
+<p><strong>DP没有模板, 而是一种思路(也就说要动脑子)</strong></p>
+</div>
+<h3 id="_1">背包问题<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<h4 id="01-">01背包问题 -- 每件物品最多只用一次<a class="headerlink" href="#01-" title="Permanent link">&para;</a></h4>
+<div class="admonition question">
+<p class="admonition-title">问题描述</p>
+<p>有 <span class="arithmatex">\(N\)</span> 件物品和一个容量为 <span class="arithmatex">\(V\)</span> 的背包, 每件物品只能使用一次. 第 <span class="arithmatex">\(i\)</span> 个物品的价值为 <span class="arithmatex">\(w_i\)</span>, 求解将哪些物品装入背包, 可以使得这些物品的总体积不超过背包的容量且价值最大.</p>
+</div>
+<p><strong>状态转移方程</strong> <span class="arithmatex">\(f(i, j) = Max\{f(i - 1, j - v[i]) + w[i]\}\)</span></p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">二维状态方程</label><label for="__tabbed_1_2">优化成一维</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><div class="algo-player algo-player--diagram algo-player--board" data-scene-player data-board-player data-tone="info" role="region" aria-label="0/1 背包 · 二维 DP 填表 · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"0/1 背包 · 二维 DP 填表","meta":"4 件物品 · 容量 5 · 27 步","view":"board","width":760.0,"height":500.0,"zoom":false,"elements":[{"id":"grid","type":"group","x":155.0,"y":75.0,"width":492.0,"height":300.0,"label":"f[i][j]：前 i 件物品、容量 j 的最大价值","dashed":true},{"id":"col_0","type":"label","x":194.0,"y":96.0,"width":0,"height":0,"label":"j=0","dashed":false,"size":13.0},{"id":"col_1","type":"label","x":272.0,"y":96.0,"width":0,"height":0,"label":"j=1","dashed":false,"size":13.0},{"id":"col_2","type":"label","x":350.0,"y":96.0,"width":0,"height":0,"label":"j=2","dashed":false,"size":13.0},{"id":"col_3","type":"label","x":428.0,"y":96.0,"width":0,"height":0,"label":"j=3","dashed":false,"size":13.0},{"id":"col_4","type":"label","x":506.0,"y":96.0,"width":0,"height":0,"label":"j=4","dashed":false,"size":13.0},{"id":"col_5","type":"label","x":584.0,"y":96.0,"width":0,"height":0,"label":"j=5","dashed":false,"size":13.0},{"id":"cap_label","type":"label","x":470.0,"y":58.0,"width":0,"height":0,"label":"容量 j →","dashed":false,"size":14.0},{"id":"item_label","type":"label","x":30.0,"y":78.0,"width":0,"height":0,"label":"物品 i ↓","dashed":false,"size":14.0},{"id":"row_0_name","type":"label","x":130.0,"y":135.0,"width":0,"height":0,"label":"i=0","dashed":false,"size":13.0},{"id":"row_0_info","type":"label","x":35.0,"y":135.0,"width":0,"height":0,"label":"空","dashed":false,"size":12.0},{"id":"row_1_name","type":"label","x":130.0,"y":183.0,"width":0,"height":0,"label":"i=1","dashed":false,"size":13.0},{"id":"row_1_info","type":"label","x":35.0,"y":183.0,"width":0,"height":0,"label":"v=1,w=2","dashed":false,"size":12.0},{"id":"row_2_name","type":"label","x":130.0,"y":231.0,"width":0,"height":0,"label":"i=2","dashed":false,"size":13.0},{"id":"row_2_info","type":"label","x":35.0,"y":231.0,"width":0,"height":0,"label":"v=2,w=5","dashed":false,"size":12.0},{"id":"row_3_name","type":"label","x":130.0,"y":279.0,"width":0,"height":0,"label":"i=3","dashed":false,"size":13.0},{"id":"row_3_info","type":"label","x":35.0,"y":279.0,"width":0,"height":0,"label":"v=3,w=6","dashed":false,"size":12.0},{"id":"row_4_name","type":"label","x":130.0,"y":327.0,"width":0,"height":0,"label":"i=4","dashed":false,"size":13.0},{"id":"row_4_info","type":"label","x":35.0,"y":327.0,"width":0,"height":0,"label":"v=4,w=9","dashed":false,"size":12.0},{"id":"f_0_0","type":"box","x":170.0,"y":110.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_0_1","type":"box","x":248.0,"y":110.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_0_2","type":"box","x":326.0,"y":110.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_0_3","type":"box","x":404.0,"y":110.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_0_4","type":"box","x":482.0,"y":110.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_0_5","type":"box","x":560.0,"y":110.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_1_0","type":"box","x":170.0,"y":158.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_1_1","type":"box","x":248.0,"y":158.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_1_2","type":"box","x":326.0,"y":158.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_1_3","type":"box","x":404.0,"y":158.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_1_4","type":"box","x":482.0,"y":158.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_1_5","type":"box","x":560.0,"y":158.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_2_0","type":"box","x":170.0,"y":206.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_2_1","type":"box","x":248.0,"y":206.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_2_2","type":"box","x":326.0,"y":206.0,"width":72.0,"height":42.0,"label":"5","dashed":false},{"id":"f_2_3","type":"box","x":404.0,"y":206.0,"width":72.0,"height":42.0,"label":"7","dashed":false},{"id":"f_2_4","type":"box","x":482.0,"y":206.0,"width":72.0,"height":42.0,"label":"7","dashed":false},{"id":"f_2_5","type":"box","x":560.0,"y":206.0,"width":72.0,"height":42.0,"label":"7","dashed":false},{"id":"f_3_0","type":"box","x":170.0,"y":254.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_3_1","type":"box","x":248.0,"y":254.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_3_2","type":"box","x":326.0,"y":254.0,"width":72.0,"height":42.0,"label":"5","dashed":false},{"id":"f_3_3","type":"box","x":404.0,"y":254.0,"width":72.0,"height":42.0,"label":"7","dashed":false},{"id":"f_3_4","type":"box","x":482.0,"y":254.0,"width":72.0,"height":42.0,"label":"8","dashed":false},{"id":"f_3_5","type":"box","x":560.0,"y":254.0,"width":72.0,"height":42.0,"label":"11","dashed":false},{"id":"f_4_0","type":"box","x":170.0,"y":302.0,"width":72.0,"height":42.0,"label":"0","dashed":false},{"id":"f_4_1","type":"box","x":248.0,"y":302.0,"width":72.0,"height":42.0,"label":"2","dashed":false},{"id":"f_4_2","type":"box","x":326.0,"y":302.0,"width":72.0,"height":42.0,"label":"5","dashed":false},{"id":"f_4_3","type":"box","x":404.0,"y":302.0,"width":72.0,"height":42.0,"label":"7","dashed":false},{"id":"f_4_4","type":"box","x":482.0,"y":302.0,"width":72.0,"height":42.0,"label":"9","dashed":false},{"id":"f_4_5","type":"box","x":560.0,"y":302.0,"width":72.0,"height":42.0,"label":"11","dashed":false},{"id":"legend1","type":"label","x":170.0,"y":420.0,"width":0,"height":0,"label":"蓝框：当前 f[i][j] 与它依赖的状态","dashed":false,"size":13.0},{"id":"legend2","type":"label","x":170.0,"y":450.0,"width":0,"height":0,"label":"f[i][j] = max( f[i-1][j], f[i-1][j-v[i]] + w[i] )","dashed":false,"size":13.0},{"id":"legend3","type":"label","x":170.0,"y":475.0,"width":0,"height":0,"label":"每一帧只计算一个格子；整张表按 100% 显示","dashed":false,"size":12.0}],"frames":[{"caption":"先看整张表：行 i 表示前 i 件物品，列 j 表示容量；答案是右下角的 f[4][5]。","camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"没有物品时，整行都是 0：f[0][j] = 0。","focus":["f_0_0","f_0_1","f_0_2","f_0_3","f_0_4","f_0_5"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=1, j=0：j \u003c v[1]=1，第 1 件装不下，直接继承上一行：f[1][0] = f[0][0] = 0。","focus":["f_1_0","f_0_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=1, j=1：不选 = f[0][1] = 0；选 = f[0][0] + w[1]=0+2=2；取 max = 2。","focus":["f_1_1","f_0_1","f_0_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=1, j=2：不选 = f[0][2] = 0；选 = f[0][1] + w[1]=0+2=2；取 max = 2。","focus":["f_1_2","f_0_2","f_0_1"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=1, j=3：不选 = f[0][3] = 0；选 = f[0][2] + w[1]=0+2=2；取 max = 2。","focus":["f_1_3","f_0_3","f_0_2"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=1, j=4：不选 = f[0][4] = 0；选 = f[0][3] + w[1]=0+2=2；取 max = 2。","focus":["f_1_4","f_0_4","f_0_3"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=1, j=5：不选 = f[0][5] = 0；选 = f[0][4] + w[1]=0+2=2；取 max = 2。","focus":["f_1_5","f_0_5","f_0_4"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=2, j=0：j \u003c v[2]=2，第 2 件装不下，直接继承上一行：f[2][0] = f[1][0] = 0。","focus":["f_2_0","f_1_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=2, j=1：j \u003c v[2]=2，第 2 件装不下，直接继承上一行：f[2][1] = f[1][1] = 2。","focus":["f_2_1","f_1_1"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=2, j=2：不选 = f[1][2] = 2；选 = f[1][0] + w[2]=0+5=5；取 max = 5。","focus":["f_2_2","f_1_2","f_1_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=2, j=3：不选 = f[1][3] = 2；选 = f[1][1] + w[2]=2+5=7；取 max = 7。","focus":["f_2_3","f_1_3","f_1_1"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=2, j=4：不选 = f[1][4] = 2；选 = f[1][2] + w[2]=2+5=7；取 max = 7。","focus":["f_2_4","f_1_4","f_1_2"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=2, j=5：不选 = f[1][5] = 2；选 = f[1][3] + w[2]=2+5=7；取 max = 7。","focus":["f_2_5","f_1_5","f_1_3"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=3, j=0：j \u003c v[3]=3，第 3 件装不下，直接继承上一行：f[3][0] = f[2][0] = 0。","focus":["f_3_0","f_2_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=3, j=1：j \u003c v[3]=3，第 3 件装不下，直接继承上一行：f[3][1] = f[2][1] = 2。","focus":["f_3_1","f_2_1"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=3, j=2：j \u003c v[3]=3，第 3 件装不下，直接继承上一行：f[3][2] = f[2][2] = 5。","focus":["f_3_2","f_2_2"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=3, j=3：不选 = f[2][3] = 7；选 = f[2][0] + w[3]=0+6=6；取 max = 7。","focus":["f_3_3","f_2_3","f_2_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=3, j=4：不选 = f[2][4] = 7；选 = f[2][1] + w[3]=2+6=8；取 max = 8。","focus":["f_3_4","f_2_4","f_2_1"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=3, j=5：不选 = f[2][5] = 7；选 = f[2][2] + w[3]=5+6=11；取 max = 11。","focus":["f_3_5","f_2_5","f_2_2"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=4, j=0：j \u003c v[4]=4，第 4 件装不下，直接继承上一行：f[4][0] = f[3][0] = 0。","focus":["f_4_0","f_3_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=4, j=1：j \u003c v[4]=4，第 4 件装不下，直接继承上一行：f[4][1] = f[3][1] = 2。","focus":["f_4_1","f_3_1"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=4, j=2：j \u003c v[4]=4，第 4 件装不下，直接继承上一行：f[4][2] = f[3][2] = 5。","focus":["f_4_2","f_3_2"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=4, j=3：j \u003c v[4]=4，第 4 件装不下，直接继承上一行：f[4][3] = f[3][3] = 7。","focus":["f_4_3","f_3_3"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=4, j=4：不选 = f[3][4] = 8；选 = f[3][0] + w[4]=0+9=9；取 max = 9。","focus":["f_4_4","f_3_4","f_3_0"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"i=4, j=5：不选 = f[3][5] = 11；选 = f[3][1] + w[4]=2+9=11；取 max = 11。","focus":["f_4_5","f_3_5","f_3_1"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0}},{"caption":"答案 f[4][5] = 11。两种最优选择：物品 2+3（体积 2+3=5，价值 5+6=11），或物品 1+4（体积 1+4=5，价值 2+9=11）。","focus":["f_4_5"],"camera":{"x":0.0,"y":0.0,"width":760.0,"height":500.0},"tone":"ok"}]}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">0/1 背包 · 二维 DP 填表</span><span class="algo-player__meta">4 件物品 · 容量 5 · 27 步</span></div><div class="algo-player__body"><div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas><svg class="board-svg" viewBox="0 0 760.0 500.0" role="img" aria-label="0/1 背包 · 二维 DP 填表"><style>.board-label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:13px}.board-group__box{fill:transparent;stroke:#d8dce4;stroke-width:1.4}.board-group__box.is-dashed{stroke-dasharray:5 4}.board-group__label{fill:#8a919e;font-family:system-ui,sans-serif;font-size:12px}.board-box__rect{fill:#fff;stroke:#d8dce4;stroke-width:1.5}.board-box__label{fill:#16181d;font-family:system-ui,sans-serif;font-size:13px;font-weight:600}.board-table__frame,.board-stack__frame{fill:#fff;stroke:#d8dce4;stroke-width:1.4}.board-table__head{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600}.board-row__bg{fill:transparent;stroke:#e8eaef;stroke-width:1}.board-cell{fill:#4b5563;font-family:ui-monospace,Menlo,monospace;font-size:11px}.board-arrow{fill:none;stroke:#d8dce4;stroke-width:1.5}.board-arrow__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.board-row.is-active .board-row__bg{fill:#eff4ff;stroke:#c9dafd}.board-row.is-active .board-cell{fill:#2f6df6;font-weight:600}.board-arrow.is-active{stroke:#2f6df6;stroke-width:2.5}.board-row.is-error .board-row__bg{fill:#fdeceb;stroke:#cf3128}.board-row.is-error .board-cell{fill:#cf3128;font-weight:600}.board-arrow.is-error{stroke:#cf3128;stroke-width:2.5}.board-box.is-error .board-box__rect,.board-group.is-error .board-group__box{fill:#fdeceb;stroke:#cf3128}.board-error-badge{fill:#cf3128;stroke:#fff;stroke-width:3px;paint-order:stroke;font-family:system-ui,sans-serif;font-size:16px;font-weight:700}</style><defs><marker id="board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><g class="board-group" data-board-item="grid"><rect class="board-group__box is-dashed" x="155.0" y="75.0" width="492.0" height="300.0" rx="8"/><text class="board-group__label" x="165.0" y="67.0">f[i][j]：前 i 件物品、容量 j 的最大价值</text></g><text class="board-label" data-board-item="col_0" x="194.0" y="96.0" font-size="13.0">j=0</text><text class="board-label" data-board-item="col_1" x="272.0" y="96.0" font-size="13.0">j=1</text><text class="board-label" data-board-item="col_2" x="350.0" y="96.0" font-size="13.0">j=2</text><text class="board-label" data-board-item="col_3" x="428.0" y="96.0" font-size="13.0">j=3</text><text class="board-label" data-board-item="col_4" x="506.0" y="96.0" font-size="13.0">j=4</text><text class="board-label" data-board-item="col_5" x="584.0" y="96.0" font-size="13.0">j=5</text><text class="board-label" data-board-item="cap_label" x="470.0" y="58.0" font-size="14.0">容量 j →</text><text class="board-label" data-board-item="item_label" x="30.0" y="78.0" font-size="14.0">物品 i ↓</text><text class="board-label" data-board-item="row_0_name" x="130.0" y="135.0" font-size="13.0">i=0</text><text class="board-label" data-board-item="row_0_info" x="35.0" y="135.0" font-size="12.0">空</text><text class="board-label" data-board-item="row_1_name" x="130.0" y="183.0" font-size="13.0">i=1</text><text class="board-label" data-board-item="row_1_info" x="35.0" y="183.0" font-size="12.0">v=1,w=2</text><text class="board-label" data-board-item="row_2_name" x="130.0" y="231.0" font-size="13.0">i=2</text><text class="board-label" data-board-item="row_2_info" x="35.0" y="231.0" font-size="12.0">v=2,w=5</text><text class="board-label" data-board-item="row_3_name" x="130.0" y="279.0" font-size="13.0">i=3</text><text class="board-label" data-board-item="row_3_info" x="35.0" y="279.0" font-size="12.0">v=3,w=6</text><text class="board-label" data-board-item="row_4_name" x="130.0" y="327.0" font-size="13.0">i=4</text><text class="board-label" data-board-item="row_4_info" x="35.0" y="327.0" font-size="12.0">v=4,w=9</text><g class="board-box" data-board-item="f_0_0"><rect class="board-box__rect" x="170.0" y="110.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="206.0" y="131.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_0_1"><rect class="board-box__rect" x="248.0" y="110.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="284.0" y="131.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_0_2"><rect class="board-box__rect" x="326.0" y="110.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="362.0" y="131.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_0_3"><rect class="board-box__rect" x="404.0" y="110.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="440.0" y="131.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_0_4"><rect class="board-box__rect" x="482.0" y="110.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="518.0" y="131.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_0_5"><rect class="board-box__rect" x="560.0" y="110.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="596.0" y="131.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_1_0"><rect class="board-box__rect" x="170.0" y="158.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="206.0" y="179.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_1_1"><rect class="board-box__rect" x="248.0" y="158.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="284.0" y="179.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_1_2"><rect class="board-box__rect" x="326.0" y="158.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="362.0" y="179.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_1_3"><rect class="board-box__rect" x="404.0" y="158.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="440.0" y="179.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_1_4"><rect class="board-box__rect" x="482.0" y="158.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="518.0" y="179.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_1_5"><rect class="board-box__rect" x="560.0" y="158.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="596.0" y="179.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_2_0"><rect class="board-box__rect" x="170.0" y="206.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="206.0" y="227.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_2_1"><rect class="board-box__rect" x="248.0" y="206.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="284.0" y="227.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_2_2"><rect class="board-box__rect" x="326.0" y="206.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="362.0" y="227.0" text-anchor="middle">5</text></g><g class="board-box" data-board-item="f_2_3"><rect class="board-box__rect" x="404.0" y="206.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="440.0" y="227.0" text-anchor="middle">7</text></g><g class="board-box" data-board-item="f_2_4"><rect class="board-box__rect" x="482.0" y="206.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="518.0" y="227.0" text-anchor="middle">7</text></g><g class="board-box" data-board-item="f_2_5"><rect class="board-box__rect" x="560.0" y="206.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="596.0" y="227.0" text-anchor="middle">7</text></g><g class="board-box" data-board-item="f_3_0"><rect class="board-box__rect" x="170.0" y="254.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="206.0" y="275.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_3_1"><rect class="board-box__rect" x="248.0" y="254.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="284.0" y="275.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_3_2"><rect class="board-box__rect" x="326.0" y="254.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="362.0" y="275.0" text-anchor="middle">5</text></g><g class="board-box" data-board-item="f_3_3"><rect class="board-box__rect" x="404.0" y="254.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="440.0" y="275.0" text-anchor="middle">7</text></g><g class="board-box" data-board-item="f_3_4"><rect class="board-box__rect" x="482.0" y="254.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="518.0" y="275.0" text-anchor="middle">8</text></g><g class="board-box" data-board-item="f_3_5"><rect class="board-box__rect" x="560.0" y="254.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="596.0" y="275.0" text-anchor="middle">11</text></g><g class="board-box" data-board-item="f_4_0"><rect class="board-box__rect" x="170.0" y="302.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="206.0" y="323.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="f_4_1"><rect class="board-box__rect" x="248.0" y="302.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="284.0" y="323.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="f_4_2"><rect class="board-box__rect" x="326.0" y="302.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="362.0" y="323.0" text-anchor="middle">5</text></g><g class="board-box" data-board-item="f_4_3"><rect class="board-box__rect" x="404.0" y="302.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="440.0" y="323.0" text-anchor="middle">7</text></g><g class="board-box" data-board-item="f_4_4"><rect class="board-box__rect" x="482.0" y="302.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="518.0" y="323.0" text-anchor="middle">9</text></g><g class="board-box" data-board-item="f_4_5"><rect class="board-box__rect" x="560.0" y="302.0" width="72.0" height="42.0" rx="6"/><text class="board-box__label" x="596.0" y="323.0" text-anchor="middle">11</text></g><text class="board-label" data-board-item="legend1" x="170.0" y="420.0" font-size="13.0">蓝框：当前 f[i][j] 与它依赖的状态</text><text class="board-label" data-board-item="legend2" x="170.0" y="450.0" font-size="13.0">f[i][j] = max( f[i-1][j], f[i-1][j-v[i]] + w[i] )</text><text class="board-label" data-board-item="legend3" x="170.0" y="475.0" font-size="12.0">每一帧只计算一个格子；整张表按 100% 显示</text></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="27" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 27</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1010</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">N</span><span class="p">];</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">N</span><span class="p">][</span><span class="n">N</span><span class="p">];</span>
+<span class="cm">/*------------------状态方程的计算-------------------------*/</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">m</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">){</span>
+<span class="w">        </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span>
+<span class="w">            </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="mi">-1</span><span class="p">][</span><span class="n">j</span><span class="o">-</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="n">m</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">endl</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><div class="algo-player" data-algo-player data-tone="info" role="region" aria-label="0/1 背包 · 一维滚动数组 · 题解动画播放器" tabindex="0"><script type="application/json" data-algo-spec>{"title":"0/1 背包 · 一维滚动数组","lang":"cpp","meta":"4 件物品 · 容量 5 · j 倒序","array":[0,0,0,0,0,0],"frames":[{"caption":"一维数组只有一行 f[0..m]，初始全为 0。外层仍然是物品 i，内层是容量 j。","line":7,"pointers":{},"visited":[]},{"caption":"第 1 件：v=1, w=2。j 从 m=5 倒序走到 v[1]=1。","line":7,"pointers":{},"visited":[],"array":[0,0,0,0,0,0]},{"caption":"i=1, j=5：f[5] 原值=0；f[4]=0，候选=0+2=2；更新为 2。","line":9,"pointers":{"j":5,"j-v":4},"visited":[5],"array":[0,0,0,0,0,2]},{"caption":"i=1, j=4：f[4] 原值=0；f[3]=0，候选=0+2=2；更新为 2。","line":9,"pointers":{"j":4,"j-v":3},"visited":[5,4],"array":[0,0,0,0,2,2]},{"caption":"i=1, j=3：f[3] 原值=0；f[2]=0，候选=0+2=2；更新为 2。","line":9,"pointers":{"j":3,"j-v":2},"visited":[5,4,3],"array":[0,0,0,2,2,2]},{"caption":"i=1, j=2：f[2] 原值=0；f[1]=0，候选=0+2=2；更新为 2。","line":9,"pointers":{"j":2,"j-v":1},"visited":[5,4,3,2],"array":[0,0,2,2,2,2]},{"caption":"i=1, j=1：f[1] 原值=0；f[0]=0，候选=0+2=2；更新为 2。","line":9,"pointers":{"j":1,"j-v":0},"visited":[5,4,3,2,1],"array":[0,2,2,2,2,2]},{"caption":"第 2 件：v=2, w=5。j 从 m=5 倒序走到 v[2]=2。","line":7,"pointers":{},"visited":[],"array":[0,2,2,2,2,2]},{"caption":"注意倒序：算 f[5] 时，f[3] 还必须是上一件的 2；如果正序，f[3] 会先变成 7，f[5] 就成了 12，第 2 件被用了两次。","line":8,"pointers":{},"visited":[],"array":[0,2,2,2,2,2]},{"caption":"i=2, j=5：f[5] 原值=2；f[3]=2，候选=2+5=7；更新为 7。","line":9,"pointers":{"j":5,"j-v":3},"visited":[5],"array":[0,2,2,2,2,7]},{"caption":"i=2, j=4：f[4] 原值=2；f[2]=2，候选=2+5=7；更新为 7。","line":9,"pointers":{"j":4,"j-v":2},"visited":[5,4],"array":[0,2,2,2,7,7]},{"caption":"i=2, j=3：f[3] 原值=2；f[1]=2，候选=2+5=7；更新为 7。","line":9,"pointers":{"j":3,"j-v":1},"visited":[5,4,3],"array":[0,2,2,7,7,7]},{"caption":"i=2, j=2：f[2] 原值=2；f[0]=0，候选=0+5=5；更新为 5。","line":9,"pointers":{"j":2,"j-v":0},"visited":[5,4,3,2],"array":[0,2,5,7,7,7]},{"caption":"第 3 件：v=3, w=6。j 从 m=5 倒序走到 v[3]=3。","line":7,"pointers":{},"visited":[],"array":[0,2,5,7,7,7]},{"caption":"i=3, j=5：f[5] 原值=7；f[2]=5，候选=5+6=11；更新为 11。","line":9,"pointers":{"j":5,"j-v":2},"visited":[5],"array":[0,2,5,7,7,11]},{"caption":"i=3, j=4：f[4] 原值=7；f[1]=2，候选=2+6=8；更新为 8。","line":9,"pointers":{"j":4,"j-v":1},"visited":[5,4],"array":[0,2,5,7,8,11]},{"caption":"i=3, j=3：f[3] 原值=7；f[0]=0，候选=0+6=6；保留 7。","line":9,"pointers":{"j":3,"j-v":0},"visited":[5,4,3],"array":[0,2,5,7,8,11]},{"caption":"第 4 件：v=4, w=9。j 从 m=5 倒序走到 v[4]=4。","line":7,"pointers":{},"visited":[],"array":[0,2,5,7,8,11]},{"caption":"i=4, j=5：f[5] 原值=11；f[1]=2，候选=2+9=11；保留 11。","line":9,"pointers":{"j":5,"j-v":1},"visited":[5],"array":[0,2,5,7,8,11]},{"caption":"i=4, j=4：f[4] 原值=8；f[0]=0，候选=0+9=9；更新为 9。","line":9,"pointers":{"j":4,"j-v":0},"visited":[5,4],"array":[0,2,5,7,9,11]},{"caption":"答案 f[5] = 11。倒序保证了每件物品最多用一次。","line":11,"tone":"ok","pointers":{"ans":5},"visited":[],"result":[5],"array":[0,2,5,7,9,11]}]}</script><div class="algo-player__head"><span class="algo-player__tag">题解动画</span><span class="algo-player__title">0/1 背包 · 一维滚动数组</span><span class="algo-player__meta">4 件物品 · 容量 5 · j 倒序</span></div><div class="algo-player__body"><div class="algo-player__canvas" data-canvas></div><div class="algo-player__code"><div class="algo-player__codebar"><span class="algo-code__lang">C++</span><span class="algo-code__hint">空格 播放 / 暂停 · ← → 单步</span></div><pre class="algo-code__pre"><span class="algo-line" data-line="1">const int N = 1010;</span><span class="algo-line" data-line="2">int n = 4, m = 5;              // 演示数据</span><span class="algo-line" data-line="3">int v[N] = {0, 1, 2, 3, 4};</span><span class="algo-line" data-line="4">int w[N] = {0, 2, 5, 6, 9};</span><span class="algo-line" data-line="5">int f[N] = {0};                // 一维滚动数组</span><span class="algo-line" data-line="6"> </span><span class="algo-line" data-line="7">for (int i = 1; i &lt;= n; ++i)</span><span class="algo-line" data-line="8">    for (int j = m; j &gt;= v[i]; --j)</span><span class="algo-line" data-line="9">        f[j] = max(f[j], f[j - v[i]] + w[i]);</span><span class="algo-line" data-line="10"> </span><span class="algo-line" data-line="11">cout &lt;&lt; f[m] &lt;&lt; endl;</span></pre></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="21" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 21</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">动画需要 JavaScript；完整代码见代码面板。</p></noscript></div></p>
+<div class="admonition note">
+<p class="admonition-title">为什么可以优化</p>
+<p><strong>第i行的每一个格子,只依赖于i-1行,不依赖于其他格子</strong></p>
+</div>
+</div>
+</div>
+</div>
+<h4 id="-">完全背包问题 -- 每件物品有无限个<a class="headerlink" href="#-" title="Permanent link">&para;</a></h4>
+<div class="admonition question">
+<p class="admonition-title">问题描述</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">朴素做法</label><label for="__tabbed_2_2">优化版本</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 三重for循环♻️</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">j</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span>
+<span class="w">            </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 优化为二重循环</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">];</span>
+<span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="c1">// 进一步用一维数组替换</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">];</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">f</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">([</span><span class="n">j</span><span class="p">],</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h4 id="_2">多重背包<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<div class="admonition question">
+<p class="admonition-title">问题描述</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">朴素版</label><label for="__tabbed_3_2">优化版本</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
+<div class="tabbed-block"></div>
+</div>
+</div>
+<h4 id="_3">分组背包<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<h3 id="dp">线性DP<a class="headerlink" href="#dp" title="Permanent link">&para;</a></h3>
+<h3 id="dp_1">区间DP<a class="headerlink" href="#dp_1" title="Permanent link">&para;</a></h3>
+<h3 id="dp_2">技术类DP<a class="headerlink" href="#dp_2" title="Permanent link">&para;</a></h3>
+<h3 id="dp_3">数位统计DP<a class="headerlink" href="#dp_3" title="Permanent link">&para;</a></h3>
+<h3 id="dp_4">状态压缩DP<a class="headerlink" href="#dp_4" title="Permanent link">&para;</a></h3>
+<h3 id="dp_5">树形DP<a class="headerlink" href="#dp_5" title="Permanent link">&para;</a></h3>
+<h3 id="_4">记忆化搜索<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 
 
 
 
 
 
-
-
-  
-  
 
 
 
@@ -3953,7 +5470,7 @@
 
 
                 
-  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Basic/">导读与十二周计划</a></li></ul></div></section>
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Basic/">导读</a></li></ul></div></section>
 
               </article>
             </div>
@@ -4058,7 +5575,7 @@
       
         <script src="../../../javascripts/mathjax.js?v=20251204-mathfix"></script>
       
-        <script src="../../../theme/js/main.js"></script>
+        <script src="../../../theme/js/main.js?v=20261206-queens"></script>
       
         <script src="../../../theme/js/video-player.js"></script>
       

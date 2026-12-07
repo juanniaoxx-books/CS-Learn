@@ -12,7 +12,7 @@
         <meta name="author" content="Weary Bird">
       
       
-        <link rel="canonical" href="https://juanniaoxx.github.io/Algorithm-notes/algorithms/acwing-basic/02_Data_Structures/">
+        <link rel="canonical" href="https://juanniaoxx.github.io/CS-Learn/algorithms/acwing-basic/02_Data_Structures/">
       
       
         <link rel="prev" href="../01_Basic_Algorithms/">
@@ -95,6 +95,11 @@
     <label class="md-overlay" for="__drawer"></label>
     <div data-md-component="skip">
       
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
     </div>
     <div data-md-component="announce">
       
@@ -155,6 +160,13 @@
     
     
     
+      <button type="button" class="md-header__button md-icon md-toc-toggle" data-toc-toggle title="本页目录" aria-label="打开本页目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 5h14v2H7zm0 8v-2h14v2zM4 4.5A1.5 1.5 0 0 1 5.5 6 1.5 1.5 0 0 1 4 7.5 1.5 1.5 0 0 1 2.5 6 1.5 1.5 0 0 1 4 4.5m0 6A1.5 1.5 0 0 1 5.5 12 1.5 1.5 0 0 1 4 13.5 1.5 1.5 0 0 1 2.5 12 1.5 1.5 0 0 1 4 10.5M7 19v-2h14v2zm-3-2.5A1.5 1.5 0 0 1 5.5 18 1.5 1.5 0 0 1 4 19.5 1.5 1.5 0 0 1 2.5 18 1.5 1.5 0 0 1 4 16.5"/></svg>
+      </button>
+      <button type="button" class="md-header__button md-icon md-sidebar-toggle" data-sidebar-toggle="toc" title="折叠 / 展开右侧目录" aria-label="折叠或展开右侧目录">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2m-5 14H4V6h11Z"/></svg>
+      </button>
+    
     
       
       
@@ -205,7 +217,7 @@
     
     
       <div class="md-header__source">
-        <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+        <a href="https://github.com/juanniaoxx/CS-Learn" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -250,7 +262,7 @@
   </label>
   
     <div class="md-nav__source">
-      <a href="https://github.com/juanniaoxx/Algorithm-notes" title="前往仓库" class="md-source" data-md-component="source">
+      <a href="https://github.com/juanniaoxx/CS-Learn" title="前往仓库" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
@@ -811,7 +823,7 @@
   <span class="md-ellipsis">
     
   
-    开发环境（DEV_ENV）
+    开发环境(DEV_ENV)
   
 
     
@@ -956,7 +968,7 @@
   <span class="md-ellipsis">
     
   
-    为什么做（WHY）
+    为什么做(WHY)
   
 
     
@@ -984,7 +996,7 @@
   <span class="md-ellipsis">
     
   
-    架构决策（ADR）
+    架构决策(ADR)
   
 
     
@@ -1012,7 +1024,7 @@
   <span class="md-ellipsis">
     
   
-    路线图（ROADMAP）
+    路线图(ROADMAP)
   
 
     
@@ -1040,7 +1052,7 @@
   <span class="md-ellipsis">
     
   
-    代码规范（CODE_STYLE）
+    代码规范(CODE_STYLE)
   
 
     
@@ -1068,7 +1080,7 @@
   <span class="md-ellipsis">
     
   
-    测试策略（TESTING）
+    测试策略(TESTING)
   
 
     
@@ -1096,7 +1108,7 @@
   <span class="md-ellipsis">
     
   
-    面试地图（INTERVIEW_MAP）
+    面试地图(INTERVIEW_MAP)
   
 
     
@@ -1124,7 +1136,7 @@
   <span class="md-ellipsis">
     
   
-    简历话术（RESUME）
+    简历话术(RESUME)
   
 
     
@@ -1171,6 +1183,8 @@
   
     
     
+      
+        
       
         
       
@@ -1220,6 +1234,481 @@
                 
   
   
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    刷题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    刷题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_1" id="__nav_3_1_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力扣热门100题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    力扣热门100题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Hot100/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    题目总览与打卡
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q1-Q9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q1-Q9 · 哈希、双指针
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q10-Q21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q10-Q21 · 滑动窗口、子串、数组、矩阵
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q22-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q22-Q35 · 链表
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q36-50/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q36-Q50 · 二叉树
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q51-Q58/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q51-Q58 · 图论、回溯、二分
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q59-Q70/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q59-Q70 · 栈、堆、贪心
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q71-Q85/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q71-Q85 · 动态规划
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC-Hot100/Q86-Q100/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q86-Q100 · 多维 DP、技巧
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1_2" id="__nav_3_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    力扣 Plus 会员题
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    力扣 Plus 会员题
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../LC_Plus_only/Easy/2026-12-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-12-06 · 用 Read4 读取 N 个字符
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1249,10 +1738,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
         
           
-          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
             
   
   
@@ -1270,8 +1759,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_3_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1295,7 +1784,7 @@
   <span class="md-ellipsis">
     
   
-    导读与十二周计划
+    导读
   
 
     
@@ -1351,6 +1840,24 @@
       
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 数据结构
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -1367,6 +1874,173 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链表
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="链表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单链表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        双链表
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        栈
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="栈">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单调栈
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        队列
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="队列">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单调队列
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KMP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trie(字典树)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        并查集
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        堆
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哈希表
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -1524,10 +2198,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
         
           
-          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
             
   
   
@@ -1545,8 +2219,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1570,7 +2244,7 @@
   <span class="md-ellipsis">
     
   
-    导读与二十一周计划
+    导读
   
 
     
@@ -1832,7 +2506,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 10 周计划
+    导读
   
 
     
@@ -1861,6 +2535,8 @@
   
     
     
+      
+        
       
         
       
@@ -1930,7 +2606,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -2017,7 +2693,7 @@
   <span class="md-ellipsis">
     
   
-    P0 · C++ Primer（Count-Min Sketch）
+    P0 · C++ Primer(Count-Min Sketch)
   
 
     
@@ -2679,6 +3355,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../systems/CMU15-445-DataSystem/L4/ARC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    L4 · ARC 论文翻译
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2757,7 +3461,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -3027,7 +3731,7 @@
   <span class="md-ellipsis">
     
   
-    HW0 · Introduction（环境与工具）
+    HW0 · Introduction(环境与工具)
   
 
     
@@ -3055,7 +3759,7 @@
   <span class="md-ellipsis">
     
   
-    HW1 · List（链表与多线程词频）
+    HW1 · List(链表与多线程词频)
   
 
     
@@ -3083,7 +3787,7 @@
   <span class="md-ellipsis">
     
   
-    HW2 · Shell（进程控制与管道）
+    HW2 · Shell(进程控制与管道)
   
 
     
@@ -3111,7 +3815,7 @@
   <span class="md-ellipsis">
     
   
-    HW3 · HTTP（服务器与代理）
+    HW3 · HTTP(服务器与代理)
   
 
     
@@ -3139,7 +3843,7 @@
   <span class="md-ellipsis">
     
   
-    HW4 · Memory（sbrk 与 malloc）
+    HW4 · Memory(sbrk 与 malloc)
   
 
     
@@ -3167,7 +3871,7 @@
   <span class="md-ellipsis">
     
   
-    HW5 · MapReduce（容错调度）
+    HW5 · MapReduce(容错调度)
   
 
     
@@ -3223,7 +3927,7 @@
   <span class="md-ellipsis">
     
   
-    RPC Lab（RPC 与 KV Store）
+    RPC Lab(RPC 与 KV Store)
   
 
     
@@ -3347,7 +4051,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -3676,6 +4380,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -3694,7 +4402,7 @@
   <span class="md-ellipsis">
     
   
-    C++
+    读书笔记
   
 
     
@@ -3710,7 +4418,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    C++
+    读书笔记
   
 
           </label>
@@ -3724,6 +4432,12 @@
   
     
     
+      
+        
+      
+        
+      
+        
       
         
       
@@ -3749,7 +4463,7 @@
   <span class="md-ellipsis">
     
   
-    C++ Primer 5th
+    OSTEP(操作系统导论)
   
 
     
@@ -3762,6 +4476,471 @@
         
         <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    OSTEP(操作系统导论)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/2_%E5%AF%BC%E8%AE%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · 导论
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/3_%E8%BF%9B%E7%A8%8B%E6%8A%BD%E8%B1%A1%E4%B8%8E%E8%BF%9B%E7%A8%8BAPI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · 进程抽象与进程 API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/4_CPU%E8%B0%83%E5%BA%A6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · CPU 调度
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/5_%E5%9C%B0%E5%9D%80%E7%A9%BA%E9%97%B4%E4%B8%8E%E5%9C%B0%E5%9D%80%E8%BD%AC%E6%8D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · 地址空间与地址转换
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/6_%E5%88%86%E6%AE%B5%E4%B8%8E%E5%88%86%E9%A1%B5%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · 分段与分页系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/OSTEP/7_%E8%B6%85%E8%B6%8A%E7%89%A9%E7%90%86%E5%86%85%E5%AD%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E7%B3%BB%E7%BB%9F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · 超越物理内存与完整系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    APUE(UNIX 环境高级编程)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    APUE(UNIX 环境高级编程)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/APUE/c7_%E8%BF%9B%E7%A8%8B%E7%8E%AF%E5%A2%83/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 7 章 · 进程环境
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    计算机网络: 自顶向下方法
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    计算机网络: 自顶向下方法
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../read_book/CN_Top-Down%20Approach/%E5%BA%94%E7%94%A8%E5%B1%82/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第 2 章 · 应用层
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    C++ Primer 5th
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3785,7 +4964,7 @@
   <span class="md-ellipsis">
     
   
-    导读与 8 周计划
+    导读
   
 
     
@@ -3863,6 +5042,123 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_2" id="__nav_9_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Effective C++
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Effective C++
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/effective/chapter_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    让自己习惯C++
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../languages/cpp/effective/chapter_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    构造·析构与赋值运算
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -3915,6 +5211,164 @@
   
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        链表
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="链表">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单链表
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        双链表
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        栈
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="栈">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单调栈
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        队列
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="队列">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        单调队列
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        KMP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#trie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Trie(字典树)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        并查集
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        堆
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        哈希表
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -3936,16 +5390,201 @@
 
   <h1>第 2 章 · 数据结构</h1>
 
+<h3 id="_1">链表<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">链表(LinkList)</p>
+<p>链表是一种通过“指针”将零散内存块串联起来的线性数据结构。它的核心优势在于任意位置插入/删除均为 O(1)，代价则是无法随机访问(访问第 k 个元素需要 O(k) 时间).</p>
+<p>在<code>STL</code>中提供两种 <span class="term" tabindex="0" title="双向链表">std::list</span> 和 <span class="term" tabindex="0" title="单向链表">std::forward_list</span> </p>
+<p>在算法竞赛中通常不会使用指针实现,而是用数组去模拟链表(<a href="https://oi-wiki.org/graph/save/#%E9%93%BE%E5%BC%8F%E5%89%8D%E5%90%91%E6%98%9F:~:text=%E6%8E%92%E5%BA%8F%E7%9A%84%E5%9C%BA%E5%90%88%EF%BC%8E-,%E9%93%BE%E5%BC%8F%E5%89%8D%E5%90%91%E6%98%9F,-%E6%96%B9%E6%B3%95">链式前向星</a>)</p>
+</div>
+<h4 id="_2">单链表<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<div class="algo-player algo-player--diagram algo-player--board" data-scene-player data-board-player data-tone="info" role="region" aria-label="单链表 · 指针实现 vs 数组模拟 · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"单链表 · 指针实现 vs 数组模拟","meta":"同一个逻辑链：20 → 40 → 10 → 30","view":"board","width":1200.0,"height":620.0,"zoom":true,"elements":[{"id":"g_ptr","type":"group","x":30.0,"y":65.0,"width":690.0,"height":430.0,"label":"指针版：节点分散在堆上","dashed":true},{"id":"g_arr","type":"group","x":740.0,"y":65.0,"width":430.0,"height":430.0,"label":"数组模拟：data[] + next[] 下标","dashed":true},{"id":"head_p","type":"box","x":55.0,"y":220.0,"width":70.0,"height":42.0,"label":"head","dashed":false},{"id":"n0","type":"box","x":160.0,"y":210.0,"width":130.0,"height":62.0,"label":"10","dashed":false},{"id":"n1","type":"box","x":330.0,"y":210.0,"width":130.0,"height":62.0,"label":"20","dashed":false},{"id":"n2","type":"box","x":500.0,"y":210.0,"width":130.0,"height":62.0,"label":"30","dashed":false},{"id":"n3","type":"box","x":500.0,"y":360.0,"width":130.0,"height":62.0,"label":"40","dashed":false},{"id":"addr0","type":"label","x":225.0,"y":300.0,"width":0,"height":0,"label":"0x10","dashed":false,"size":12.0},{"id":"addr1","type":"label","x":395.0,"y":300.0,"width":0,"height":0,"label":"0x24","dashed":false,"size":12.0},{"id":"addr2","type":"label","x":565.0,"y":300.0,"width":0,"height":0,"label":"0x38","dashed":false,"size":12.0},{"id":"addr3","type":"label","x":565.0,"y":445.0,"width":0,"height":0,"label":"0x4C","dashed":false,"size":12.0},{"id":"hp","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"head_p","side":"right"},"to":{"id":"n0","side":"left"},"via":[],"start":[125.0,241.0],"end":[160.0,241.0]},{"id":"p01","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"n0","side":"right"},"to":{"id":"n1","side":"left"},"via":[],"start":[290.0,241.0],"end":[330.0,241.0]},{"id":"p12","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"n1","side":"right"},"to":{"id":"n2","side":"left"},"via":[],"start":[460.0,241.0],"end":[500.0,241.0]},{"id":"p23","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"n2","side":"bottom"},"to":{"id":"n3","side":"top"},"via":[],"start":[565.0,272.0],"end":[565.0,360.0]},{"id":"p_end","type":"label","x":565.0,"y":470.0,"width":0,"height":0,"label":"next = null","dashed":false,"size":12.0},{"id":"arr","type":"table","x":800.0,"y":170.0,"width":320.0,"height":160,"label":"","dashed":false,"columns":["idx","data","next"],"rows":[["0","10","2"],["1","20","3"],["2","30","—"],["3","40","0"]],"row_height":32,"header_height":32},{"id":"head_a","type":"box","x":720.0,"y":205.0,"width":64.0,"height":40.0,"label":"head=1","dashed":false},{"id":"arr_note","type":"label","x":800.0,"y":365.0,"width":0,"height":0,"label":"next[] 存的是下标，不是地址","dashed":false,"size":12.0},{"id":"chain_title","type":"label","x":800.0,"y":398.0,"width":0,"height":0,"label":"按 next[] 走出的访问顺序：","dashed":false,"size":12.0},{"id":"c1","type":"box","x":800.0,"y":420.0,"width":56.0,"height":38.0,"label":"1","dashed":false},{"id":"c3","type":"box","x":880.0,"y":420.0,"width":56.0,"height":38.0,"label":"3","dashed":false},{"id":"c0","type":"box","x":960.0,"y":420.0,"width":56.0,"height":38.0,"label":"0","dashed":false},{"id":"c2","type":"box","x":1040.0,"y":420.0,"width":56.0,"height":38.0,"label":"2","dashed":false},{"id":"cend","type":"box","x":1120.0,"y":420.0,"width":40.0,"height":38.0,"label":"∅","dashed":false},{"id":"ha","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"head_a","side":"right"},"to":{"id":"arr","row":1,"side":"left"},"via":[],"start":[784.0,225.0],"end":[800.0,250.0]},{"id":"cc1","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"c1","side":"right"},"to":{"id":"c3","side":"left"},"via":[],"start":[856.0,439.0],"end":[880.0,439.0]},{"id":"cc2","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"c3","side":"right"},"to":{"id":"c0","side":"left"},"via":[],"start":[936.0,439.0],"end":[960.0,439.0]},{"id":"cc3","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"c0","side":"right"},"to":{"id":"c2","side":"left"},"via":[],"start":[1016.0,439.0],"end":[1040.0,439.0]},{"id":"cc4","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"c2","side":"right"},"to":{"id":"cend","side":"left"},"via":[],"start":[1096.0,439.0],"end":[1120.0,439.0]}],"frames":[{"caption":"指针版：head 指向首节点 10；节点可以散落在堆的任意地址，0x10 只是示意。","focus":["g_ptr","head_p","n0","hp"],"camera":{"x":20.0,"y":40.0,"width":700.0,"height":450.0}},{"caption":"每个节点自己保存 next 地址：10 → 20 → 30 → 40。访问下一项要读指针并跳转，节点之间不要求连续。","focus":["g_ptr","head_p","n0","n1","n2","n3","hp","p01","p12","p23"],"camera":{"x":20.0,"y":40.0,"width":700.0,"height":450.0}},{"caption":"数组模拟：data[] 和 next[] 是连续数组；head=1，从下标 1 开始，逻辑链是 20 → 40 → 10 → 30。","focus":["g_arr","head_a","arr","ha"],"camera":{"x":700.0,"y":40.0,"width":490.0,"height":450.0}},{"caption":"next 存的是数组下标，不是内存地址：1 → 3 → 0 → 2 → 结束。访问时用 next[i] 直接索引，连续数组更缓存友好。","focus":["arr:1","arr:3","arr:0","arr:2","c1","c3","c0","c2","cend","cc1","cc2","cc3","cc4"],"camera":{"x":700.0,"y":140.0,"width":470.0,"height":360.0}},{"caption":"对比：指针链表 = 节点 + 真实地址，插入删除灵活但节点分散；数组模拟 = 连续 data/next + 下标，遍历更紧凑但需要预先分配和空闲槽管理。","focus":["g_ptr","g_arr","head_p","head_a","n0","n1","n2","n3","arr","c1","c3","c0","c2","cend","hp","p01","p12","p23","ha","cc1","cc2","cc3","cc4"],"camera":{"x":0.0,"y":30.0,"width":1200.0,"height":500.0},"tone":"ok"}]}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">单链表 · 指针实现 vs 数组模拟</span><span class="algo-player__meta">同一个逻辑链：20 → 40 → 10 → 30</span></div><div class="algo-player__body"><div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas><div class="board-camera" data-board-camera><button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button><span class="board-camera__value" data-zoom>100%</span><button type="button" class="board-camera__btn" data-act="zoom-in" aria-label="放大">+</button><button type="button" class="board-camera__btn board-camera__btn--reset" data-act="zoom-reset">重置</button></div><svg class="board-svg" viewBox="0 0 1200.0 620.0" role="img" aria-label="单链表 · 指针实现 vs 数组模拟"><style>.board-label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:13px}.board-group__box{fill:transparent;stroke:#d8dce4;stroke-width:1.4}.board-group__box.is-dashed{stroke-dasharray:5 4}.board-group__label{fill:#8a919e;font-family:system-ui,sans-serif;font-size:12px}.board-box__rect{fill:#fff;stroke:#d8dce4;stroke-width:1.5}.board-box__label{fill:#16181d;font-family:system-ui,sans-serif;font-size:13px;font-weight:600}.board-table__frame,.board-stack__frame{fill:#fff;stroke:#d8dce4;stroke-width:1.4}.board-table__head{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600}.board-row__bg{fill:transparent;stroke:#e8eaef;stroke-width:1}.board-cell{fill:#4b5563;font-family:ui-monospace,Menlo,monospace;font-size:11px}.board-arrow{fill:none;stroke:#d8dce4;stroke-width:1.5}.board-arrow__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.board-row.is-active .board-row__bg{fill:#eff4ff;stroke:#c9dafd}.board-row.is-active .board-cell{fill:#2f6df6;font-weight:600}.board-arrow.is-active{stroke:#2f6df6;stroke-width:2.5}.board-row.is-error .board-row__bg{fill:#fdeceb;stroke:#cf3128}.board-row.is-error .board-cell{fill:#cf3128;font-weight:600}.board-arrow.is-error{stroke:#cf3128;stroke-width:2.5}.board-box.is-error .board-box__rect,.board-group.is-error .board-group__box{fill:#fdeceb;stroke:#cf3128}.board-error-badge{fill:#cf3128;stroke:#fff;stroke-width:3px;paint-order:stroke;font-family:system-ui,sans-serif;font-size:16px;font-weight:700}</style><defs><marker id="board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><g class="board-group" data-board-item="g_ptr"><rect class="board-group__box is-dashed" x="30.0" y="65.0" width="690.0" height="430.0" rx="8"/><text class="board-group__label" x="40.0" y="57.0">指针版：节点分散在堆上</text></g><g class="board-group" data-board-item="g_arr"><rect class="board-group__box is-dashed" x="740.0" y="65.0" width="430.0" height="430.0" rx="8"/><text class="board-group__label" x="750.0" y="57.0">数组模拟：data[] + next[] 下标</text></g><g class="board-box" data-board-item="head_p"><rect class="board-box__rect" x="55.0" y="220.0" width="70.0" height="42.0" rx="6"/><text class="board-box__label" x="90.0" y="241.0" text-anchor="middle">head</text></g><g class="board-box" data-board-item="n0"><rect class="board-box__rect" x="160.0" y="210.0" width="130.0" height="62.0" rx="6"/><text class="board-box__label" x="225.0" y="241.0" text-anchor="middle">10</text></g><g class="board-box" data-board-item="n1"><rect class="board-box__rect" x="330.0" y="210.0" width="130.0" height="62.0" rx="6"/><text class="board-box__label" x="395.0" y="241.0" text-anchor="middle">20</text></g><g class="board-box" data-board-item="n2"><rect class="board-box__rect" x="500.0" y="210.0" width="130.0" height="62.0" rx="6"/><text class="board-box__label" x="565.0" y="241.0" text-anchor="middle">30</text></g><g class="board-box" data-board-item="n3"><rect class="board-box__rect" x="500.0" y="360.0" width="130.0" height="62.0" rx="6"/><text class="board-box__label" x="565.0" y="391.0" text-anchor="middle">40</text></g><text class="board-label" data-board-item="addr0" x="225.0" y="300.0" font-size="12.0">0x10</text><text class="board-label" data-board-item="addr1" x="395.0" y="300.0" font-size="12.0">0x24</text><text class="board-label" data-board-item="addr2" x="565.0" y="300.0" font-size="12.0">0x38</text><text class="board-label" data-board-item="addr3" x="565.0" y="445.0" font-size="12.0">0x4C</text><path class="board-arrow" data-board-item="hp" d="M 125.0 241.0 L 160.0 241.0" marker-end="url(#board-arrow)"/><path class="board-arrow" data-board-item="p01" d="M 290.0 241.0 L 330.0 241.0" marker-end="url(#board-arrow)"/><path class="board-arrow" data-board-item="p12" d="M 460.0 241.0 L 500.0 241.0" marker-end="url(#board-arrow)"/><path class="board-arrow" data-board-item="p23" d="M 565.0 272.0 L 565.0 360.0" marker-end="url(#board-arrow)"/><text class="board-label" data-board-item="p_end" x="565.0" y="470.0" font-size="12.0">next = null</text><g class="board-table" data-board-item="arr"><rect class="board-table__frame" x="800.0" y="170.0" width="320.0" height="160" rx="3"/><text class="board-table__head" x="853.3333333333334" y="190.0" text-anchor="middle">idx</text><text class="board-table__head" x="960.0" y="190.0" text-anchor="middle">data</text><text class="board-table__head" x="1066.6666666666667" y="190.0" text-anchor="middle">next</text><g class="board-row" data-board-item="arr:0"><rect class="board-row__bg" x="800.0" y="202.0" width="320.0" height="32"/><text class="board-cell" x="853.3333333333334" y="222.0" text-anchor="middle">0</text><text class="board-cell" x="960.0" y="222.0" text-anchor="middle">10</text><text class="board-cell" x="1066.6666666666667" y="222.0" text-anchor="middle">2</text></g><g class="board-row" data-board-item="arr:1"><rect class="board-row__bg" x="800.0" y="234.0" width="320.0" height="32"/><text class="board-cell" x="853.3333333333334" y="254.0" text-anchor="middle">1</text><text class="board-cell" x="960.0" y="254.0" text-anchor="middle">20</text><text class="board-cell" x="1066.6666666666667" y="254.0" text-anchor="middle">3</text></g><g class="board-row" data-board-item="arr:2"><rect class="board-row__bg" x="800.0" y="266.0" width="320.0" height="32"/><text class="board-cell" x="853.3333333333334" y="286.0" text-anchor="middle">2</text><text class="board-cell" x="960.0" y="286.0" text-anchor="middle">30</text><text class="board-cell" x="1066.6666666666667" y="286.0" text-anchor="middle">—</text></g><g class="board-row" data-board-item="arr:3"><rect class="board-row__bg" x="800.0" y="298.0" width="320.0" height="32"/><text class="board-cell" x="853.3333333333334" y="318.0" text-anchor="middle">3</text><text class="board-cell" x="960.0" y="318.0" text-anchor="middle">40</text><text class="board-cell" x="1066.6666666666667" y="318.0" text-anchor="middle">0</text></g></g><g class="board-box" data-board-item="head_a"><rect class="board-box__rect" x="720.0" y="205.0" width="64.0" height="40.0" rx="6"/><text class="board-box__label" x="752.0" y="225.0" text-anchor="middle">head=1</text></g><text class="board-label" data-board-item="arr_note" x="800.0" y="365.0" font-size="12.0">next[] 存的是下标，不是地址</text><text class="board-label" data-board-item="chain_title" x="800.0" y="398.0" font-size="12.0">按 next[] 走出的访问顺序：</text><g class="board-box" data-board-item="c1"><rect class="board-box__rect" x="800.0" y="420.0" width="56.0" height="38.0" rx="6"/><text class="board-box__label" x="828.0" y="439.0" text-anchor="middle">1</text></g><g class="board-box" data-board-item="c3"><rect class="board-box__rect" x="880.0" y="420.0" width="56.0" height="38.0" rx="6"/><text class="board-box__label" x="908.0" y="439.0" text-anchor="middle">3</text></g><g class="board-box" data-board-item="c0"><rect class="board-box__rect" x="960.0" y="420.0" width="56.0" height="38.0" rx="6"/><text class="board-box__label" x="988.0" y="439.0" text-anchor="middle">0</text></g><g class="board-box" data-board-item="c2"><rect class="board-box__rect" x="1040.0" y="420.0" width="56.0" height="38.0" rx="6"/><text class="board-box__label" x="1068.0" y="439.0" text-anchor="middle">2</text></g><g class="board-box" data-board-item="cend"><rect class="board-box__rect" x="1120.0" y="420.0" width="40.0" height="38.0" rx="6"/><text class="board-box__label" x="1140.0" y="439.0" text-anchor="middle">∅</text></g><path class="board-arrow" data-board-item="ha" d="M 784.0 225.0 L 800.0 250.0" marker-end="url(#board-arrow)"/><path class="board-arrow" data-board-item="cc1" d="M 856.0 439.0 L 880.0 439.0" marker-end="url(#board-arrow)"/><path class="board-arrow" data-board-item="cc2" d="M 936.0 439.0 L 960.0 439.0" marker-end="url(#board-arrow)"/><path class="board-arrow" data-board-item="cc3" d="M 1016.0 439.0 L 1040.0 439.0" marker-end="url(#board-arrow)"/><path class="board-arrow" data-board-item="cc4" d="M 1096.0 439.0 L 1120.0 439.0" marker-end="url(#board-arrow)"/></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 5</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+
+<div class="tabbed-set tabbed-alternate" data-tabs="1:4"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><input id="__tabbed_1_4" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">链表节点</label><label for="__tabbed_1_2">链表插入(头插)</label><label for="__tabbed_1_3">删除第 k个插入的数后面的一个数</label><label for="__tabbed_1_4">在第k个数后面插入一个数</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><div class="columns" data-cols="2" markdown="1">
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用指针实现</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="p">{</span>
+<span class="w">    </span><span class="n">Node</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">val</span><span class="p">,</span><span class="w"> </span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">n</span><span class="p">)</span><span class="w"> </span>
+<span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">value</span><span class="p">(</span><span class="n">val</span><span class="p">),</span><span class="w"> </span><span class="n">next</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span>
+<span class="w">    </span><span class="p">{}</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">next</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p></div>
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用数组模拟</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e5</span><span class="o">+</span><span class="mi">10</span><span class="p">;</span>
+<span class="c1">// idx 当前可用的节点下标</span>
+<span class="c1">// e[N] 存储节点值</span>
+<span class="c1">// ne[N] 存储下一个节点的下标</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">idx</span><span class="p">,</span><span class="w"> </span><span class="n">e</span><span class="p">[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">ne</span><span class="p">[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">init</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">,</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p></div>
+</div></p>
+</div>
+<div class="tabbed-block">
+<p><div class="columns" data-cols="2" markdown="1">
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用指针实现</span>
+<span class="c1">// 新建节点，next 指向原头节点，再让 head 指向新节点</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">add_to_head</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">head</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p></div>
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用数组模拟</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">add_to_head</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">e</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">ne</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+<span class="w">    </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idx</span><span class="o">++</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p></div>
+</div></p>
+</div>
+<div class="tabbed-block">
+<p><div class="columns" data-cols="2" markdown="1">
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用指针实现</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">head</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">          </span><span class="c1">// 删头节点</span>
+<span class="w">        </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+<span class="w">        </span><span class="k">delete</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span><span class="w">  </span><span class="c1">// 找前驱O(n)</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">k</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p></div>
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用数组模拟</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">remove_after</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ne</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ne</span><span class="p">[</span><span class="n">ne</span><span class="p">[</span><span class="n">k</span><span class="p">]];</span><span class="w"> </span><span class="c1">// O(1)</span>
+<span class="p">}</span>
+<span class="c1">// 删除头节点：</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">remove_head</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ne</span><span class="p">[</span><span class="n">head</span><span class="p">];</span>
+<span class="p">}</span>
+</code></pre></div>
+<p></div>
+</div></p>
+</div>
+<div class="tabbed-block">
+<p><div class="columns" data-cols="2" markdown="1">
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用指针实现 O(n)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">insert_after</span><span class="p">(</span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Node</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">;</span>
+<span class="w">    </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Node</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="o">-&gt;</span><span class="n">next</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p></div>
+<div class="columns__col" markdown="1"></p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用数组模拟 O(1)</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">insert_after</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// 这里的 k 是下标</span>
+<span class="w">    </span><span class="n">e</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ne</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ne</span><span class="p">[</span><span class="n">k</span><span class="p">];</span><span class="w">  </span><span class="c1">// 新节点指向 k 的下一个</span>
+<span class="w">    </span><span class="n">ne</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">idx</span><span class="o">++</span><span class="p">;</span><span class="w">    </span><span class="c1">// k 指向新节点</span>
+<span class="p">}</span>
+</code></pre></div>
+<p></div>
+</div></p>
+</div>
+</div>
+</div>
+<h4 id="_3">双链表<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 使用数组模拟</span>
+<span class="n">cosnt</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">e</span><span class="p">[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">r</span><span class="p">[</span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">idx</span><span class="p">;</span><span class="w"> </span><span class="c1">// 和单链表差不多</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">init</span><span class="p">(){</span>
+<span class="w">    </span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="c1">//0号元素的右指针指向一号元素，一号元素的左值针指向0号元素。</span>
+<span class="w">    </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="c1">//用掉了两个元素0，1</span>
+<span class="p">}</span>
+</code></pre></div>
+<h3 id="_4">栈<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">栈(stack)</p>
+<p>栈(Stack) 是一种只允许在一端（栈顶）进行插入和删除的线性数据结构，遵循“<strong>后进先出</strong>”原则。</p>
+<p>它的核心优势是：<strong>栈顶</strong>插入/删除均为 O(1)，实现简单、常数小。代价则是：只能访问栈顶元素，无法随机访问，访问中间元素需要先弹出上方元素。</p>
+<p>在 STL 中提供 <span class="term" tabindex="0" title="默认基于 std::deque 实现，也可以指定 vector 或 list 作为底层容器">std::stack</span>，它是一个容器适配器(adaptor)</p>
+<p>在算法竞赛中通常使用数组模拟. 而不直接使用<span class="term">std::stack</span></p>
+</div>
+<div class="algo-player algo-player--diagram algo-player--board" data-scene-player data-board-player data-tone="info" role="region" aria-label="数组模拟栈 · push / pop · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"数组模拟栈 · push / pop","meta":"用固定数组 st[] 和 top 指针","view":"board","width":1000.0,"height":520.0,"zoom":true,"elements":[{"id":"g_stack","type":"group","x":50.0,"y":90.0,"width":800.0,"height":300.0,"label":"数组 st[]：容量 5","dashed":true},{"id":"ops","type":"label","x":100.0,"y":125.0,"width":0,"height":0,"label":"push(A) → push(B) → push(C) → pop()","dashed":false,"size":13.0},{"id":"s0","type":"box","x":100.0,"y":180.0,"width":84.0,"height":58.0,"label":"A","dashed":false},{"id":"s1","type":"box","x":210.0,"y":180.0,"width":84.0,"height":58.0,"label":"B","dashed":false},{"id":"s2","type":"box","x":320.0,"y":180.0,"width":84.0,"height":58.0,"label":"C","dashed":false},{"id":"s3","type":"box","x":430.0,"y":180.0,"width":84.0,"height":58.0,"label":"—","dashed":false},{"id":"s4","type":"box","x":540.0,"y":180.0,"width":84.0,"height":58.0,"label":"—","dashed":false},{"id":"i0","type":"label","x":142.0,"y":268.0,"width":0,"height":0,"label":"0","dashed":false,"size":12.0},{"id":"i1","type":"label","x":252.0,"y":268.0,"width":0,"height":0,"label":"1","dashed":false,"size":12.0},{"id":"i2","type":"label","x":362.0,"y":268.0,"width":0,"height":0,"label":"2","dashed":false,"size":12.0},{"id":"i3","type":"label","x":472.0,"y":268.0,"width":0,"height":0,"label":"3","dashed":false,"size":12.0},{"id":"i4","type":"label","x":582.0,"y":268.0,"width":0,"height":0,"label":"4","dashed":false,"size":12.0},{"id":"top","type":"label","x":660.0,"y":205.0,"width":0,"height":0,"label":"top","dashed":false,"size":14.0}],"frames":[{"caption":"push(A)：把 A 放到 st[0]，top 从 0 变成 1。","focus":["g_stack","s0"]},{"caption":"push(B)：放到 st[1]，top 变成 2；数组末尾就是栈顶。","focus":["g_stack","s0","s1"]},{"caption":"push(C)：放到 st[2]，top 变成 3；没有移动任何旧元素。","focus":["g_stack","s1","s2"]},{"caption":"pop()：返回 st[top-1] = C，再把 top 减到 2；C 的槽位逻辑上释放。","focus":["g_stack","s2"],"tone":"warn"},{"caption":"peek()：top=2 时栈顶是 B；数组模拟栈的关键就是 top 指针，不需要真的删除元素。","focus":["g_stack","s1"],"tone":"ok"}]}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">数组模拟栈 · push / pop</span><span class="algo-player__meta">用固定数组 st[] 和 top 指针</span></div><div class="algo-player__body"><div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas><div class="board-camera" data-board-camera><button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button><span class="board-camera__value" data-zoom>100%</span><button type="button" class="board-camera__btn" data-act="zoom-in" aria-label="放大">+</button><button type="button" class="board-camera__btn board-camera__btn--reset" data-act="zoom-reset">重置</button></div><svg class="board-svg" viewBox="0 0 1000.0 520.0" role="img" aria-label="数组模拟栈 · push / pop"><style>.board-label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:13px}.board-group__box{fill:transparent;stroke:#d8dce4;stroke-width:1.4}.board-group__box.is-dashed{stroke-dasharray:5 4}.board-group__label{fill:#8a919e;font-family:system-ui,sans-serif;font-size:12px}.board-box__rect{fill:#fff;stroke:#d8dce4;stroke-width:1.5}.board-box__label{fill:#16181d;font-family:system-ui,sans-serif;font-size:13px;font-weight:600}.board-table__frame,.board-stack__frame{fill:#fff;stroke:#d8dce4;stroke-width:1.4}.board-table__head{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600}.board-row__bg{fill:transparent;stroke:#e8eaef;stroke-width:1}.board-cell{fill:#4b5563;font-family:ui-monospace,Menlo,monospace;font-size:11px}.board-arrow{fill:none;stroke:#d8dce4;stroke-width:1.5}.board-arrow__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.board-row.is-active .board-row__bg{fill:#eff4ff;stroke:#c9dafd}.board-row.is-active .board-cell{fill:#2f6df6;font-weight:600}.board-arrow.is-active{stroke:#2f6df6;stroke-width:2.5}.board-row.is-error .board-row__bg{fill:#fdeceb;stroke:#cf3128}.board-row.is-error .board-cell{fill:#cf3128;font-weight:600}.board-arrow.is-error{stroke:#cf3128;stroke-width:2.5}.board-box.is-error .board-box__rect,.board-group.is-error .board-group__box{fill:#fdeceb;stroke:#cf3128}.board-error-badge{fill:#cf3128;stroke:#fff;stroke-width:3px;paint-order:stroke;font-family:system-ui,sans-serif;font-size:16px;font-weight:700}</style><defs><marker id="board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><g class="board-group" data-board-item="g_stack"><rect class="board-group__box is-dashed" x="50.0" y="90.0" width="800.0" height="300.0" rx="8"/><text class="board-group__label" x="60.0" y="82.0">数组 st[]：容量 5</text></g><text class="board-label" data-board-item="ops" x="100.0" y="125.0" font-size="13.0">push(A) → push(B) → push(C) → pop()</text><g class="board-box" data-board-item="s0"><rect class="board-box__rect" x="100.0" y="180.0" width="84.0" height="58.0" rx="6"/><text class="board-box__label" x="142.0" y="209.0" text-anchor="middle">A</text></g><g class="board-box" data-board-item="s1"><rect class="board-box__rect" x="210.0" y="180.0" width="84.0" height="58.0" rx="6"/><text class="board-box__label" x="252.0" y="209.0" text-anchor="middle">B</text></g><g class="board-box" data-board-item="s2"><rect class="board-box__rect" x="320.0" y="180.0" width="84.0" height="58.0" rx="6"/><text class="board-box__label" x="362.0" y="209.0" text-anchor="middle">C</text></g><g class="board-box" data-board-item="s3"><rect class="board-box__rect" x="430.0" y="180.0" width="84.0" height="58.0" rx="6"/><text class="board-box__label" x="472.0" y="209.0" text-anchor="middle">—</text></g><g class="board-box" data-board-item="s4"><rect class="board-box__rect" x="540.0" y="180.0" width="84.0" height="58.0" rx="6"/><text class="board-box__label" x="582.0" y="209.0" text-anchor="middle">—</text></g><text class="board-label" data-board-item="i0" x="142.0" y="268.0" font-size="12.0">0</text><text class="board-label" data-board-item="i1" x="252.0" y="268.0" font-size="12.0">1</text><text class="board-label" data-board-item="i2" x="362.0" y="268.0" font-size="12.0">2</text><text class="board-label" data-board-item="i3" x="472.0" y="268.0" font-size="12.0">3</text><text class="board-label" data-board-item="i4" x="582.0" y="268.0" font-size="12.0">4</text><text class="board-label" data-board-item="top" x="660.0" y="205.0" font-size="14.0">top</text></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 5</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+<h4 id="_5">单调栈<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<div class="admonition tip">
+<p class="admonition-title">单调栈</p>
+<p>在入栈前，把破坏栈内单调性的元素弹出，使栈内元素始终保持单调递增或单调递减.</p>
+<p>核心优势: 每个元素最多入栈、出栈各一次，整体 O(n), 常用于求 “每个元素左边/右边第一个比它大/小的元素”</p>
+</div>
+<h3 id="_6">队列<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">队列(Queue)</p>
+<p>队列是一种只允许在队尾插入、队头删除的线性数据结构，遵循“先进先出”原则</p>
+<p>核心优势：队头删除、队尾插入均为 O(1)，天然适合模拟“排队”“按顺序处理”的过程。代价：只能访问队头/队尾，无法随机访问中间元素</p>
+<p>STL 中提供 <span class="term" tabindex="0" title="默认基于 std::deque">std::queue</span>，同样是容器适配器.</p>
+<p>在算法竞赛中通常使用数组模拟. 而不直接使用<span class="term">std::queue</span></p>
+</div>
+<div class="algo-player algo-player--diagram algo-player--board" data-scene-player data-board-player data-tone="info" role="region" aria-label="数组模拟队列 · 循环队列 · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"数组模拟队列 · 循环队列","meta":"固定数组 st[] + head / tail 下标","view":"board","width":1100.0,"height":620.0,"zoom":true,"elements":[{"id":"g_q","type":"group","x":40.0,"y":120.0,"width":1000.0,"height":300.0,"label":"循环队列：容量 6，tail = (head + size) % 6","dashed":true},{"id":"qops","type":"label","x":100.0,"y":155.0,"width":0,"height":0,"label":"enqueue A,B,C → dequeue A → enqueue D,E,F","dashed":false,"size":13.0},{"id":"q0","type":"box","x":100.0,"y":230.0,"width":100.0,"height":58.0,"label":"A","dashed":false},{"id":"q1","type":"box","x":240.0,"y":230.0,"width":100.0,"height":58.0,"label":"B","dashed":false},{"id":"q2","type":"box","x":380.0,"y":230.0,"width":100.0,"height":58.0,"label":"C","dashed":false},{"id":"q3","type":"box","x":520.0,"y":230.0,"width":100.0,"height":58.0,"label":"D","dashed":false},{"id":"q4","type":"box","x":660.0,"y":230.0,"width":100.0,"height":58.0,"label":"E","dashed":false},{"id":"q5","type":"box","x":800.0,"y":230.0,"width":100.0,"height":58.0,"label":"F","dashed":false},{"id":"qi0","type":"label","x":150.0,"y":318.0,"width":0,"height":0,"label":"0","dashed":false,"size":12.0},{"id":"qi1","type":"label","x":290.0,"y":318.0,"width":0,"height":0,"label":"1","dashed":false,"size":12.0},{"id":"qi2","type":"label","x":430.0,"y":318.0,"width":0,"height":0,"label":"2","dashed":false,"size":12.0},{"id":"qi3","type":"label","x":570.0,"y":318.0,"width":0,"height":0,"label":"3","dashed":false,"size":12.0},{"id":"qi4","type":"label","x":710.0,"y":318.0,"width":0,"height":0,"label":"4","dashed":false,"size":12.0},{"id":"qi5","type":"label","x":850.0,"y":318.0,"width":0,"height":0,"label":"5","dashed":false,"size":12.0},{"id":"wrap","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"q5","side":"top"},"to":{"id":"q0","side":"top"},"via":[[850,175],[150,175]],"start":[850.0,230.0],"end":[150.0,230.0]}],"frames":[{"caption":"初始连续入队 A、B、C：head=0，tail=3，队头在 q0，队尾下一个空位是 q3。","focus":["q0","q1","q2"],"camera":{"x":20.0,"y":100.0,"width":1060.0,"height":360.0}},{"caption":"dequeue()：取出 q0 的 A，head 后移到 1；数组元素不移动，只移动 head。","focus":["q0"],"camera":{"x":20.0,"y":100.0,"width":1060.0,"height":360.0},"tone":"warn"},{"caption":"继续 enqueue D、E、F：分别写入 q3、q4、q5，tail 从 3 走到 6。","focus":["q3","q4","q5"],"camera":{"x":20.0,"y":100.0,"width":1060.0,"height":360.0}},{"caption":"tail=6 越界后取模回 0：下一个 enqueue 会写 q0，避免数组整体搬移。","focus":["q5","wrap"],"camera":{"x":20.0,"y":100.0,"width":1060.0,"height":360.0},"tone":"warn"},{"caption":"再 dequeue B、C：head 依次到 2、3；队列里剩下 D、E、F，循环队列用取模复用空间。","focus":["q1","q2"],"camera":{"x":20.0,"y":100.0,"width":1060.0,"height":360.0},"tone":"ok"}]}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">数组模拟队列 · 循环队列</span><span class="algo-player__meta">固定数组 st[] + head / tail 下标</span></div><div class="algo-player__body"><div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas><div class="board-camera" data-board-camera><button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button><span class="board-camera__value" data-zoom>100%</span><button type="button" class="board-camera__btn" data-act="zoom-in" aria-label="放大">+</button><button type="button" class="board-camera__btn board-camera__btn--reset" data-act="zoom-reset">重置</button></div><svg class="board-svg" viewBox="0 0 1100.0 620.0" role="img" aria-label="数组模拟队列 · 循环队列"><style>.board-label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:13px}.board-group__box{fill:transparent;stroke:#d8dce4;stroke-width:1.4}.board-group__box.is-dashed{stroke-dasharray:5 4}.board-group__label{fill:#8a919e;font-family:system-ui,sans-serif;font-size:12px}.board-box__rect{fill:#fff;stroke:#d8dce4;stroke-width:1.5}.board-box__label{fill:#16181d;font-family:system-ui,sans-serif;font-size:13px;font-weight:600}.board-table__frame,.board-stack__frame{fill:#fff;stroke:#d8dce4;stroke-width:1.4}.board-table__head{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600}.board-row__bg{fill:transparent;stroke:#e8eaef;stroke-width:1}.board-cell{fill:#4b5563;font-family:ui-monospace,Menlo,monospace;font-size:11px}.board-arrow{fill:none;stroke:#d8dce4;stroke-width:1.5}.board-arrow__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.board-row.is-active .board-row__bg{fill:#eff4ff;stroke:#c9dafd}.board-row.is-active .board-cell{fill:#2f6df6;font-weight:600}.board-arrow.is-active{stroke:#2f6df6;stroke-width:2.5}.board-row.is-error .board-row__bg{fill:#fdeceb;stroke:#cf3128}.board-row.is-error .board-cell{fill:#cf3128;font-weight:600}.board-arrow.is-error{stroke:#cf3128;stroke-width:2.5}.board-box.is-error .board-box__rect,.board-group.is-error .board-group__box{fill:#fdeceb;stroke:#cf3128}.board-error-badge{fill:#cf3128;stroke:#fff;stroke-width:3px;paint-order:stroke;font-family:system-ui,sans-serif;font-size:16px;font-weight:700}</style><defs><marker id="board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><g class="board-group" data-board-item="g_q"><rect class="board-group__box is-dashed" x="40.0" y="120.0" width="1000.0" height="300.0" rx="8"/><text class="board-group__label" x="50.0" y="112.0">循环队列：容量 6，tail = (head + size) % 6</text></g><text class="board-label" data-board-item="qops" x="100.0" y="155.0" font-size="13.0">enqueue A,B,C → dequeue A → enqueue D,E,F</text><g class="board-box" data-board-item="q0"><rect class="board-box__rect" x="100.0" y="230.0" width="100.0" height="58.0" rx="6"/><text class="board-box__label" x="150.0" y="259.0" text-anchor="middle">A</text></g><g class="board-box" data-board-item="q1"><rect class="board-box__rect" x="240.0" y="230.0" width="100.0" height="58.0" rx="6"/><text class="board-box__label" x="290.0" y="259.0" text-anchor="middle">B</text></g><g class="board-box" data-board-item="q2"><rect class="board-box__rect" x="380.0" y="230.0" width="100.0" height="58.0" rx="6"/><text class="board-box__label" x="430.0" y="259.0" text-anchor="middle">C</text></g><g class="board-box" data-board-item="q3"><rect class="board-box__rect" x="520.0" y="230.0" width="100.0" height="58.0" rx="6"/><text class="board-box__label" x="570.0" y="259.0" text-anchor="middle">D</text></g><g class="board-box" data-board-item="q4"><rect class="board-box__rect" x="660.0" y="230.0" width="100.0" height="58.0" rx="6"/><text class="board-box__label" x="710.0" y="259.0" text-anchor="middle">E</text></g><g class="board-box" data-board-item="q5"><rect class="board-box__rect" x="800.0" y="230.0" width="100.0" height="58.0" rx="6"/><text class="board-box__label" x="850.0" y="259.0" text-anchor="middle">F</text></g><text class="board-label" data-board-item="qi0" x="150.0" y="318.0" font-size="12.0">0</text><text class="board-label" data-board-item="qi1" x="290.0" y="318.0" font-size="12.0">1</text><text class="board-label" data-board-item="qi2" x="430.0" y="318.0" font-size="12.0">2</text><text class="board-label" data-board-item="qi3" x="570.0" y="318.0" font-size="12.0">3</text><text class="board-label" data-board-item="qi4" x="710.0" y="318.0" font-size="12.0">4</text><text class="board-label" data-board-item="qi5" x="850.0" y="318.0" font-size="12.0">5</text><path class="board-arrow" data-board-item="wrap" d="M 850.0 230.0 L 850 175 L 150 175 L 150.0 230.0" marker-end="url(#board-arrow)"/></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 5</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+<h4 id="_7">单调队列<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<div class="admonition tip">
+<p class="admonition-title">单调队列(Monotonic queue)</p>
+<p>在入队前，从队尾弹出破坏单调性的元素，使队列内元素始终保持单调递增或单调递减；同时从队头弹出已经“过期”的元素（不在当前窗口内）</p>
+<p>核心优势：每个元素最多入队、出队各一次，整体 O(n)，常用来求滑动窗口最值, 只适合处理窗口最值、带单调性的 DP 优化等问题，不能替代一般队列.</p>
+</div>
+<h3 id="kmp">KMP<a class="headerlink" href="#kmp" title="Permanent link">&para;</a></h3>
+<div class="algo-player algo-player--diagram algo-player--board" data-scene-player data-board-player data-tone="info" role="region" aria-label="KMP · 失配后跳 next · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"KMP · 失配后跳 next","meta":"text = ABABABC · pattern = ABABC","view":"board","width":1200.0,"height":650.0,"zoom":true,"elements":[{"id":"g_text","type":"group","x":40.0,"y":70.0,"width":760.0,"height":150.0,"label":"text：主串","dashed":true},{"id":"text_label","type":"label","x":60.0,"y":110.0,"width":0,"height":0,"label":"text","dashed":false,"size":13.0},{"id":"t0","type":"box","x":110.0,"y":115.0,"width":54.0,"height":50.0,"label":"A","dashed":false},{"id":"t1","type":"box","x":180.0,"y":115.0,"width":54.0,"height":50.0,"label":"B","dashed":false},{"id":"t2","type":"box","x":250.0,"y":115.0,"width":54.0,"height":50.0,"label":"A","dashed":false},{"id":"t3","type":"box","x":320.0,"y":115.0,"width":54.0,"height":50.0,"label":"B","dashed":false},{"id":"t4","type":"box","x":390.0,"y":115.0,"width":54.0,"height":50.0,"label":"A","dashed":false},{"id":"t5","type":"box","x":460.0,"y":115.0,"width":54.0,"height":50.0,"label":"B","dashed":false},{"id":"t6","type":"box","x":530.0,"y":115.0,"width":54.0,"height":50.0,"label":"C","dashed":false},{"id":"g_pat","type":"group","x":40.0,"y":290.0,"width":500.0,"height":170.0,"label":"pattern：模式串","dashed":true},{"id":"pat_label","type":"label","x":60.0,"y":330.0,"width":0,"height":0,"label":"pattern","dashed":false,"size":13.0},{"id":"p0","type":"box","x":110.0,"y":345.0,"width":54.0,"height":50.0,"label":"A","dashed":false},{"id":"p1","type":"box","x":180.0,"y":345.0,"width":54.0,"height":50.0,"label":"B","dashed":false},{"id":"p2","type":"box","x":250.0,"y":345.0,"width":54.0,"height":50.0,"label":"A","dashed":false},{"id":"p3","type":"box","x":320.0,"y":345.0,"width":54.0,"height":50.0,"label":"B","dashed":false},{"id":"p4","type":"box","x":390.0,"y":345.0,"width":54.0,"height":50.0,"label":"C","dashed":false},{"id":"pi","type":"table","x":650.0,"y":330.0,"width":300.0,"height":192,"label":"","dashed":false,"columns":["j","P[j]","pi"],"rows":[["0","A","0"],["1","B","0"],["2","A","1"],["3","B","2"],["4","C","0"]],"row_height":32,"header_height":32},{"id":"pi_label","type":"label","x":650.0,"y":310.0,"width":0,"height":0,"label":"前缀函数 pi[]","dashed":false,"size":13.0},{"id":"fallback","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"","dashed":false,"from":{"id":"p4","side":"bottom"},"to":{"id":"p2","side":"bottom"},"via":[[390,430],[250,430]],"start":[417.0,395.0],"end":[277.0,395.0]},{"id":"fallback_label","type":"label","x":260.0,"y":455.0,"width":0,"height":0,"label":"失配：j = pi[j-1] = 2","dashed":false,"size":12.0}],"frames":[{"caption":"text[0] = A 与 pattern[0] = A 匹配，i 和 j 同时前进。","focus":["t0","p0"],"camera":{"x":20.0,"y":50.0,"width":1160.0,"height":520.0}},{"caption":"text[1] = B 与 pattern[1] = B 匹配。","focus":["t1","p1"],"camera":{"x":20.0,"y":50.0,"width":1160.0,"height":520.0}},{"caption":"text[2] = A 与 pattern[2] = A 匹配。","focus":["t2","p2"],"camera":{"x":20.0,"y":50.0,"width":1160.0,"height":520.0}},{"caption":"已经匹配 ABAB，i=4、j=4，准备比较下一个字符。","focus":["t3","p3"],"camera":{"x":20.0,"y":50.0,"width":1160.0,"height":520.0}},{"caption":"text[4]=A 与 pattern[4]=C 失配；不回退 i，而是令 j = pi[3] = 2，跳过已匹配的公共前后缀。","focus":["t4","p4","fallback","fallback_label","pi:3"],"camera":{"x":20.0,"y":50.0,"width":1160.0,"height":520.0},"tone":"warn"},{"caption":"用 pattern[2]=A 与 text[4]=A 继续比较，i 不动，j 前进。","focus":["t4","p2"],"camera":{"x":20.0,"y":50.0,"width":1160.0,"height":520.0},"tone":"ok"},{"caption":"最终在 text[2..6] 命中 pattern；KMP 的核心就是失配时用 pi[] 跳 j，而不是回到主串开头。","focus":["t2","t3","t4","t5","t6","p0","p1","p2","p3","p4"],"camera":{"x":20.0,"y":50.0,"width":1160.0,"height":520.0},"tone":"ok"}]}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">KMP · 失配后跳 next</span><span class="algo-player__meta">text = ABABABC · pattern = ABABC</span></div><div class="algo-player__body"><div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas><div class="board-camera" data-board-camera><button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button><span class="board-camera__value" data-zoom>100%</span><button type="button" class="board-camera__btn" data-act="zoom-in" aria-label="放大">+</button><button type="button" class="board-camera__btn board-camera__btn--reset" data-act="zoom-reset">重置</button></div><svg class="board-svg" viewBox="0 0 1200.0 650.0" role="img" aria-label="KMP · 失配后跳 next"><style>.board-label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:13px}.board-group__box{fill:transparent;stroke:#d8dce4;stroke-width:1.4}.board-group__box.is-dashed{stroke-dasharray:5 4}.board-group__label{fill:#8a919e;font-family:system-ui,sans-serif;font-size:12px}.board-box__rect{fill:#fff;stroke:#d8dce4;stroke-width:1.5}.board-box__label{fill:#16181d;font-family:system-ui,sans-serif;font-size:13px;font-weight:600}.board-table__frame,.board-stack__frame{fill:#fff;stroke:#d8dce4;stroke-width:1.4}.board-table__head{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600}.board-row__bg{fill:transparent;stroke:#e8eaef;stroke-width:1}.board-cell{fill:#4b5563;font-family:ui-monospace,Menlo,monospace;font-size:11px}.board-arrow{fill:none;stroke:#d8dce4;stroke-width:1.5}.board-arrow__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.board-row.is-active .board-row__bg{fill:#eff4ff;stroke:#c9dafd}.board-row.is-active .board-cell{fill:#2f6df6;font-weight:600}.board-arrow.is-active{stroke:#2f6df6;stroke-width:2.5}.board-row.is-error .board-row__bg{fill:#fdeceb;stroke:#cf3128}.board-row.is-error .board-cell{fill:#cf3128;font-weight:600}.board-arrow.is-error{stroke:#cf3128;stroke-width:2.5}.board-box.is-error .board-box__rect,.board-group.is-error .board-group__box{fill:#fdeceb;stroke:#cf3128}.board-error-badge{fill:#cf3128;stroke:#fff;stroke-width:3px;paint-order:stroke;font-family:system-ui,sans-serif;font-size:16px;font-weight:700}</style><defs><marker id="board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><g class="board-group" data-board-item="g_text"><rect class="board-group__box is-dashed" x="40.0" y="70.0" width="760.0" height="150.0" rx="8"/><text class="board-group__label" x="50.0" y="62.0">text：主串</text></g><text class="board-label" data-board-item="text_label" x="60.0" y="110.0" font-size="13.0">text</text><g class="board-box" data-board-item="t0"><rect class="board-box__rect" x="110.0" y="115.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="137.0" y="140.0" text-anchor="middle">A</text></g><g class="board-box" data-board-item="t1"><rect class="board-box__rect" x="180.0" y="115.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="207.0" y="140.0" text-anchor="middle">B</text></g><g class="board-box" data-board-item="t2"><rect class="board-box__rect" x="250.0" y="115.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="277.0" y="140.0" text-anchor="middle">A</text></g><g class="board-box" data-board-item="t3"><rect class="board-box__rect" x="320.0" y="115.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="347.0" y="140.0" text-anchor="middle">B</text></g><g class="board-box" data-board-item="t4"><rect class="board-box__rect" x="390.0" y="115.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="417.0" y="140.0" text-anchor="middle">A</text></g><g class="board-box" data-board-item="t5"><rect class="board-box__rect" x="460.0" y="115.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="487.0" y="140.0" text-anchor="middle">B</text></g><g class="board-box" data-board-item="t6"><rect class="board-box__rect" x="530.0" y="115.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="557.0" y="140.0" text-anchor="middle">C</text></g><g class="board-group" data-board-item="g_pat"><rect class="board-group__box is-dashed" x="40.0" y="290.0" width="500.0" height="170.0" rx="8"/><text class="board-group__label" x="50.0" y="282.0">pattern：模式串</text></g><text class="board-label" data-board-item="pat_label" x="60.0" y="330.0" font-size="13.0">pattern</text><g class="board-box" data-board-item="p0"><rect class="board-box__rect" x="110.0" y="345.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="137.0" y="370.0" text-anchor="middle">A</text></g><g class="board-box" data-board-item="p1"><rect class="board-box__rect" x="180.0" y="345.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="207.0" y="370.0" text-anchor="middle">B</text></g><g class="board-box" data-board-item="p2"><rect class="board-box__rect" x="250.0" y="345.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="277.0" y="370.0" text-anchor="middle">A</text></g><g class="board-box" data-board-item="p3"><rect class="board-box__rect" x="320.0" y="345.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="347.0" y="370.0" text-anchor="middle">B</text></g><g class="board-box" data-board-item="p4"><rect class="board-box__rect" x="390.0" y="345.0" width="54.0" height="50.0" rx="6"/><text class="board-box__label" x="417.0" y="370.0" text-anchor="middle">C</text></g><g class="board-table" data-board-item="pi"><rect class="board-table__frame" x="650.0" y="330.0" width="300.0" height="192" rx="3"/><text class="board-table__head" x="700.0" y="350.0" text-anchor="middle">j</text><text class="board-table__head" x="800.0" y="350.0" text-anchor="middle">P[j]</text><text class="board-table__head" x="900.0" y="350.0" text-anchor="middle">pi</text><g class="board-row" data-board-item="pi:0"><rect class="board-row__bg" x="650.0" y="362.0" width="300.0" height="32"/><text class="board-cell" x="700.0" y="382.0" text-anchor="middle">0</text><text class="board-cell" x="800.0" y="382.0" text-anchor="middle">A</text><text class="board-cell" x="900.0" y="382.0" text-anchor="middle">0</text></g><g class="board-row" data-board-item="pi:1"><rect class="board-row__bg" x="650.0" y="394.0" width="300.0" height="32"/><text class="board-cell" x="700.0" y="414.0" text-anchor="middle">1</text><text class="board-cell" x="800.0" y="414.0" text-anchor="middle">B</text><text class="board-cell" x="900.0" y="414.0" text-anchor="middle">0</text></g><g class="board-row" data-board-item="pi:2"><rect class="board-row__bg" x="650.0" y="426.0" width="300.0" height="32"/><text class="board-cell" x="700.0" y="446.0" text-anchor="middle">2</text><text class="board-cell" x="800.0" y="446.0" text-anchor="middle">A</text><text class="board-cell" x="900.0" y="446.0" text-anchor="middle">1</text></g><g class="board-row" data-board-item="pi:3"><rect class="board-row__bg" x="650.0" y="458.0" width="300.0" height="32"/><text class="board-cell" x="700.0" y="478.0" text-anchor="middle">3</text><text class="board-cell" x="800.0" y="478.0" text-anchor="middle">B</text><text class="board-cell" x="900.0" y="478.0" text-anchor="middle">2</text></g><g class="board-row" data-board-item="pi:4"><rect class="board-row__bg" x="650.0" y="490.0" width="300.0" height="32"/><text class="board-cell" x="700.0" y="510.0" text-anchor="middle">4</text><text class="board-cell" x="800.0" y="510.0" text-anchor="middle">C</text><text class="board-cell" x="900.0" y="510.0" text-anchor="middle">0</text></g></g><text class="board-label" data-board-item="pi_label" x="650.0" y="310.0" font-size="13.0">前缀函数 pi[]</text><path class="board-arrow" data-board-item="fallback" d="M 417.0 395.0 L 390 430 L 250 430 L 277.0 395.0" marker-end="url(#board-arrow)"/><text class="board-label" data-board-item="fallback_label" x="260.0" y="455.0" font-size="12.0">失配：j = pi[j-1] = 2</text></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 7</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+<div class="admonition tip">
+<p class="admonition-title">KMP</p>
+<p>KMP 是一种字符串单模式匹配算法，用于在文本串 <code>s</code> 中查找模式串 <code>p</code> 的所有出现位置。核心是预处理模式串的 <strong>next数组</strong>,记录“失配时模式串应该跳到哪里”。</p>
+<p>核心优势：利用已匹配信息避免回溯文本串指针，匹配复杂度 O(n + m)。代价：需要额外 O(m) 空间存 next 数组，且 next 数组的理解和边界处理容易写错</p>
+</div>
+<h3 id="trie">Trie(字典树)<a class="headerlink" href="#trie" title="Permanent link">&para;</a></h3>
+<div class="algo-player algo-player--diagram algo-player--scene" data-scene-player data-tone="info" role="region" aria-label="字典树 · 插入 cat / car，查询 dog · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"字典树 · 插入 cat / car，查询 dog","meta":"Trie · 公共前缀 c-a 共享","view":"tree","nodes":[{"id":"root","label":"root","parent":null,"x":172.5,"y":60},{"id":"c","label":"c","parent":"root","x":105.0,"y":150},{"id":"a","label":"a","parent":"c","x":105.0,"y":240},{"id":"t","label":"t*","parent":"a","x":60,"y":330},{"id":"r","label":"r*","parent":"a","x":150,"y":330},{"id":"d","label":"d","parent":"root","x":240.0,"y":150},{"id":"o","label":"o*","parent":"d","x":240.0,"y":240},{"id":"g","label":"g*","parent":"o","x":240,"y":330}],"edges":[{"from":"root","to":"c","label":""},{"from":"c","to":"a","label":""},{"from":"a","to":"t","label":""},{"from":"a","to":"r","label":""},{"from":"root","to":"d","label":""},{"from":"d","to":"o","label":""},{"from":"o","to":"g","label":""}],"frames":[{"caption":"插入 cat：沿 root → c → a 走，t 不存在就新建；t* 表示单词结束。","active":["root","c","a","t"],"visited":["root","c","a"],"edges":[["root","c"],["c","a"],["a","t"]]},{"caption":"插入 car：公共前缀 c、a 直接复用，只在 a 下面新建 r；所以 cat 和 car 共享前缀。","active":["root","c","a","r"],"visited":["root","c","a","t"],"edges":[["root","c"],["c","a"],["a","r"]]},{"caption":"查询 dog：从 root 逐字符走 d → o → g，节点 g* 存在，说明 dog 是已插入单词。","active":["root","d","o","g"],"visited":["root","d","o"],"edges":[["root","d"],["d","o"],["o","g"]]},{"caption":"查询 do：路径 d → o 存在，且 o* 是单词结尾，所以 do 命中；如果 o 没有 *，只能算前缀。","active":["d","o"],"visited":["root","d","o"],"result":["o"],"edges":[["root","d"],["d","o"]],"tone":"ok"}],"width":330,"height":420}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">字典树 · 插入 cat / car，查询 dog</span><span class="algo-player__meta">Trie · 公共前缀 c-a 共享</span></div><div class="algo-player__body" style="grid-template-columns:minmax(0,1fr)"><div class="algo-player__canvas algo-player__canvas--scene" data-scene-canvas><svg class="scene-svg" viewBox="0 0 330 420" role="img" aria-label="字典树 · 插入 cat / car，查询 dog"><style>.scene-node__box{fill:#fff;stroke:#d8dce4;stroke-width:1.6}.scene-node__label{fill:#16181d;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600}.scene-edge{fill:none;stroke:#d8dce4;stroke-width:1.6}.scene-edge__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.scene-node.is-active .scene-node__box{fill:#eff4ff;stroke:#2f6df6;stroke-width:2.2}.scene-node.is-active .scene-node__label{fill:#2f6df6}.scene-node.is-visited .scene-node__box{fill:#e9f8f2;stroke:#0f9d76}.scene-node.is-result .scene-node__box{fill:#fdf3e5;stroke:#b45309}.scene-node.is-result .scene-node__label{fill:#b45309}.scene-edge.is-active{stroke:#2f6df6;stroke-width:2.4}</style><defs><marker id="scene-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><line class="scene-edge" data-edge="c|root" data-from="root" data-to="c" x1="153.3" y1="85.6" x2="124.2" y2="124.4" marker-end="url(#scene-arrow)"/><line class="scene-edge" data-edge="a|c" data-from="c" data-to="a" x1="105.0" y1="182.0" x2="105.0" y2="208.0" marker-end="url(#scene-arrow)"/><line class="scene-edge" data-edge="a|t" data-from="a" data-to="t" x1="90.68916494400135" y1="268.62167011199733" x2="74.31083505599865" y2="301.37832988800267" marker-end="url(#scene-arrow)"/><line class="scene-edge" data-edge="a|r" data-from="a" data-to="r" x1="119.31083505599865" y1="268.62167011199733" x2="135.68916494400133" y2="301.37832988800267" marker-end="url(#scene-arrow)"/><line class="scene-edge" data-edge="d|root" data-from="root" data-to="d" x1="191.7" y1="85.6" x2="220.8" y2="124.4" marker-end="url(#scene-arrow)"/><line class="scene-edge" data-edge="d|o" data-from="d" data-to="o" x1="240.0" y1="182.0" x2="240.0" y2="208.0" marker-end="url(#scene-arrow)"/><line class="scene-edge" data-edge="g|o" data-from="o" data-to="g" x1="240.0" y1="272.0" x2="240.0" y2="298.0" marker-end="url(#scene-arrow)"/><g class="scene-node" data-node="root" transform="translate(172.5, 60)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">root</text></g><g class="scene-node" data-node="c" transform="translate(105.0, 150)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">c</text></g><g class="scene-node" data-node="a" transform="translate(105.0, 240)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">a</text></g><g class="scene-node" data-node="t" transform="translate(60, 330)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">t*</text></g><g class="scene-node" data-node="r" transform="translate(150, 330)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">r*</text></g><g class="scene-node" data-node="d" transform="translate(240.0, 150)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">d</text></g><g class="scene-node" data-node="o" transform="translate(240.0, 240)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">o*</text></g><g class="scene-node" data-node="g" transform="translate(240, 330)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">g*</text></g></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 4</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+<div class="admonition tip">
+<p class="admonition-title">字典树(Trie/前缀树)</p>
+<p>Trie（字典树/前缀树） 是一种用于高效存储和查询字符串集合的树形结构。每条边代表一个字符，从根到某节点的路径拼成一个前缀；节点上的标记表示该前缀是否是一个完整单词</p>
+<p>核心优势：插入和查询一个长度为 L 的字符串均为 O(L)，与集合大小无关，且天然支持前缀查询。代价：空间开销较大，需要为每个节点保存子节点指针/数组</p>
+<p>竞赛中通常用数组模拟（每个节点一个下标），子节点用二维数组或哈希表存</p>
+</div>
+<h3 id="_8">并查集<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<div class="algo-player algo-player--diagram algo-player--scene" data-scene-player data-tone="info" role="region" aria-label="并查集 · find / union / 路径压缩 · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"并查集 · find / union / 路径压缩","meta":"6 个节点 · 父指针构成森林","view":"graph","nodes":[{"id":"0","label":"0","parent":null,"x":160.0,"y":60.0},{"id":"1","label":"1","parent":null,"x":60.0,"y":220.0},{"id":"2","label":"2","parent":null,"x":260.0,"y":220.0},{"id":"3","label":"3","parent":null,"x":660.0,"y":60.0},{"id":"4","label":"4","parent":null,"x":560.0,"y":220.0},{"id":"5","label":"5","parent":null,"x":760.0,"y":220.0}],"edges":[{"from":"0","to":"1","label":"parent"},{"from":"0","to":"2","label":"parent"},{"from":"3","to":"4","label":"parent"},{"from":"3","to":"5","label":"parent"},{"from":"0","to":"3","label":"union"}],"frames":[{"caption":"初始森林：0 是 {0,1,2} 的根，3 是 {3,4,5} 的根；find 只需要沿 parent 指针走到根。","active":["0","3"],"visited":["0","1","2","3","4","5"],"edges":[["0","1"],["0","2"],["3","4"],["3","5"]]},{"caption":"find(2)：2 → 0，根是 0。若父指针不是直接指向根，就要继续向上走。","active":["2"],"visited":["2","1","0"],"edges":[["0","2"],["0","1"]]},{"caption":"union(2,4)：先 find 到两个根 0 和 3，再把一个根挂到另一个根下面。","active":["0","3"],"edges":[["0","3"]],"tone":"ok"},{"caption":"路径压缩：find 时把路径上的节点直接挂到根 0；树变矮，后续查询更快。","active":["0"],"visited":["0","1","2","3","4","5"],"result":["0"],"edges":[["0","1"],["0","2"],["0","3"],["3","4"],["3","5"]],"tone":"ok"}],"width":820.0,"height":280.0}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">并查集 · find / union / 路径压缩</span><span class="algo-player__meta">6 个节点 · 父指针构成森林</span></div><div class="algo-player__body" style="grid-template-columns:minmax(0,1fr)"><div class="algo-player__canvas algo-player__canvas--scene" data-scene-canvas><svg class="scene-svg" viewBox="0 0 820.0 280.0" role="img" aria-label="并查集 · find / union / 路径压缩"><style>.scene-node__box{fill:#fff;stroke:#d8dce4;stroke-width:1.6}.scene-node__label{fill:#16181d;font-family:ui-monospace,Menlo,monospace;font-size:12px;font-weight:600}.scene-edge{fill:none;stroke:#d8dce4;stroke-width:1.6}.scene-edge__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.scene-node.is-active .scene-node__box{fill:#eff4ff;stroke:#2f6df6;stroke-width:2.2}.scene-node.is-active .scene-node__label{fill:#2f6df6}.scene-node.is-visited .scene-node__box{fill:#e9f8f2;stroke:#0f9d76}.scene-node.is-result .scene-node__box{fill:#fdf3e5;stroke:#b45309}.scene-node.is-result .scene-node__label{fill:#b45309}.scene-edge.is-active{stroke:#2f6df6;stroke-width:2.4}</style><defs><marker id="scene-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><line class="scene-edge" data-edge="0|1" data-from="0" data-to="1" x1="143.04003391989824" y1="87.13594572816281" x2="76.95996608010176" y2="192.86405427183718" marker-end="url(#scene-arrow)"/><text class="scene-edge__label" x="110.0" y="132.0" text-anchor="middle">parent</text><line class="scene-edge" data-edge="0|2" data-from="0" data-to="2" x1="176.95996608010176" y1="87.13594572816281" x2="243.04003391989824" y2="192.86405427183718" marker-end="url(#scene-arrow)"/><text class="scene-edge__label" x="210.0" y="132.0" text-anchor="middle">parent</text><line class="scene-edge" data-edge="3|4" data-from="3" data-to="4" x1="643.0400339198983" y1="87.13594572816281" x2="576.9599660801017" y2="192.86405427183718" marker-end="url(#scene-arrow)"/><text class="scene-edge__label" x="610.0" y="132.0" text-anchor="middle">parent</text><line class="scene-edge" data-edge="3|5" data-from="3" data-to="5" x1="676.9599660801017" y1="87.13594572816281" x2="743.0400339198983" y2="192.86405427183718" marker-end="url(#scene-arrow)"/><text class="scene-edge__label" x="710.0" y="132.0" text-anchor="middle">parent</text><line class="scene-edge" data-edge="0|3" data-from="0" data-to="3" x1="192.0" y1="60.0" x2="628.0" y2="60.0" marker-end="url(#scene-arrow)"/><text class="scene-edge__label" x="410.0" y="52.0" text-anchor="middle">union</text><g class="scene-node" data-node="0" transform="translate(160.0, 60.0)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">0</text></g><g class="scene-node" data-node="1" transform="translate(60.0, 220.0)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">1</text></g><g class="scene-node" data-node="2" transform="translate(260.0, 220.0)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">2</text></g><g class="scene-node" data-node="3" transform="translate(660.0, 60.0)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">3</text></g><g class="scene-node" data-node="4" transform="translate(560.0, 220.0)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">4</text></g><g class="scene-node" data-node="5" transform="translate(760.0, 220.0)"><rect class="scene-node__box" x="-28" y="-19" width="56" height="38" rx="9"/><text class="scene-node__label" text-anchor="middle" dominant-baseline="central">5</text></g></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 4</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+<div class="admonition tip">
+<p class="admonition-title">并查集(Disjoint Set Union)</p>
+<p>并查集是一种用于维护若干个不相交集合的数据结构，支持两种核心操作：合并两个集合、查询某元素属于哪个集合。每个集合用一棵<strong>树</strong>表示，树根代表集合编号，节点存父指针。</p>
+<p>核心优势：配合<strong>路径压缩 + 按秩合并</strong>，单次操作均摊接近 O(α(n))（α 为反阿克曼函数，实际可视为常数）。代价：只能合并、不能分裂（不支持删除/拆分），且不维护集合内部顺序。</p>
+</div>
+<h3 id="_9">堆<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">堆(Heap)</p>
+<p>堆是一种满足堆序性质的完全二叉树：<strong>大根堆</strong>中父节点 &gt;= 子节点，<strong>小根堆</strong>中父节点 &lt;= 子节点。它通常用数组存储，下标 <code>i</code> 的左右儿子为 <code>2i、2i+1</code> </p>
+<p>核心优势：取最值 O(1)，插入和删除堆顶均为 O(log n)，建堆 O(n)。代价：只能快速访问最值，不能随机访问或有序遍历；查找任意元素 O(n).</p>
+<p>STL 中提供优先队列 <span class="term" tabindex="0" title="默认大根堆">std::priority_queue</span></p>
+</div>
+<h3 id="_10">哈希表<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">哈希(Hash)</p>
+<p>哈希是一种通过哈希函数把键映射到固定范围下标、从而实现近似 O(1) 插入/查询/删除的技术。核心问题是冲突处理，常用<strong>拉链法</strong>（每个桶挂链表）或<strong>开放寻址法</strong>（线性探测等）</p>
+<p>核心优势：平均 O(1) 的查找/插入/删除，适合去重、计数、映射。代价：最坏情况可能退化到 O(n)，需要处理冲突；哈希函数设计不当或数据被针对时可能被卡</p>
+<p>STL里面提供 <span class="term" tabindex="0" title="存储键值对(key-value)">std::unordered_map</span> , <span class="term" tabindex="0" title="存储键(key)本身">std::unordered_set</span> 底层均为 <strong>哈希桶(Hash Table with Separate Chaining)</strong></p>
+</div>
 
 
 
 
 
 
-
-
-  
-  
 
 
 
@@ -3953,7 +5592,7 @@
 
 
                 
-  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Basic/">导读与十二周计划</a></li></ul></div></section>
+  <section class="backlinks" aria-label="相关笔记"><div class="backlinks__title">相关笔记</div><div class="backlinks__row"><span class="backlinks__label">被引用</span><ul class="backlinks__list"><li><a href="../../Acwing-Basic/">导读</a></li></ul></div></section>
 
               </article>
             </div>
@@ -4058,7 +5697,7 @@
       
         <script src="../../../javascripts/mathjax.js?v=20251204-mathfix"></script>
       
-        <script src="../../../theme/js/main.js"></script>
+        <script src="../../../theme/js/main.js?v=20261206-queens"></script>
       
         <script src="../../../theme/js/video-player.js"></script>
       
