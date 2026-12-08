@@ -96,7 +96,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#api" class="md-skip">
           跳转至
         </a>
       
@@ -4862,21 +4862,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        进程
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        进程API
+        进程 与 进程 API
       
     </span>
   </a>
@@ -4888,6 +4877,17 @@
     <span class="md-ellipsis">
       
         受限直接运行(Limited Direct Execution)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关资源
       
     </span>
   </a>
@@ -5580,21 +5580,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        进程
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#api" class="md-nav__link">
     <span class="md-ellipsis">
       
-        进程API
+        进程 与 进程 API
       
     </span>
   </a>
@@ -5606,6 +5595,17 @@
     <span class="md-ellipsis">
       
         受限直接运行(Limited Direct Execution)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        相关资源
       
     </span>
   </a>
@@ -5637,29 +5637,142 @@
 
 <aside class="note-intro">
 <p><strong>原书</strong> 第4, 5, 6章</p>
+<p>进程（Process）是操作系统对一个“正在运行的程序实例”的抽象。 简单说：程序是硬盘上的静态文件，进程是程序被加载到内存并运行起来后的动态实体</p>
 </aside>
-<h3 id="_1">进程<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
-<div class="highlight highlight--text-only"><pre><span></span><code>正在运行的程序 ---抽象--&gt; 进程(Process)
-</code></pre></div>
-<h3 id="api">进程API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h3>
+<h3 id="api">进程 与 进程 API<a class="headerlink" href="#api" title="Permanent link">&para;</a></h3>
 <div class="admonition note">
-<p class="admonition-title">更近一步</p>
-<p>推荐阅读: Advanced Programming in the UNIX Environment(Unix环境高级编程)</p>
-<ul>
-<li>chapter 7 进程环境(Process Enviroment)</li>
-<li>chpater 8 进程控制(Process Control)</li>
-<li>chapter 9 进程关系(Process Relationships)</li>
-<li>chapter 10 信号(Signals)</li>
-</ul>
-<p>The Linux Programming Interface（Linux编程接口）</p>
-<ul>
-<li>chapter 20-22 <a href="https://juanniaoxx.github.io/Linux-UNIX-/chapters/ch20/">信号</a></li>
-<li>chapter24-chapter28 <a href="https://juanniaoxx.github.io/Linux-UNIX-/chapters/ch24/">进程创建、终止、监控、程序执行等</a></li>
-<li>chpater 34 <a href="https://juanniaoxx.github.io/Linux-UNIX-/chapters/ch34/">进程组、会话与作业控制</a></li>
-</ul>
+<p class="admonition-title">进程的生命周期</p>
+<p>由于进程是对 <strong>正在运行的程序实例</strong> 的抽象, 是一个动态的概念. 所以想要完全理解进程也需要在动态的环境中, 即一个进程总是处于某种状态（运行 / 就绪 / 阻塞…）并在这些状态之间不断迁移, 而它当前处于什么状态由内核记录在 PCB 里.</p>
+<p><img alt="alt text" src="../images/%E8%BF%9B%E7%A8%8B%E7%8A%B6%E6%80%81%E8%BD%AC%E5%8C%96%E5%9B%BE.png" /></p>
+</div>
+<p>从上图我们可以发现一个<strong>进程</strong>的创建是从另一个进程 <strong>fork()</strong> 而来, 那么在深入创建的细节之前, 不妨思考一个问题? 那个最初的 <strong>0号进程</strong> 从何而来? </p>
+<div class="admonition note">
+<p class="admonition-title">0号进程</p>
+<p>在内核代码中, <code>init_task</code> 的 <code>task_struct(进程描述符)</code>, 内核栈 <code>init_stack</code> 以及内存描述符 <code>init_mm</code> 都是内核程序员预先定义好的 <strong>静态变量</strong></p>
+<p>内核从<code>start_kernel()</code>开始执行, 接收并初始化那个已经存在的 <code>init_task</code> 使其成为第一个可供使用的运行实体. </p>
+<p>0号进程运行在内核态, 没有用户空间, 并通过<code>kernel_thread()</code>产生1号进程与2号进程.</p>
+<p>1号进程是系统的第一个用户态进程, 也是所有用户空间进程的祖宗进程. </p>
+<p>2号进程是系统所有内核线程(进程)的祖先, 负责创建和管理内核中其他所有后台进程. </p>
+</div>
+<div class="columns" data-cols="2">
+<div class="columns__col">
+<p><img alt="" src="../images/fork%28%29.svg" /></p>
+</div>
+<div class="columns__col">
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 用于创建一个新的进程(父进程的内存以写时复制的方式交给子进程)</span>
+<span class="kt">pid_t</span><span class="w"> </span><span class="nf">fork</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
+<span class="c1">// 等待子进程结束, 并取回它的退出状态(需要 &lt;sys/wait.h&gt;)</span>
+<span class="kt">pid_t</span><span class="w"> </span><span class="nf">waitpid</span><span class="p">(</span><span class="kt">pid_t</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">wstatus</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">options</span><span class="p">);</span>
+<span class="c1">// 更简单的等待: 等待任意一个子进程</span>
+<span class="kt">pid_t</span><span class="w"> </span><span class="nf">wait</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">wstatus</span><span class="p">);</span>
+<span class="c1">// 用于在子进程中加载并执行新的程序</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">execve</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">pathname</span><span class="p">,</span><span class="w"> </span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">argv</span><span class="p">[],</span><span class="w"> </span>
+<span class="w">            </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">envp</span><span class="p">[]);</span>
+<span class="c1">// 终止进程</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">exit</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+</code></pre></div>
+</div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">fork()</p>
+<p>对于<code>fork</code>和其名字一样, 是将父进程复制一份从而诞生新的子进程. 这两个进程执行的是相同的程序文本，但它们拥有栈、数据、堆段的各自副本, 子进程的栈、数据、堆段<strong>逻辑上</strong>是对父进程内存中相应部分的精确复制。注意这是逻辑视角：现代 Linux 用**写时复制(COW)**实现, <code>fork</code> 返回时两者共享同一批物理页并标记为只读, 谁先写谁触发缺页、内核才复制那一页。</p>
+<p>并且<code>fork()</code>函数最神奇地方在于对于父/子进程其返回值的不同, 若创建子进程成功fork()在父进程中返回子进程的PID, 若失败则返回-1; 而在子进程中返回0;</p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// fork()的惯用用法</span>
+<span class="kt">pid_t</span><span class="w"> </span><span class="n">childPid</span><span class="p">;</span><span class="w">             </span><span class="cm">/* fork() 成功后，父进程用它记录子进程的 PID */</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">childPid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fork</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="k">case</span><span class="w"> </span><span class="mi">-1</span><span class="p">:</span><span class="w">                    </span><span class="cm">/* fork() 失败 */</span>
+<span class="w">    </span><span class="cm">/* 处理错误 */</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+
+<span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="p">:</span><span class="w">                     </span><span class="cm">/* fork() 成功时子进程来到此处 */</span>
+<span class="w">    </span><span class="cm">/* 执行子进程特有的操作 */</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+
+<span class="k">default</span><span class="o">:</span><span class="w">                    </span><span class="cm">/* fork() 成功时父进程来到此处 */</span>
+<span class="w">    </span><span class="cm">/* 执行父进程特有的操作 */</span>
+<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>如果不加限制的使用fork()会进入 <span class="term" tabindex="0" title="fork()之后接下来被调度使用CPU的是这两个进程中的哪一个是不确定的">竞争条件</span></p>
+</div>
+<p>进程通过<strong>PID</strong>来区分,系统内核中使用**进程控制块(PCB)**用于管理和跟踪进程的数据结构. 所谓创建进程/销毁进程都是操作其PCB. </p>
+<div class="highlight"><span class="filename">C++</span><pre><span></span><code><span class="c1">// 在Linux中PCB被称为 task_struct,其包含数百个字段, 下面为极度精简版示意</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">task_struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 1. 状态与标识</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">state</span><span class="p">;</span><span class="w">          </span><span class="c1">// 进程状态</span>
+<span class="w">    </span><span class="kt">pid_t</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span><span class="w">                    </span><span class="c1">// 进程 ID</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">task_struct</span><span class="w"> </span><span class="o">*</span><span class="n">parent</span><span class="p">;</span><span class="w">   </span><span class="c1">// 指向父进程 </span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">list_head</span><span class="w"> </span><span class="n">children</span><span class="p">;</span><span class="w">    </span><span class="c1">// 子进程链表 </span>
+
+<span class="w">    </span><span class="c1">// 2. 调度信息</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">prio</span><span class="p">;</span><span class="w">                     </span><span class="c1">// 动态优先级</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">sched_entity</span><span class="w"> </span><span class="n">se</span><span class="p">;</span><span class="w">       </span><span class="c1">// 调度实体（包含 vruntime 等，CFS 调度器使用）</span>
+
+<span class="w">    </span><span class="c1">// 3. 内存管理</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">mm_struct</span><span class="w"> </span><span class="o">*</span><span class="n">mm</span><span class="p">;</span><span class="w">         </span><span class="c1">// 内存描述符指针 (fork 时复制，execve 时重建)</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">mm_struct</span><span class="w"> </span><span class="o">*</span><span class="n">active_mm</span><span class="p">;</span>
+
+<span class="w">    </span><span class="c1">// 4. 文件系统与 I/O</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">fs_struct</span><span class="w"> </span><span class="o">*</span><span class="n">fs</span><span class="p">;</span><span class="w">         </span><span class="c1">// 文件系统信息（当前工作目录、根目录）</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">files_struct</span><span class="w"> </span><span class="o">*</span><span class="n">files</span><span class="p">;</span><span class="w">   </span><span class="c1">// 打开的文件描述符表 (file descriptor table)</span>
+
+<span class="w">    </span><span class="c1">// 5. 上下文与硬件</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">thread_struct</span><span class="w"> </span><span class="kr">thread</span><span class="p">;</span><span class="w">  </span><span class="c1">// CPU 上下文切换时保存的硬件寄存器状态</span>
+
+<span class="w">    </span><span class="c1">// 6. 退出与信号</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">exit_code</span><span class="p">;</span><span class="w">                </span><span class="c1">// 退出码 (exit() 传入的参数)</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">exit_signal</span><span class="p">;</span><span class="w">              </span><span class="c1">// 退出时向父进程发送的信号 (通常是 SIGCHLD)</span>
+<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">list_head</span><span class="w"> </span><span class="n">sibling</span><span class="p">;</span><span class="w">     </span><span class="c1">// 兄弟进程链表</span>
+<span class="w">    </span><span class="c1">// ... 还有信号处理、定时器、命名空间等数百个字段</span>
+<span class="p">};</span>
+</code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">僵尸进程与孤儿进程</p>
+<p><strong>僵尸进程(zombie)</strong> 子进程已经调用 <code>exit()</code> 退出, 但父进程还没有用 <code>wait()</code> 回收, 于是内核只留下它的一小份 PCB（退出状态、统计信息），其余资源早已释放。滞留的僵尸不占内存页, 但占 PID 和内核表项。</p>
+<p><strong>孤儿进程(orphan)</strong> 是父进程先退出、而它自己还在运行的进程, 一旦父进程没了, 它们会被 <code>init(PID 1)</code>（或最近的 subreaper）收养。</p>
+<p>两者不会互相转化——僵尸已经死了, 谈不上"变成孤儿"。如果僵尸的父进程先退出, 内核会把这个僵尸重新挂到 <code>init</code> 名下并<strong>立即</strong>回收掉。所以"父进程卡死"的后果是<strong>僵尸一直不被回收</strong>, 而不是它会变成孤儿。</p>
 </div>
 <h3 id="limited-direct-execution">受限直接运行(Limited Direct Execution)<a class="headerlink" href="#limited-direct-execution" title="Permanent link">&para;</a></h3>
-<p>从<code>open()</code> &rarr; <code>trap</code> ---&gt; <code>syscall</code></p>
+<div class="columns" data-cols="2">
+<div class="columns__col">
+<p><strong>用户态(user mode)</strong></p>
+<ul>
+<li>执行非特权指令</li>
+<li>访问用户空间</li>
+<li>通常禁止控制硬件设备</li>
+</ul>
+</div>
+<div class="columns__col">
+<p><strong>内核态(Kernel mode)</strong></p>
+<ul>
+<li>执行所有指令</li>
+<li>可以访问内核空间与用户空间</li>
+<li>可以直接控制硬件设备</li>
+</ul>
+</div>
+</div>
+<p>需要注意的是内核态与用户态是软硬件协同的结果, 而二者发生转换的情况大体上有三种. <strong>系统调用(system call)</strong>, <strong>中断(Interrupt)</strong>, <strong>异常(Exception)</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">系统调用(system call)</p>
+<p>系统调用（system call）是进入内核的一个受控入口，它允许进程请求内核代表该进程执行某项动作, 内核通过系统调用的API向程序提供服务.</p>
+<p>对于应用程序员来说, 系统调用的使用(调用)和调用一个普通函数其实并没有多大区别. 例如上面创建进程的 <code>fork()</code>, 它对外提供的 API 接口和调用一个普通的 C 函数的过程完全一致. 但如果深究的话, 底层还是有许多有趣的事情发生.</p>
+</div>
+<div class="algo-player algo-player--diagram algo-player--board" data-scene-player data-board-player data-tone="info" role="region" aria-label="系统调用 · execve 的用户态/内核态往返 · 图解播放器" tabindex="0"><script type="application/json" data-scene-spec>{"title":"系统调用 · execve 的用户态/内核态往返","meta":"一次陷入的完整过程 · 9 帧","view":"board","width":960.0,"height":640.0,"zoom":true,"elements":[{"id":"user","type":"group","x":40.0,"y":40.0,"width":880.0,"height":218.0,"label":"用户态 (User Mode)","dashed":true},{"id":"kern","type":"group","x":40.0,"y":380.0,"width":880.0,"height":230.0,"label":"内核态 (Kernel Mode)","dashed":true},{"id":"app","type":"box","x":60.0,"y":108.0,"width":250.0,"height":84.0,"label":"应用程序 execve(...)","dashed":false},{"id":"wrapper","type":"box","x":500.0,"y":108.0,"width":330.0,"height":84.0,"label":"glibc 封装函数 execve()","dashed":false},{"id":"app_note","type":"label","x":60.0,"y":220.0,"width":0,"height":0,"label":"普通函数调用 · 仍在用户态","dashed":false,"size":14},{"id":"wrapper_note","type":"label","x":500.0,"y":220.0,"width":0,"height":0,"label":"rax = 59 (__NR_execve)","dashed":false,"size":14},{"id":"trap","type":"box","x":500.0,"y":418.0,"width":330.0,"height":84.0,"label":"陷入处理程序 system_call","dashed":false},{"id":"table","type":"box","x":300.0,"y":418.0,"width":160.0,"height":84.0,"label":"sys_call_table[59]","dashed":false},{"id":"svc","type":"box","x":60.0,"y":418.0,"width":170.0,"height":84.0,"label":"sys_execve()","dashed":false},{"id":"trap_note","type":"label","x":500.0,"y":528.0,"width":0,"height":0,"label":"存寄存器 → 查表 → 恢复 → iret","dashed":false,"size":14},{"id":"svc_note","type":"label","x":60.0,"y":528.0,"width":0,"height":0,"label":"装载 ELF · 重建地址空间","dashed":false,"size":14},{"id":"a1","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"① 调用","dashed":false,"from":{"id":"app","side":"right"},"to":{"id":"wrapper","side":"left"},"via":[],"start":[310.0,150.0],"end":[500.0,150.0]},{"id":"a2","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"② syscall 切入内核态","dashed":false,"from":{"id":"wrapper","side":"bottom"},"to":{"id":"trap","side":"top"},"via":[],"start":[665.0,192.0],"end":[665.0,418.0]},{"id":"a3","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"③ 查表","dashed":false,"from":{"id":"trap","side":"left"},"to":{"id":"table","side":"right"},"via":[],"start":[500.0,460.0],"end":[460.0,460.0]},{"id":"a4","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"④ 跳转","dashed":false,"from":{"id":"table","side":"left"},"to":{"id":"svc","side":"right"},"via":[],"start":[300.0,460.0],"end":[230.0,460.0]},{"id":"a5","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"⑤ 返回 0 / -errno","dashed":false,"from":{"id":"svc","side":"bottom"},"to":{"id":"trap","side":"bottom"},"via":[[145,570],[665,570]],"start":[145.0,502.0],"end":[665.0,502.0]},{"id":"a6","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"⑥ iret 切回用户态","dashed":false,"from":{"id":"trap","side":"right"},"to":{"id":"wrapper","side":"right"},"via":[[898,460],[898,150]],"start":[830.0,460.0],"end":[830.0,150.0]},{"id":"a7","type":"arrow","x":0,"y":0,"width":0,"height":0,"label":"⑦ 返回 / 继续","dashed":false,"from":{"id":"wrapper","side":"top"},"to":{"id":"app","side":"top"},"via":[[665,66],[185,66]],"start":[665.0,108.0],"end":[185.0,108.0]}],"frames":[{"caption":"全景：上面是用户态，下面是内核态。应用程序碰不到硬件，要请内核代劳——这就是系统调用存在的理由。","focus":["user","kern","app","wrapper","trap","table","svc"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0}},{"caption":"① 应用程序调用 execve()。对程序员来说它和普通函数调用没有区别，参数此刻只是躺在用户栈上。","focus":["app","a1"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0}},{"caption":"接着进入 glibc 封装函数：把系统调用号 __NR_execve = 59 放进 rax，path / argv / envp 放进 rdi / rsi / rdx。到这一步为止，一切还都在用户态。","focus":["wrapper","app_note","wrapper_note"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0}},{"caption":"② 执行 syscall 指令（32 位时代是 int 0x80）：CPU 从 ring 3 切到 ring 0，跳到 MSR 里预设的入口 system_call。这是进程唯一合法的「越权」方式。","focus":["a2","wrapper","trap"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0},"tone":"warn"},{"caption":"③ 陷入处理程序先保存用户寄存器，再把 rax 当作索引查 sys_call_table，取出 sys_execve 的函数地址。","focus":["trap","a3","table"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0}},{"caption":"④ 跳进 sys_execve()：到这一刻内核才真正干活——读 ELF 头、重建地址空间、把代码与数据装进内存。","focus":["table","a4","svc","svc_note"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0}},{"caption":"⑤ 成功时 execve 不返回（旧地址空间已被整个替换掉）；失败则返回负的错误码，例如 -ENOENT 即 -2。","focus":["svc","a5"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0},"tone":"warn"},{"caption":"⑥ 处理程序把返回值放进 rax，执行 iret / sysret：恢复用户栈与寄存器，切回用户态。","focus":["trap","a6","trap_note"],"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0}},{"caption":"⑦ 封装函数检查 rax：负数就转成 errno 并返回 -1。而 execve 成功时整个进程映像已被换掉，代码从新程序入口重新开始跑。","focus":["wrapper","a7","app"],"set":{"app":"新程序已就位 · 从头执行"},"camera":{"x":0.0,"y":0.0,"width":960.0,"height":640.0},"tone":"ok"}]}</script><div class="algo-player__head"><span class="algo-player__tag">图解动画</span><span class="algo-player__title">系统调用 · execve 的用户态/内核态往返</span><span class="algo-player__meta">一次陷入的完整过程 · 9 帧</span></div><div class="algo-player__body"><div class="algo-player__canvas algo-player__canvas--scene algo-player__canvas--board" data-scene-canvas><div class="board-camera" data-board-camera><button type="button" class="board-camera__btn" data-act="zoom-out" aria-label="缩小">−</button><span class="board-camera__value" data-zoom>100%</span><button type="button" class="board-camera__btn" data-act="zoom-in" aria-label="放大">+</button><button type="button" class="board-camera__btn board-camera__btn--reset" data-act="zoom-reset">重置</button></div><svg class="board-svg" viewBox="0 0 960.0 640.0" role="img" aria-label="系统调用 · execve 的用户态/内核态往返"><style>.board-label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:13px}.board-group__box{fill:transparent;stroke:#d8dce4;stroke-width:1.4}.board-group__box.is-dashed{stroke-dasharray:5 4}.board-group__label{fill:#8a919e;font-family:system-ui,sans-serif;font-size:12px}.board-box__rect{fill:#fff;stroke:#d8dce4;stroke-width:1.5}.board-box__label{fill:#16181d;font-family:system-ui,sans-serif;font-size:13px;font-weight:600}.board-table__frame,.board-stack__frame{fill:#fff;stroke:#d8dce4;stroke-width:1.4}.board-table__head{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:600}.board-row__bg{fill:transparent;stroke:#e8eaef;stroke-width:1}.board-cell{fill:#4b5563;font-family:ui-monospace,Menlo,monospace;font-size:11px}.board-arrow{fill:none;stroke:#d8dce4;stroke-width:1.5}.board-arrow__label{fill:#8a919e;font-family:ui-monospace,Menlo,monospace;font-size:10px}.board-row.is-active .board-row__bg{fill:#eff4ff;stroke:#c9dafd}.board-row.is-active .board-cell{fill:#2f6df6;font-weight:600}.board-arrow.is-active{stroke:#2f6df6;stroke-width:2.5}.board-row.is-error .board-row__bg{fill:#fdeceb;stroke:#cf3128}.board-row.is-error .board-cell{fill:#cf3128;font-weight:600}.board-arrow.is-error{stroke:#cf3128;stroke-width:2.5}.board-box.is-error .board-box__rect,.board-group.is-error .board-group__box{fill:#fdeceb;stroke:#cf3128}.board-error-badge{fill:#cf3128;stroke:#fff;stroke-width:3px;paint-order:stroke;font-family:system-ui,sans-serif;font-size:16px;font-weight:700}</style><defs><marker id="board-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs><g class="board-group" data-board-item="user"><rect class="board-group__box is-dashed" x="40.0" y="40.0" width="880.0" height="218.0" rx="8"/><text class="board-group__label" x="50.0" y="32.0">用户态 (User Mode)</text></g><g class="board-group" data-board-item="kern"><rect class="board-group__box is-dashed" x="40.0" y="380.0" width="880.0" height="230.0" rx="8"/><text class="board-group__label" x="50.0" y="372.0">内核态 (Kernel Mode)</text></g><g class="board-box" data-board-item="app"><rect class="board-box__rect" x="60.0" y="108.0" width="250.0" height="84.0" rx="6"/><text class="board-box__label" x="185.0" y="150.0" text-anchor="middle">应用程序 execve(...)</text></g><g class="board-box" data-board-item="wrapper"><rect class="board-box__rect" x="500.0" y="108.0" width="330.0" height="84.0" rx="6"/><text class="board-box__label" x="665.0" y="150.0" text-anchor="middle">glibc 封装函数 execve()</text></g><text class="board-label" data-board-item="app_note" x="60.0" y="220.0" font-size="14">普通函数调用 · 仍在用户态</text><text class="board-label" data-board-item="wrapper_note" x="500.0" y="220.0" font-size="14">rax = 59 (__NR_execve)</text><g class="board-box" data-board-item="trap"><rect class="board-box__rect" x="500.0" y="418.0" width="330.0" height="84.0" rx="6"/><text class="board-box__label" x="665.0" y="460.0" text-anchor="middle">陷入处理程序 system_call</text></g><g class="board-box" data-board-item="table"><rect class="board-box__rect" x="300.0" y="418.0" width="160.0" height="84.0" rx="6"/><text class="board-box__label" x="380.0" y="460.0" text-anchor="middle">sys_call_table[59]</text></g><g class="board-box" data-board-item="svc"><rect class="board-box__rect" x="60.0" y="418.0" width="170.0" height="84.0" rx="6"/><text class="board-box__label" x="145.0" y="460.0" text-anchor="middle">sys_execve()</text></g><text class="board-label" data-board-item="trap_note" x="500.0" y="528.0" font-size="14">存寄存器 → 查表 → 恢复 → iret</text><text class="board-label" data-board-item="svc_note" x="60.0" y="528.0" font-size="14">装载 ELF · 重建地址空间</text><path class="board-arrow" data-board-item="a1" d="M 310.0 150.0 L 500.0 150.0" marker-end="url(#board-arrow)"/><text class="board-arrow__label" x="405.0" y="144.0" text-anchor="middle">① 调用</text><path class="board-arrow" data-board-item="a2" d="M 665.0 192.0 L 665.0 418.0" marker-end="url(#board-arrow)"/><text class="board-arrow__label" x="665.0" y="299.0" text-anchor="middle">② syscall 切入内核态</text><path class="board-arrow" data-board-item="a3" d="M 500.0 460.0 L 460.0 460.0" marker-end="url(#board-arrow)"/><text class="board-arrow__label" x="480.0" y="454.0" text-anchor="middle">③ 查表</text><path class="board-arrow" data-board-item="a4" d="M 300.0 460.0 L 230.0 460.0" marker-end="url(#board-arrow)"/><text class="board-arrow__label" x="265.0" y="454.0" text-anchor="middle">④ 跳转</text><path class="board-arrow" data-board-item="a5" d="M 145.0 502.0 L 145 570 L 665 570 L 665.0 502.0" marker-end="url(#board-arrow)"/><text class="board-arrow__label" x="405.0" y="496.0" text-anchor="middle">⑤ 返回 0 / -errno</text><path class="board-arrow" data-board-item="a6" d="M 830.0 460.0 L 898 460 L 898 150 L 830.0 150.0" marker-end="url(#board-arrow)"/><text class="board-arrow__label" x="830.0" y="299.0" text-anchor="middle">⑥ iret 切回用户态</text><path class="board-arrow" data-board-item="a7" d="M 665.0 108.0 L 665 66 L 185 66 L 185.0 108.0" marker-end="url(#board-arrow)"/><text class="board-arrow__label" x="425.0" y="102.0" text-anchor="middle">⑦ 返回 / 继续</text></svg></div></div><div class="algo-player__caption"><p class="algo-player__note" data-note aria-live="polite">准备播放</p></div><div class="algo-player__controls"><button type="button" class="algo-btn algo-btn--play" data-act="toggle" aria-label="播放"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button><button type="button" class="algo-btn" data-act="prev" aria-label="上一步" title="上一步（←）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h2.2v14H7zM18 5v14L9.6 12z"/></svg></button><button type="button" class="algo-btn" data-act="next" aria-label="下一步" title="下一步（→）"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.8 5H17v14h-2.2zM6 5l8.4 7L6 19z"/></svg></button><button type="button" class="algo-btn" data-act="restart" aria-label="重播" title="重播"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button><div class="algo-progress" data-act="seek" role="slider" aria-label="播放进度" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1" tabindex="-1"><div class="algo-progress__fill" data-fill></div></div><span class="algo-counter" data-counter>1 / 9</span><button type="button" class="algo-btn algo-btn--speed" data-act="speed" aria-label="播放速度" title="播放速度">1×</button></div><noscript><p class="algo-player__noscript">图解需要 JavaScript。</p></noscript></div>
+
+<div class="admonition tip">
+<p class="admonition-title">系统调用一图流</p>
+<p><img alt="" src="../images/%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%94%A8%E4%B8%80%E5%9B%BE%E6%B5%81.svg" /></p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">定时器中断</p>
+<p>由可编程硬件定时器周期性产生的**(硬件)中断**。用于实现抢占式调度和系统时间维护. 当硬件的定时器时间片耗尽, 向CPU发出中断请求. 从而将CPU控制权让渡给操作系统内核从而避免出现某一个应用进程长期占有CPU,并让操作系统内核能定期检查是否有需要自己处理的任务. </p>
+</div>
+<p><img alt="" src="../images/%E6%97%B6%E9%92%9F%E4%B8%AD%E6%96%AD.svg" /></p>
+<h3 id="_1">相关资源<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p><a href="https://juanniaoxx-books.github.io/Linux-UNIX-/chapters/ch24/">进程创建的细节-fork() TLPI</a></p>
+<p><a href="https://juanniaoxx-books.github.io/APUN-Chinese/chapters/ch08/">进程控制 APUN</a></p>
+<p><a href="https://juanniaoxx-books.github.io/Linux-UNIX-/chapters/ch03/">系统调用 TLPIc3.1</a></p>
 
 
 
