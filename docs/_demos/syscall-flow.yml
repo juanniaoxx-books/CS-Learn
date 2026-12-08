@@ -1,0 +1,59 @@
+view: board
+title: 系统调用 · execve 的用户态/内核态往返
+meta: 一次陷入的完整过程 · 9 帧
+canvas: {width: 960, height: 640}
+elements:
+  - {type: group, id: user, x: 40, y: 40, width: 880, height: 218, label: "用户态 (User Mode)", dashed: true}
+  - {type: group, id: kern, x: 40, y: 380, width: 880, height: 230, label: "内核态 (Kernel Mode)", dashed: true}
+
+  - {type: box, id: app, x: 60, y: 108, width: 250, height: 84, label: "应用程序 execve(...)"}
+  - {type: box, id: wrapper, x: 500, y: 108, width: 330, height: 84, label: "glibc 封装函数 execve()"}
+  - {type: label, id: app_note, x: 60, y: 220, label: "普通函数调用 · 仍在用户态"}
+  - {type: label, id: wrapper_note, x: 500, y: 220, label: "rax = 59 (__NR_execve)"}
+
+  - {type: box, id: trap, x: 500, y: 418, width: 330, height: 84, label: "陷入处理程序 system_call"}
+  - {type: box, id: table, x: 300, y: 418, width: 160, height: 84, label: "sys_call_table[59]"}
+  - {type: box, id: svc, x: 60, y: 418, width: 170, height: 84, label: "sys_execve()"}
+  - {type: label, id: trap_note, x: 500, y: 528, label: "存寄存器 → 查表 → 恢复 → iret"}
+  - {type: label, id: svc_note, x: 60, y: 528, label: "装载 ELF · 重建地址空间"}
+
+  - {type: arrow, id: a1, from: {id: app, side: right}, to: {id: wrapper, side: left}, label: "① 调用"}
+  - {type: arrow, id: a2, from: {id: wrapper, side: bottom}, to: {id: trap, side: top}, label: "② syscall 切入内核态"}
+  - {type: arrow, id: a3, from: {id: trap, side: left}, to: {id: table, side: right}, label: "③ 查表"}
+  - {type: arrow, id: a4, from: {id: table, side: left}, to: {id: svc, side: right}, label: "④ 跳转"}
+  - {type: arrow, id: a5, from: {id: svc, side: bottom}, via: [[145, 570], [665, 570]], to: {id: trap, side: bottom}, label: "⑤ 返回 0 / -errno"}
+  - {type: arrow, id: a6, from: {id: trap, side: right}, via: [[898, 460], [898, 150]], to: {id: wrapper, side: right}, label: "⑥ iret 切回用户态"}
+  - {type: arrow, id: a7, from: {id: wrapper, side: top}, via: [[665, 66], [185, 66]], to: {id: app, side: top}, label: "⑦ 返回 / 继续"}
+
+frames:
+  - focus: [user, kern, app, wrapper, trap, table, svc]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    caption: 全景：上面是用户态，下面是内核态。应用程序碰不到硬件，要请内核代劳——这就是系统调用存在的理由。
+  - focus: [app, a1]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    caption: ① 应用程序调用 execve()。对程序员来说它和普通函数调用没有区别，参数此刻只是躺在用户栈上。
+  - focus: [wrapper, app_note, wrapper_note]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    caption: 接着进入 glibc 封装函数：把系统调用号 __NR_execve = 59 放进 rax，path / argv / envp 放进 rdi / rsi / rdx。到这一步为止，一切还都在用户态。
+  - focus: [a2, wrapper, trap]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    tone: warn
+    caption: ② 执行 syscall 指令（32 位时代是 int 0x80）：CPU 从 ring 3 切到 ring 0，跳到 MSR 里预设的入口 system_call。这是进程唯一合法的「越权」方式。
+  - focus: [trap, a3, table]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    caption: ③ 陷入处理程序先保存用户寄存器，再把 rax 当作索引查 sys_call_table，取出 sys_execve 的函数地址。
+  - focus: [table, a4, svc, svc_note]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    caption: ④ 跳进 sys_execve()：到这一刻内核才真正干活——读 ELF 头、重建地址空间、把代码与数据装进内存。
+  - focus: [svc, a5]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    tone: warn
+    caption: ⑤ 成功时 execve 不返回（旧地址空间已被整个替换掉）；失败则返回负的错误码，例如 -ENOENT 即 -2。
+  - focus: [trap, a6, trap_note]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    caption: ⑥ 处理程序把返回值放进 rax，执行 iret / sysret：恢复用户栈与寄存器，切回用户态。
+  - focus: [wrapper, a7, app]
+    camera: {x: 0, y: 0, width: 960, height: 640}
+    tone: ok
+    set: {app: "新程序已就位 · 从头执行"}
+    caption: ⑦ 封装函数检查 rax：负数就转成 errno 并返回 -1。而 execve 成功时整个进程映像已被换掉，代码从新程序入口重新开始跑。

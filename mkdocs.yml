@@ -233,6 +233,8 @@ hooks:
   - hooks/updates.py
   - hooks/nav_bounds.py
   - hooks/backlinks.py
+  # 预览时关闭浏览器自动刷新（只在 mkdocs serve 生效，build/CI 不受影响）
+  - hooks/no_autoreload.py
 
 # ----- Markdown 扩展 -----
 markdown_extensions:
