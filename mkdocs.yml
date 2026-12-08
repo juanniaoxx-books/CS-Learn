@@ -63,6 +63,21 @@ nav:
           - 算法手撕: 大厂面试/C++后端/算法手撕.md
           - 项目深挖: 大厂面试/C++后端/项目深挖.md
       - 项目:
+          - 重写muduo库(开始):
+              - 0 · 项目介绍(P1): 大厂面试/项目/重写muduo库/项目介绍.md
+              - 01 · IO 模型(P2-P7): 大厂面试/项目/重写muduo库/Note/01_IO模型.md
+              - 02 · Reactor 与多路复用(P8-P10): 大厂面试/项目/重写muduo库/Note/02_Reactor与多路复用.md
+              - 03 · muduo 快速上手(P11-P15): 大厂面试/项目/重写muduo库/Note/03_muduo快速上手.md
+              - 04 · 工程骨架与基础组件(P16-P20): 大厂面试/项目/重写muduo库/Note/04_工程骨架与基础组件.md
+              - 05 · Channel(P21-P23): 大厂面试/项目/重写muduo库/Note/05_Channel.md
+              - 06 · Poller 与 EPollPoller(P24-P27): 大厂面试/项目/重写muduo库/Note/06_Poller与EPollPoller.md
+              - 07 · EventLoop(P28-P32): 大厂面试/项目/重写muduo库/Note/07_EventLoop.md
+              - 08 · 线程模型(P33-P35): 大厂面试/项目/重写muduo库/Note/08_线程模型.md
+              - 09 · Socket 与 Acceptor(P36-P38): 大厂面试/项目/重写muduo库/Note/09_Socket与Acceptor.md
+              - 10 · TcpServer(P39-P41 + P48): 大厂面试/项目/重写muduo库/Note/10_TcpServer.md
+              - 11 · Buffer(P42-P43): 大厂面试/项目/重写muduo库/Note/11_Buffer.md
+              - 12 · TcpConnection(P44-P47): 大厂面试/项目/重写muduo库/Note/12_TcpConnection.md
+              - 13 · 构建测试与串讲(P49-P54): 大厂面试/项目/重写muduo库/Note/13_构建测试与串讲.md
           - kvcore 内存 KV 内核(未开始):
               - 文档总览: 大厂面试/项目/kvcore/README.md
               - 开发环境(DEV_ENV): 大厂面试/项目/kvcore/DEV_ENV.md
